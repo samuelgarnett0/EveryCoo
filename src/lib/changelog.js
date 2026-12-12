@@ -1,9 +1,19 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.2-alpha';
+export const VERSION = '1.0.3-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.3', title: 'Potty training', was: null,
+    items: [
+      'Potty training (switch it on in Customise categories; it sits in Growing): one tap for a wee or poo in the potty, a try or an accident, with 🙋 when they asked to go, and Woke dry once you get to naps and nights.',
+      'A sticker chart that fills with every success, with your choice of sticker, size and the treat at the end, and a celebration when it\'s full.',
+      'Progress: success rate this week and last, accident-free days in a row, how often they asked, a chart of successes and accidents, roughly how often they wee and when the next one is likely, and when accidents tend to happen.',
+      'Plan & reminders: stages from getting ready to done, an optional reminder to offer the potty, and the good moments to try. A getting-ready checklist and a guide follow the NHS\'s current advice, with links to the NHS pages.',
+      'The self-updating version finds its updates again.',
+    ],
+  },
   {
     v: '1.0.2', title: 'Growth on one card', was: null,
     items: [

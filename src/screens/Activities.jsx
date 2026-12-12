@@ -30,6 +30,7 @@ export const FEATURES = [
   { id: 'tv', label: 'Screen time', tab: 'Screens', emoji: '📺', quick: 'tv', desc: 'Time the telly, with gentle nudges & alternatives' },
   { id: 'baths', label: 'Baths', emoji: '🛁', quick: 'bath', desc: 'Bath times and hair washes, with a one-tap log' },
   { id: 'school', label: 'School & nursery', emoji: '🎒', quick: 'school', page: true, desc: 'Days and times, holidays, days off and a bag checklist with reminders' },
+  { id: 'potty', label: 'Potty training', emoji: '🚽', quick: 'potty', page: true, desc: 'Wees, poos, tries and accidents, a sticker chart, reminders and an NHS-based guide' },
   { id: 'occasions', label: 'Occasions', emoji: '🎁', quick: 'present', page: true, desc: 'Birthdays, Christmas & Easter: reminders and present lists' },
 ];
 export const featureOn = (s, id) => !!s.settings.features?.[id] && isPro(s);

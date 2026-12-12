@@ -2,6 +2,14 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.3-alpha · Potty training
+
+- Potty training (switch it on in Customise categories; it sits in Growing): one tap for a wee or poo in the potty, a try or an accident, with 🙋 when they asked to go, and Woke dry once you get to naps and nights.
+- A sticker chart that fills with every success, with your choice of sticker, size and the treat at the end, and a celebration when it's full.
+- Progress: success rate this week and last, accident-free days in a row, how often they asked, a chart of successes and accidents, roughly how often they wee and when the next one is likely, and when accidents tend to happen.
+- Plan & reminders: stages from getting ready to done, an optional reminder to offer the potty, and the good moments to try. A getting-ready checklist and a guide follow the NHS's current advice, with links to the NHS pages.
+- The self-updating version finds its updates again.
+
 ## 1.0.2-alpha · Growth on one card
 
 - Latest measurements shows weight, height and head side by side, each with its centile, so you don't have to switch pages, and it only shows the ones you take.

@@ -80,7 +80,7 @@ function WherePick({ options, value, onChange }) {
   );
 }
 
-function celebrate() {
+export function celebrate() {
   haptic('success');
   const host = document.createElement('div');
   host.className = 'confetti';

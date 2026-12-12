@@ -34,6 +34,7 @@ import { feedStats } from '../lib/stats.js';
 import { TvLiveCard, BathLiveCard, toggleTv, openPlay, openRead, featureOn, FeaturePicker, quickBath, setFeature } from './Activities.jsx';
 import { UpcomingOccasionCard, quickPresent } from './Occasions.jsx';
 import { SchoolTodayCard, openSchoolBag } from './School.jsx';
+import { openPottyQuick } from './Potty.jsx';
 import { VaccineDueCard } from './Vaccines.jsx';
 import { MilkStockBanner, MilkPill } from './MilkStock.jsx';
 import { NappyBanner } from './NappyStatus.jsx';
@@ -113,6 +114,7 @@ export function quickCatalog(st = getState(), { all = false } = {}) {
     bath: ['baths', { icon: '🛁', label: 'Bath', run: () => quickBath() }],
     present: ['occasions', { icon: '🎁', label: 'Present', run: () => quickPresent() }],
     school: ['school', { icon: '🎒', label: 'School bag', run: () => openSchoolBag() }],
+    potty: ['potty', { icon: '🚽', label: 'Potty', run: () => openPottyQuick() }],
     tv: ['tv', { icon: st.timers?.tv ? '⏹️' : '📺', label: st.timers?.tv ? 'TV off' : 'TV on', run: () => toggleTv() }],
   };
   Object.entries(extra).forEach(([k, [feature, item]]) => {
@@ -185,7 +187,7 @@ function QuickPicker({ close }) {
   );
 }
 
-const FEATURE_NAME = { play: 'Play tracker', books: 'Books tracker', baths: 'Baths tracker', occasions: 'Occasions & presents', school: 'School & nursery', tv: 'Screen-time tracker' };
+const FEATURE_NAME = { play: 'Play tracker', books: 'Books tracker', baths: 'Baths tracker', occasions: 'Occasions & presents', school: 'School & nursery', tv: 'Screen-time tracker', potty: 'Potty training' };
 
 function AddQuickSheet({ close }) {
   const st = useStore();

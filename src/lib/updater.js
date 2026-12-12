@@ -5,7 +5,9 @@ import { App as CapApp } from '@capacitor/app';
 import { isNative } from './native.js';
 import { VERSION } from './changelog.js';
 
-export const UPDATE_URL = 'https://github.com/samuelgarnett0/EveryCoo/releases/download/latest-dev/version.json';
+// The repo's new name first, then its old one (until GitHub's rename, only the old one answers).
+const UPDATE_URLS = ['EveryCoo', 'EyeBaby'].map((r) => `https://github.com/samuelgarnett0/${r}/releases/download/latest-dev/version.json`);
+export const UPDATE_URL = UPDATE_URLS[0];
 const Updater = isNative && Capacitor.isPluginAvailable('Updater') ? registerPlugin('Updater') : null;
 export const updatesSupported = () => !!Updater;
 
@@ -17,7 +19,14 @@ export async function checkForUpdate() {
   if (!Updater) return null;
   const [info, res] = await Promise.all([
     CapApp.getInfo(),
-    CapacitorHttp.get({ url: `${UPDATE_URL}?t=${Date.now()}`, responseType: 'json', connectTimeout: 10000, readTimeout: 10000 }),
+    (async () => {
+      let last;
+      for (const url of UPDATE_URLS) {
+        last = await CapacitorHttp.get({ url: `${url}?t=${Date.now()}`, responseType: 'json', connectTimeout: 10000, readTimeout: 10000 }).catch((e) => ({ status: 0, e }));
+        if (last.status === 200) return last;
+      }
+      return last;
+    })(),
   ]);
   if (res.status !== 200) throw new Error(`Couldn't reach the update server (${res.status})`);
   const remote = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;

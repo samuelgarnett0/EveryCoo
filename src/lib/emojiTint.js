@@ -18,6 +18,7 @@ export const LOOKS = [
   { k: 'temp', label: 'Temperature & illness', icon: '🌡️', color: '#ef4444', group: 'Health' },
   { k: 'appt', label: 'Appointments', icon: '🩺', color: '#6366f1', group: 'Health' },
   { k: 'growth', label: 'Growth', icon: '📏', color: '#84cc16', group: 'Growing' },
+  { k: 'potty', label: 'Potty', icon: '🚽', color: '#c026d3', group: 'Growing' },
   { k: 'tv', label: 'Screen time', icon: '📺', color: '#f43f5e', group: 'Everyday' },
   { k: 'play', label: 'Play', icon: '🧸', color: '#f59e0b', group: 'Everyday' },
   { k: 'books', label: 'Books', icon: '📚', color: '#a855f7', group: 'Everyday' },

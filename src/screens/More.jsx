@@ -32,6 +32,7 @@ export const PAGES = [
   { id: 'allergy', label: 'Allergy', icon: 'shield', emoji: '🛡️', desc: 'Allergies & the milk ladder', group: 'health' },
   { id: 'milestones', label: 'Moments', icon: 'star', emoji: '⭐', desc: 'Milestones, first words & firsts', group: 'growing' },
   { id: 'growth', label: 'Growth', icon: 'ruler', emoji: '📏', desc: 'Weight, height & centiles', group: 'growing' },
+  { id: 'potty', label: 'Potty', icon: 'drop', emoji: '🚽', desc: 'Potty training: progress, stickers and a guide', feature: 'potty', group: 'growing', when: (s) => featureOn(s, 'potty') },
   { id: 'progress', label: 'Progress', icon: 'chart', emoji: '📈', desc: 'Every chart in one place: how far they\'ve come', group: 'growing' },
   { id: 'play', label: 'Play', icon: 'blocks', emoji: '🧸', desc: 'Play & tummy time, with ideas', feature: 'play', group: 'activities', when: (s) => featureOn(s, 'play') },
   { id: 'books', label: 'Books', icon: 'book', emoji: '📚', desc: 'Their library and every story read', feature: 'books', group: 'activities', when: (s) => featureOn(s, 'books') },
@@ -190,7 +191,7 @@ function CategoryEditor() {
           ? <span class="row-flex">{eye(p)}<button type="button" class="mini-btn" onClick={() => turnOff(f.id)} aria-label={`Turn ${p.label} off`}>✕</button></span>
           : <button type="button" class="foot-pill" onClick={() => turnOn(f.id)}>{pro ? '＋ Add' : <>＋ <ProPill /></>}</button>);
       })}
-      <p class="muted small">Moments, Growth and Progress live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
+      <p class="muted small">Moments, Growth, Potty and Progress live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
       <div class="grid2">
         <Btn kind="secondary" onClick={() => openTrackers()}>⚙️ Category settings</Btn>
         <Btn kind="secondary" onClick={() => (pro ? openDockEditor() : openPro('Customising the bottom bar'))}>🧭 Bottom bar</Btn>
@@ -198,7 +199,7 @@ function CategoryEditor() {
     </div>
   );
 }
-const FEATURE_PAGE = { play: 'play', books: 'books', tv: 'tv', baths: 'baths', school: 'school', occasions: 'occasions' };
+const FEATURE_PAGE = { play: 'play', books: 'books', tv: 'tv', baths: 'baths', school: 'school', occasions: 'occasions', potty: 'potty' };
 
 export function openDockEditor() {
   openSheet(() => <DockEditor />, { title: 'Bottom bar' });

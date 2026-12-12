@@ -21,6 +21,7 @@ import { MilestonesScreen } from './Milestones.jsx';
 import { DevelopmentScreen } from './Development.jsx';
 import { TvPanel, PlayPanel, BooksPanel, BathPanel } from './Activities.jsx';
 import { SchoolScreen } from './School.jsx';
+import { PottyPanel } from './Potty.jsx';
 
 export const CATS = [
   { id: 'feeding', label: 'Feeding', icon: '🍼' },
@@ -54,6 +55,7 @@ export const HOSTS = [
   { board: 'act-books', cat: 'everyday', page: 'books', label: 'Books', icon: '📚', Host: BooksPanel, when: (s) => featureOn(s, 'books') },
   { board: 'act-tv', cat: 'everyday', page: 'tv', label: 'Screens', icon: '📺', Host: TvPanel, when: (s) => featureOn(s, 'tv') },
   { board: 'act-baths', cat: 'everyday', page: 'baths', label: 'Baths', icon: '🛁', Host: BathPanel, when: (s) => featureOn(s, 'baths') },
+  { board: 'potty', cat: 'growing', page: 'potty', label: 'Potty', icon: '🚽', Host: PottyPanel, when: (s) => featureOn(s, 'potty') },
   { board: 'school', cat: 'family', page: 'school', label: 'School', icon: '🎒', Host: SchoolScreen, when: (s) => featureOn(s, 'school') },
 ];
 const HOST = Object.fromEntries(HOSTS.map((h) => [h.board, h]));

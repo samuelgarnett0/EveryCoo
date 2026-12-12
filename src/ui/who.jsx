@@ -4,7 +4,7 @@
 // Settings → "Show who logged it": Auto / Always / Never.
 import { useStore, DEVICE_ID } from '../lib/store.js';
 
-const LOGS = ['feeds', 'sleeps', 'nappies', 'doses', 'sick', 'baths', 'reads', 'play', 'checks', 'growth', 'readings'];
+const LOGS = ['feeds', 'sleeps', 'nappies', 'doses', 'sick', 'baths', 'reads', 'play', 'checks', 'growth', 'readings', 'potty'];
 let memo = { s: null, v: false, names: {} };
 
 const partners = () => { try { return JSON.parse(localStorage.getItem('everycoo:swap-meta') || '{}').partners || {}; } catch { return {}; } };

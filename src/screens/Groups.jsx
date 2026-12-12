@@ -10,8 +10,9 @@ import { MilestonesScreen } from './Milestones.jsx';
 import { DevelopmentScreen } from './Development.jsx';
 import { SchoolScreen } from './School.jsx';
 import { OccasionsScreen } from './Occasions.jsx';
+import { PottyPanel } from './Potty.jsx';
 
-const INNER = { milestones: MilestonesScreen, growth: GrowthScreen, progress: DevelopmentScreen, school: SchoolScreen, occasions: OccasionsScreen };
+const INNER = { milestones: MilestonesScreen, growth: GrowthScreen, progress: DevelopmentScreen, school: SchoolScreen, occasions: OccasionsScreen, potty: PottyPanel };
 const TAB_LABEL = { school: (s) => (s.baby.school?.type === 'nursery' ? 'Nursery' : 'School') };
 const last = {};
 /** Open a group page on one of its tabs. */

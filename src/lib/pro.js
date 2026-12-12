@@ -26,7 +26,7 @@ export const PRO_LIST = [
   ['📄', 'PDF reports', 'Health summaries for the GP or health visitor, carer handovers, full records'],
   ['📱', 'The big widget', '8 buttons plus the latest feed, nappy and sleep, your own buttons and styles (the small widget is free)'],
   ['🎵', 'All sleep sounds', 'Rain, waves, heartbeat, fan and more'],
-  ['🧸', 'Extra trackers', 'TV time, play, books, baths, birthdays & presents'],
+  ['🧸', 'Extra trackers', 'Potty training, TV time, play, books, baths, birthdays & presents'],
 ];
 
 /** The look actually applied: free users get the default; Pro users get their choice, or this child's own glow. */
