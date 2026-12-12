@@ -1,9 +1,23 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.5-alpha';
+export const VERSION = '1.0.6-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.6', title: 'Teeth, timers and a lock', was: null,
+    items: [
+      'Teeth (in Growing): tap each milk tooth on the chart as it comes through. It shows which are likely next for their age, a "Teething" card with what helps, how to look after new teeth, and the NHS guide. The first tooth goes into Moments too.',
+      'A sleep or breastfeed you\'re timing now shows in the notification bar and on the lock screen with a live clock, with Woke up, Switch side and Pause buttons. You can turn it off in Settings, Reminders.',
+      'App lock: EveryCoo asks for your fingerprint, face or screen lock when it opens and when you come back after a while. It\'s on by default, and you can switch it off in Settings, App lock, after a warning.',
+      'The first time you log a medicine whose bottle isn\'t tracked yet, EveryCoo asks whether it\'s a new bottle or how much is left, then counts it down. Not now asks again next time; Don\'t ask again stops it.',
+      'Bar charts show the difference between days properly: tall bars no longer get squashed, and when every day is well above zero the bars start just below the lowest day (a note under the chart says where).',
+      'Smoother bottom bar: the highlight drops out of the round Today button as a bubble and stretches into the tab you picked, and rounds back up into the circle when you return.',
+      'Dose history: medium shows the last 8 with Show more, small the last 3, large the last 40.',
+      'Calmer edit mode: big cards sway gently instead of shaking.',
+      'A medicine used by more than one child now says "Same bottle as…", so it\'s clear only the bottle is shared and doses are counted separately.',
+    ],
+  },
   {
     v: '1.0.5', title: 'A round Today button', was: null,
     items: [

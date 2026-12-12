@@ -10,6 +10,9 @@ import { Icon } from './ui/icons.jsx';
 import { UpdatePrompt } from './ui/UpdatePrompt.jsx';
 import { TodayScreen, quickCatalog } from './screens/Today.jsx';
 import { initWidgets } from './lib/widget.js';
+import { initLiveTimers } from './lib/liveTimers.js';
+import { initAppLock, useLocked, unlock } from './lib/appLock.js';
+import { Logo } from './ui/Logo.jsx';
 import { FeedScreen } from './screens/Feed.jsx';
 import { SleepScreen } from './screens/Sleep.jsx';
 import { HealthScreen } from './screens/Health.jsx';
@@ -29,12 +32,13 @@ import { ActivitiesScreen, PlayScreen, BooksScreen, TvScreen, BathsScreen } from
 import { OccasionsScreen } from './screens/Occasions.jsx';
 import { SchoolScreen } from './screens/School.jsx';
 import { PottyScreen } from './screens/Potty.jsx';
+import { TeethScreen } from './screens/Teeth.jsx';
 import { scheduleOccasionReminders } from './lib/occasions.js';
 import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
-  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, progress: DevelopmentScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
+  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, progress: DevelopmentScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
 const TODAY = { id: 'today', label: 'Today', icon: 'today' };
 const MORE = { id: 'more', label: 'More', icon: 'more' };
@@ -49,32 +53,89 @@ function Glow() {
   );
 }
 
+// The highlight behind the selected tab. Moves between tabs with a little squash; with the round Today
+// button it melts out of the circle as a bubble and stretches into place (and back in when you return).
 function TabBar({ tab, setTab, tabs, ring }) {
   const ref = useRef();
-  const [ind, setInd] = useState(null);
-  const [squish, setSquish] = useState(0);
-  useLayoutEffect(() => {
-    const measure = () => {
-      let i = tabs.findIndex((t) => t.id === tab);
-      if (i < 0) i = tabs.length - 1;
-      const el = ref.current?.querySelectorAll('.tab')[i];
-      if (el) setInd({ x: el.offsetLeft, w: el.offsetWidth });
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [tab, tabs.map((t) => t.id).join(), ring]);
+  const indRef = useRef();
+  const last = useRef(null);
   const active = tabs.some((t) => t.id === tab) ? tab : 'more';
+  useLayoutEffect(() => {
+    const place = (animate) => {
+      const nav = ref.current, ind = indRef.current;
+      if (!nav || !ind) return;
+      let i = tabs.findIndex((t) => t.id === active);
+      if (i < 0) i = tabs.length - 1;
+      const el = nav.querySelectorAll('.tab')[i];
+      if (!el) return;
+      const toRing = ring && active === 'today';
+      const h = ind.offsetHeight || 48;
+      const ringBtn = nav.querySelector('.tab.ring .ring-btn');
+      let bubble = null;
+      if (ringBtn) {
+        const nb = nav.getBoundingClientRect(), rb = ringBtn.getBoundingClientRect();
+        const cx = rb.left + rb.width / 2 - nb.left - nav.clientLeft;
+        bubble = { x: cx - h / 2, y: rb.top + rb.height / 2 - (nb.top + nav.clientTop + ind.offsetTop + h / 2), w: h };
+      }
+      const to = toRing && bubble ? { x: bubble.x, y: bubble.y, w: bubble.w, r: h / 2, o: 0, ring: true } : { x: el.offsetLeft, y: 0, w: el.offsetWidth, r: 24, o: 1, ring: false };
+      const from = last.current;
+      last.current = to;
+      const css = (f, sx = 1, sy = 1) => ({ transform: `translate(${f.x}px, ${f.y}px) scale(${sx}, ${sy})`, width: `${f.w}px`, borderRadius: `${f.r}px`, opacity: f.o });
+      Object.assign(ind.style, css(to));
+      const still = !animate || !from || matchMedia('(prefers-reduced-motion: reduce)').matches || (from.x === to.x && from.w === to.w && from.ring === to.ring);
+      ind.getAnimations?.().forEach((a) => a.cancel());
+      if (still || !ind.animate) return;
+      if (!from.ring && !to.ring) {
+        // tab to tab: slide with a soft squash in the middle
+        const mid = { ...to, x: (from.x + to.x) / 2, w: (from.w + to.w) / 2 };
+        ind.animate([css(from), { ...css(mid, 1.08, 0.88), offset: 0.35 }, css(to)], { duration: 560, easing: 'cubic-bezier(.3, 1.25, .45, 1)' });
+      } else if (from.ring && !to.ring && bubble) {
+        // out of the round button: a bubble drops from the circle and stretches into the tab
+        const b = { ...from, o: 1 };
+        ind.animate([{ ...css(from, 0.7, 0.7), opacity: 0 }, { ...css(b, 0.92, 0.92), offset: 0.18 }, { ...css({ ...to, w: Math.max(h, to.w * 0.8) }, 1.04, 0.94), offset: 0.62 }, css(to)], { duration: 620, easing: 'cubic-bezier(.25, 1, .4, 1)' });
+      } else if (!from.ring && to.ring && bubble) {
+        // back into the round button: the highlight rounds up, slides over and sinks into the circle
+        const b = { ...to, o: 1 };
+        ind.animate([css(from), { ...css({ ...from, w: Math.max(h, from.w * 0.8) }, 1.04, 0.94), offset: 0.3 }, { ...css(b, 0.92, 0.92), offset: 0.78 }, { ...css(to, 0.7, 0.7), opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.3, .9, .4, 1)' });
+      }
+    };
+    place(true);
+    const onResize = () => { last.current = null; place(false); };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [active, tabs.map((t) => t.id).join(), ring]);
   return (
     <nav class={`tabbar glass-strong ${ring ? 'has-ring' : ''}`} ref={ref}>
-      {ind && <span class={`tab-ind ${ring && active === 'today' ? 'under-ring' : ''}`} key={squish} style={{ transform: `translateX(${ind.x}px)`, width: `${ind.w}px` }} />}
+      <span class="tab-ind" ref={indRef} />
       {tabs.map((t) => (
-        <button key={t.id} class={`tab ${active === t.id ? 'on' : ''} ${ring && t.id === 'today' ? 'ring' : ''}`} onClick={() => { if (t.id !== tab) { haptic('light'); setSquish((n) => n + 1); setTab(t.id); } else document.querySelector('.scroller')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+        <button key={t.id} class={`tab ${active === t.id ? 'on' : ''} ${ring && t.id === 'today' ? 'ring' : ''}`} onClick={() => { if (t.id !== tab) { haptic('light'); setTab(t.id); } else document.querySelector('.scroller')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           {ring && t.id === 'today' ? <i class="ring-btn"><Icon name={t.icon} size={28} /></i> : <Icon name={t.icon} size={23} />}
           <span>{t.label}</span>
         </button>
       ))}
     </nav>
+  );
+}
+
+/** Covers everything while the app is locked, and asks the phone to check it's you. */
+function LockScreen() {
+  const locked = useLocked();
+  const [busy, setBusy] = useState(false);
+  const go = async () => { if (busy) return; setBusy(true); await unlock(); setBusy(false); };
+  useEffect(() => { if (locked && document.visibilityState === 'visible') go(); }, [locked]);
+  useEffect(() => {
+    const v = () => { if (locked && document.visibilityState === 'visible') go(); };
+    document.addEventListener('visibilitychange', v);
+    return () => document.removeEventListener('visibilitychange', v);
+  }, [locked, busy]);
+  if (!locked) return null;
+  return (
+    <div class="lock-screen" role="dialog" aria-label="EveryCoo is locked">
+      <Logo size={88} />
+      <h2>EveryCoo is locked</h2>
+      <p class="muted small">Use your fingerprint, face or screen lock to open it.</p>
+      <button type="button" class="btn btn-primary" onClick={go} disabled={busy}>🔓 Unlock</button>
+    </div>
   );
 }
 
@@ -159,7 +220,7 @@ export function App() {
   useEffect(() => { applyMotion(motionFor(settings)); }, [settings.motion, settings.pro, settings.proPlay]);
   // Tablets & unfolded phones: each column scrolls on its own ('split', default) or the page scrolls as one ('classic').
   useEffect(() => { document.documentElement.dataset.colscroll = settings.colScroll === 'classic' ? 'classic' : 'split'; fitCols(); }, [settings.colScroll]);
-  useEffect(() => { initWidgets((s) => quickCatalog(s)); }, []);
+  useEffect(() => { initWidgets((s) => quickCatalog(s)); initLiveTimers(); initAppLock(); }, []);
   // Birthday / Christmas / Easter reminders: refresh once a day-ish and whenever the app opens.
   useEffect(() => {
     const go = () => { if (!document.hidden) scheduleOccasionReminders(getState()); };
@@ -212,6 +273,7 @@ export function App() {
       {onboarded && <MomentViewerHost />}
       {onboarded && <StoryHost />}
       <SheetHost />
+      {onboarded && <LockScreen />}
     </>
   );
 }

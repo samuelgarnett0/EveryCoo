@@ -63,6 +63,7 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | Start a sleep from when they actually dropped off (5 min to 1 h ago, or any time); move a running sleep's start back; switch any sleep between nap and night in one tap | FREE |
 | Sleep timer, naps vs night, add a past sleep with "X min ago" chips, "Still asleep" or "Woke up at…" | FREE |
+| **Running timers in the notification bar**: a sleep or breastfeed being timed shows on the lock screen with a live clock and Woke up / Switch side / Pause buttons (can be turned off) | FREE |
 | Sleep card shows what to expect next: next nap or bedtime while awake (amber once due), expected wake time while asleep | FREE |
 | Sleep predictions (wake windows, nap sweet spots, likely wake and bedtime) | FREE |
 | Week view (seven days of sleep and feeds side by side) | PRO |
@@ -92,6 +93,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Coloured edges on every history row, a clearly different colour for each kind of log | FREE |
 | **Log colours & icons**: choose the colour and icon for each kind of log (Customise) | PRO |
 | Stock tracking (bottle volume or tablet count), low-stock and opened-expiry warnings, Restocked button | FREE |
+| First dose of an untracked medicine asks: new bottle, or how much is left? (Not now asks again next dose; Don't ask again stops it) | FREE |
 | Medicines shared between siblings, with double-dose checks per child | PRO (needs more than one child) |
 | Deleted-medicine undo and restore; reassign orphaned doses | FREE |
 | **Vaccines** (new in 0.29): NHS schedule from the birthday, one-tap logging per appointment, date, place, reactions, notes, NHS links, reminder two weeks before, Today card when due, catch-up "mark earlier as done", BCG and Hep B extras | FREE |
@@ -108,6 +110,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Feature | Tier |
 |---|---|
 | Log weight, length and head size | FREE |
+| **Teeth**: tap each milk tooth on a chart as it comes through, likely next teeth for their age, a Teething card with what helps, looking after new teeth, NHS guide; first tooth added to Moments | FREE |
 | **Potty training**: one-tap wee / poo / tried / accident / woke dry, 'they asked' flag, sticker chart with a treat, progress (success rate, accident-free streak, wee rhythm, accident times), stages, reminders, NHS-based checklist and guide | PRO (optional category) |
 | UK-WHO and WHO centile charts: Weight, Height and Head on one card (buttons or swipe) | PRO |
 | Latest measurements card: weight, height and head side by side with centiles; large size adds change since last time and centile drift | FREE |
@@ -143,7 +146,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Choose the bottom bar pages, different per child | PRO |
 | Today as a big round button in the middle of the bar (move it anywhere, or switch the circle off) | FREE (moving it or turning the circle off is PRO, in the bar editor) |
 | More page: grid of category tiles (anything not on the bar), Customise categories (hide categories you'll never use, turn extras on or off) | FREE (hiding); extras PRO |
-| Grouped pages: **Growing** (Moments, Growth, Progress), **Everyday** (Play, Books, Screens, Baths), **Family life** (School, Occasions); Allergies is a Health tab; any single page can still be pinned to the bar | FREE |
+| Grouped pages: **Growing** (Moments, Growth, Teeth, Potty, Progress), **Everyday** (Play, Books, Screens, Baths), **Family life** (School, Occasions); Allergies is a Health tab; any single page can still be pinned to the bar | FREE |
 | Category settings (feeding methods, units, bottle times, etc.) | FREE |
 | Arranging cards on every page (Feed, Sleep, Nappies, Health, Milestones, Growth, Allergies, Solids, the Everyday pages, Progress) | PRO |
 | Light, dark or system theme | FREE |
@@ -214,6 +217,8 @@ All FREE:
 | What's new changelog, check for updates | FREE |
 | Onboarding: name, child, choose categories, demo week | FREE |
 | Privacy: everything stored on the phone, with sharing only if you turn it on | FREE |
+| **App lock** with the phone's fingerprint, face or screen lock; on by default, lock again after straight away / 1 / 5 / 15 min, optional hide in recent apps; turning it off shows a warning | FREE |
+| **Developer page** (EveryCoo OG only): ideas for later with prompts to copy, and every feature and change ready to paste | Personal build only |
 | **Play Store app**: no Firebase, analytics or tracking code at all; buying Pro through Google Play (pro_lifetime), Restore purchase, Redeem a promo code (Pro sheet and Settings → EveryCoo Pro) | FREE |
 | **Coo colours** (the logo's terracotta, sage and taupe) are the default and the free look; the in-app logo follows the chosen accent colours; light-mode cards and launch screen in the logo's cream | FREE |
 | **Send feedback or report a problem** (Settings): an email to EveryCoo.app@gmail.com with the app version filled in; "personal tracker only, not medical advice" note with GP / NHS 111 / 999 | FREE |

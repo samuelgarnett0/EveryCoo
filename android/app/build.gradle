@@ -13,9 +13,9 @@ android {
     defaultConfig {
         applicationId "app.eyebaby.tracker"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 80
+        versionCode 81
         // The app itself says "alpha"; Google Play shows the plain number (see the store flavour)
-        versionName "1.0.5-alpha"
+        versionName "1.0.6-alpha"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -57,7 +57,7 @@ android {
         store {
             dimension 'channel'
             applicationIdSuffix '.store'
-            versionName "1.0.5"
+            versionName "1.0.6"
         }
     }
     buildTypes {
@@ -78,6 +78,7 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // Folding phones: show sleep mode's clock on the cover screen while the inner screen glows
+    implementation "androidx.biometric:biometric:1.1.0"
     implementation "androidx.window:window:1.3.0"
     implementation "androidx.window:window-java:1.3.0"
     // Invite links: read the friend's code from the Play Store install referrer

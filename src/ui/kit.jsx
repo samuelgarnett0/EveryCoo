@@ -94,7 +94,7 @@ function SheetFrame({ sheet, depth }) {
   };
 
   return (
-    <div class={`sheet-wrap ${sheet.closing ? 'closing' : ''}`} style={{ zIndex: 100 + (10 - depth) }}>
+    <div class={`sheet-wrap ${sheet.closing ? 'closing' : ''} ${sheet.opts.center ? 'center' : ''}`} style={{ zIndex: 100 + (10 - depth) }}>
       <div class="sheet-backdrop" onClick={close} />
       <div
         ref={panel}
@@ -102,9 +102,11 @@ function SheetFrame({ sheet, depth }) {
         style={dy ? { transform: `translateY(${dy}px)` } : undefined}
         role="dialog"
       >
-        <div class="sheet-grab" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-          <span />
-        </div>
+        {!sheet.opts.center && (
+          <div class="sheet-grab" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+            <span />
+          </div>
+        )}
         {sheet.opts.title && (
           <div class="sheet-head">
             <h2>{sheet.opts.title}</h2>
@@ -290,7 +292,7 @@ export function Bars({ data, perDay, colors, height = 120, format = (v) => v, hi
     const long = perDay ? lastNDays(28).map((d) => ({ label: new Date(d.start).toLocaleDateString([], { day: 'numeric', month: 'short' }), values: perDay(d) })) : d7;
     return <TrendGraph data={long} colors={colors} format={format} names={names} unitLabel={unitLabel} daily={!!perDay} />;
   }
-  return <BarsChart data={d7} colors={colors} height={height} format={format} highlightLast={highlightLast} />;
+  return <BarsChart data={d7} colors={colors} height={height} format={format} highlightLast={highlightLast} daily={!!perDay} />;
 }
 
 const totalOf = (d) => d.values.reduce((a, b) => a + (b || 0), 0);
@@ -317,25 +319,46 @@ function BarsMini({ data, colors, format, unitLabel, daily }) {
   );
 }
 
-function BarsChart({ data, colors, height, format, highlightLast }) {
+/** Where the bars start. Measured from zero, days of 650 and 800 ml look the same, so when every day with
+ * anything logged is well above zero, start just below the smallest day: the lowest bar is then about a third
+ * of the height and the biggest fills it. A small note under the chart says where the bars start. */
+export function barBase(totals) {
+  const xs = totals.filter((v) => v > 0);
+  if (xs.length < 2) return 0;
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  if (lo < hi * 0.45 || hi === lo) return 0;
+  const raw = lo - (hi - lo) * 0.5;
+  const step = Math.pow(10, Math.floor(Math.log10(Math.max(1, hi - lo)))) / 2;
+  return Math.max(0, Math.floor(raw / step) * step);
+}
+
+function BarsChart({ data, colors, height, format, highlightLast, daily }) {
   const [grown, setGrown] = useState(false);
   useEffect(() => { const t = requestAnimationFrame(() => setGrown(true)); return () => cancelAnimationFrame(t); }, []);
   const totals = data.map(totalOf);
   const max = Math.max(1, ...totals);
+  // today is still going, so it doesn't set the scale
+  const base = barBase(daily ? totals.slice(0, -1) : totals);
+  const pct = (v) => (v > 0 ? Math.max(4, ((v - base) / (max - base)) * 100) : 0);
   return (
-    <div class="bars" style={{ height: `${height}px` }}>
-      {data.map((d, i) => (
-        <div class={`bar-col ${highlightLast && i === data.length - 1 ? 'today' : ''}`} key={i}>
-          <div class="bar-val">{totals[i] ? format(totals[i]) : ''}</div>
-          <div class="bar-stack" style={{ height: grown ? `${(totals[i] / max) * 100}%` : '0%', transitionDelay: `${i * 45}ms` }}>
-            {d.values.map((v, j) => (
-              <div key={j} class="bar-seg" style={{ flexGrow: totals[i] ? v / totals[i] : 0, background: colors[j] }} />
-            ))}
+    <>
+      <div class="bars" style={{ height: `${height}px` }}>
+        {data.map((d, i) => (
+          <div class={`bar-col ${highlightLast && i === data.length - 1 ? 'today' : ''}`} key={i}>
+            <div class="bar-track">
+              <div class="bar-val" style={{ bottom: grown ? `${pct(totals[i])}%` : '0%', transitionDelay: `${i * 45}ms` }}>{totals[i] ? format(totals[i]) : ''}</div>
+              <div class="bar-stack" style={{ height: grown ? `${pct(totals[i])}%` : '0%', transitionDelay: `${i * 45}ms` }}>
+                {d.values.map((v, j) => (
+                  <div key={j} class="bar-seg" style={{ flexGrow: totals[i] ? v / totals[i] : 0, background: colors[j] }} />
+                ))}
+              </div>
+            </div>
+            <div class="bar-label">{d.label}</div>
           </div>
-          <div class="bar-label">{d.label}</div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+      {base > 0 && <p class="bar-base muted">Bars start at {format(base)} so the differences show</p>}
+    </>
   );
 }
 
@@ -349,12 +372,15 @@ function TrendGraph({ data, colors, format, names, unitLabel, daily }) {
   if (!tot.some((v) => v > 0)) return <p class="muted small">Nothing logged yet. The graph fills in as you log.</p>;
   const n = pts.length;
   const multi = colors.length > 1 && pts.some((d) => d.values.filter((v) => v > 0).length > 1);
-  const max = Math.max(1, ...tot) * 1.1;
+  // like the bars: start the scale just under the lowest finished day, so a 650 ml day and an 800 ml day look different
+  const base = multi ? 0 : barBase(daily ? tot.slice(0, -1) : tot);
+  const top = Math.max(1, ...tot);
+  const max = top + (top - base) * 0.1;
   const X = (i) => L + (n === 1 ? (W - L - R) / 2 : (i / (n - 1)) * (W - L - R));
-  const Y = (v) => T + (1 - v / max) * (H - T - B);
+  const Y = (v) => T + (1 - (Math.max(v, base) - base) / (max - base)) * (H - T - B);
   const line = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   const roll = tot.map((_, i) => avgOf(tot.slice(Math.max(0, i - 6), i + 1)));
-  const area = `${line(tot)} L${X(n - 1).toFixed(1)},${Y(0)} L${X(0).toFixed(1)},${Y(0)} Z`;
+  const area = `${line(tot)} L${X(n - 1).toFixed(1)},${Y(base)} L${X(0).toFixed(1)},${Y(base)} Z`;
   // finished days only for the averages: today is still going
   const done = daily ? tot.slice(0, -1) : tot;
   const last7 = avgOf(done.slice(-7)), prev7 = avgOf(done.slice(-14, -7));
@@ -368,8 +394,8 @@ function TrendGraph({ data, colors, format, names, unitLabel, daily }) {
         <defs><linearGradient id={gid} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color={colors[0]} stop-opacity="0.35" /><stop offset="1" stop-color={colors[0]} stop-opacity="0" /></linearGradient></defs>
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
-            <line x1={L} x2={W - R} y1={Y(max * f / 1.1)} y2={Y(max * f / 1.1)} class="tg-grid" />
-            <text x={L - 6} y={Y(max * f / 1.1) + 3.5} text-anchor="end" class="tg-axis">{format(max * f / 1.1)}</text>
+            <line x1={L} x2={W - R} y1={Y(base + (top - base) * f)} y2={Y(base + (top - base) * f)} class="tg-grid" />
+            <text x={L - 6} y={Y(base + (top - base) * f) + 3.5} text-anchor="end" class="tg-axis">{format(base + (top - base) * f)}</text>
           </g>
         ))}
         {!multi && <path d={area} fill={`url(#${gid})`} />}

@@ -28,7 +28,7 @@ export function alarmBuzz() {
 }
 
 let permChecked = false;
-async function ensurePermission() {
+export async function ensurePermission() {
   if (!isNative) return false;
   try {
     const p = await LocalNotifications.checkPermissions();

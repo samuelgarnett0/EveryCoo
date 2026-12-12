@@ -85,6 +85,18 @@ export function ColourPicker({ value, note, onChange, onNote }) {
   );
 }
 
+/** Tap a side on the breastfeed timer: starts that side, switches to it, or pauses it if it's running. */
+export function breastTap(side) {
+  haptic('medium');
+  const t = getState().timers.breast || { side: null, accL: 0, accR: 0, segStart: null, startedAt: null };
+  const n = Date.now();
+  const next = { ...t, startedAt: t.startedAt || n };
+  if (t.side && t.segStart) next[`acc${t.side}`] += n - t.segStart;
+  if (t.side === side) { next.side = null; next.segStart = null; next.lastSide = side; }
+  else { next.side = side; next.segStart = n; next.lastSide = side; }
+  setTimer('breast', next);
+}
+
 function BreastTimer({ onManual }) {
   const timer = useStore((s) => s.timers.breast);
   const feeds = useStore((s) => s.feeds);
@@ -94,15 +106,7 @@ function BreastTimer({ onManual }) {
   const t = timer || { side: null, accL: 0, accR: 0, segStart: null, startedAt: null };
   const live = (side) => t[`acc${side}`] + (t.side === side && t.segStart ? now - t.segStart : 0);
 
-  const tap = (side) => {
-    haptic('medium');
-    const n = Date.now();
-    const next = { ...t, startedAt: t.startedAt || n };
-    if (t.side && t.segStart) next[`acc${t.side}`] += n - t.segStart;
-    if (t.side === side) { next.side = null; next.segStart = null; next.lastSide = side; }
-    else { next.side = side; next.segStart = n; next.lastSide = side; }
-    setTimer('breast', next);
-  };
+  const tap = breastTap;
 
   return (
     <div class="breast-timer">

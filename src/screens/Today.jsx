@@ -35,6 +35,7 @@ import { TvLiveCard, BathLiveCard, toggleTv, openPlay, openRead, featureOn, Feat
 import { UpcomingOccasionCard, quickPresent } from './Occasions.jsx';
 import { SchoolTodayCard, openSchoolBag } from './School.jsx';
 import { openPottyQuick } from './Potty.jsx';
+import { openTeethQuick } from './Teeth.jsx';
 import { VaccineDueCard } from './Vaccines.jsx';
 import { MilkStockBanner, MilkPill } from './MilkStock.jsx';
 import { NappyBanner } from './NappyStatus.jsx';
@@ -121,6 +122,7 @@ export function quickCatalog(st = getState(), { all = false } = {}) {
     if (featureOn(st, feature)) cat[k] = item;
     else if (all) cat[k] = { ...item, feature };
   });
+  cat.tooth = { icon: '🦷', label: 'Tooth', run: () => openTeethQuick() };
   medsForChild(st).forEach((m) => {
     cat[`med:${m.id}`] = { icon: m.photo && !m.icon ? <img class="quick-photo" src={m.photo} alt="" /> : <MedGlyph m={m} photo={false} size={26} />, emoji: medEmoji(m), label: m.name.replace(/^infant\s+/i, ''), run: () => openDose(m.id) };
   });

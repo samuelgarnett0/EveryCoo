@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState, useEffect } from 'preact/hooks';
 import {
   useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, uid, quickDefaultFor, updateChild,
 } from '../lib/store.js';
@@ -28,6 +28,7 @@ import { FoodIcon } from '../ui/FoodIcon.jsx';
 import { scheduleGrowthReminder } from './Growth.jsx';
 import { FeaturePicker, FEATURES, featureOn, anyFeature } from './Activities.jsx';
 import { WidgetSettings } from './WidgetSettings.jsx';
+import { lockPrefs, setLockPrefs, useLockPrefs, lockAvailable, askUnlock } from '../lib/appLock.js';
 import { LogLooks } from './LogLooks.jsx';
 import { checkNow } from '../ui/UpdatePrompt.jsx';
 import { updatesSupported } from '../lib/updater.js';
@@ -156,6 +157,7 @@ function Settings({ close }) {
         <Row ico="🔔" title="Reminders" sub="Medicines, stock, feeds, growth – all in one place" onClick={sub('Reminders', ReminderSettings)} />
         <Row ico="📏" title="Units & time" sub={units} onClick={sub('Units & time', UnitSettings)} />
         <Row ico="👨‍👩‍👧" title="You & your children" sub={`${childList(s).length} child${childList(s).length === 1 ? '' : 'ren'} · your name · daily check-in`} onClick={sub('You & your children', YouSettings)} />
+        <Row ico="🔐" title="App lock" sub={!isNative ? 'In the Android app' : lockPrefs().on ? 'On · fingerprint, face or screen lock' : 'Off · anyone with your unlocked phone can open it'} onClick={sub('App lock', LockSettings)} />
         <Row ico="💾" title="Backup & restore" sub={s.settings.lastBackup ? `Last backup ${new Date(s.settings.lastBackup).toLocaleDateString()}` : 'Not backed up yet – keep a copy safe'} onClick={openBackup} />
         <Row ico="📤" title="Data" sub="Export, share, import from other apps, start again" onClick={sub('Data', DataSettings)} />
         {isStoreBuild && <Row ico="⭐" title="EveryCoo Pro" sub={isPro(s) ? 'Unlocked · restore or redeem a code' : `${PRO_PRICE} once · restore a purchase · redeem a promo code`} onClick={() => openPro()} />}
@@ -259,12 +261,46 @@ function LookSettings() {
   );
 }
 
+function LockSettings() {
+  const p = useLockPrefs();
+  const [avail, setAvail] = useState(null);
+  useEffect(() => { lockAvailable().then(setAvail); }, []);
+  if (!isNative) return <div class="form"><Card><p class="small">App lock works in the Android app. It uses your phone's own fingerprint, face or screen lock.</p></Card></div>;
+  if (avail && !avail.available) return <div class="form"><Card><p class="small">To lock EveryCoo, first set up a screen lock (PIN, pattern or password) or a fingerprint in your phone's settings.</p></Card></div>;
+  const turn = async (on) => {
+    if (on) {
+      if (!(await askUnlock('Check it works before turning the lock on'))) { toast('Lock not turned on', 'warn'); return; }
+      setLockPrefs({ on: true }); toast('App lock on 🔐'); return;
+    }
+    // Their choice, but make sure they know what it protects first.
+    confirmDelete('With the lock off, anyone who picks up your unlocked phone can open EveryCoo and see your child\'s feeds, sleep, health, medicines, photos and notes, and change or delete them. Your phone\'s own screen lock still protects everything when the phone is locked.', async () => {
+      if (!(await askUnlock('Confirm it\'s you to turn the lock off'))) { toast('Lock kept on', 'warn'); return; }
+      setLockPrefs({ on: false }); toast('App lock off · turn it back on here any time');
+    }, 'Turn lock off');
+  };
+  return (
+    <div class="form">
+      <Card>
+        <Toggle label="Lock EveryCoo" sub={`Asks for your ${avail?.biometric ? 'fingerprint or face, or your ' : ''}screen lock when EveryCoo opens. Nothing is stored by EveryCoo: your phone checks it's you.`} value={p.on} onChange={turn} />
+        {p.on && (
+          <Field label="Lock again when I've been away for">
+            <Segmented options={[{ value: 0, label: 'Straight away' }, { value: 60, label: '1 min' }, { value: 300, label: '5 min' }, { value: 900, label: '15 min' }]} value={p.after} onChange={(v) => setLockPrefs({ after: v })} />
+          </Field>
+        )}
+        <Toggle label="Hide in recent apps" sub="Shows a blank card in recent apps instead of your logs. This also stops screenshots of EveryCoo." value={p.hide} onChange={(v) => setLockPrefs({ hide: v })} />
+      </Card>
+      <p class="muted small">The lock is set on this phone only. Your partner's phone, widgets and notifications aren't affected.</p>
+    </div>
+  );
+}
+
 function ReminderSettings() {
   const st = useStore((s) => s.settings);
   const set = updateSettings;
   return (
     <div class="form">
       <Card>
+        <Toggle label="Running timers in the notification bar" sub="A sleep or breastfeed you're timing shows on the lock screen with a live clock and Woke up, Switch side and Pause buttons" value={st.liveTimers !== false} onChange={(v) => set({ liveTimers: v })} />
         <Toggle label="Medicine window reminders" sub="Notify when the next dose is allowed, and when a required dose is due" value={st.medReminders} onChange={(v) => set({ medReminders: v })} />
         <Toggle label="Medicine running low" sub="Notify when a tracked bottle is low, empty or past its use-by" value={st.stockReminders} onChange={(v) => set({ stockReminders: v })} />
         <Toggle label="Predicted feed reminders" sub="Notify 5 min before the estimated next feed" value={st.feedReminders} onChange={(v) => set({ feedReminders: v })} />

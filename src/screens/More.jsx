@@ -1,6 +1,7 @@
 import { openSymptomHelper } from './SymptomHelper.jsx';
 import { anyFeature, featureOn, setFeature, FEATURES } from './Activities.jsx';
 import { openChangelog } from './Changelog.jsx';
+import { isStoreBuild } from '../lib/native.js';
 import { openFamily } from './Family.jsx';
 import { VERSION } from '../lib/changelog.js';
 import { useStore, updateSettings, childList, getState, switchChild } from '../lib/store.js';
@@ -26,13 +27,14 @@ export const PAGES = [
   { id: 'nappy', label: 'Nappy', icon: 'nappy', emoji: '🧷', desc: 'Wet & dirty nappies, colours' },
   { id: 'health', label: 'Health', icon: 'health', emoji: '💊', desc: 'Medicines, sickness & illness' },
   // Groups: one tile in More, with the pages below as tabs inside. Any page can still go in the bottom bar on its own.
-  { id: 'growing', label: 'Growing', icon: 'star', emoji: '🌱', desc: 'Moments, growth and progress, one tab each', isGroup: true },
+  { id: 'growing', label: 'Growing', icon: 'star', emoji: '🌱', desc: 'Moments, growth, teeth and progress, one tab each', isGroup: true },
   { id: 'activities', label: 'Everyday', icon: 'sun', emoji: '🌈', desc: 'Play, books, screen time & baths together, one tab each', isGroup: true },
   { id: 'family', label: 'Family life', icon: 'gift', emoji: '🏡', desc: 'School or nursery and occasions, one tab each', isGroup: true },
   { id: 'allergy', label: 'Allergy', icon: 'shield', emoji: '🛡️', desc: 'Allergies & the milk ladder', group: 'health' },
   { id: 'milestones', label: 'Moments', icon: 'star', emoji: '⭐', desc: 'Milestones, first words & firsts', group: 'growing' },
   { id: 'growth', label: 'Growth', icon: 'ruler', emoji: '📏', desc: 'Weight, height & centiles', group: 'growing' },
   { id: 'potty', label: 'Potty', icon: 'drop', emoji: '🚽', desc: 'Potty training: progress, stickers and a guide', feature: 'potty', group: 'growing', when: (s) => featureOn(s, 'potty') },
+  { id: 'teeth', label: 'Teeth', icon: 'sparkle', emoji: '🦷', desc: 'Tooth chart, teething help and looking after new teeth', group: 'growing' },
   { id: 'progress', label: 'Progress', icon: 'chart', emoji: '📈', desc: 'Every chart in one place: how far they\'ve come', group: 'growing' },
   { id: 'play', label: 'Play', icon: 'blocks', emoji: '🧸', desc: 'Play & tummy time, with ideas', feature: 'play', group: 'activities', when: (s) => featureOn(s, 'play') },
   { id: 'books', label: 'Books', icon: 'book', emoji: '📚', desc: 'Their library and every story read', feature: 'books', group: 'activities', when: (s) => featureOn(s, 'books') },
@@ -133,6 +135,7 @@ export function MoreScreen({ go }) {
         <Row ico="🎨" title="Customise" sub="Colours, glow, bottom bar, widgets and how the app feels" pro={!pro} onClick={openCustomise} />
         <Row ico="⚙️" title="Settings" sub="Reminders, units, your children and your data" onClick={openSettings} />
         {!pro && <Row ico="⭐" title="EveryCoo Pro" sub={`Pay once, ${PRO_PRICE}. All future Pro updates included`} onClick={() => openPro()} />}
+        {import.meta.env.MODE !== 'store' && !isStoreBuild && <Row ico="🛠️" title="Developer" sub="Ideas for later with prompts to copy, and every feature and change ready to paste" onClick={() => import('./Dev.jsx').then((m) => m.openDev())} />}
       </Card>
 
       <div class="more-foot-links">
@@ -209,7 +212,7 @@ function CategoryEditor() {
           ? <span class="row-flex">{eye(p)}<button type="button" class="mini-btn" onClick={() => turnOff(f.id)} aria-label={`Turn ${p.label} off`}>✕</button></span>
           : <button type="button" class="foot-pill" onClick={() => turnOn(f.id)}>{pro ? '＋ Add' : <>＋ <ProPill /></>}</button>);
       })}
-      <p class="muted small">Moments, Growth, Potty and Progress live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
+      <p class="muted small">Moments, Growth, Teeth, Potty and Progress live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
       <div class="grid2">
         <Btn kind="secondary" onClick={() => openTrackers()}>⚙️ Category settings</Btn>
         <Btn kind="secondary" onClick={() => (pro ? openDockEditor() : openPro('Customising the bottom bar'))}>🧭 Bottom bar</Btn>

@@ -136,6 +136,75 @@ function StockGauge({ med, info, compact }) {
   );
 }
 
+/** After a dose of a medicine whose stock isn't tracked: a new bottle, or how much is left? */
+export function openStockAsk(medId, justGiven = 0) {
+  const med = getState().meds.find((m) => m.id === medId);
+  if (!med) return;
+  openSheet(({ close }) => <StockAsk med={med} justGiven={justGiven} close={close} />, { center: true });
+}
+
+function StockAsk({ med, justGiven, close }) {
+  const pill = isPill(med);
+  const unit = unitPlural(med) || 'ml';
+  const word = pill ? 'pack' : 'bottle';
+  const [which, setWhich] = useState(null); // 'new' | 'opened'
+  const [size, setSize] = useState(+med.stock?.size || (pill ? 16 : 100));
+  const [left, setLeft] = useState(() => Math.round((+med.stock?.size || (pill ? 16 : 100)) / 2));
+  const sizes = pill ? [8, 12, 16, 24, 32] : [50, 100, 150, 200];
+  const save = () => {
+    const remaining = which === 'new' ? Math.max(0, size - (justGiven || 0)) : Math.max(0, +left || 0);
+    const stock = { lowAt: 3, lowBy: 'doses', expiryDays: 0, ...(med.stock || {}), track: true, size: Math.max(size, remaining), remaining, openedAt: Date.now() };
+    setState((st) => ({ meds: st.meds.map((m) => (m.id === med.id ? { ...m, stock, stockAsk: null } : m)) }));
+    checkStock({ ...med, stock });
+    haptic('success');
+    toast(`Tracking ${med.name}: ${+remaining.toFixed(1)} ${unit} left 🧴`);
+    close();
+  };
+  const later = () => { toast('I\'ll ask again at the next dose'); close(); };
+  const never = () => { setState((st) => ({ meds: st.meds.map((m) => (m.id === med.id ? { ...m, stockAsk: 'never' } : m)) })); toast('Won\'t ask again · turn it on in the medicine\'s settings'); close(); };
+  const Choice = ({ value, ico, title, sub }) => (
+    <button type="button" class={`sa-choice ${which === value ? 'on' : ''}`} onClick={() => { haptic('light'); setWhich(value); }} aria-pressed={which === value}>
+      <span class="sa-ico">{ico}</span>
+      <span class="sa-text"><b>{title}</b><small>{sub}</small></span>
+      <span class="sa-radio" aria-hidden="true" />
+    </button>
+  );
+  return (
+    <div class="stock-ask">
+      <div class="sa-head">
+        <span class="sa-glyph"><MedGlyph m={med} photo={!med.icon} size={44} /></span>
+        <h2>How much {med.name} have you got?</h2>
+        <p class="muted">EveryCoo counts down as you give doses, tells you before it runs out and reminds you when an opened {word} is past its use-by.</p>
+      </div>
+      <div class="sa-choices">
+        <Choice value="new" ico="✨" title={`A new ${word}`} sub="This dose was the first from it" />
+        <Choice value="opened" ico="🧴" title="Already opened" sub="Say roughly how much is left" />
+      </div>
+      {which === 'new' && (
+        <div class="sa-amount pop-in">
+          <span class="sa-label">{pill ? 'How many in the pack?' : 'Bottle size'}</span>
+          <Chips options={sizes.map((v) => ({ value: v, label: `${v}${pill ? '' : ' ml'}` }))} value={size} onChange={setSize} />
+          <Stepper value={size} onChange={setSize} step={pill ? 1 : 5} min={1} unit={unit} />
+        </div>
+      )}
+      {which === 'opened' && (
+        <div class="sa-amount pop-in">
+          <span class="sa-label">Left now, after this dose</span>
+          <Stepper value={left} onChange={setLeft} step={pill ? 1 : 5} min={0} unit={unit} />
+          {!pill && <Chips options={[{ value: 25, label: '¼ of 100 ml' }, { value: 50, label: '½' }, { value: 75, label: '¾' }]} value={left} onChange={setLeft} />}
+          <small class="muted">A good guess is fine. You can correct it any time.</small>
+        </div>
+      )}
+      <Btn class="full" onClick={save} disabled={!which}>Start tracking</Btn>
+      <div class="sa-later">
+        <button type="button" class="link" onClick={later}>Not now</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="link" onClick={never}>Don't ask again</button>
+      </div>
+    </div>
+  );
+}
+
 function DoseForm({ medId, initial, close }) {
   const s = useStore();
   const meds = medsForChild(s);
@@ -195,6 +264,8 @@ function DoseForm({ medId, initial, close }) {
     const inf = checkStock(med);
     if (inf?.low && !inf.empty) setTimeout(() => toast(`🧴 ${med.name} running low – ${inf.dosesLeft ?? 'few'} doses left`, 'warn'), 700);
     close();
+    // Not tracking how much is left yet? Offer to start, every dose until they set it up or say never.
+    if (!tracking && !initial && med.stockAsk !== 'never' && !med.stopped) setTimeout(() => openStockAsk(med.id, amt), 450);
   };
 
   const del = () => confirmDelete('Delete this dose? The amount goes back in the bottle.', () => {
@@ -540,7 +611,7 @@ export function MedCard({ med, compact, delay = 0 }) {
             {med.max24 ? ` · ${st.in24}/${med.max24} in 24h` : ''} · every {fmtDur(med.minGapH * HOUR)}
           </div>
           {nextSched && !req && <div class="muted small">⏰ Scheduled next {fmtTime(nextSched)}</div>}
-          {others.length > 0 && <div class="muted small shared-line">👨‍👩‍👧 Shared with {others.map((k) => { const l = childDoses(s, k.id).filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t)[0]; return `${k.name || 'baby'}${l ? ` (last ${ago(l.t)})` : ''}`; }).join(', ')}</div>}
+          {others.length > 0 && <div class="muted small shared-line">🧴 Same bottle as {others.map((k) => { const l = childDoses(s, k.id).filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t)[0]; return `${k.name || 'baby'}${l ? ` (their last dose ${ago(l.t)})` : ''}`; }).join(', ')} · doses are counted separately</div>}
         </div>
       </div>
       {med.max24 > 0 && <div class="dose-dots">{Array.from({ length: med.max24 }, (_, i) => <span key={i} class={i < st.in24 ? 'on' : ''} style={{ '--c': med.color }} />)}</div>}
@@ -625,7 +696,6 @@ export function Meds() {
   const s = useStore();
   const meds = medsForChild(s);
   const doses = s.doses;
-  const orphans = doses.filter((d) => !s.meds.some((m) => m.id === d.medId));
   return (
     <>
     <p class="muted small shield-line"><Icon name="shield" size={15} /> Double-dose protection is on for {s.baby.name || 'baby'}</p>
@@ -634,38 +704,50 @@ export function Meds() {
       {meds.map((m, i) => <MedCard key={m.id} med={m} delay={i * 60} />)}
       <Btn key="btn" kind="ghost" class="full" onClick={() => openMedEditor()}><Icon name="plus" size={18} /> Add medicine</Btn>
       <StoppedMeds key="stopped-meds" />
-      {doses.length > 0 && (
-        <Card class="list-card" delay={120}>
-          <SectionTitle>Dose history</SectionTitle>
-          {orphans.length > 0 && (
-            <button type="button" class="fix-banner" onClick={() => openFixDoses(null)}>
-              <span>🩹</span>
-              <span class="row-main"><b>{orphans.length} dose{orphans.length === 1 ? '' : 's'} from a deleted medicine</b><span class="row-sub">Tap to say which medicine they were</span></span>
-              <Icon name="chevron" size={18} />
-            </button>
-          )}
-          {doses.slice(0, 40).map((d, i, arr) => {
-            const m = s.meds.find((x) => x.id === d.medId);
-            const day = fmtDay(d.t), newDay = i === 0 || fmtDay(arr[i - 1].t) !== day;
-            const c = m?.color || '#94a3b8';
-            return (
-              <Fragment key={d.id}>
-              {newDay && <div class="dose-day">{day}</div>}
-              <button type="button" class="list-row dose-row pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, '--mc': c, '--mcA': hexA(c, 0.16), '--mcG': hexA(c, 0.32) }} onClick={() => (m ? openDose(d.medId, d) : openFixDoses(d))}>
-                <span class="row-ico med-ico">{m ? <MedGlyph m={m} photo={!m.icon} size={28} /> : '💊'}</span>
-                <span class="row-main">
-                  <span class="row-title">{m?.name || d.medName || 'Deleted medicine'}{(!m || m.deleted) && <span class="tag">deleted</span>}{m?.stopped && !m.deleted && <span class="tag">not needed now</span>}{d.overridden && <span class="tag danger">override</span>}{d.bottle === 'new' && <span class="tag">new bottle</span>}{d.bottle === 'last' && <span class="tag">last dose</span>}</span>
-                  <span class="row-sub">{d.dose ? (m ? fmtDoseAmt(m, d.dose) : `${d.dose} ${d.unit || ''}`) : 'dose not recorded'}{d.note ? ` · ${d.note}` : ''}</span>
-                </span>
-                <RowTime x={d}>{fmtTime(d.t)}</RowTime>
-              </button>
-              </Fragment>
-            );
-          })}
-        </Card>
-      )}
+      {doses.length > 0 && <DoseHistory key="dose-history" />}
     </Board>
     </>
+  );
+}
+
+/** Every dose, newest first. Small: the last 3. Medium: the last 8, with Show more. Large: the last 40. */
+function DoseHistory() {
+  const s = useStore();
+  const size = useCardSize();
+  const [all, setAll] = useState(false);
+  const doses = s.doses;
+  const orphans = doses.filter((d) => !s.meds.some((m) => m.id === d.medId));
+  const shown = doses.slice(0, all || size === 'big' ? 40 : size === 'compact' ? 3 : 8);
+  return (
+      <Card class="list-card" delay={120}>
+        <SectionTitle>Dose history</SectionTitle>
+        {orphans.length > 0 && (
+          <button type="button" class="fix-banner" onClick={() => openFixDoses(null)}>
+            <span>🩹</span>
+            <span class="row-main"><b>{orphans.length} dose{orphans.length === 1 ? '' : 's'} from a deleted medicine</b><span class="row-sub">Tap to say which medicine they were</span></span>
+            <Icon name="chevron" size={18} />
+          </button>
+        )}
+        {shown.map((d, i, arr) => {
+          const m = s.meds.find((x) => x.id === d.medId);
+          const day = fmtDay(d.t), newDay = i === 0 || fmtDay(arr[i - 1].t) !== day;
+          const c = m?.color || '#94a3b8';
+          return (
+            <Fragment key={d.id}>
+            {newDay && <div class="dose-day">{day}</div>}
+            <button type="button" class="list-row dose-row pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, '--mc': c, '--mcA': hexA(c, 0.16), '--mcG': hexA(c, 0.32) }} onClick={() => (m ? openDose(d.medId, d) : openFixDoses(d))}>
+              <span class="row-ico med-ico">{m ? <MedGlyph m={m} photo={!m.icon} size={28} /> : '💊'}</span>
+              <span class="row-main">
+                <span class="row-title">{m?.name || d.medName || 'Deleted medicine'}{(!m || m.deleted) && <span class="tag">deleted</span>}{m?.stopped && !m.deleted && <span class="tag">not needed now</span>}{d.overridden && <span class="tag danger">override</span>}{d.bottle === 'new' && <span class="tag">new bottle</span>}{d.bottle === 'last' && <span class="tag">last dose</span>}</span>
+                <span class="row-sub">{d.dose ? (m ? fmtDoseAmt(m, d.dose) : `${d.dose} ${d.unit || ''}`) : 'dose not recorded'}{d.note ? ` · ${d.note}` : ''}</span>
+              </span>
+              <RowTime x={d}>{fmtTime(d.t)}</RowTime>
+            </button>
+            </Fragment>
+          );
+        })}
+        {doses.length > shown.length && <button type="button" class="link center-link" onClick={() => setAll(true)}>Show more ({doses.length - shown.length})</button>}
+      </Card>
   );
 }
 

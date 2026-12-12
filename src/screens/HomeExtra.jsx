@@ -22,6 +22,7 @@ import { DevelopmentScreen } from './Development.jsx';
 import { TvPanel, PlayPanel, BooksPanel, BathPanel } from './Activities.jsx';
 import { SchoolScreen } from './School.jsx';
 import { PottyPanel } from './Potty.jsx';
+import { TeethPanel } from './Teeth.jsx';
 
 export const CATS = [
   { id: 'feeding', label: 'Feeding', icon: '🍼' },
@@ -50,6 +51,7 @@ export const HOSTS = [
   { board: 'health-appts', cat: 'health', page: 'health', label: 'Appointments', icon: '🩺', Host: AppointmentsPanel },
   { board: 'growth', cat: 'growing', page: 'growth', label: 'Growth', icon: '📏', Host: GrowthPanel },
   { board: 'milestones', cat: 'growing', page: 'milestones', label: 'Moments', icon: '⭐', Host: MilestonesScreen },
+  { board: 'teeth', cat: 'growing', page: 'teeth', label: 'Teeth', icon: '🦷', Host: TeethPanel },
   { board: 'progress', cat: 'growing', page: 'progress', label: 'Progress', icon: '📈', Host: DevelopmentScreen },
   { board: 'act-play', cat: 'everyday', page: 'play', label: 'Play', icon: '🧸', Host: PlayPanel, when: (s) => featureOn(s, 'play') },
   { board: 'act-books', cat: 'everyday', page: 'books', label: 'Books', icon: '📚', Host: BooksPanel, when: (s) => featureOn(s, 'books') },
