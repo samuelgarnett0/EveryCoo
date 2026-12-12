@@ -22,7 +22,7 @@ export function supplyItems(s) {
     out.push({
       key: `f:${f.id}`, ico: <span class="sup-emoji" style={{ background: `color-mix(in srgb, ${f.color || '#f59e0b'} 22%, transparent)` }}>🥛</span>,
       name: formulaName(f),
-      amount: i.empty ? 'None left' : `${fmtAmt(f, i.left)}${i.spare ? ` + ${i.spare} spare ${pw}${i.spare === 1 ? '' : 's'}` : ''}`,
+      amount: i.empty ? 'None left' : `${fmtAmt(f, i.left)}${i.size ? ` / ${fmtAmt(f, i.size)}` : ''}${i.spare ? ` + ${i.spare} spare ${pw}${i.spare === 1 ? '' : 's'}` : ''}`,
       when: days(i.daysLeft), pct: i.pct,
       state: i.empty || i.expired ? 'bad' : i.low || i.expiringSoon ? 'warn' : 'ok',
       note: i.expired ? `Opened ${pw} past its use-by` : null, short: i.empty ? null : fmtAmt(f, i.left),
@@ -49,7 +49,7 @@ export function supplyItems(s) {
     const many = packCount(m, i.remaining, i.size);
     out.push({
       key: `m:${m.id}`, ico: <MedGlyph m={m} size={30} />, name: m.name,
-      amount: i.empty ? 'Run out' : `${+i.remaining.toFixed(1)} ${unitPlural(m)}${many ? ` · ${many}` : ''}`,
+      amount: i.empty ? 'Run out' : many ? `${+i.remaining.toFixed(1)} ${unitPlural(m)} · ${many}` : `${+i.remaining.toFixed(1)}${i.size ? ` / ${i.size}` : ''} ${unitPlural(m)}`,
       when: i.daysLeft != null ? days(i.daysLeft) : i.dosesLeft != null ? `${i.dosesLeft} dose${i.dosesLeft === 1 ? '' : 's'}` : null,
       pct: i.pct,
       state: i.empty || i.expired ? 'bad' : i.low || i.expiringSoon ? 'warn' : 'ok',

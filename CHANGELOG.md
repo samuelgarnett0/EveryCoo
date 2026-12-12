@@ -2,6 +2,10 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.9-alpha · Supplies show the full size
+
+- The Supplies card shows what's left next to the full size again, like "25 / 100 ml" or "180 g / 800 g + 1 spare tub". With more than one pack it still shows "47 tablets · 2 packs of 24, 1 opened".
+
 ## 1.0.8-alpha · Supplies at a glance
 
 - New Supplies card on Today: formula, pumped milk and every tracked medicine in one place, whatever's running low or needs using first at the top, with how many days each will last. Tap a row to go straight to it. Make it small to see only what needs a look.

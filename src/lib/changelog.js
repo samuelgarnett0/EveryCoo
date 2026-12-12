@@ -1,9 +1,15 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.8-alpha';
+export const VERSION = '1.0.9-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.9', title: 'Supplies show the full size', was: null,
+    items: [
+      'The Supplies card shows what\'s left next to the full size again, like "25 / 100 ml" or "180 g / 800 g + 1 spare tub". With more than one pack it still shows "47 tablets · 2 packs of 24, 1 opened".',
+    ],
+  },
   {
     v: '1.0.8', title: 'Supplies at a glance', was: null,
     items: [

@@ -92,7 +92,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Medicine photos, icons (bottle, syringe, drops, tablets…), colours, tinted dose history | FREE |
 | Coloured edges on every history row, a clearly different colour for each kind of log | FREE |
 | **Log colours & icons**: choose the colour and icon for each kind of log (Customise) | PRO |
-| **Supplies** card on Today: formula, pumped milk and tracked medicines together, lowest first, days left, tap to open; small size shows only what needs a look | FREE |
+| **Supplies** card on Today: formula, pumped milk and tracked medicines together, lowest first, left / full size and days left, tap to open; small size shows only what needs a look | FREE |
 | Stock tracking (bottle volume, or a count of tablets, sachets, patches or inhaler puffs), worded to match ("Track the patches", "Sachets in a box"), shows packs when there's more than one ("47 tablets · 2 packs of 24, 1 opened"), "Use within" shows Not required until set, low-stock and opened-expiry warnings, Restocked button | FREE |
 | First dose of an untracked medicine asks: new bottle (pack, box, inhaler) with its size and how many you have (both required), or how much is left? (Not now asks again next dose; Don't ask again stops it) | FREE |
 | Medicines shared between siblings, with double-dose checks per child | PRO (needs more than one child) |
