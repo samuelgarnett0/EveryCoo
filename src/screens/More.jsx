@@ -109,7 +109,6 @@ export function MoreScreen({ go }) {
   return (
     <div class="screen more-screen">
       <header class="screen-head"><h1>More</h1></header>
-      <AppSearch />
       <Card class="more-profile">
         <button type="button" class="list-row" onClick={() => { haptic('light'); openChildren(); }}>
           <Avatar child={baby} size={52} ring />
@@ -144,6 +143,7 @@ export function MoreScreen({ go }) {
         {updatesSupported() && <button type="button" class="foot-pill" onClick={() => { toast('Checking…'); checkNow(true); }}>⬇️ Check for updates</button>}
       </div>
       <p class="muted small center more-foot">EveryCoo {VERSION}</p>
+      <AppSearch />
     </div>
   );
 }

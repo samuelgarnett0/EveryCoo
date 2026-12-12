@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'preact/hooks';
+import { createPortal } from 'preact/compat';
+import { onBack } from '../lib/nav.js';
 import {
   useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, uid, quickDefaultFor, updateChild,
 } from '../lib/store.js';
@@ -451,25 +453,38 @@ export function searchSettings(s, q) {
     .slice(0, 15);
 }
 
-/** The search bar at the top of More: anything in the app, by name or everyday words. */
+/** Search anything in EveryCoo: a round button floating bottom right on More that stretches into a search bar
+ * just above the bottom bar, with the results rising above it. */
 export function AppSearch() {
+  const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
+  const input = useRef();
   const s = useStore();
-  const res = searchSettings(s, q);
-  return (
-    <div class="set-search">
-      <label class="ss-box">
-        <span aria-hidden="true">🔎</span>
-        <input class="ss-input" type="search" value={q} placeholder="Search EveryCoo" onInput={(e) => setQ(e.currentTarget.value)} aria-label="Search EveryCoo" />
-        {q && <button type="button" class="ss-clear" onClick={() => setQ('')} aria-label="Clear">✕</button>}
-      </label>
-      {q.trim() && (
-        <Card class="more-list ss-results">
-          {res.length ? res.map((r) => <Row key={r.t + r.where} ico={r.ico} title={r.t} sub={r.where} onClick={() => { haptic('light'); r.open(); }} />)
-            : <p class="muted small center">Nothing called "{q}". Try another word, like "bottle", "dark" or "lock".</p>}
-        </Card>
-      )}
-    </div>
+  const res = open ? searchSettings(s, q) : [];
+  const show = () => { haptic('light'); setOpen(true); input.current?.focus({ preventScroll: true }); };
+  const hide = () => { setOpen(false); setQ(''); input.current?.blur(); };
+  useEffect(() => (open ? onBack(hide) : undefined), [open]);
+  return createPortal(
+    <>
+      {open && <div class="fs-backdrop" onClick={hide} />}
+      <div class={`fsearch ${open ? 'open' : ''}`} role="search">
+        <div class="fs-bar glass-strong">
+          <button type="button" class="fs-btn" onClick={open ? () => input.current?.focus() : show} aria-label="Search EveryCoo" aria-expanded={open}>
+            <Icon name="search" size={22} />
+          </button>
+          <input ref={input} class="fs-input" type="search" value={q} tabIndex={open ? 0 : -1} placeholder="Search EveryCoo" enterkeyhint="search"
+            onInput={(e) => setQ(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === 'Escape') hide(); if (e.key === 'Enter' && res[0]) { hide(); res[0].open(); } }} aria-label="Search EveryCoo" />
+          <button type="button" class="fs-close" onClick={() => (q ? (setQ(''), input.current?.focus()) : hide())} tabIndex={open ? 0 : -1} aria-label={q ? 'Clear' : 'Close search'}>✕</button>
+        </div>
+        {open && q.trim() && (
+          <div class="fs-results glass-strong">
+            {res.length ? res.map((r) => <Row key={r.t + r.where} ico={r.ico} title={r.t} sub={r.where} onClick={() => { haptic('light'); hide(); r.open(); }} />)
+              : <p class="muted small center fs-none">Nothing called "{q}". Try another word, like "bottle", "dark" or "lock".</p>}
+          </div>
+        )}
+      </div>
+    </>,
+    document.body,
   );
 }
 

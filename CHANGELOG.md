@@ -2,6 +2,10 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.7-alpha · Search that floats
+
+- Search is now a round 🔍 button floating bottom right on More. Tap it and it stretches into a search bar just above the bottom bar, with the results rising above it. Back, ✕ or tapping outside closes it.
+
 ## 1.0.6-alpha · Teeth, timers and a lock
 
 - Search at the top of More finds anything in EveryCoo: settings ("dark", "lock", "bottle sizes"), pages, things to log ("nap", "nappy"), your medicines, milestones, first words and books. Everyday words work too, like "diaper".

@@ -1,9 +1,15 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.6-alpha';
+export const VERSION = '1.0.7-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.7', title: 'Search that floats', was: null,
+    items: [
+      'Search is now a round 🔍 button floating bottom right on More. Tap it and it stretches into a search bar just above the bottom bar, with the results rising above it. Back, ✕ or tapping outside closes it.',
+    ],
+  },
   {
     v: '1.0.6', title: 'Teeth, timers and a lock', was: null,
     items: [

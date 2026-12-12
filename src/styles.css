@@ -2467,13 +2467,30 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .sa-label { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .sa-later { display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--muted); }
 .sa-later .link { font-weight: 700; color: var(--muted); }
-/* settings search */
-.set-search { display: flex; flex-direction: column; gap: 10px; }
-.ss-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 48px; border-radius: 16px; background: var(--chip-bg); border: 1px solid var(--glass-border); }
-.ss-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-.ss-input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--text); outline: none; }
-.ss-input::-webkit-search-cancel-button { display: none; }
-.ss-clear { width: 28px; height: 28px; border-radius: 50%; background: var(--glass-border); font-size: 12px; }
-.ss-results { animation: popIn 260ms var(--spring) both; }
 .tc-anchor.found .tracker-card { box-shadow: 0 0 0 2px var(--accent), 0 10px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent); transition: box-shadow 400ms; }
-.more-screen .set-search { margin: 0 0 14px; }
+
+/* Search: a floating round button on More that stretches into a bar just above the bottom bar */
+.fsearch { --fs-gap: max(12px, calc((100vw - 560px) / 2)); position: fixed; z-index: 60; right: var(--fs-gap); bottom: calc(var(--safe-bottom) + 92px);
+  width: 56px; display: flex; flex-direction: column-reverse; align-items: stretch; gap: 10px;
+  transition: width 560ms var(--spring); }
+.fsearch.open { width: calc(100vw - 2 * var(--fs-gap)); z-index: 95; }
+.fs-bar { height: 56px; border-radius: 28px; display: flex; align-items: center; overflow: hidden; position: relative;
+  box-shadow: 0 10px 28px -8px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.4); transition: box-shadow 300ms; }
+.fsearch.open .fs-bar { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent), 0 14px 34px -8px rgba(0,0,0,.4); }
+.fs-btn { width: 56px; height: 56px; flex: none; display: grid; place-items: center; color: var(--accent); border-radius: 50%; transition: transform 400ms var(--spring); }
+.fsearch:not(.open) .fs-btn:active { transform: scale(.88); }
+.fs-input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font: inherit; font-size: 16px; color: var(--text); outline: none; padding: 0;
+  opacity: 0; transform: translateX(-8px); transition: opacity 200ms, transform 400ms var(--spring); }
+.fs-input::-webkit-search-cancel-button { display: none; }
+.fs-input::placeholder { color: var(--muted); }
+.fsearch.open .fs-input { opacity: 1; transform: none; transition-delay: 140ms; }
+.fs-close { width: 34px; height: 34px; margin-right: 11px; flex: none; border-radius: 50%; background: var(--chip-bg); font-size: 13px; opacity: 0; transform: scale(.5); transition: opacity 200ms, transform 400ms var(--spring); pointer-events: none; }
+.fsearch.open .fs-close { opacity: 1; transform: none; pointer-events: auto; transition-delay: 200ms; }
+.fs-results { max-height: min(52vh, 460px); overflow-y: auto; border-radius: 24px; padding: 6px 4px; transform-origin: bottom center; animation: fsUp 420ms var(--spring) both;
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.4); }
+.fs-results .list-row { border-radius: 16px; }
+.fs-none { padding: 18px 12px; margin: 0; }
+@keyframes fsUp { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.fs-backdrop { position: fixed; inset: 0; z-index: 94; background: rgba(5, 2, 14, .28); animation: fadeIn 250ms ease both; }
+:root[data-theme='light'] .fs-backdrop { background: rgba(40, 20, 80, .14); }
+.more-screen::after { content: ''; display: block; height: 64px; }
