@@ -55,7 +55,7 @@ MADE FOR REAL LIFE
 • Sleep sounds that keep playing with the screen off
 • Bedtime picture books, and you can record yourself reading them
 • Works on foldables and tablets, with books that open like a real book
-• Share with a partner through your own Google Drive, or swap updates by file
+• Share live with a partner through your own Google Drive (Pro, and one Pro covers you both), or swap updates by file for free
 
 EVERYCOO PRO (one-time purchase, no subscription)
 More than one child, insights and centile charts, PDF reports for your GP, the big widget, every sleep sound and story book, extra trackers and your own look. Pay once, keep it forever.
@@ -192,7 +192,7 @@ No declaration needed: the app uses Android's photo picker and doesn't ask for `
 | Product ID | `pro_lifetime` (must match exactly) |
 | Name | `EveryCoo Pro` |
 | Description | `More than one child, insights, PDF reports, the big widget, all sleep sounds and stories, extra trackers and your own look. Pay once, keep it forever.` |
-| Price | £9.99 (let Play convert other currencies) |
+| Price | £19.99 (let Play convert other currencies) |
 | Status | Active |
 
 ---
@@ -201,7 +201,7 @@ No declaration needed: the app uses Android's photo picker and doesn't ask for `
 
 1. **Testing → Internal testing → Create new release.** Upload `everycoo-play.aab` from the `latest-dev` release.
    Keep **Play App Signing** on.
-2. Release name: `1.0.9 (84)`. Release notes:
+2. Release name: `1.1.0 (85)`. Release notes:
 ```
 <en-GB>
 The first Play Store release of EveryCoo: a calm, private baby tracker for feeds, sleep, nappies, medicines and more.

@@ -1,12 +1,14 @@
 // Family sharing → Google Drive: live sharing kept in the family's own Drive.
 import { useEffect, useState } from 'preact/hooks';
-import { getState } from '../lib/store.js';
+import { getState, useStore } from '../lib/store.js';
+import { isPro, ownPro, partnerPro } from '../lib/pro.js';
+import { openPro, ProPill } from '../ui/pro.jsx';
 import { onDriveStatus, driveInfo, createFamilyDrive, findFamilies, joinFamilyDrive, parseFamilyCode, invitePartner, familyMembers, removeMember, leaveFamilyDrive, syncNow } from '../lib/drive.js';
 import { shareText, haptic } from '../lib/native.js';
 import { ago } from '../lib/format.js';
 import { Btn, Field, Segmented, SectionTitle, toast, confirmDelete } from '../ui/kit.jsx';
 
-const LABEL = { idle: 'Connected', syncing: 'Syncing…', synced: 'Up to date', offline: 'Offline – changes sync when you\'re back online', error: 'Having trouble syncing', signin: 'Sign in to Google again' };
+const LABEL = { idle: 'Connected', syncing: 'Syncing…', synced: 'Up to date', offline: 'Offline – changes sync when you\'re back online', error: 'Having trouble syncing', signin: 'Sign in to Google again', needspro: 'Needs Pro on one phone' };
 
 function useDrive() {
   const [st, setSt] = useState(null);
@@ -16,6 +18,8 @@ function useDrive() {
 
 export function DriveSection() {
   const st = useDrive();
+  const s = useStore();
+  const pro = isPro(s);
   const info = driveInfo();
   const [step, setStep] = useState('home');   // home | join
   const [busy, setBusy] = useState('');
@@ -43,6 +47,8 @@ export function DriveSection() {
             {st.error && st.state !== 'synced' && <div class="muted small">{st.error}</div>}
           </div>
         </div>
+        {st.state === 'needspro' && <Btn class="full" onClick={() => openPro('Live sharing')}>Get Pro for both of you</Btn>}
+        {s.settings && !ownPro(s) && partnerPro(s) && <p class="muted small">✨ Pro is on for you too, from your partner's phone.</p>}
         <Btn kind="secondary" class="full" disabled={!!busy} onClick={() => run('sync', async () => { const n = await syncNow({ interactive: true }); toast(n ? `Synced – ${n} update${n === 1 ? '' : 's'} from your partner` : 'Up to date', 'ok'); })}>{busy === 'sync' ? 'Syncing…' : '🔄 Sync now'}</Btn>
         {info.owner && (
           <>
@@ -89,10 +95,11 @@ export function DriveSection() {
   const kid = getState().baby.name;
   return (
     <div class="drive-box glass">
-      <div class="drive-head"><span class="drive-ico">☁️</span><div><b>Google Drive</b><div class="muted small">Live sharing kept in your own Google Drive. Changes appear on both phones within about a minute. Your data never touches an EveryCoo server.</div></div></div>
-      <Btn class="full" disabled={!!busy} onClick={() => run('make', async () => { await createFamilyDrive(); haptic('success'); toast('Sharing started – now add your partner', 'ok'); })}>{busy === 'make' ? 'Setting up…' : `Start sharing ${kid ? `${kid}'s` : 'your'} logs`}</Btn>
+      <div class="drive-head"><span class="drive-ico">☁️</span><div><b>Google Drive {!pro && <ProPill />}</b><div class="muted small">Live sharing kept in your own Google Drive. Changes appear on both phones within about a minute. Your data never touches an EveryCoo server.{!pro ? ' Part of Pro, and one Pro covers both parents: your partner gets it too when they join.' : ''}</div></div></div>
+      <Btn class="full" disabled={!!busy} onClick={!pro ? () => openPro('Live sharing') : () => run('make', async () => { await createFamilyDrive(); haptic('success'); toast('Sharing started – now add your partner', 'ok'); })}>{busy === 'make' ? 'Setting up…' : `Start sharing ${kid ? `${kid}'s` : 'your'} logs`}</Btn>
       <p class="muted small center">Do this on the phone with the logs so far.</p>
       <Btn kind="secondary" class="full" onClick={() => setStep('join')}>Join my partner's family</Btn>
+      {!pro && <p class="muted small center">Joining is free when your partner has Pro: it covers you both.</p>}
     </div>
   );
 }

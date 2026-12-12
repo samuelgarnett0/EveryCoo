@@ -2516,3 +2516,6 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .sup-row.bad .sup-when, .sup-row.bad .sup-amt { color: var(--danger); }
 .sup-row.warn .stock-bar span { background: linear-gradient(90deg, var(--warn), #fb923c); }
 .sup-row.bad .stock-bar span { background: linear-gradient(90deg, var(--danger), #fb7185); }
+/* the floating search tucks away while a sheet is open */
+.fsearch { transition: width 560ms var(--spring), opacity 220ms ease, transform 320ms var(--spring); }
+body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); pointer-events: none; }

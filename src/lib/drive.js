@@ -10,8 +10,9 @@
 // Access is the narrow "drive.file" permission: EveryCoo can only see files it made itself – never
 // anything else in anyone's Drive.
 import { registerPlugin } from '@capacitor/core';
-import { subscribe, getState } from './store.js';
-import { isNative } from './native.js';
+import { subscribe, getState, updateSettings } from './store.js';
+import { isNative, isStoreBuild } from './native.js';
+import { ownPro, isPro } from './pro.js';
 import { DEVICE } from './sync.js';
 
 const Auth = isNative ? registerPlugin('DriveAuth') : null;
@@ -86,6 +87,7 @@ async function whoAmI(interactive) {
 // ---------- set up ----------
 /** First parent: make the family folder in their Drive and upload this phone's logs. */
 export async function createFamilyDrive() {
+  if (isStoreBuild && !isPro(getState())) throw new Error('Live sharing is part of EveryCoo Pro. One Pro covers both parents.');
   const me = await whoAmI(true);
   const f = await api('/files?fields=id', {
     method: 'POST',
@@ -181,6 +183,15 @@ async function doSync({ interactive = false } = {}) {
     // 1. partners' files that changed since we last looked
     const j = await api(`/files?q=${q(`'${d.folder}' in parents and trashed=false`)}&fields=files(id,name,modifiedTime,appProperties)&pageSize=50`, { interactive });
     const files = j.files || [];
+    // Pro covers both parents: a partner's file marked pro unlocks Pro here too. Live sharing needs Pro on one phone.
+    const theirPro = files.some((f) => f.appProperties?.device !== DEVICE && f.appProperties?.pro === '1');
+    if (theirPro && (getState().settings.proPartner || 0) < Date.now() - 864e5) updateSettings({ proPartner: Date.now() });
+    if (isStoreBuild && !isPro(getState())) {
+      const e = new Error('Live sharing needs EveryCoo Pro on one of your phones. One Pro covers both parents.');
+      e.needsPro = true;
+      throw e;
+    }
+    const mine = ownPro(getState()) ? '1' : '0';
     const seen = { ...(d.seen || {}) };
     let myFile = d.myFile;
     if (!myFile) myFile = files.find((f) => f.appProperties?.device === DEVICE)?.id || null;
@@ -199,24 +210,27 @@ async function doSync({ interactive = false } = {}) {
     }
     save({ seen, myFile, firstHow: null });
     // 2. ours, if anything changed here (or it's never been uploaded)
-    if (dirty || !myFile || brought) {
+    if (dirty || !myFile || brought || d.proFlag !== mine) {
       dirty = false;
       const { blob } = await swap.makeSwapFile();
       const who = (getState().settings.parentName || read().name || 'phone').trim();
       if (myFile) {
         try {
-          await api(`/files/${myFile}?uploadType=media&fields=id,modifiedTime`, { method: 'PATCH', base: UP, body: blob, headers: { 'Content-Type': 'application/octet-stream' } });
+          const form = new FormData();
+          form.append('metadata', new Blob([JSON.stringify({ appProperties: { everycoo: 'device', device: DEVICE, pro: mine } })], { type: 'application/json' }));
+          form.append('file', blob);
+          await api(`/files/${myFile}?uploadType=multipart&fields=id,modifiedTime`, { method: 'PATCH', base: UP, body: form });
         } catch (e) { if (e.status === 404) myFile = null; else throw e; }
       }
       if (!myFile) {
-        const meta = { name: `${who} - ${DEVICE.slice(0, 6)}.everycoo`, parents: [d.folder], appProperties: { everycoo: 'device', device: DEVICE }, mimeType: 'application/octet-stream' };
+        const meta = { name: `${who} - ${DEVICE.slice(0, 6)}.everycoo`, parents: [d.folder], appProperties: { everycoo: 'device', device: DEVICE, pro: mine }, mimeType: 'application/octet-stream' };
         const form = new FormData();
         form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
         form.append('file', blob);
         const c = await api('/files?uploadType=multipart&fields=id,modifiedTime', { method: 'POST', base: UP, body: form });
         myFile = c.id;
       }
-      save({ myFile });
+      save({ myFile, proFlag: mine });
     }
     const last = Date.now();
     save({ last, error: '' });
@@ -224,7 +238,7 @@ async function doSync({ interactive = false } = {}) {
     return brought;
   } catch (e) {
     dirty = true;
-    emit({ state: e.offline ? 'offline' : e.consent ? 'signin' : 'error', error: e.message });
+    emit({ state: e.offline ? 'offline' : e.consent ? 'signin' : e.needsPro ? 'needspro' : 'error', error: e.message });
     throw e;
   }
 }

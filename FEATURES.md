@@ -2,7 +2,7 @@
 
 EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 0.30.0. It's built with Preact and Capacitor.
 
-**Current plan for Pro:** one payment of **£9.99**, kept forever. No subscription. All future Pro updates are included.
+**Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
 **Where the split applies:** only in the Play Store app ("EveryCoo", sage icon). Our own build, "EveryCoo OG" (golden icon), has everything unlocked.
 
@@ -170,7 +170,7 @@ These tags show the *current* split, which is what's up for discussion.
 | One child | FREE |
 | **More than one child**, each with separate logs, buttons, bar and glow | PRO |
 | **Partner swap by file** (no server; small file through Quick Share, WhatsApp or email; merges entry by entry, carries deletes, duplicate review) | FREE |
-| **Live sharing through the family's own Google Drive** (one folder in one parent's Drive, shared with the partner; a file per phone; merges every minute while open; no EveryCoo server) | FREE (could be PRO) |
+| **Live sharing through the family's own Google Drive** (one folder in one parent's Drive, shared with the partner; a file per phone; merges every minute while open; no EveryCoo server) | PRO (one Pro covers both parents: a partner who joins gets Pro too; joining is free) |
 | Live sharing with a family code (Firebase) | Personal build only; replaced by Google Drive in the store build |
 | Medicine reminders that follow doses synced from a partner | FREE |
 
@@ -240,17 +240,18 @@ These are listed there as always free:
 
 ## What's in Pro today (the list on the Pro screen)
 
-1. More than one child, including medicines shared between siblings.
-2. Make it yours:
+1. Live sharing through Google Drive, and Pro for both parents from one purchase.
+2. More than one child, including medicines shared between siblings.
+3. Make it yours:
    - Today board layout;
    - Quick log editing;
    - bottom bar;
    - colours and moving background.
-3. Insights: trends, charts, week view, centile charts and the Milestones snapshot card.
-4. PDF reports.
-5. The big home-screen widget and widget styles (the small widget is free).
-6. All sleep sounds, and the sleep-mode glow.
-7. Extra categories: Play, Books (including Stories and narration), Screen time, Baths, School & nursery, Occasions.
+4. Insights: trends, charts, week view, centile charts and the Milestones snapshot card.
+5. PDF reports.
+6. The big home-screen widget and widget styles (the small widget is free).
+7. All sleep sounds, and the sleep-mode glow.
+8. Extra categories: Play, Books (including Stories and narration), Screen time, Baths, School & nursery, Occasions.
 
 ## Questions to think about
 
@@ -260,4 +261,4 @@ These are listed there as always free:
 - Should **widgets** be free as a hook, since they increase daily use?
 - Should **centile charts** be free, since growth is health-related, alongside a free "Health summary" PDF?
 - A free trial of Pro (for example, 7 days), versus the referral route (5 friends gives Pro for life).
-- Is the price right: £9.99 one-off, against competitors' subscriptions (Huckleberry, Glow and others charge monthly or yearly)?
+- Is the price right: £19.99 one-off for both parents, against competitors' subscriptions (Huckleberry, Glow and others charge monthly or yearly)?

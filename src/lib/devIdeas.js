@@ -187,7 +187,7 @@ export const DEV_IDEAS = [
   {
     id: 'pro-tiers', area: 'Decisions', title: 'Free vs Pro questions',
     summary: 'More than one child, School vs Vaccines, widgets, centiles, free trial, price',
-    detail: 'From FEATURES.md: should more than one child be Pro? School & nursery and Vaccines in the same tier? One free story? Widgets free as a hook? Centile charts and a health summary PDF free? A 7-day free trial versus the referral route? Is £9.99 one-off the right price?',
+    detail: 'From FEATURES.md: should more than one child be Pro? School & nursery and Vaccines in the same tier? One free story? Widgets free as a hook? Centile charts and a health summary PDF free? A 7-day free trial versus the referral route? Is £19.99 one-off for both parents the right price?',
     prompt: `In the ${CONTEXT}, change what's free and what's Pro as follows: <write the decisions>. Update the Pro screen list, FEATURES.md, the Play listing text in docs/ and any "Pro" pills. ${AFTER}`,
   },
   {

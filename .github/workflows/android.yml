@@ -95,6 +95,9 @@ jobs:
           # The Play Store version updates through Play, so it must never ask to install other apps
           if unzip -p everycoo-store.apk AndroidManifest.xml | tr -d '\0' | grep -aq 'REQUEST_INSTALL_PACKAGES'; then
             echo "::error::the store APK asks to install other apps (REQUEST_INSTALL_PACKAGES)"; exit 1; fi
+          # nor carry the DUMP debugging permission (from androidx.profileinstaller's receiver)
+          if unzip -p everycoo-store.apk AndroidManifest.xml | tr -d '\0' | grep -aq 'android.permission.DUMP'; then
+            echo "::error::the store APK mentions android.permission.DUMP"; exit 1; fi
           echo "store APK clean"
 
       - name: Publish to "latest" release

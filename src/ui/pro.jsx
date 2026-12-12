@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'preact/hooks';
 import { openSheet, toast, Btn, Card } from './kit.jsx';
-import { isPro, PRO_LIST, PRO_PRICE } from '../lib/pro.js';
+import { isPro, ownPro, PRO_LIST, PRO_PRICE } from '../lib/pro.js';
 import { isStoreBuild, haptic } from '../lib/native.js';
 import { updateSettings, useStore } from '../lib/store.js';
 import { billingAvailable, playPrice, buyPro, restorePro, isDebugBuild, REDEEM_URL } from '../lib/billing.js';
@@ -17,7 +17,8 @@ export function openPro(feature) {
 }
 
 function ProSheet({ feature, close }) {
-  const pro = useStore((s) => isPro(s));
+  const s = useStore();
+  const pro = isPro(s);
   const [price, setPrice] = useState(PRO_PRICE);
   const [debug, setDebug] = useState(false);
   const [busy, setBusy] = useState('');
@@ -47,14 +48,14 @@ function ProSheet({ feature, close }) {
       <div class="pro-hero">
         <span class="pro-pill big">PRO</span>
         <h2>{pro ? 'You have EveryCoo Pro 💛' : feature ? `${feature} is part of Pro` : 'Get more from EveryCoo'}</h2>
-        <p class="muted">{pro ? 'Thank you for supporting EveryCoo. Every future Pro update is included.' : 'Pay once, keep it forever. No subscription, and all future Pro updates are included at no extra cost.'}</p>
+        <p class="muted">{pro ? (ownPro(s) ? 'Thank you for supporting EveryCoo. Every future Pro update is included, and it covers your partner too when you share live.' : 'Your partner\'s Pro covers you too, while you share live through Google Drive.') : 'Pay once, keep it forever, for both parents. No subscription, and all future Pro updates are included at no extra cost.'}</p>
       </div>
       <div class="pro-list">
         {PRO_LIST.map(([ico, title, sub]) => (
           <div class="pro-row" key={title}><span class="row-ico">{ico}</span><span class="row-main"><span class="row-title">{title}</span><span class="pro-sub">{sub}</span></span></div>
         ))}
       </div>
-      <p class="muted small center">Logging, medicine safety checks, the symptom helper and partner file swap always stay free.</p>
+      <p class="muted small center">Logging, medicine safety checks, the symptom helper and swapping updates with your partner by file always stay free.</p>
       {!pro && <Btn class="full" onClick={buy} disabled={!!busy}>{busy === 'buy' ? 'Opening Google Play…' : `Upgrade · ${price} once`}</Btn>}
       {isStoreBuild && (
         <div class="pro-store-links">

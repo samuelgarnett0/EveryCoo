@@ -34,7 +34,7 @@ This repo is public, so the key never leaves GitHub unencrypted.
 Every upload needs a higher `versionCode` (`android/app/build.gradle`). Each release bumps it.
 
 ## EveryCoo Pro (Play Billing 8)
-- In Play Console → Monetize → Products → In-app products, create **`pro_lifetime`**: one-time, £9.99, active.
+- In Play Console → Monetize → Products → In-app products, create **`pro_lifetime`**: one-time, £19.99, active.
 - The app reads the price from Play, so other currencies show correctly.
 - When a purchase completes, the app acknowledges it. Unacknowledged purchases are refunded by Play after 3 days.
 - Play is the only record of a purchase; there's no server.

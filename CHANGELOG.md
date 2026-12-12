@@ -2,6 +2,13 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.1.0-alpha · Pro for both parents
+
+- EveryCoo Pro is now £19.99, paid once, and it covers both parents: when your partner joins your live Google Drive sharing, their phone gets Pro too.
+- Live sharing through Google Drive is part of Pro. Starting it needs Pro; joining a partner who has Pro is free. Swapping updates by file stays free for everyone.
+- The privacy policy now mentions App lock and the yes/no Pro marker on your phone's file in your family's Drive folder.
+- The Play Store version no longer carries a debugging permission (DUMP) from a library it didn't need.
+
 ## 1.0.9-alpha · Supplies show the full size
 
 - The Supplies card shows what's left next to the full size again, like "25 / 100 ml" or "180 g / 800 g + 1 spare tub". With more than one pack it still shows "47 tablets · 2 packs of 24, 1 opened".

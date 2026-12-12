@@ -1,9 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.9-alpha';
+export const VERSION = '1.1.0-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.1.0', title: 'Pro for both parents', was: null,
+    items: [
+      'EveryCoo Pro is now £19.99, paid once, and it covers both parents: when your partner joins your live Google Drive sharing, their phone gets Pro too.',
+      'Live sharing through Google Drive is part of Pro. Starting it needs Pro; joining a partner who has Pro is free. Swapping updates by file stays free for everyone.',
+      'The privacy policy now mentions App lock and the yes/no Pro marker on your phone\'s file in your family\'s Drive folder.',
+      'The Play Store version no longer carries a debugging permission (DUMP) from a library it didn\'t need.',
+    ],
+  },
   {
     v: '1.0.9', title: 'Supplies show the full size', was: null,
     items: [
