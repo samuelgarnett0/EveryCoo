@@ -1,0 +1,199 @@
+// Ideas talked through but not built yet, for the Developer page in the personal (OG) build only.
+// Add to this list whenever an idea is discussed and left for later; move it out once it's built.
+// Each idea: area, title, summary (one line on the card), detail (what it would do), and prompt (to paste to Claude).
+
+const CONTEXT = 'EveryCoo baby tracker (repo samuelgarnett0/EyeBaby, Preact + Vite + Capacitor Android)';
+const AFTER = 'Follow the existing patterns and styles, keep free/Pro as it is unless I say otherwise, test it in the browser, update the changelog and FEATURES.md, bump the version, and send me both APKs.';
+const ask = (what) => `In the ${CONTEXT}, please build this:\n\n${what}\n\n${AFTER}`;
+const mock = (what) => `In the ${CONTEXT}, please make a picture (mockup) first for this idea and show me before building it:\n\n${what}`;
+
+export const DEV_IDEAS = [
+  // ---- Simpler to use (from mockups/simple.html, waiting for review) ----
+  {
+    id: 'needs-you', area: 'Simpler to use', title: 'One "Needs you" card',
+    summary: 'Medicine due, nappy alerts, low stock and bottle expiry in one card at the top of Today',
+    detail: 'Instead of several banners and alerts stacked on Today, everything that needs doing now goes in one "Needs you" card at the top, most urgent first, each with its one-tap action (Give dose, Log nappy, Restocked, Bin bottle). When nothing needs you, the card disappears. Mocked up in mockups/simple.html (idea 1).',
+    prompt: mock('Idea 1 from mockups/simple.html: one "Needs you" card at the top of Today that replaces the separate banners (medicine due/overdue, no wet or dirty nappy for too long, low medicine or formula stock, made bottle about to expire). Most urgent first, each row with its one-tap action, and the card hides itself when nothing needs doing.'),
+  },
+  {
+    id: 'short-forms', area: 'Simpler to use', title: 'Short forms',
+    summary: 'Forms show only what usually changes; the rest behind "More details"',
+    detail: 'The bottle, nappy, sleep and dose forms open with just the fields people change most (amount, time) and keep the rest (milk colour, notes, poo consistency…) under "More details", remembering if you always open it. Mocked up in mockups/simple.html (idea 2).',
+    prompt: mock('Idea 2 from mockups/simple.html: shorter log forms. Each form (bottle, breastfeed, nappy, sleep, dose, solids) shows only the fields people usually change, with the rest under a "More details" row that remembers if I always open it.'),
+  },
+  {
+    id: 'page-settings', area: 'Simpler to use', title: 'Settings from each page',
+    summary: 'A ⚙️ on each page opens that page\'s own settings',
+    detail: 'Feeding settings from the Feed page, sleep settings from Sleep and so on, instead of going through More → Customise categories. Mocked up in mockups/simple.html (idea 3).',
+    prompt: mock('Idea 3 from mockups/simple.html: a small ⚙️ in each page\'s header (Feed, Sleep, Nappy, Health, Growing pages, Everyday pages) that opens just that category\'s settings sheet, the same one that\'s in More → Customise categories now.'),
+  },
+  {
+    id: 'simple-start', area: 'Simpler to use', title: 'A simple start',
+    summary: 'New users start with the basics; extras are suggested as they use the app',
+    detail: 'Onboarding switches on only feeds, sleep and nappies. As people use the app, EveryCoo suggests the next thing once ("Giving medicine? Turn on Health"), never more than one suggestion a day. Mocked up in mockups/simple.html (idea 4).',
+    prompt: mock('Idea 4 from mockups/simple.html: a simple start. New users get only feeds, sleep and nappies; other categories are suggested one at a time when they become relevant (age, or what they log), at most one suggestion a day, each dismissible for good.'),
+  },
+  {
+    id: 'one-word', area: 'Simpler to use', title: 'One word for one thing',
+    summary: 'The same name everywhere: "Made bottle", "Wet", "Dirty"…',
+    detail: 'Go through the app and use one name per thing: "Made bottle" not "bottle on the go" or "made-up bottle"; Wee/Wet and Poo/Dirty picked once and used everywhere. From the "smaller fixes" list in mockups/simple.html.',
+    prompt: ask('A wording pass across the whole app so each thing has one name everywhere: pick one of "Made bottle" / "bottle on the go" / "made-up bottle", and one of Wee/Wet and Poo/Dirty, and use them in every screen, toast, notification, widget and the changelog from now on. List the choices for me first and wait for my OK before changing them.'),
+  },
+  {
+    id: 'edit-in-place', area: 'Simpler to use', title: 'Edit every list in place',
+    summary: 'The ✏️ chip used for bottle sizes on every list of amounts or choices',
+    detail: 'Every list of amounts or choices (feed amounts, pump amounts, solids portions, temperature presets, play kinds…) can be edited right where you pick from it, with the same ✏️ Edit / ＋ Save chips the bottle sizes use.',
+    prompt: ask('Use the ✏️ Edit / ＋ Save chips that the bottle sizes have on every other list of amounts or choices in the app (pump amounts, solids portions, play kinds, bath products and any others you find), so nothing needs a trip to Settings.'),
+  },
+  {
+    id: 'undo', area: 'Simpler to use', title: 'Undo instead of "Are you sure?"',
+    summary: 'Deleting shows "Deleted · Undo" for a few seconds instead of a pop-up',
+    detail: 'Fewer pop-ups: deleting a log removes it straight away and shows a toast with Undo for about 6 seconds. Medicines and children would keep their confirm, because those are bigger.',
+    prompt: ask('Replace the "Delete this…?" confirm pop-ups for single logs (feeds, sleeps, nappies, doses, readings, play, baths, potty, teeth and so on) with instant delete plus a "Deleted · Undo" toast for about 6 seconds. Keep the confirm for deleting a medicine, a child or all data.'),
+  },
+  {
+    id: 'first-tips', area: 'Simpler to use', title: 'First-time tips, one at a time',
+    summary: 'A small hint the first time you open a page, never a wall of text',
+    detail: 'The first time each page opens, one small dismissible tip points at its most useful thing ("Hold a card to move or resize it"). One tip per page, once.',
+    prompt: ask('First-time tips: the first time each page is opened, show one small dismissible tip bubble pointing at its most useful feature. One tip per page, shown once, remembered per phone, with a "Show tips again" switch in Settings.'),
+  },
+  {
+    id: 'fewer-cards', area: 'Simpler to use', title: 'Fewer Today cards by default',
+    summary: 'New users see the key cards; the rest under "Show more cards"',
+    detail: 'Today starts with fewer cards for new users, with a "Show more cards" row at the bottom. People can still pin any card back.',
+    prompt: mock('Fewer cards on Today by default for new users: the key few (Up next, Today so far, Recent, alerts), with a "Show more cards" row at the bottom that reveals the rest, and any card can be pinned to stay. Existing users keep their layout.'),
+  },
+
+  // ---- New features ----
+  {
+    id: 'emergency', area: 'New features', title: 'Emergency card',
+    summary: 'NHS number, GP, blood group, allergies and medicines on one screen',
+    detail: 'One screen to show a babysitter, nursery or A&E: the child\'s NHS number, date of birth, GP surgery and phone, blood group, allergies, regular medicines and their doses, and parents\' contact numbers. Reachable in one tap from the child\'s profile, a Today card and the widget, and works offline. Could be shared as a PDF.',
+    prompt: ask('An "Emergency card" for each child: NHS number, date of birth, GP surgery and phone, blood group (optional), allergies (from the Allergies page), current and regular medicines with doses (from Health), and parents\' names and phone numbers. One tap from the child\'s profile and as a Today card, full screen and readable at arm\'s length, offline, and shareable as a PDF. Free.'),
+  },
+  {
+    id: 'journal', area: 'New features', title: 'Notes and journal',
+    summary: 'A free-text "today was…" entry for any day, shown in Look back',
+    detail: 'A short diary entry for any day, with an optional photo and mood. Shows on that day in the history, in Look back with key moments, and can be exported in the PDF record.',
+    prompt: ask('A journal: a short free-text note for any day ("today was…") with an optional photo and a mood face, one or more per day. Show it on that day in the day views, in Look back alongside key moments, and in the full PDF record. Add a Quick log button for it.'),
+  },
+  {
+    id: 'qs-tile', area: 'New features', title: 'Quick Settings tile',
+    summary: 'A button in the phone\'s pull-down panel to log without opening the app',
+    detail: 'An Android Quick Settings tile (the panel you pull down from the top) that starts or stops a sleep, or opens a small log menu, without opening EveryCoo.',
+    prompt: ask('An Android Quick Settings tile (TileService) for EveryCoo: tapping it starts a sleep when awake and wakes up when asleep (the tile shows the state and time), and long-press opens the app on Today. Use the same everycoo:// links the widgets and notification buttons use.'),
+  },
+  {
+    id: 'babysitter', area: 'New features', title: 'Babysitter Mode: 1-tap text summary',
+    summary: 'Copies their feeds, naps, allergies and emergency contacts as text for WhatsApp',
+    detail: 'Alongside the GP and nursery PDFs: one tap copies (or shares) a short plain-text summary ready to paste into WhatsApp for a babysitter or grandparent. It covers the usual feeding pattern and amounts, nap times and bedtime, allergies, current medicines with doses and when last given, and emergency contacts. A preview lets you untick sections first. Pairs well with the Emergency card idea.',
+    prompt: ask('A "Babysitter Mode" quick share: one tap builds a short plain-text summary for a babysitter (usual feed times and amounts, nap times and bedtime from the last week\'s pattern, allergies from the Allergies page, current medicines with doses and when each was last given, emergency contacts and GP number), shows a preview with a tick box per section, then copies it to the clipboard or opens the Android share sheet (WhatsApp first). Put it next to the PDF reports in Export and as a Quick log button. Free.'),
+  },
+  {
+    id: 'voice', area: 'New features', title: 'Voice logging with Google Assistant',
+    summary: '"Hey Google, log a wet nappy on EveryCoo" when both hands are full',
+    detail: 'Hands-free logging through Google Assistant on Android: "log a wet nappy", "start a nap", "baby woke up", "log a 120 ml bottle". Built with Android App Actions (shortcuts.xml capabilities) that open the existing everycoo:// links and log straight away, with a toast or notification to confirm. Siri Shortcuts would come with an iPhone version, which doesn\'t exist yet.',
+    prompt: ask('Voice logging with Google Assistant on Android: add App Actions (res/xml/shortcuts.xml capabilities, with a custom intent or built-in intents where they fit) so "Hey Google, log a wet nappy on EveryCoo", "start a nap on EveryCoo", "baby woke up on EveryCoo" and "log a 120 ml bottle on EveryCoo" log immediately through everycoo:// deep links (reuse the widget/notification link handling), then confirm with a short notification that has an Undo button. Also add matching static app shortcuts (long-press the app icon). Tell me which phrases Google supports and how to test them before publishing.'),
+  },
+  {
+    id: 'recovery', area: 'New features', title: 'Parent recovery',
+    summary: 'For the birthing parent: postnatal check, their own medicines, pelvic floor reminders',
+    detail: 'A small optional section for the parent: the 6–8 week postnatal check reminder, their own medicines with the same double-dose protection, gentle pelvic floor exercise reminders, and links to NHS postnatal and mental health support. Fits with the daily check-in.',
+    prompt: ask('An optional "You" category for the birthing parent: a reminder for the 6 to 8 week postnatal check, their own medicines (reusing the medicine tracker with double-dose protection, kept separate from the children\'s), optional pelvic floor exercise reminders, and NHS links for postnatal recovery and mental health. It should sit with the daily check-in and be easy to switch off.'),
+  },
+  {
+    id: 'weekly', area: 'New features', title: 'Weekly summary',
+    summary: 'Every Sunday: feeds, sleep and nappies compared with last week',
+    detail: 'A notification and a card every Sunday evening: total and average feeds, milk, sleep and nappies this week against last week, the best night, and any new milestones. Shareable with a partner.',
+    prompt: ask('A weekly summary: every Sunday evening a notification opens a summary card with this week against last week for feeds, bottle milk, sleep (night and naps), nappies, plus the best night\'s sleep and any milestones or new teeth. It can be shared as an image or text with a partner and switched off in Reminders.'),
+  },
+  {
+    id: 'more-timers', area: 'New features', title: 'More timers in the notification bar',
+    summary: 'Pumping, bath and screen-time timers on the lock screen too',
+    detail: 'Sleeps and breastfeeds already show as a running notification. Pumping, bath and screen-time (TV) timers could too, each with Stop.',
+    prompt: ask('Extend the running-timer notification (src/lib/liveTimers.js and LiveTimerPlugin) to the pump timer, the bath timer and the screen-time (TV) timer, each with a live clock and a Stop button that ends it the same way the app does.'),
+  },
+  {
+    id: 'teething-links', area: 'New features', title: 'Teething on the sleep chart',
+    summary: 'Show teething days on the sleep and temperature charts',
+    detail: 'When a child is marked as teething, show those days as a band on the sleep charts and the temperature readings, so rough nights are explained when looking back.',
+    prompt: ask('Record teething periods (start and end, from the "Teething" button on the Teeth page) instead of only the current one, and show them as a soft band on the sleep charts, the week view and the temperature readings, labelled "Teething".'),
+  },
+  {
+    id: 'animated-books', area: 'New features', title: 'Moving pictures in your own books',
+    summary: 'Import picture books with animated pages (GIF, video or Lottie), not just still images',
+    detail: 'Your own books currently take PDFs and images. Pages could also be short looping videos, GIFs or Lottie animations, with optional tap-to-play sounds, so a book made in Canva with moving elements keeps its movement.',
+    prompt: ask('Let "Your own books" pages be animated: accept GIF, WebP, MP4 (muted loop) and Lottie JSON pages alongside PDFs and images, including inside a ZIP, and play them in the book reader and page-turn view. Keep files in IndexedDB like the others.'),
+  },
+
+  {
+    id: 'twins', area: 'New features', title: 'Twins mode',
+    summary: 'Feed both at once, log for both in one tap, see them side by side',
+    detail: 'For twins (or two little ones close in age): a breastfeed timer for tandem feeding (one on each side, one child per side, both timed together), bottles logged for both at once with separate amounts, one-tap nappy and sleep logs for "both", and Today showing both children side by side instead of switching. Each child keeps their own history, centiles and medicine double-dose checks.',
+    prompt: ask('A twins mode (switched on when two or more children share a birth date, or by hand in You & your children): tandem breastfeeding with one child on each side timed together, logging a bottle, nappy or sleep for both children in one go (with separate amounts where it matters), and a side-by-side Today showing both children\'s Up next and Today so far. Each child keeps their own logs, charts and double-dose checks. Decide with me whether it\'s Pro (more than one child is Pro today). Make a mockup first and show me.'),
+  },
+  // ---- Reaching more people ----
+  {
+    id: 'a11y', area: 'Reaching more people', title: 'Accessibility check',
+    summary: 'TalkBack labels, large text and contrast',
+    detail: 'Go through every screen with TalkBack and the phone\'s largest text size: labels on icon buttons, sensible reading order, nothing cut off, enough contrast in light and dark.',
+    prompt: ask('An accessibility pass over every screen: add labels to icon-only buttons, check reading order with a screen reader in mind, make sure nothing is cut off at the largest text size, and check colour contrast in light and dark mode. List what you changed.'),
+  },
+  {
+    id: 'us', area: 'Reaching more people', title: 'US version',
+    summary: 'fl oz, °F and the CDC growth charts',
+    detail: 'Units already switch. A US setting would also use the CDC charts after 2 years, US vaccine schedule instead of the NHS one, and US wording (diaper, pacifier).',
+    prompt: ask('A "Country" setting (UK default, US): for the US use fl oz and °F by default, CDC/WHO growth charts as recommended in the US, the CDC vaccine schedule instead of the NHS one, US wording (diaper, pacifier, formula brands) and no NHS links. List the changes before starting.'),
+  },
+  {
+    id: 'i18n', area: 'Reaching more people', title: 'Translations',
+    summary: 'The app in other languages',
+    detail: 'Move all text into a translation file so the app can be offered in other languages. A big job, best done once the wording has settled.',
+    prompt: ask('Prepare EveryCoo for translation: move all user-facing text into language files with a small t() helper, keep English as it is, and add one more language as a test. Tell me how big the job is before starting.'),
+  },
+
+  // ---- Home-screen widgets ----
+  {
+    id: 'widget-vertical', area: 'Widgets', title: 'Tall (vertical) widget',
+    summary: 'A tall, narrow widget option as well as the wide ones',
+    detail: 'A portrait layout for the Quick log widget: a column of buttons (2 wide) with the latest feed, nappy and sleep at the top, for people who keep a narrow strip down the side of their home screen.',
+    prompt: mock('A vertical (tall, narrow) layout for the Android home-screen Quick log widget: buttons stacked 1–2 wide, with the latest feed, nappy and sleep at the top. Show me the picture first, then build it as a new widget size option.'),
+  },
+  {
+    id: 'widget-resize', area: 'Widgets', title: 'Drag to resize, more buttons as it grows',
+    summary: 'Resize the widget on the home screen and it fills the space with more quick logs',
+    detail: 'The widgets become resizable from the home screen (long-press, drag the handles). As a widget gets bigger it shows more Quick log buttons in the order you chose, and as it shrinks it drops the last ones, instead of having fixed small and big widgets.',
+    prompt: ask('Make the Android home-screen widgets resizable (resizeMode horizontal|vertical, sensible min/max cells). Use the widget\'s current size (onAppWidgetOptionsChanged / getAppWidgetOptions) to show as many Quick log buttons as fit, in the user\'s chosen order, adding buttons as it grows and dropping the last ones as it shrinks. Keep the existing small and big widgets working for people who already placed them.'),
+  },
+  {
+    id: 'widget-cards', area: 'Widgets', title: 'Key Today cards as widgets',
+    summary: 'Up next, Tummy, Sleep timer, Supplies, medicine due… on the home screen',
+    detail: 'Some of the key Today cards as their own widgets: Up next (next feed/nap estimate), Tummy, the Sleep timer with start/stop, Supplies (what\'s running low), medicine due, and Today so far. Each updates when you log something, and tapping opens that part of the app.',
+    prompt: mock('Home-screen widgets for some of the key Today cards: Up next, Tummy, Sleep timer (with start/stop), Supplies, Medicine due and Today so far. Show me pictures of each first so I can pick which to build; then build the chosen ones, updating when anything is logged and opening the right page when tapped.'),
+  },
+  {
+    id: 'widget-styles', area: 'Widgets', title: 'Widget styles, plain by default',
+    summary: 'A few widget looks to pick from, with the solid default style first instead of glass',
+    detail: 'Widgets get a style picker (default solid in the app\'s colours, glass, dark, minimal…). New widgets use the default solid style rather than the glass look they have now; glass stays as an option.',
+    prompt: mock('Widget styles: a picker with a few looks (default solid in the app colours, glass, dark, minimal). New widgets should use the default solid style, not the current glass one; glass stays as a choice. Show me the styles side by side first.'),
+  },
+  // ---- Decisions to make ----
+  {
+    id: 'helper-name', area: 'Decisions', title: 'Name for the symptom helper',
+    summary: '"Should I worry?", "Quick health check", "Where to get help"…',
+    detail: 'Options suggested: "Should I worry?" (what parents think in the moment), "Quick health check" (plain and calm), "Where to get help" (it points to 999, 111, GP or pharmacist), "Unwell? Start here" (works as a Health card), "Check symptoms" (short and clear). Nothing renamed yet.',
+    prompt: `In the ${CONTEXT}, rename the symptom helper to "<pick one: Should I worry? / Quick health check / Where to get help / Unwell? Start here / Check symptoms>" everywhere it appears (Health card, More, Today alerts, PDFs, changelog wording from now on). ${AFTER}`,
+  },
+  {
+    id: 'pro-tiers', area: 'Decisions', title: 'Free vs Pro questions',
+    summary: 'More than one child, School vs Vaccines, widgets, centiles, free trial, price',
+    detail: 'From FEATURES.md: should more than one child be Pro? School & nursery and Vaccines in the same tier? One free story? Widgets free as a hook? Centile charts and a health summary PDF free? A 7-day free trial versus the referral route? Is £19.99 one-off for both parents the right price?',
+    prompt: `In the ${CONTEXT}, change what's free and what's Pro as follows: <write the decisions>. Update the Pro screen list, FEATURES.md, the Play listing text in docs/ and any "Pro" pills. ${AFTER}`,
+  },
+  {
+    id: 'vaccine-updates', area: 'Decisions', title: 'Vaccine schedule updates without a release',
+    summary: 'Download schedule changes instead of waiting for an app update (not worth it yet)',
+    detail: 'The NHS schedule is built in and changes rarely. A small hosted file checked monthly could update it between releases. Talked about and parked as not worth it yet.',
+    prompt: ask('Let the vaccine schedule update itself: host the schedule as a JSON file in this repo\'s docs/ (GitHub Pages), check it at most once a month, fall back to the built-in one offline, and tell the user when it changed.'),
+  },
+];

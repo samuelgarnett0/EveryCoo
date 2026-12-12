@@ -1,0 +1,43 @@
+{
+  "name": "everycoo",
+  "version": "1.0.0",
+  "description": "EveryCoo – a calm, private baby tracker: feeds, sleep, nappies, medicines, growth and bedtime stories",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --mode store --outDir dist-store",
+    "preview": "vite preview",
+    "cap:sync": "vite build && cap sync android"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samuelgarnett0/EveryCoo.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/samuelgarnett0/EveryCoo/issues"
+  },
+  "homepage": "https://github.com/samuelgarnett0/EveryCoo#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "fflate": "^0.8.4",
+    "firebase": "^13.4.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "pdfjs-dist": "^6.5.438",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@preact/preset-vite": "^2.10.6",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "type": "module"
+}

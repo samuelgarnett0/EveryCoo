@@ -1,0 +1,18 @@
+{
+  "appId": "app.eyebaby.tracker",
+  "appName": "EveryCoo",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0b0716"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    },
+    "LocalNotifications": {
+      "iconColor": "#c79bff"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Play Store version updates through Google Play, so it never installs apps itself:
+     take away the permission the personal version's self-updater needs.
+     Also drop androidx.profileinstaller's receiver: it's guarded by android.permission.DUMP (a debugging
+     permission), and Play installs the start-up profile itself, so the store build doesn't need it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <application>
+        <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" tools:node="remove" />
+    </application>
+</manifest>

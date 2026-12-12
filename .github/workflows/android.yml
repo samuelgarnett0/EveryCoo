@@ -1,0 +1,124 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      HAS_UPLOAD_KEY: ${{ secrets.UPLOAD_KEYSTORE_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install SDK platform (runner has the Android SDK preinstalled)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platforms;android-37" "platform-tools" || "$SDKM" --install "platforms;android-36" "platform-tools"
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+
+      - name: Build web app & sync to Android
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+          node scripts/flavor-assets.mjs
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assemblePersonalDebug assembleStoreDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/personal/debug/app-personal-debug.apk ../everycoo.apk
+          cp app/build/outputs/apk/store/debug/app-store-debug.apk ../everycoo-store.apk
+
+      - name: Build the Play Store bundle (.aab) – signed once the upload key secrets are set
+        working-directory: android
+        env:
+          UPLOAD_KEYSTORE_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ "$HAS_UPLOAD_KEY" = "true" ]; then
+            export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+            (umask 077; echo "$UPLOAD_KEYSTORE_B64" | base64 -d > "$UPLOAD_KEYSTORE_FILE")
+          fi
+          ./gradlew bundleStoreRelease --no-daemon --stacktrace
+          rm -f "$RUNNER_TEMP/upload.jks"
+          if [ "$HAS_UPLOAD_KEY" != "true" ]; then echo "No upload key secrets yet: the release bundle built (unsigned) but isn't published."; exit 0; fi
+          cp app/build/outputs/bundle/storeRelease/app-store-release.aab ../everycoo-play.aab
+          # must be signed with the upload key, not a debug key
+          keytool -printcert -jarfile ../everycoo-play.aab | grep -E "Owner|SHA256" | head -3
+          if keytool -printcert -jarfile ../everycoo-play.aab | grep -q "CN=Android Debug"; then echo "::error::bundle is debug-signed"; exit 1; fi
+
+      - name: Write version.json (for in-app updates)
+        run: node scripts/version-json.mjs "latest-${{ github.ref_name == 'main' && 'main' || 'dev' }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: everycoo-apk
+          path: |
+            everycoo.apk
+            everycoo-store.apk
+            everycoo-play.aab
+
+      - name: Check the store app has no Firebase or tracking code
+        run: |
+          if unzip -p everycoo-store.apk 'assets/public/*' | grep -aqiE 'firestore\.googleapis|identitytoolkit|everycoo-8e991|google-analytics|firebase-analytics|crashlytics'; then
+            echo "::error::Firebase / tracking code found in the store APK"; exit 1; fi
+          # Play Billing 8 brings Google's data-transport encoders (firebase-encoders*.properties): they are
+          # serialisation helpers, not Firebase services. Anything else with these names fails the build.
+          if unzip -l everycoo-store.apk | grep -iE 'firebase|crashlytics|analytics' | grep -vE ' firebase-encoders(-json|-proto)?\.properties$'; then
+            echo "::error::Firebase / analytics files found in the store APK"; exit 1; fi
+          # and no Firebase Analytics / Crashlytics / Firestore / Auth / Messaging classes in the compiled code
+          for dex in $(unzip -Z1 everycoo-store.apk 'classes*.dex'); do
+            if unzip -p everycoo-store.apk "$dex" | grep -aqE 'Lcom/google/firebase/(analytics|crashlytics|firestore|auth|messaging|installations)/|Lcom/google/android/gms/measurement/'; then
+              echo "::error::Firebase / analytics classes found in $dex"; exit 1; fi
+          done
+          # The Play Store version updates through Play, so it must never ask to install other apps
+          if unzip -p everycoo-store.apk AndroidManifest.xml | tr -d '\0' | grep -aq 'REQUEST_INSTALL_PACKAGES'; then
+            echo "::error::the store APK asks to install other apps (REQUEST_INSTALL_PACKAGES)"; exit 1; fi
+          # nor carry the DUMP debugging permission (from androidx.profileinstaller's receiver)
+          if unzip -p everycoo-store.apk AndroidManifest.xml | tr -d '\0' | grep -aq 'android.permission.DUMP'; then
+            echo "::error::the store APK mentions android.permission.DUMP"; exit 1; fi
+          echo "store APK clean"
+
+      - name: Publish to "latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-${{ github.ref_name == 'main' && 'main' || 'dev' }}
+          name: everycoo alpha (latest ${{ github.ref_name }} build)
+          prerelease: ${{ github.ref_name != 'main' }}
+          make_latest: ${{ github.ref_name == 'main' }}
+          body: |
+            Debug-signed APK built from ${{ github.sha }} on `${{ github.ref_name }}`.
+            Download **everycoo.apk** on your Android phone and open it to install
+            (allow "Install unknown apps" for your browser/files app when asked).
+
+            **everycoo-store.apk** is a preview of the Play Store version. It installs alongside
+            everycoo as a separate app ("EveryCoo") with its own data, no self-updater and no live sync.
+            The personal app is called "EveryCoo OG" (golden icon).
+
+            **everycoo-play.aab** (when the upload key secrets are set) is the signed bundle to upload to Google Play.
+          files: |
+            everycoo.apk
+            everycoo-store.apk
+            everycoo-play.aab
+            version.json
