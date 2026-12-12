@@ -2,6 +2,12 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.2-alpha · Growth on one card
+
+- Latest measurements shows weight, height and head side by side, each with its centile, so you don't have to switch pages, and it only shows the ones you take.
+- The centile chart has Weight, Height and Head buttons on the same card, and you can swipe the chart to go between them. Tap a measurement to jump to its chart.
+- Every growth card has real sizes. Small: the three figures and centiles, a compact chart, the last 3 entries. Medium: dates, the full chart and notes. Large: the change since last time and whether they're on the same centile line, a bigger chart with a table of every measurement, and the full history.
+
 ## 1.0.1-alpha · Pages that turn, one at a time
 
 - Picture books turn like real pages on a phone held upright too: drag a page and it lifts, curls and turns over to the left, with the next page underneath. Drag right to bring the last page back, flick to turn quickly, or tap the right or left side.

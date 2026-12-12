@@ -2297,3 +2297,36 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .bk.one .bk-page.right { border-radius: 3px 10px 10px 3px; }
 .bk-hinge.one { left: 0; }
 .bk-under.one { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.6), transparent 55%); }
+
+/* Growth: latest of each measurement, side by side */
+.gm-tiles { display: flex; gap: 8px; }
+.gm-tiles > * { flex: 1 1 0; }
+.gm-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 10px 10px 10px 13px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gc) 35%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--gc) 16%, transparent), transparent 80%); color: inherit; font: inherit; text-align: left; position: relative; overflow: hidden; }
+.gm-tile::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gc); }
+.gm-tile.empty { --gc: #94a3b8; border-style: dashed; justify-content: center; opacity: .75; }
+.gm-lbl { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; opacity: .7; display: flex; gap: 4px; align-items: center; }
+.gm-lbl i { font-style: normal; }
+.gm-val { font-size: 22px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.gm-val small { font-size: 12px; font-weight: 700; opacity: .65; margin-left: 2px; }
+.gm-cent { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--gc); color: #fff; font-size: 12px; font-weight: 800; }
+.gm-when { font-size: 11px; opacity: .6; }
+.gm-add { font-weight: 800; color: var(--accent); }
+.gm-change { font-size: 12px; line-height: 1.35; margin-top: 4px; }
+.gm-change em { display: block; font-style: normal; font-weight: 700; opacity: .75; }
+.gm-change em.up { color: #16a34a; opacity: 1; } .gm-change em.down { color: #ea580c; opacity: 1; }
+.gm-compact .gm-tile { padding: 7px 8px 7px 11px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.gm-compact .gm-lbl { width: 100%; font-size: 10px; }
+.gm-compact .gm-val { font-size: 17px; }
+.gm-compact .gm-cent { font-size: 10px; padding: 1px 6px; }
+.gm-big .gm-val { font-size: 28px; }
+.gm-big .gm-tile { padding: 14px 12px 14px 15px; }
+.gm-foot { margin: 8px 0 0; }
+/* Growth: centile chart with Overall / Weight / Height / Head */
+.gc-card .segmented { margin-bottom: 6px; }
+.gc-swipe { touch-action: pan-y; }
+.gc-chart { animation: fadeIn .3s ease; }
+.gc-dots { justify-content: center; margin: 6px 0 2px; }
+.gc-dots i { background: currentColor; }
+.gc-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.gc-table th, .gc-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); }
+.gc-table th { font-size: 11px; text-transform: uppercase; opacity: .6; }

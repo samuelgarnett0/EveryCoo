@@ -1,5 +1,6 @@
-import { useState } from 'preact/hooks';
-import { tint } from '../lib/emojiTint.js';
+import { useState, useRef } from 'preact/hooks';
+import { tint, LookIcon } from '../lib/emojiTint.js';
+import { useCardSize } from '../ui/CardBoard.jsx';
 import { Board } from '../ui/Board.jsx';
 import { useStore, upsert, remove, getState, updateSettings } from '../lib/store.js';
 import { CENTILES, MEASURES, valueAtZ, centileOf, fmtCentile, growthFlags } from '../lib/growth.js';
@@ -78,7 +79,7 @@ function GrowthForm({ initial, close }) {
 }
 
 /** Centile chart: shaded bands between centile lines plus the child's points. */
-export function CentileChart({ measure, sex, birth, entries, width = 340, height = 260, forPrint = false }) {
+export function CentileChart({ measure, sex, birth, entries, width = 340, height = 260, forPrint = false, mini = false }) {
   const pts = entries.filter((e) => e[measure] && birth).map((e) => ({ m: ageMonths(birth, e.t), v: e[measure], t: e.t })).filter((p) => p.m >= 0 && p.m <= 60).sort((a, b) => a.m - b.m);
   const nowM = Math.max(0, ageMonths(birth) || 0);
   const maxM = Math.min(60, Math.max(6, Math.ceil((Math.max(nowM, ...pts.map((p) => p.m)) + 2) / 3) * 3));
@@ -102,7 +103,7 @@ export function CentileChart({ measure, sex, birth, entries, width = 340, height
       {lines.map((l, i) => (
         <g key={i}>
           <path d={path(l)} fill="none" stroke={forPrint ? '#9b86c9' : 'currentColor'} stroke-opacity={CENTILES[i].p === 50 ? 0.7 : 0.28} stroke-width={CENTILES[i].p === 50 ? 1.6 : 1} stroke-dasharray={CENTILES[i].p === 0.4 || CENTILES[i].p === 99.6 ? '3 3' : ''} class={forPrint ? '' : 'draw-line'} />
-          <text x={width - pad.r + 3} y={Y(l[steps]) + 3} class="c-label" fill={forPrint ? '#555' : undefined}>{CENTILES[i].p}</text>
+          {(!mini || [2, 50, 98].includes(CENTILES[i].p)) && <text x={width - pad.r + 3} y={Y(l[steps]) + 3} class="c-label" fill={forPrint ? '#555' : undefined}>{CENTILES[i].p}</text>}
         </g>
       ))}
       {Array.from({ length: yTicks + 1 }, (_, i) => lo + ((hi - lo) * i) / yTicks).map((v) => (
@@ -120,33 +121,137 @@ export function CentileChart({ measure, sex, birth, entries, width = 340, height
   );
 }
 
+const KEYS = ['weight', 'length', 'head'];
+const SHORT = { weight: 'Weight', length: 'Height', head: 'Head' };
+const ICON = { weight: '⚖️', length: '📏', head: '🧢' };
+const GROWTH_COL = { weight: '#ec4899', length: '#14b8a6', head: '#f59e0b' };
+const VIEWS = [{ value: 'weight', label: 'Weight' }, { value: 'length', label: 'Height' }, { value: 'head', label: 'Head' }];
+const fmtVal = (k, v) => (k === 'weight' ? (+v).toFixed(2).replace(/0$/, '') : (+v).toFixed(1).replace(/\.0$/, ''));
+
+/** The latest of each measurement and the one before it (they're often taken on different days). */
+function latestOf(growth, baby) {
+  const sorted = growth.slice().sort((a, b) => b.t - a.t);
+  return Object.fromEntries(KEYS.map((k) => {
+    const [a, b] = sorted.filter((e) => e[k]);
+    const c = a ? centileOf(k, baby.sex, baby.birth, a.t, a[k]) : null;
+    const pc = b ? centileOf(k, baby.sex, baby.birth, b.t, b[k]) : null;
+    return [k, a ? { e: a, v: a[k], c, prev: b, pc } : null];
+  }));
+}
+
+/** Weight, height and head side by side: whichever ones you measure. */
+function LatestCard({ onPick }) {
+  const size = useCardSize();
+  const { baby, growth } = useStore((s) => ({ baby: s.baby, growth: s.growth }));
+  const L = latestOf(growth, baby);
+  const have = KEYS.filter((k) => L[k]);
+  if (!have.length) return <Card><SectionTitle>Latest measurements</SectionTitle><p class="muted">Nothing measured yet. Add a weight, height or head size, or all three.</p></Card>;
+  const shown = size === 'compact' ? have : KEYS;
+  return (
+    <Card class={`glow-card gm-card gm-${size}`}>
+      {size !== 'compact' && <SectionTitle>Latest measurements</SectionTitle>}
+      <div class="gm-tiles">
+        {shown.map((k) => {
+          const x = L[k];
+          if (!x) return <button type="button" key={k} class="gm-tile empty" onClick={() => openGrowth()}><span class="gm-lbl">{SHORT[k]}</span><span class="gm-add">＋ Add</span></button>;
+          const days = x.prev ? Math.round((x.e.t - x.prev.t) / DAY) : 0;
+          const diff = x.prev ? x.v - x.prev[k] : 0;
+          const dz = x.c && x.pc ? x.c.z - x.pc.z : 0;
+          return (
+            <button type="button" key={k} class="gm-tile" style={{ '--gc': GROWTH_COL[k] }} onClick={() => onPick?.(k)}>
+              <span class="gm-lbl">{size === 'big' && <i>{ICON[k]}</i>}{SHORT[k]}</span>
+              <span class="gm-val">{fmtVal(k, x.v)}<small>{MEASURES[k].unit}</small></span>
+              {x.c && <span class="gm-cent">{fmtCentile(x.c.pct)}</span>}
+              {size !== 'compact' && <span class="gm-when">{fmtDay(x.e.t)}</span>}
+              {size === 'big' && x.prev && (
+                <span class="gm-change">
+                  <b>{diff >= 0 ? '+' : '−'}{fmtVal(k, Math.abs(diff))} {MEASURES[k].unit}</b> in {days} day{days === 1 ? '' : 's'}
+                  {x.pc && <em class={Math.abs(dz) < 0.33 ? '' : dz > 0 ? 'up' : 'down'}>{Math.abs(dz) < 0.33 ? 'on the same line' : `was ${fmtCentile(x.pc.pct)}`}</em>}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {size === 'big' && baby.birth && <p class="muted small gm-foot">{baby.name || 'Baby'} is {fmtAge(baby.birth)} old. Tap a measurement to see it on the chart.</p>}
+    </Card>
+  );
+}
+
+/** Weight / Height / Head on one card: tap a button or swipe the chart to go between them. */
+function CentileCard({ view, setView }) {
+  const size = useCardSize();
+  const { baby, growth } = useStore((s) => ({ baby: s.baby, growth: s.growth }));
+  const sw = useRef(null);
+  const idx = VIEWS.findIndex((v) => v.value === view);
+  const step = (d) => { const n = idx + d; if (n >= 0 && n < VIEWS.length) { haptic('light'); setView(VIEWS[n].value); } };
+  const h = size === 'compact' ? 170 : size === 'big' ? 340 : 250;
+  const rows = growth.filter((e) => e[view]).sort((a, b) => b.t - a.t);
+  return (
+    <Card class={`glow-card gc-card gc-${size}`}>
+      {size !== 'compact' && <SectionTitle>Centiles <span class="muted small">WHO / UK-WHO{baby.sex ? ` · ${baby.sex}` : ''}</span></SectionTitle>}
+      <Segmented small={size === 'compact'} options={VIEWS} value={view} onChange={setView} />
+      {!baby.birth ? <p class="muted small">Centiles need a date of birth.</p> : !isPro() ? <ProLockCard feature="Centile charts" emoji="📊" text="See their weight, height and head size on the WHO/UK-WHO centile curves." /> : (
+        <div class="gc-swipe"
+          onPointerDown={(e) => { sw.current = { x: e.clientX, y: e.clientY }; }}
+          onPointerUp={(e) => { const d = sw.current; sw.current = null; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1); }}
+          onPointerCancel={() => { sw.current = null; }}>
+          <div class="gc-chart" key={view}>
+            <CentileChart measure={view} sex={baby.sex} birth={baby.birth} entries={growth} height={h} mini={size === 'compact'} />
+          </div>
+        </div>
+      )}
+      {size !== 'compact' && <div class="story-dots gc-dots">{VIEWS.map((v) => <i key={v.value} class={v.value === view ? 'on' : ''} />)}</div>}
+      {size !== 'compact' && (
+        <p class="muted small">Shaded bands: 25th–75th, 9th–91st, 2nd–98th centiles. Most babies follow roughly one line; crossing two lines is worth discussing with your health visitor. Swipe the chart to switch.</p>
+      )}
+      {size === 'big' && rows.length > 0 && (
+        <table class="gc-table">
+          <thead><tr><th>Date</th><th>Age</th><th>{SHORT[view]}</th><th>Centile</th></tr></thead>
+          <tbody>{rows.slice(0, 12).map((e) => <tr key={e.id}><td>{fmtDay(e.t)}</td><td>{baby.birth ? fmtAge(baby.birth, e.t) : '—'}</td><td>{fmtVal(view, e[view])} {MEASURES[view].unit}</td><td>{fmtCentile(centileOf(view, baby.sex, baby.birth, e.t, e[view])?.pct)}</td></tr>)}</tbody>
+        </table>
+      )}
+    </Card>
+  );
+}
+
+function HistoryCard() {
+  const size = useCardSize();
+  const { baby, growth } = useStore((s) => ({ baby: s.baby, growth: s.growth }));
+  const sorted = growth.slice().sort((a, b) => b.t - a.t);
+  const n = size === 'compact' ? 3 : size === 'big' ? sorted.length : 8;
+  return (
+    <Card class="list-card">
+      <SectionTitle>History {sorted.length > n && <span class="muted small">latest {n} of {sorted.length}</span>}</SectionTitle>
+      {sorted.slice(0, n).map((e, i) => (
+        <button type="button" class="list-row tinted pop-in" key={e.id} style={{ '--d': `${Math.min(i, 10) * 30}ms`, ...tint('growth') }} onClick={() => openGrowth(e)}>
+          <span class="row-ico"><LookIcon k="growth" /></span>
+          <span class="row-main">
+            <span class="row-title">{KEYS.filter((k) => e[k]).map((k) => `${k === 'head' ? 'head ' : ''}${fmtVal(k, e[k])} ${MEASURES[k].unit}`).join(' · ')}</span>
+            {size !== 'compact' && <span class="row-sub">{KEYS.filter((k) => e[k]).map((k) => `${SHORT[k].toLowerCase()} ${fmtCentile(centileOf(k, baby.sex, baby.birth, e.t, e[k])?.pct)}`).join(' · ')}{size === 'big' && e.note ? ` · ${e.note}` : ''}</span>}
+          </span>
+          <RowTime x={e}>{fmtDay(e.t)}</RowTime>
+        </button>
+      ))}
+    </Card>
+  );
+}
+
 export function GrowthPanel() {
   const s = useStore();
-  const [measure, setMeasure] = useState('weight');
+  // start on the first measurement they actually take
+  const [view, setView] = useState(() => KEYS.find((k) => s.growth.some((e) => e[k])) || 'weight');
   const { baby, growth } = s;
-  const sorted = growth.slice().sort((a, b) => b.t - a.t);
-  const latest = sorted.find((e) => e[measure]);
-  const c = latest ? centileOf(measure, baby.sex, baby.birth, latest.t, latest[measure]) : null;
-  const flags = growthFlags(growth, measure, baby.sex, baby.birth);
+  const flags = KEYS.flatMap((k) => growthFlags(growth, k, baby.sex, baby.birth).map((f) => `${SHORT[k]}: ${f}`));
   const due = growthDue(s);
   return (
     <Board id="growth" title="Growth">
       {!baby.birth && <div key="div" class="alert info"><Icon name="alert" size={20} /><div><b>Add a birthday</b><p>Centiles need {baby.name || 'baby'}'s date of birth.</p><button class="link" onClick={() => openChildEditor(baby)}>Edit child</button></div></div>}
       {!baby.sex && <div key="div-2" class="alert info"><Icon name="alert" size={20} /><div><b>Boy or girl charts?</b><p>Growth charts differ by sex. Until it's set we average both.</p><button class="link" onClick={() => openChildEditor(baby)}>Set in child profile</button></div></div>}
       {due && <div key="div-3" class="alert info pop-in"><span style={{ fontSize: '22px' }}>📏</span><div><b>Time for a new measurement</b><p>{due.never ? 'No measurements yet.' : `Last one was ${fmtDay(due.since)}.`} Reminder every {s.settings.growthReminderDays} days.</p></div></div>}
-      <Btn key="btn" class="full" onClick={() => openGrowth()}><Icon name="plus" size={18} /> Add weight / height</Btn>
-      <Segmented key="segmented" options={[{ value: 'weight', label: 'Weight' }, { value: 'length', label: 'Height' }, { value: 'head', label: 'Head' }]} value={measure} onChange={setMeasure} />
-      <Card class="glow-card" key={measure}>
-        <SectionTitle>{MEASURES[measure].label} <span class="muted small">WHO / UK-WHO centiles{baby.sex ? ` · ${baby.sex}` : ''}</span></SectionTitle>
-        {latest ? (
-          <div class="growth-now">
-            <div><div class="big-time">{latest[measure]}<small> {MEASURES[measure].unit}</small></div><div class="muted small">{fmtDate(new Date(latest.t).toISOString().slice(0, 10))}{baby.birth ? ` · at ${fmtAge(baby.birth, latest.t)}` : ''}</div></div>
-            {c && <div class="centile-badge bounce-in"><b>{fmtCentile(c.pct)}</b><span>centile</span></div>}
-          </div>
-        ) : <p class="muted">No {MEASURES[measure].label.toLowerCase()} yet.</p>}
-        {baby.birth && (isPro() ? <CentileChart measure={measure} sex={baby.sex} birth={baby.birth} entries={growth} /> : <ProLockCard feature="Centile charts" emoji="📊" text="See their weight, height and head size on the WHO/UK-WHO centile curves." />)}
-        <p class="muted small">Shaded bands: 25th–75th, 9th–91st, 2nd–98th centiles. Most babies follow roughly one line; crossing two lines is worth discussing with your health visitor.</p>
-      </Card>
+      <Btn key="btn" class="full" onClick={() => openGrowth()}><Icon name="plus" size={18} /> Add weight / height / head</Btn>
+      <LatestCard key="latest" onPick={setView} />
+      <CentileCard key="centiles" view={view} setView={setView} />
       {flags.map((f) => <div class="alert info pop-in" key={f}><Icon name="alert" size={20} /><div><p>{f}</p></div></div>)}
       <Card key="card">
         <SectionTitle>Reminder</SectionTitle>
@@ -155,21 +260,7 @@ export function GrowthPanel() {
           <div class="chips">{[14, 30, 60, 90].map((d) => <button type="button" key={d} class={`chip ${s.settings.growthReminderDays === d ? 'on' : ''}`} onClick={() => { updateSettings({ growthReminderDays: d }); setTimeout(scheduleGrowthReminder, 50); }}>{d === 30 ? 'Monthly' : d === 14 ? '2 weeks' : d === 60 ? '2 months' : '3 months'}</button>)}</div>
         </Field>
       </Card>
-      {sorted.length > 0 && (
-        <Card class="list-card">
-          <SectionTitle>Measurements</SectionTitle>
-          {sorted.map((e, i) => (
-            <button type="button" class="list-row tinted pop-in" key={e.id} style={{ '--d': `${Math.min(i, 10) * 30}ms`, ...tint('growth') }} onClick={() => openGrowth(e)}>
-              <span class="row-ico">📏</span>
-              <span class="row-main">
-                <span class="row-title">{[e.weight && `${e.weight} kg`, e.length && `${e.length} cm`, e.head && `head ${e.head} cm`].filter(Boolean).join(' · ')}</span>
-                <span class="row-sub">{['weight', 'length', 'head'].filter((k) => e[k]).map((k) => `${k === 'length' ? 'height' : k} ${fmtCentile(centileOf(k, baby.sex, baby.birth, e.t, e[k])?.pct)}`).join(' · ')}</span>
-              </span>
-              <RowTime x={e}>{fmtDay(e.t)}</RowTime>
-            </button>
-          ))}
-        </Card>
-      )}
+      {growth.length > 0 && <HistoryCard key="history" />}
     </Board>
   );
 }

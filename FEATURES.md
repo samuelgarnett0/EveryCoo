@@ -107,7 +107,8 @@ These tags show the *current* split, which is what's up for discussion.
 | Feature | Tier |
 |---|---|
 | Log weight, length and head size | FREE |
-| UK-WHO and WHO centile charts | PRO |
+| UK-WHO and WHO centile charts: Weight, Height and Head on one card (buttons or swipe) | PRO |
+| Latest measurements card: weight, height and head side by side with centiles; large size adds change since last time and centile drift | FREE |
 | **Progress** page: every chart in one place, week by week (growth, milk, weaning, sleep, nappies, words, milestones) | PRO |
 | Milestones with categories (including Languages & signing) | FREE |
 | Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter | FREE |
