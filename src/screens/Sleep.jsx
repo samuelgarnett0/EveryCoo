@@ -17,17 +17,39 @@ import { groupByDay } from './Feed.jsx';
 import { SleepSoundsCard } from './SleepSounds.jsx';
 import { RowTime } from '../ui/who.jsx';
 
-export function startSleep(kind) {
+/** Start a sleep now, or `at` a time already gone (forgot to tap when they dropped off). */
+export function startSleep(kind, at = Date.now()) {
   const s = getState();
   if (s.sleeps.some((x) => !x.end)) { toast('Already asleep – wake up first', 'warn'); return; }
-  kind = kind || (isNight(Date.now()) ? 'night' : 'nap');
-  const item = { kind, start: Date.now(), end: null };
+  kind = kind || (isNight(at) ? 'night' : 'nap');
+  const item = { kind, start: at, end: null };
   guardDouble('sleeps', item, () => {
     if (getState().sleeps.some((x) => !x.end)) return;
     upsert('sleeps', item);
     haptic('success');
-    toast(kind === 'night' ? 'Goodnight 🌙' : 'Nap started 💤');
+    toast(`${kind === 'night' ? 'Goodnight 🌙' : 'Nap started 💤'}${at < Date.now() - 60e3 ? ` · asleep since ${fmtTime(at)}` : ''}`);
   });
+}
+
+/** One tap: a nap becomes night sleep, or night sleep a nap. */
+export function swapSleepKind(sl) {
+  const kind = sl.kind === 'night' ? 'nap' : 'night';
+  upsert('sleeps', { ...sl, kind });
+  haptic('light');
+  toast(kind === 'night' ? 'Changed to night sleep 🌙' : 'Changed to a nap 💤');
+}
+
+/** "Already asleep?" – start the timer from a few minutes back. */
+function AgoStart({ kind }) {
+  return (
+    <div class="sleep-ago">
+      <span class="muted small">Already asleep? Started</span>
+      <div class="chips ago-chips">
+        {[5, 10, 15, 20, 30, 45, 60].map((m) => <button type="button" key={m} class="chip" onClick={() => startSleep(kind, Date.now() - m * 60e3)}>{m < 60 ? `${m}m` : '1h'} ago</button>)}
+        <button type="button" class="chip" onClick={() => openSleepForm({ kind: kind || (isNight(Date.now() - HOUR) ? 'night' : 'nap'), start: Date.now() - HOUR, end: null, note: '', where: null, fresh: true })}>Other time…</button>
+      </div>
+    </div>
+  );
 }
 
 export function wakeUp() {
@@ -39,11 +61,11 @@ export function wakeUp() {
 }
 
 export function openSleepForm(initial) {
-  openSheet(({ close }) => <SleepForm initial={initial} close={close} />, { title: initial ? 'Edit sleep' : 'Add sleep' });
+  openSheet(({ close }) => <SleepForm initial={initial?.fresh ? null : initial} start={initial?.fresh ? initial : null} close={close} />, { title: initial && !initial.fresh ? 'Edit sleep' : 'Add sleep' });
 }
 
-function SleepForm({ initial, close }) {
-  const [f, setF] = useState(() => initial || { kind: isNight(Date.now() - HOUR) ? 'night' : 'nap', start: Date.now() - HOUR, end: Date.now(), note: '', where: null });
+function SleepForm({ initial, start, close }) {
+  const [f, setF] = useState(() => initial || (start && (({ fresh, ...x }) => x)(start)) || { kind: isNight(Date.now() - HOUR) ? 'night' : 'nap', start: Date.now() - HOUR, end: Date.now(), note: '', where: null });
   const set = (p) => setF((x) => ({ ...x, ...p }));
   const save = () => {
     if (f.end && f.end <= f.start) { toast('End must be after start', 'warn'); return; }
@@ -97,7 +119,14 @@ export function SleepTimerCard() {
         </div>
         <div class="progress"><span style={{ width: `${prog * 100}%` }} /></div>
         <NextSleepPill p={p} now={now} />
-        <Btn class="full" onClick={wakeUp}><Icon name="sun" size={18} /> Wake up</Btn>
+        <div class="row gap">
+          <Btn class="grow" onClick={wakeUp}><Icon name="sun" size={18} /> Wake up</Btn>
+          <Btn kind="secondary" onClick={() => swapSleepKind(p.current)}>{p.current.kind === 'night' ? '💤 Make it a nap' : '🌙 Make it night'}</Btn>
+        </div>
+        <div class="chips ago-chips sleep-earlier">
+          <span class="muted small">Fell asleep earlier?</span>
+          {[5, 10, 15, 30].map((m) => <button type="button" key={m} class="chip" onClick={() => { haptic('light'); upsert('sleeps', { ...p.current, start: p.current.start - m * 60e3 }); toast(`Asleep since ${fmtTime(p.current.start - m * 60e3)}`); }}>−{m}m</button>)}
+        </div>
       </Card>
     );
   }
@@ -117,6 +146,7 @@ export function SleepTimerCard() {
         <Btn class="grow" onClick={() => startSleep('nap')}>💤 Start nap</Btn>
         <Btn class="grow" kind="secondary" onClick={() => startSleep('night')}>🌙 Bedtime</Btn>
       </div>
+      <AgoStart />
     </Card>
   );
 }
@@ -196,6 +226,8 @@ function SleepHistory({ sleeps }) {
                   <span class="row-sub">{fmtTime(s.start)} – {s.end ? fmtTime(s.end) : 'now'}{s.note ? ` · ${s.note}` : ''}</span>
                 </span>
                 <RowTime x={s}>{s.end ? fmtDur(s.end - s.start) : '…'}</RowTime>
+                <span role="button" tabIndex={0} class="sleep-swap" aria-label={s.kind === 'night' ? 'Change to a nap' : 'Change to night sleep'} title={s.kind === 'night' ? 'Change to a nap' : 'Change to night sleep'}
+                  onClick={(e) => { e.stopPropagation(); swapSleepKind(s); }}>{s.kind === 'night' ? '💤' : '🌙'}<small>⇄</small></span>
               </button>
             ))}
           </Card>

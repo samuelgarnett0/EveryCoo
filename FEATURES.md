@@ -61,6 +61,7 @@ These tags show the *current* split, which is what's up for discussion.
 
 | Feature | Tier |
 |---|---|
+| Start a sleep from when they actually dropped off (5 min to 1 h ago, or any time); move a running sleep's start back; switch any sleep between nap and night in one tap | FREE |
 | Sleep timer, naps vs night, add a past sleep with "X min ago" chips, "Still asleep" or "Woke up at…" | FREE |
 | Sleep card shows what to expect next: next nap or bedtime while awake (amber once due), expected wake time while asleep | FREE |
 | Sleep predictions (wake windows, nap sweet spots, likely wake and bedtime) | FREE |

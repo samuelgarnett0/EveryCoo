@@ -2363,3 +2363,11 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .potty-links { margin-top: 10px; }
 .potty-links .btn { flex: 1 1 auto; }
 .pg-day { margin: 10px 0 2px; }
+
+/* Sleep: already-asleep starts and nap ⇄ night */
+.sleep-ago { margin-top: 10px; display: grid; gap: 4px; }
+.sleep-ago .ago-chips, .sleep-earlier { flex-wrap: wrap; }
+.sleep-earlier { margin-top: 8px; align-items: center; }
+.sleep-swap { flex: none; margin-left: 8px; display: inline-flex; align-items: center; gap: 1px; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--mcG, var(--glass-border)); background: var(--chip-bg); font-size: 14px; line-height: 1; }
+.sleep-swap small { font-size: 11px; font-weight: 900; opacity: .7; }
+.sleep-swap:active { transform: scale(.92); }

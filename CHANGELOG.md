@@ -2,6 +2,12 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.4-alpha · Sleep, fixed in a tap
+
+- Forgot to start the timer? Under Start nap and Bedtime, "Already asleep?" starts it from 5 minutes to an hour ago, or any time you pick.
+- While they're asleep: one tap turns a nap into night sleep (or back), and "Fell asleep earlier?" moves the start back by 5 to 30 minutes.
+- Every sleep in the history has a 🌙⇄ / 💤⇄ button to switch it between nap and night sleep without opening it.
+
 ## 1.0.3-alpha · Potty training
 
 - Potty training (switch it on in Customise categories; it sits in Growing): one tap for a wee or poo in the potty, a try or an accident, with 🙋 when they asked to go, and Woke dry once you get to naps and nights.

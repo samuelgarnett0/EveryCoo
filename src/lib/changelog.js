@@ -1,9 +1,17 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.3-alpha';
+export const VERSION = '1.0.4-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.4', title: 'Sleep, fixed in a tap', was: null,
+    items: [
+      'Forgot to start the timer? Under Start nap and Bedtime, "Already asleep?" starts it from 5 minutes to an hour ago, or any time you pick.',
+      'While they\'re asleep: one tap turns a nap into night sleep (or back), and "Fell asleep earlier?" moves the start back by 5 to 30 minutes.',
+      'Every sleep in the history has a 🌙⇄ / 💤⇄ button to switch it between nap and night sleep without opening it.',
+    ],
+  },
   {
     v: '1.0.3', title: 'Potty training', was: null,
     items: [
