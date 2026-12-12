@@ -84,6 +84,18 @@ export const DEV_IDEAS = [
     prompt: ask('An Android Quick Settings tile (TileService) for EveryCoo: tapping it starts a sleep when awake and wakes up when asleep (the tile shows the state and time), and long-press opens the app on Today. Use the same everycoo:// links the widgets and notification buttons use.'),
   },
   {
+    id: 'babysitter', area: 'New features', title: 'Babysitter Mode: 1-tap text summary',
+    summary: 'Copies their feeds, naps, allergies and emergency contacts as text for WhatsApp',
+    detail: 'Alongside the GP and nursery PDFs: one tap copies (or shares) a short plain-text summary ready to paste into WhatsApp for a babysitter or grandparent. It covers the usual feeding pattern and amounts, nap times and bedtime, allergies, current medicines with doses and when last given, and emergency contacts. A preview lets you untick sections first. Pairs well with the Emergency card idea.',
+    prompt: ask('A "Babysitter Mode" quick share: one tap builds a short plain-text summary for a babysitter (usual feed times and amounts, nap times and bedtime from the last week\'s pattern, allergies from the Allergies page, current medicines with doses and when each was last given, emergency contacts and GP number), shows a preview with a tick box per section, then copies it to the clipboard or opens the Android share sheet (WhatsApp first). Put it next to the PDF reports in Export and as a Quick log button. Free.'),
+  },
+  {
+    id: 'voice', area: 'New features', title: 'Voice logging with Google Assistant',
+    summary: '"Hey Google, log a wet nappy on EveryCoo" when both hands are full',
+    detail: 'Hands-free logging through Google Assistant on Android: "log a wet nappy", "start a nap", "baby woke up", "log a 120 ml bottle". Built with Android App Actions (shortcuts.xml capabilities) that open the existing everycoo:// links and log straight away, with a toast or notification to confirm. Siri Shortcuts would come with an iPhone version, which doesn\'t exist yet.',
+    prompt: ask('Voice logging with Google Assistant on Android: add App Actions (res/xml/shortcuts.xml capabilities, with a custom intent or built-in intents where they fit) so "Hey Google, log a wet nappy on EveryCoo", "start a nap on EveryCoo", "baby woke up on EveryCoo" and "log a 120 ml bottle on EveryCoo" log immediately through everycoo:// deep links (reuse the widget/notification link handling), then confirm with a short notification that has an Undo button. Also add matching static app shortcuts (long-press the app icon). Tell me which phrases Google supports and how to test them before publishing.'),
+  },
+  {
     id: 'recovery', area: 'New features', title: 'Parent recovery',
     summary: 'For the birthing parent: postnatal check, their own medicines, pelvic floor reminders',
     detail: 'A small optional section for the parent: the 6–8 week postnatal check reminder, their own medicines with the same double-dose protection, gentle pelvic floor exercise reminders, and links to NHS postnatal and mental health support. Fits with the daily check-in.',
