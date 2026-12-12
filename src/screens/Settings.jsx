@@ -58,7 +58,13 @@ export function GlowPicker() {
   const pick = (id) => {
     haptic('medium');
     if (child) { updateChild(child.id, { glow: id }); if (child.id !== s.baby.id) toast(`${child.name || 'Their'} glow shows when you switch to them`); }
-    else updateSettings({ glow: id });
+    else {
+      // "Everyone" means everyone: a child's own glow would otherwise keep winning and it'd look like nothing changed
+      const own = kids.filter((k) => k.glow);
+      own.forEach((k) => updateChild(k.id, { glow: null }));
+      updateSettings({ glow: id });
+      if (own.length) toast(`Now everyone's glow · ${own.map((k) => k.name || 'baby').join(' and ')} had their own, so that's cleared`);
+    }
   };
   return (
     <>
@@ -68,7 +74,7 @@ export function GlowPicker() {
             <button type="button" class={`chip ${who === 'all' ? 'on' : ''}`} onClick={() => setWho('all')}>Everyone</button>
             {kids.map((k) => <button type="button" key={k.id} class={`chip ${who === k.id ? 'on' : ''}`} onClick={() => setWho(k.id)}>{k.emoji || '👶'} {k.name || 'Baby'}{k.glow ? ' ✦' : ''}</button>)}
           </div>
-          <p class="muted small">{child ? `Pick a glow just for ${child.name || 'them'}. It changes as you switch between children.` : 'The glow for everyone, unless a child has their own (✦).'}</p>
+          <p class="muted small">{child ? `Pick a glow just for ${child.name || 'them'}. It changes as you switch between children.` : 'The glow for everyone. Picking one here replaces any child\'s own glow (✦).'}</p>
         </div>
       )}
       <div class="glow-grid">

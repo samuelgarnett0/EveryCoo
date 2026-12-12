@@ -9,6 +9,7 @@ EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the 
 - With more than one pack, the stock line shows both the total and the packs, like "47 tablets · 2 packs of 24, 1 opened", instead of "47 / 24".
 - The first-dose pop-up now has to know how many are in a pack and how many packs (or bottles, boxes) you've got before it starts counting, so two packs of 24 start at 48.
 - A medicine's "Use within" says Not required until you set the days, instead of 0.
+- Customise → Ambient glow → Everyone works again when a child had their own glow: picking one for everyone now applies to everyone (and tells you whose own glow it replaced).
 - The Progress page is gone: each page's own cards can be added to Today now. Its milestones card lives on: add "Milestones" from ＋ Add a card → Growing for a quick look at each area.
 
 ## 1.0.7-alpha · Search that floats
