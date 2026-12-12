@@ -2,6 +2,10 @@
 let impl = () => {};
 export const setNavigator = (fn) => { impl = fn; };
 export const navigate = (id) => impl(id);
+/** Open a page on one of its inner tabs, e.g. Feed › Milk Stock. The page reads it once with takeTab. */
+const wantTab = {};
+export const navigateTab = (id, tab) => { wantTab[id] = tab; impl(id); };
+export const takeTab = (id, fallback) => { const t = wantTab[id]; delete wantTab[id]; return t || fallback; };
 
 // Full-screen layers (story reader, sleep mode, photo viewer) register here so Android's back button closes them first.
 const backs = [];

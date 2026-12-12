@@ -13,6 +13,7 @@ import { ProLockCard } from '../ui/pro.jsx';
 import { isPro } from '../lib/pro.js';
 import { Icon } from '../ui/icons.jsx';
 import { haptic } from '../lib/native.js';
+import { takeTab } from '../lib/nav.js';
 import { openFeed, feedSummary, MilkTag } from './feedForms.jsx';
 import { SolidsPanel } from './Solids.jsx';
 import { WeaningGuide } from './Weaning.jsx';
@@ -316,7 +317,7 @@ export function FeedScreen() {
   const s = useStore();
   const on = feedMethods(s);
   const wide = useWide();
-  const [tab, setTab] = useState('overview');
+  const [tab, setTab] = useState(() => takeTab('feed', 'overview'));
   const first = METHODS.find((m) => on[m.id])?.id || 'bottle';
   const tabs = [
     { value: 'overview', label: 'Insights' },

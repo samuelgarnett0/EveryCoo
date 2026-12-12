@@ -2,8 +2,9 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
-## 1.0.8-alpha · Medicines in their own words
+## 1.0.8-alpha · Supplies at a glance
 
+- New Supplies card on Today: formula, pumped milk and every tracked medicine in one place, whatever's running low or needs using first at the top, with how many days each will last. Tap a row to go straight to it. Make it small to see only what needs a look.
 - Medicine stock is worded for what it is: "Track the patches", "Sachets in a box", "Puffs in a new inhaler", "New box" instead of always talking about a bottle.
 - With more than one pack, the stock line shows both the total and the packs, like "47 tablets · 2 packs of 24, 1 opened", instead of "47 / 24".
 - The first-dose pop-up now has to know how many are in a pack and how many packs (or bottles, boxes) you've got before it starts counting, so two packs of 24 start at 48.

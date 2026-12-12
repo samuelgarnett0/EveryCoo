@@ -36,7 +36,13 @@ export function useWide(px = 720) {
 export function resolveLayout(cards, layout = {}) {
   const removed = layout.removed || [];
   const ids = cards.map((c) => c.id).filter((id) => !removed.includes(id));
-  const order = [...(layout.order || []).filter((id) => ids.includes(id)), ...ids.filter((id) => !(layout.order || []).includes(id))];
+  // cards new since the layout was saved go in after the card they follow by default, not at the very end
+  const order = (layout.order || []).filter((id) => ids.includes(id));
+  ids.forEach((id, i) => {
+    if (order.includes(id)) return;
+    const prev = ids.slice(0, i).reverse().find((x) => order.includes(x));
+    order.splice(prev ? order.indexOf(prev) + 1 : 0, 0, id);
+  });
   const side = {};
   cards.forEach((c) => { side[c.id] = layout.side?.[c.id] || (c.tall ? 'right' : 'left'); });
   return { order, hidden: (layout.hidden || []).filter((id) => ids.includes(id)), size: { ...(layout.size || {}) }, side, removed };

@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SuppliesCard } from './Supplies.jsx';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Fragment } from 'preact';
 import { useStore, getState, setState, childList, quickDefaultFor, updateSettings } from '../lib/store.js';
@@ -629,6 +630,7 @@ export const HOME_CARDS = [
   { id: 'coming', label: 'Coming up', icon: '📅', empty: 'School days, birthdays, occasions and appointments coming up' },
   { id: 'tummy', label: 'Tummy', icon: '😋', empty: 'Turn on the tummy gauge in Settings → Feeding' },
   { id: 'sleep', label: 'Sleep timer', icon: '💤' },
+  { id: 'supplies', label: 'Supplies', icon: '📦', empty: 'Track formula, pumped milk or a medicine\'s stock and it shows here, lowest first' },
   { id: 'upnext', label: 'Up next', icon: '⏭️', tall: true, empty: 'Estimates appear after a few logs' },
   { id: 'summary', label: 'Today so far', icon: '📊', tall: true },
   { id: 'recent', label: 'Recent', icon: '🕘', tall: true, empty: 'Your latest logs appear here' },
@@ -640,6 +642,7 @@ const RENDER = {
   coming: (size) => <Coming size={size} />,
   tummy: (size) => <TummyCard size={size} />,
   sleep: (size) => <div class={`sleepcard-${size}`}><SleepTimerCard />{size === 'big' && <TodaySleeps />}</div>,
+  supplies: (size) => <SuppliesCard size={size} />,
   upnext: (size) => <UpNext size={size} />,
   summary: (size) => <TodaySummary size={size} />,
   recent: (size) => <Recent size={size} />,
