@@ -140,6 +140,31 @@ export const DEV_IDEAS = [
     prompt: ask('Prepare EveryCoo for translation: move all user-facing text into language files with a small t() helper, keep English as it is, and add one more language as a test. Tell me how big the job is before starting.'),
   },
 
+  // ---- Home-screen widgets ----
+  {
+    id: 'widget-vertical', area: 'Widgets', title: 'Tall (vertical) widget',
+    summary: 'A tall, narrow widget option as well as the wide ones',
+    detail: 'A portrait layout for the Quick log widget: a column of buttons (2 wide) with the latest feed, nappy and sleep at the top, for people who keep a narrow strip down the side of their home screen.',
+    prompt: mock('A vertical (tall, narrow) layout for the Android home-screen Quick log widget: buttons stacked 1–2 wide, with the latest feed, nappy and sleep at the top. Show me the picture first, then build it as a new widget size option.'),
+  },
+  {
+    id: 'widget-resize', area: 'Widgets', title: 'Drag to resize, more buttons as it grows',
+    summary: 'Resize the widget on the home screen and it fills the space with more quick logs',
+    detail: 'The widgets become resizable from the home screen (long-press, drag the handles). As a widget gets bigger it shows more Quick log buttons in the order you chose, and as it shrinks it drops the last ones, instead of having fixed small and big widgets.',
+    prompt: ask('Make the Android home-screen widgets resizable (resizeMode horizontal|vertical, sensible min/max cells). Use the widget\'s current size (onAppWidgetOptionsChanged / getAppWidgetOptions) to show as many Quick log buttons as fit, in the user\'s chosen order, adding buttons as it grows and dropping the last ones as it shrinks. Keep the existing small and big widgets working for people who already placed them.'),
+  },
+  {
+    id: 'widget-cards', area: 'Widgets', title: 'Key Today cards as widgets',
+    summary: 'Up next, Tummy, Sleep timer, Supplies, medicine due… on the home screen',
+    detail: 'Some of the key Today cards as their own widgets: Up next (next feed/nap estimate), Tummy, the Sleep timer with start/stop, Supplies (what\'s running low), medicine due, and Today so far. Each updates when you log something, and tapping opens that part of the app.',
+    prompt: mock('Home-screen widgets for some of the key Today cards: Up next, Tummy, Sleep timer (with start/stop), Supplies, Medicine due and Today so far. Show me pictures of each first so I can pick which to build; then build the chosen ones, updating when anything is logged and opening the right page when tapped.'),
+  },
+  {
+    id: 'widget-styles', area: 'Widgets', title: 'Widget styles, plain by default',
+    summary: 'A few widget looks to pick from, with the solid default style first instead of glass',
+    detail: 'Widgets get a style picker (default solid in the app\'s colours, glass, dark, minimal…). New widgets use the default solid style rather than the glass look they have now; glass stays as an option.',
+    prompt: mock('Widget styles: a picker with a few looks (default solid in the app colours, glass, dark, minimal). New widgets should use the default solid style, not the current glass one; glass stays as a choice. Show me the styles side by side first.'),
+  },
   // ---- Decisions to make ----
   {
     id: 'helper-name', area: 'Decisions', title: 'Name for the symptom helper',
