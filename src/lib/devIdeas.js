@@ -120,12 +120,6 @@ export const DEV_IDEAS = [
     detail: 'For twins (or two little ones close in age): a breastfeed timer for tandem feeding (one on each side, one child per side, both timed together), bottles logged for both at once with separate amounts, one-tap nappy and sleep logs for "both", and Today showing both children side by side instead of switching. Each child keeps their own history, centiles and medicine double-dose checks.',
     prompt: ask('A twins mode (switched on when two or more children share a birth date, or by hand in You & your children): tandem breastfeeding with one child on each side timed together, logging a bottle, nappy or sleep for both children in one go (with separate amounts where it matters), and a side-by-side Today showing both children\'s Up next and Today so far. Each child keeps their own logs, charts and double-dose checks. Decide with me whether it\'s Pro (more than one child is Pro today). Make a mockup first and show me.'),
   },
-  {
-    id: 'settings-search', area: 'Simpler to use', title: 'Search in Settings',
-    summary: 'A search bar that finds any setting, category or card by name',
-    detail: 'A search bar at the top of Settings (and Customise) that finds settings, categories, pages and cards people struggle to find: typing "bottle" shows the bottle sizes, made-bottle times, the Bottle quick button and the Bottle milk chart card, each one tap away. Understands everyday words ("nappy" / "diaper", "tablets", "dark mode").',
-    prompt: ask('A search bar at the top of Settings and Customise that searches every setting, category, page and card by name and by everyday synonyms (e.g. "nappy"/"diaper", "dark mode", "tablets"/"medicine"), and jumps straight to the right sheet or page, highlighting the setting. Build an index of everything that can be opened, so new settings are easy to add to it.'),
-  },
   // ---- Reaching more people ----
   {
     id: 'a11y', area: 'Reaching more people', title: 'Accessibility check',

@@ -142,6 +142,7 @@ These tags show the *current* split, which is what's up for discussion.
 
 | Feature | Tier |
 |---|---|
+| **Search** at the top of More: settings, pages, things to log, medicines, milestones, words and books, with everyday words ("diaper", "dark mode") | FREE |
 | Bottom bar with thumb glide (slide along to magnify, release to open) | FREE |
 | Choose the bottom bar pages, different per child | PRO |
 | Today as a big round button in the middle of the bar (move it anywhere, or switch the circle off) | FREE (moving it or turning the circle off is PRO, in the bar editor) |

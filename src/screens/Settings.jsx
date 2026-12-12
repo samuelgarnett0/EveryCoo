@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'preact/hooks';
+import { useState, useEffect, useRef } from 'preact/hooks';
 import {
   useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, uid, quickDefaultFor, updateChild,
 } from '../lib/store.js';
@@ -17,7 +17,7 @@ import { openChildren } from './Children.jsx';
 import { openExport, BackupPanel } from './Export.jsx';
 
 export const openBackup = () => openSheet(() => <BackupPanel />, { title: 'Backup & restore' });
-import { openDockEditor, Row, dockIds } from './More.jsx';
+import { openDockEditor, Row, dockIds, PAGES, visiblePages } from './More.jsx';
 import { navigate } from '../lib/nav.js';
 import { ProRow, proGate, openPro, ProPill } from '../ui/pro.jsx';
 import { Logo } from '../ui/Logo.jsx';
@@ -27,6 +27,7 @@ import { openAddFood } from './Solids.jsx';
 import { FoodIcon } from '../ui/FoodIcon.jsx';
 import { scheduleGrowthReminder } from './Growth.jsx';
 import { FeaturePicker, FEATURES, featureOn, anyFeature } from './Activities.jsx';
+import { quickCatalog } from './Today.jsx';
 import { WidgetSettings } from './WidgetSettings.jsx';
 import { lockPrefs, setLockPrefs, useLockPrefs, lockAvailable, askUnlock } from '../lib/appLock.js';
 import { LogLooks } from './LogLooks.jsx';
@@ -354,18 +355,145 @@ function DataSettings({ close }) {
 }
 
 // ---------- Trackers: every tracker as a card, each holding its own settings ----------
-export function openTrackers() {
+function ExtrasAnchor() {
+  const ref = useRef();
+  useEffect(() => { if (focusTracker === 'extras') { focusTracker = null; setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); } }, []);
+  return <span ref={ref} />;
+}
+
+// ---------------- search: every setting, category and page, by name and everyday words ----------------
+const go = (fn) => () => { closeAllSheets(); setTimeout(fn, 260); };
+const page = (id) => go(() => navigate(id));
+
+function searchIndex(s) {
+  const pro = isPro(s);
+  const gated = (what, fn) => (pro ? fn : () => openPro(what));
+  const S = 'Settings', C = 'Customise', K = 'Category settings';
+  const items = [
+    { ico: '🔔', t: 'Reminders', w: 'notifications alerts notify medicine dose reminders running low stock predicted feed growth weight height', where: S, open: sub('Reminders', ReminderSettings) },
+    { ico: '⏱️', t: 'Running timers in the notification bar', w: 'lockscreen notification sleep breastfeed timer live clock', where: `${S} › Reminders`, open: sub('Reminders', ReminderSettings) },
+    { ico: '📏', t: 'Units & time', w: 'ml fl oz ounces volume temperature celsius fahrenheit °c °f clock 12 24 hour am pm night hours', where: S, open: sub('Units & time', UnitSettings) },
+    { ico: '🌙', t: 'Night hours', w: 'night starts ends bedtime night feeds', where: `${S} › Units & time`, open: sub('Units & time', UnitSettings) },
+    { ico: '👨‍👩‍👧', t: 'You & your children', w: 'name parent child children baby add child twins sibling birthday date of birth avatar check-in wellbeing mood', where: S, open: sub('You & your children', YouSettings) },
+    { ico: '👶', t: 'Add or edit a child', w: 'child baby name birthday avatar picture photo twins sibling switch', where: S, open: go(() => openChildren()) },
+    { ico: '🔐', t: 'App lock', w: 'lock fingerprint face pin password biometric security privacy hide recent apps screenshots', where: S, open: sub('App lock', LockSettings) },
+    { ico: '💾', t: 'Backup & restore', w: 'backup restore save copy new phone transfer file', where: S, open: openBackup },
+    { ico: '📤', t: 'Export, share & import', w: 'export pdf csv spreadsheet gp nursery report import other apps data erase delete all demo start again', where: S, open: sub('Data', DataSettings) },
+    { ico: '💬', t: 'Send feedback or report a problem', w: 'help support bug email contact problem', where: S, open: () => { window.location.href = feedbackLink(); } },
+    { ico: '🔒', t: 'Privacy policy', w: 'privacy data policy', where: S, open: () => { if (isNative) window.location.href = PRIVACY_URL; else window.open(PRIVACY_URL, '_blank', 'noopener'); } },
+    { ico: '🎨', t: 'Theme: light, dark or system', w: 'dark mode light mode night theme colours colors', where: C, open: go(() => openCustomise()) },
+    { ico: '✨', t: 'Colours and glow', w: 'colour color accent palette glow background ambient', where: C, open: go(() => openCustomise()) },
+    { ico: '🪟', t: 'Card style and animations', w: 'glass frosted raised soft solid blur animation bouncy calm smooth motion moving background tilt haptics vibration two-column', where: C, open: go(() => openCustomise()) },
+    { ico: '🧭', t: 'Bottom bar', w: 'tabs navigation dock bar pages today button round circle middle move', where: C, open: gated('Customising the bottom bar', go(() => openDockEditor())) },
+    { ico: '🖌️', t: 'Log colours & icons', w: 'colour color icon history rows edge emoji', where: C, open: gated('Log colours & icons', sub('Log colours & icons', LogLooks)) },
+    { ico: '📱', t: 'Home-screen widgets', w: 'widget home screen launcher buttons', where: C, open: sub('Home-screen widgets', WidgetSettings) },
+    { ico: '🏠', t: 'Arrange the Today screen', w: 'cards move resize hide size small medium large layout home edit wobble', where: C, open: gated('Arranging the Today screen', page('today')) },
+    { ico: '➕', t: 'Add any card to Today', w: 'card today home add pin chart', where: 'Today › hold a card › ＋ Add a card', open: gated('Arranging the Today screen', go(() => { navigate('today'); toast('Press and hold a card, then tap ＋ Add a card'); })) },
+    { ico: '⚡', t: 'Quick log buttons', w: 'quick log buttons shortcuts one tap', where: 'Today › Quick log › ✏️', open: page('today') },
+    { ico: '🧩', t: 'Customise categories', w: 'hide show categories pages extras turn on off', where: 'More', open: go(() => import('./More.jsx').then((m) => m.openCategories())) },
+    { ico: '➕', t: 'Turn on extras', w: 'potty play books stories screen time tv baths school nursery occasions birthdays christmas presents extra trackers', where: K, open: go(() => openTrackers('extras')) },
+    { ico: '🍼', t: 'Feeding settings', w: 'breast bottle pump pumping solids weaning formula feeding methods hide hunger tummy bar', where: K, open: go(() => openTrackers('Feeding')) },
+    { ico: '🍼', t: 'Bottle amounts and made-up bottle sizes', w: 'bottle amount size ml oz made bottle formula', where: `${K} › Feeding`, open: go(() => openTrackers('Feeding')) },
+    { ico: '⏳', t: 'How long a made-up bottle lasts', w: 'made bottle 2 hours room temperature fridge 24 hours expiry drunk from', where: `${K} › Feeding`, open: go(() => openTrackers('Feeding')) },
+    { ico: '🎨', t: 'Breast milk colours', w: 'milk colour color breast milk pink green', where: `${K} › Feeding`, open: go(() => openTrackers('Feeding')) },
+    { ico: '🥕', t: 'Your foods', w: 'food solids weaning add food custom', where: `${K} › Feeding`, open: go(() => openTrackers('Feeding')) },
+    { ico: '🥫', t: 'Milk Stock: formula tubs and pumped milk', w: 'formula tub stock scoop pumped milk stash freezer fridge', where: 'Feed › Milk Stock', open: page('feed') },
+    { ico: '💤', t: 'Sleep settings', w: 'sleep night starts ends nap', where: K, open: go(() => openTrackers('Sleep')) },
+    { ico: '🎵', t: 'Sleep sounds', w: 'white noise shush rain sounds sleep music', where: 'Sleep', open: page('sleep') },
+    { ico: '🌑', t: 'Sleep mode (night screen)', w: 'night screen clock black dim', where: 'Sleep', open: page('sleep') },
+    { ico: '💊', t: 'Medicines', w: 'medicine medication calpol paracetamol ibuprofen nurofen tablets add medicine dose deleted restore', where: K, open: go(() => openTrackers('Health')) },
+    { ico: '🧴', t: 'Medicine stock', w: 'bottle left tablets pack stock running low tracking', where: 'Health › a medicine › ✏️', open: page('health') },
+    { ico: '🤒', t: 'Symptoms list', w: 'symptoms illness temperature cough', where: `${K} › Health`, open: go(() => openTrackers('Health')) },
+    { ico: '🩺', t: 'Symptom helper', w: 'unwell ill worried symptoms check nhs 111', where: 'More', open: go(() => import('./SymptomHelper.jsx').then((m) => m.openSymptomHelper())) },
+    { ico: '📏', t: 'Growth reminders', w: 'weigh weight height measure reminder', where: `${K} › Growth`, open: go(() => openTrackers('Growth')) },
+    { ico: '💞', t: 'Family sharing', w: 'partner share sync google drive swap file other phone', where: 'More', open: go(() => import('./Family.jsx').then((m) => m.openFamily())) },
+    { ico: '💛', t: 'Invite friends', w: 'invite friends referral reward glow free pro', where: 'More', open: go(() => import('./Invite.jsx').then((m) => m.openInvite())) },
+    { ico: '✨', t: "What's new", w: 'changelog updates version new', where: 'More', open: go(() => openChangelog()) },
+  ];
+  if (isStoreBuild) items.push({ ico: '⭐', t: 'EveryCoo Pro', w: 'pro buy purchase restore promo code redeem unlock', where: S, open: go(() => openPro()) });
+  // things you can do: every Quick log action (bottle, nappy, start a nap, give a dose…)
+  Object.entries(quickCatalog(s)).forEach(([k, a]) => {
+    if (!a?.run || !a.label) return;
+    items.push({ ico: typeof a.icon === 'string' ? a.icon : a.emoji || '➕', t: `Log: ${a.label}`, w: `log add record ${k} ${ACTION_WORDS[k] || ''}`, where: 'Quick log', open: go(() => a.run()) });
+  });
+  // their medicines by name
+  s.meds.filter((m) => !m.deleted).forEach((m) => items.push({ ico: '💊', t: m.name, w: `medicine dose give ${m.ingredient || ''} ${m.notes || ''}`, where: 'Health › Medicine', open: go(() => import('./Meds.jsx').then((x) => x.openDose(m.id))) }));
+  // milestones and first words
+  (s.milestones || []).slice(0, 300).forEach((m) => {
+    const word = m.cat === 'vocab' && m.word;
+    if (!word && !m.title) return;
+    items.push({ ico: word ? (m.mode === 'sign' ? '🤟' : '🗣️') : '⭐', t: word ? `"${m.word}"` : m.title, w: `${word ? `word said sign ${m.meaning || ''}` : 'milestone moment first'} ${m.cat || ''} ${m.note || ''}`, where: `Moments${m.date ? ` · ${m.date}` : ''}`, open: go(() => import('./Milestones.jsx').then((x) => (word ? x.openWord(m) : x.openMilestone(m)))) });
+  });
+  // their books
+  if (featureOn(s, 'books')) (s.books || []).forEach((b) => b.title && items.push({ ico: b.emoji || '📖', t: b.title, w: `book read story ${b.author || ''}`, where: 'Books', open: go(() => import('./Activities.jsx').then((x) => x.openBook(b.id))) }));
+  // every page, by its own name
+  visiblePages(s).forEach((p) => items.push({ ico: p.emoji, t: p.label, w: `${p.desc} page`, where: p.group ? `More › ${PAGES.find((g) => g.id === p.group)?.label || ''}` : 'Page', open: page(p.id) }));
+  return items;
+}
+
+const ACTION_WORDS = { sleep: 'nap bedtime asleep night start sleep wake', nap: 'nap sleep past earlier', breast: 'breastfeed feeding nursing', bottle: 'formula milk feed', madebottle: 'made bottle formula', nappy: 'nappy diaper wet dirty poo wee change', wet: 'wee pee', dirty: 'poo', pump: 'pumping expressing', solids: 'food weaning', med: 'medicine dose' };
+const norm = (x) => x.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9°+ ]+/g, ' ');
+const SYN = { diaper: 'nappy', diapers: 'nappy', nappies: 'nappy', poop: 'poo', pee: 'wee', dark: 'dark', meds: 'medicine', medication: 'medicine', pills: 'tablets', colour: 'colour', color: 'colour', notifications: 'reminders', pacifier: 'dummy', tummy: 'tummy' };
+export function searchSettings(s, q) {
+  const words = norm(q).split(' ').filter(Boolean).map((w) => SYN[w] || w);
+  if (!words.length) return [];
+  return searchIndex(s)
+    .map((it) => {
+      const title = norm(it.t), all = ` ${title} ${norm(it.w)} ${norm(it.where)} `;
+      if (!words.every((w) => all.includes(` ${w}`) || all.includes(w))) return null;
+      // whole words beat the start of a word ("nap" is a nap before it's a nappy); the title beats the keywords
+      const tw = title.split(' '), aw = all.split(' ');
+      const score = words.reduce((a, w) => a + (tw.includes(w) ? 8 : aw.includes(w) ? 5 : title.startsWith(w) ? 3 : ` ${title}`.includes(` ${w}`) ? 2 : all.includes(` ${w}`) ? 1 : 0), 0);
+      return { ...it, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 15);
+}
+
+/** The search bar at the top of More: anything in the app, by name or everyday words. */
+export function AppSearch() {
+  const [q, setQ] = useState('');
+  const s = useStore();
+  const res = searchSettings(s, q);
+  return (
+    <div class="set-search">
+      <label class="ss-box">
+        <span aria-hidden="true">🔎</span>
+        <input class="ss-input" type="search" value={q} placeholder="Search EveryCoo" onInput={(e) => setQ(e.currentTarget.value)} aria-label="Search EveryCoo" />
+        {q && <button type="button" class="ss-clear" onClick={() => setQ('')} aria-label="Clear">✕</button>}
+      </label>
+      {q.trim() && (
+        <Card class="more-list ss-results">
+          {res.length ? res.map((r) => <Row key={r.t + r.where} ico={r.ico} title={r.t} sub={r.where} onClick={() => { haptic('light'); r.open(); }} />)
+            : <p class="muted small center">Nothing called "{q}". Try another word, like "bottle", "dark" or "lock".</p>}
+        </Card>
+      )}
+    </div>
+  );
+}
+
+let focusTracker = null;
+/** Category settings; `focus` opens one category's settings straight away (used by search). */
+export function openTrackers(focus = null) {
+  focusTracker = focus;
   openSheet(() => <TrackerSettings />, { title: 'Category settings' });
 }
 
 function TrackerCard({ emoji, title, sub, page, children }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => focusTracker === title);
+  const ref = useRef();
+  useEffect(() => {
+    if (focusTracker !== title) return;
+    focusTracker = null;
+    setTimeout(() => { ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); ref.current?.classList.add('found'); }, 350);
+  }, []);
   const s = useStore();
   const has = !!children;
   const inBar = page && dockIds(s).includes(page);
   const go = () => { haptic('light'); closeAllSheets(); setTimeout(() => navigate(page), 200); };
   return (
-    <Card class={`tracker-card ${open ? 'open' : ''}`}>
+    <div ref={ref} class="tc-anchor"><Card class={`tracker-card ${open ? 'open' : ''}`}>
       <button type="button" class="tc-head" onClick={page ? go : () => has && setOpen(!open)}>
         <span class="tc-ico">{emoji}</span>
         <div><b>{title}</b>{inBar && <span class="tag">in bar</span>}{sub && <div class="muted small">{sub}</div>}</div>
@@ -377,7 +505,7 @@ function TrackerCard({ emoji, title, sub, page, children }) {
         </button>
       )}
       {open && <div class="tc-body pop-in">{children}</div>}
-    </Card>
+    </Card></div>
   );
 }
 
@@ -457,6 +585,7 @@ function TrackerSettings() {
       {featureOn(s, 'school') && <TrackerCard emoji="🎒" title="School & nursery" sub="Days and times, holidays, days off and the bag checklist" page="school" />}
       {featureOn(s, 'occasions') && <TrackerCard emoji="🎁" title="Occasions" sub="Birthdays, Christmas, Easter and presents" page="occasions" />}
       <p class="muted small">Switch on the ones you'd like. Each adds a Quick log button and its own page – you can put it in the bottom bar too.</p>
+      <ExtrasAnchor />
       <FeaturePicker />
     </div>
   );

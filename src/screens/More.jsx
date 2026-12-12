@@ -14,7 +14,7 @@ import { updatesSupported } from '../lib/updater.js';
 import { checkNow } from '../ui/UpdatePrompt.jsx';
 import { ProPill, proGate, openPro } from '../ui/pro.jsx';
 import { isPro, PRO_PRICE } from '../lib/pro.js';
-import { openSettings, openCustomise, openTrackers } from './Settings.jsx';
+import { openSettings, openCustomise, openTrackers, AppSearch } from './Settings.jsx';
 import { openExport } from './Export.jsx';
 import { openInvite } from './Invite.jsx';
 import { GrowthPanel } from './Growth.jsx';
@@ -109,6 +109,7 @@ export function MoreScreen({ go }) {
   return (
     <div class="screen more-screen">
       <header class="screen-head"><h1>More</h1></header>
+      <AppSearch />
       <Card class="more-profile">
         <button type="button" class="list-row" onClick={() => { haptic('light'); openChildren(); }}>
           <Avatar child={baby} size={52} ring />

@@ -2467,3 +2467,13 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .sa-label { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .sa-later { display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--muted); }
 .sa-later .link { font-weight: 700; color: var(--muted); }
+/* settings search */
+.set-search { display: flex; flex-direction: column; gap: 10px; }
+.ss-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 48px; border-radius: 16px; background: var(--chip-bg); border: 1px solid var(--glass-border); }
+.ss-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.ss-input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--text); outline: none; }
+.ss-input::-webkit-search-cancel-button { display: none; }
+.ss-clear { width: 28px; height: 28px; border-radius: 50%; background: var(--glass-border); font-size: 12px; }
+.ss-results { animation: popIn 260ms var(--spring) both; }
+.tc-anchor.found .tracker-card { box-shadow: 0 0 0 2px var(--accent), 0 10px 30px -10px color-mix(in srgb, var(--accent) 60%, transparent); transition: box-shadow 400ms; }
+.more-screen .set-search { margin: 0 0 14px; }

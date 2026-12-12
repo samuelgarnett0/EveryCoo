@@ -4,6 +4,7 @@ EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the 
 
 ## 1.0.6-alpha · Teeth, timers and a lock
 
+- Search at the top of More finds anything in EveryCoo: settings ("dark", "lock", "bottle sizes"), pages, things to log ("nap", "nappy"), your medicines, milestones, first words and books. Everyday words work too, like "diaper".
 - Teeth (in Growing): tap each milk tooth on the chart as it comes through. It shows which are likely next for their age, a "Teething" card with what helps, how to look after new teeth, and the NHS guide. The first tooth goes into Moments too.
 - A sleep or breastfeed you're timing now shows in the notification bar and on the lock screen with a live clock, with Woke up, Switch side and Pause buttons. You can turn it off in Settings, Reminders.
 - App lock: EveryCoo asks for your fingerprint, face or screen lock when it opens and when you come back after a while. It's on by default, and you can switch it off in Settings, App lock, after a warning.
