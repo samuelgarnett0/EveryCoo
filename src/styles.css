@@ -2494,3 +2494,4 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .fs-backdrop { position: fixed; inset: 0; z-index: 94; background: rgba(5, 2, 14, .28); animation: fadeIn 250ms ease both; }
 :root[data-theme='light'] .fs-backdrop { background: rgba(40, 20, 80, .14); }
 .more-screen::after { content: ''; display: block; height: 64px; }
+.stepper-zero { align-items: center; font-size: 17px; font-weight: 700; color: var(--muted); min-height: 40px; }

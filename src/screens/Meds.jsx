@@ -149,9 +149,11 @@ function StockAsk({ med, justGiven, close }) {
   const unit = unitPlural(med) || 'ml';
   const word = packWord(med);
   const [which, setWhich] = useState(null); // 'new' | 'opened'
-  const [size, setSize] = useState(+med.stock?.size || (pill ? 16 : 100));
-  const [left, setLeft] = useState(() => Math.round((+med.stock?.size || (pill ? 16 : 100)) / 2));
-  const [packs, setPacks] = useState(1);
+  // a counted pack's size has to be given (the 100 left over from a liquid default means nothing for tablets)
+  const known = +med.stock?.size && !(pill && +med.stock.size === 100 && !med.stock.track) ? +med.stock.size : null;
+  const [size, setSize] = useState(known || (pill ? null : 100));
+  const [left, setLeft] = useState(() => Math.round((known || (pill ? 16 : 100)) / 2));
+  const [packs, setPacks] = useState(null); // must be answered: it sets the starting count
   const words = word === 'box' ? 'boxes' : `${word}s`;
   const sizes = med.unit === 'puff' ? [60, 100, 120, 200] : pill ? [8, 12, 16, 24, 32] : [50, 100, 150, 200];
   const save = () => {
@@ -186,10 +188,12 @@ function StockAsk({ med, justGiven, close }) {
       {which === 'new' && (
         <div class="sa-amount pop-in">
           <span class="sa-label">{pill ? `How many in the ${word}?` : 'Bottle size'}</span>
-          <Chips options={sizes.map((v) => ({ value: v, label: `${v}${pill ? '' : ' ml'}` }))} value={size} onChange={setSize} />
-          <Stepper value={size} onChange={setSize} step={pill ? 1 : 5} min={1} unit={unit} />
+          <Chips options={sizes.map((v) => ({ value: v, label: `${v}${pill ? '' : ' ml'}` }))} value={size} onChange={(v) => v && setSize(v)} />
+          {size != null && <Stepper value={size} onChange={setSize} step={pill ? 1 : 5} min={1} unit={unit} />}
           <span class="sa-label">How many {words} have you got?</span>
-          <Stepper value={packs} onChange={setPacks} step={1} min={1} max={20} unit={packs === 1 ? word : words} />
+          {packs == null
+            ? <Chips options={[1, 2, 3, 4, 5].map((v) => ({ value: v, label: String(v) }))} value={packs} onChange={(v) => v && setPacks(v)} />
+            : <Stepper value={packs} onChange={setPacks} step={1} min={1} max={20} unit={packs === 1 ? word : words} />}
           {packs > 1 && <small class="muted">That's {+(size * packs).toFixed(1)} {unit} in all.</small>}
         </div>
       )}
@@ -201,7 +205,7 @@ function StockAsk({ med, justGiven, close }) {
           <small class="muted">A good guess is fine. You can correct it any time.</small>
         </div>
       )}
-      <Btn class="full" onClick={save} disabled={!which}>Start tracking</Btn>
+      <Btn class="full" onClick={save} disabled={!which || (which === 'new' && (!size || !packs))}>{which === 'new' && !size ? `Say how many are in a ${word} first` : which === 'new' && !packs ? `Say how many ${words} first` : 'Start tracking'}</Btn>
       <div class="sa-later">
         <button type="button" class="link" onClick={later}>Not now</button>
         <span aria-hidden="true">·</span>
@@ -546,8 +550,8 @@ function MedEditor({ med, close }) {
               <span class="field-hint">{st.lowBy === 'days' ? 'Uses how often you\'ve actually been giving it this week.' : 'Doses left is worked out from the usual dose.'}</span>
             </Field>
             {!isCounted(m) && (
-              <Field label="Use within (days after opening)" hint="Some liquids (e.g. antibiotics) expire once opened. 0 = not tracked.">
-                <Stepper value={st.expiryDays} step={1} min={0} max={365} unit="days" onChange={(v) => setStock({ expiryDays: v })} />
+              <Field label="Use within (days after opening)" hint="Some liquids (e.g. antibiotics) expire once opened. Tap + to set the days.">
+                <Stepper value={st.expiryDays} step={1} min={0} max={365} unit={+st.expiryDays === 1 ? 'day' : 'days'} zero="Not required" onChange={(v) => setStock({ expiryDays: v })} />
               </Field>
             )}
           </div>

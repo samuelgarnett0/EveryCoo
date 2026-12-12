@@ -31,12 +31,12 @@ export const isCounted = (m) => isPill(m) || !!COUNTED[m?.unit];
 /** What the stock comes in: a pack of tablets, a box of sachets or patches, an inhaler, a bottle. */
 export const packWord = (m) => (m?.unit === 'sachet' || m?.unit === 'patch' ? 'box' : isPill(m) ? 'pack' : m?.unit === 'puff' ? 'inhaler' : 'bottle');
 export const unitPlural = (m) => (isPill(m) ? `${m.unit === 'tab' ? 'tablet' : m.unit || 'tablet'}s` : COUNTED[m?.unit] || m?.unit);
-/** "2 packs of 24", "1 pack of 24 + 6" – only when there's more than one pack's worth, else null. */
+/** "2 packs of 24", "2 packs of 24, 1 opened" – only when there's more than one pack's worth, else null. */
 export function packCount(m, remaining, size) {
   if (!size || !(remaining > size + 1e-6)) return null;
-  const pw = packWord(m), full = Math.floor(remaining / size + 1e-6), extra = +(remaining - full * size).toFixed(1);
-  const pl = (n) => (n === 1 ? pw : pw === 'box' ? 'boxes' : `${pw}s`);
-  return `${full} ${pl(full)} of ${size}${extra > 0 ? ` + ${extra}` : ''}`;
+  const pw = packWord(m), full = Math.floor(remaining / size + 1e-6), opened = remaining - full * size > 1e-6;
+  const n = full + (opened ? 1 : 0);
+  return `${n} ${pw === 'box' ? 'boxes' : `${pw}s`} of ${size}${opened ? ', 1 opened' : ''}`;
 }
 const cap = (w) => (w ? w[0].toUpperCase() + w.slice(1) : w);
 /** Labels for stock tracking that fit the medicine: "Track the sachets", "Sachets in a box", "Bottle size (ml)". */

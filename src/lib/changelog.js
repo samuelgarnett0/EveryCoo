@@ -8,8 +8,9 @@ export const CHANGELOG = [
     v: '1.0.8', title: 'Medicines in their own words', was: null,
     items: [
       'Medicine stock is worded for what it is: "Track the patches", "Sachets in a box", "Puffs in a new inhaler", "New box" instead of always talking about a bottle.',
-      'With more than one pack, the stock line shows both the total and the packs, like "48 tablets · 2 packs of 24", instead of "48 / 24".',
-      'The first-dose pop-up asks how many packs (or bottles, boxes) you\'ve got, so two packs of 24 start at 48.',
+      'With more than one pack, the stock line shows both the total and the packs, like "47 tablets · 2 packs of 24, 1 opened", instead of "47 / 24".',
+      'The first-dose pop-up now has to know how many are in a pack and how many packs (or bottles, boxes) you\'ve got before it starts counting, so two packs of 24 start at 48.',
+      'A medicine\'s "Use within" says Not required until you set the days, instead of 0.',
       'The Progress page is gone: each page\'s own cards can be added to Today now. Its milestones card lives on: add "Milestones" from ＋ Add a card → Growing for a quick look at each area.',
     ],
   },

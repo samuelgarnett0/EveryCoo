@@ -199,7 +199,8 @@ export function Field({ label, children, hint }) {
   );
 }
 
-export function Stepper({ value, onChange, step = 5, min = 0, max = 9999, unit, decimals = 0 }) {
+/** `zero`: words shown in place of 0, e.g. "Not required". */
+export function Stepper({ value, onChange, step = 5, min = 0, max = 9999, unit, decimals = 0, zero }) {
   const timer = useRef();
   const v = Number(value) || 0;
   const set = (n) => onChange(+Math.min(max, Math.max(min, n)).toFixed(decimals));
@@ -214,10 +215,10 @@ export function Stepper({ value, onChange, step = 5, min = 0, max = 9999, unit, 
   return (
     <div class="stepper">
       <button type="button" onPointerDown={() => hold(-step)} onPointerUp={stop} onPointerLeave={stop} aria-label="decrease">−</button>
-      <div class="stepper-val">
+      {zero && v === 0 ? <div class="stepper-val stepper-zero">{zero}</div> : <div class="stepper-val">
         <input type="number" inputMode="decimal" value={value} onInput={(e) => onChange(e.currentTarget.value)} />
         {unit && <span>{unit}</span>}
-      </div>
+      </div>}
       <button type="button" onPointerDown={() => hold(step)} onPointerUp={stop} onPointerLeave={stop} aria-label="increase">+</button>
     </div>
   );
