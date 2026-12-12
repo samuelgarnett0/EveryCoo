@@ -18,7 +18,7 @@ import { NappyScreen } from './screens/Nappy.jsx';
 import { Onboarding } from './screens/Settings.jsx';
 import { openChildren, Avatar, useChildSwipe } from './screens/Children.jsx';
 import { fmtAge } from './lib/format.js';
-import { MoreScreen, GrowthScreen, AllergyScreen, PAGES, dockIds } from './screens/More.jsx';
+import { MoreScreen, GrowthScreen, AllergyScreen, PAGES, barOrder, todayIsRing } from './screens/More.jsx';
 import { setNavigator, runBack } from './lib/nav.js';
 import { SleepModeHost } from './screens/SleepMode.jsx';
 import { DevelopmentScreen } from './screens/Development.jsx';
@@ -36,11 +36,9 @@ const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
   milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, progress: DevelopmentScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
-const tabsFor = (dock) => [
-  { id: 'today', label: 'Today', icon: 'today' },
-  ...dock.map((id) => PAGES.find((p) => p.id === id)),
-  { id: 'more', label: 'More', icon: 'more' },
-];
+const TODAY = { id: 'today', label: 'Today', icon: 'today' };
+const MORE = { id: 'more', label: 'More', icon: 'more' };
+const tabsFor = (order) => order.map((id) => (id === 'today' ? TODAY : id === 'more' ? MORE : PAGES.find((p) => p.id === id))).filter(Boolean);
 
 function Glow() {
   return (
@@ -51,7 +49,7 @@ function Glow() {
   );
 }
 
-function TabBar({ tab, setTab, tabs }) {
+function TabBar({ tab, setTab, tabs, ring }) {
   const ref = useRef();
   const [ind, setInd] = useState(null);
   const [squish, setSquish] = useState(0);
@@ -65,14 +63,14 @@ function TabBar({ tab, setTab, tabs }) {
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
-  }, [tab, tabs.map((t) => t.id).join()]);
+  }, [tab, tabs.map((t) => t.id).join(), ring]);
   const active = tabs.some((t) => t.id === tab) ? tab : 'more';
   return (
-    <nav class="tabbar glass-strong" ref={ref}>
-      {ind && <span class="tab-ind" key={squish} style={{ transform: `translateX(${ind.x}px)`, width: `${ind.w}px` }} />}
+    <nav class={`tabbar glass-strong ${ring ? 'has-ring' : ''}`} ref={ref}>
+      {ind && <span class={`tab-ind ${ring && active === 'today' ? 'under-ring' : ''}`} key={squish} style={{ transform: `translateX(${ind.x}px)`, width: `${ind.w}px` }} />}
       {tabs.map((t) => (
-        <button key={t.id} class={`tab ${active === t.id ? 'on' : ''}`} onClick={() => { if (t.id !== tab) { haptic('light'); setSquish((n) => n + 1); setTab(t.id); } else document.querySelector('.scroller')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-          <Icon name={t.icon} size={23} />
+        <button key={t.id} class={`tab ${active === t.id ? 'on' : ''} ${ring && t.id === 'today' ? 'ring' : ''}`} onClick={() => { if (t.id !== tab) { haptic('light'); setSquish((n) => n + 1); setTab(t.id); } else document.querySelector('.scroller')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          {ring && t.id === 'today' ? <i class="ring-btn"><Icon name={t.icon} size={28} /></i> : <Icon name={t.icon} size={23} />}
           <span>{t.label}</span>
         </button>
       ))}
@@ -84,8 +82,9 @@ export function App() {
   const settings = useStore((s) => s.settings);
   const onboarded = useStore((s) => s.onboarded);
   const childId = useStore((s) => s.baby.id);
-  const dock = useStore((s) => dockIds(s).join());
-  const tabs = tabsFor(dock ? dock.split(',') : []);
+  const barIds = useStore((s) => barOrder(s).join());
+  const ring = useStore((s) => todayIsRing(s));
+  const tabs = tabsFor(barIds.split(','));
   const [tab, setTab] = useState('today');
   const fromMore = useRef(false);
   const tabRef = useRef(tab); tabRef.current = tab;
@@ -205,7 +204,7 @@ export function App() {
           <main class="scroller" ref={scroller}>
             <div class={`page slide-${prev || 'none'}`} key={`${tab}-${childId}`}><Active go={go} /></div>
           </main>
-          <TabBar tab={tab} setTab={go} tabs={tabs} />
+          <TabBar tab={tab} setTab={go} tabs={tabs} ring={ring} />
         </>
       )}
       {onboarded && <UpdatePrompt />}

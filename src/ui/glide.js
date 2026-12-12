@@ -48,9 +48,11 @@ function setLens(x) {
   g.items.forEach((it) => {
     const b = it.getBoundingClientRect();
     const d = Math.abs(b.left + b.width / 2 - x) / b.width;
-    const s = 1 + 0.32 * Math.max(0, 1 - d / 1.4) ** 2;
+    // the big round Today button already stands proud: it swells more gently
+    const amp = it.classList.contains('ring') ? 0.14 : 0.32;
+    const s = 1 + amp * Math.max(0, 1 - d / 1.4) ** 2;
     it.style.setProperty('--mag', s.toFixed(3));
-    it.style.setProperty('--lift', `${(-(s - 1) * 26).toFixed(1)}px`);
+    it.style.setProperty('--lift', `${(-(s - 1) * (amp < 0.2 ? 30 : 26)).toFixed(1)}px`);
   });
 }
 

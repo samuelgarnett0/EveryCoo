@@ -5,7 +5,7 @@ import { openFamily } from './Family.jsx';
 import { VERSION } from '../lib/changelog.js';
 import { useStore, updateSettings, childList, getState, switchChild } from '../lib/store.js';
 import { haptic } from '../lib/native.js';
-import { Card, Btn, SectionTitle, openSheet, toast } from '../ui/kit.jsx';
+import { Card, Btn, SectionTitle, Toggle, openSheet, toast } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { ChildChip, openChildren, Avatar } from './Children.jsx';
 import { fmtAge } from '../lib/format.js';
@@ -54,6 +54,24 @@ export function dockIds(s) {
   // each child can have their own bottom bar; children without one use the shared one
   const d = ((isPro(s) && (s.settings.docks?.[s.baby.id] || s.settings.dock)) || DOCK_DEFAULT).filter((id) => visiblePages(s).some((p) => p.id === id));
   return d.slice(0, MAX_DOCK);
+}
+
+/** Where Today sits in the bar: 'centre' (the default) or a fixed place among the pages. */
+export function todayIndex(s, dock = dockIds(s)) {
+  const pos = s.settings.todayPos ?? 'centre';
+  if (pos === 'centre') return Math.floor((dock.length + 1) / 2);
+  return Math.max(0, Math.min(dock.length, +pos || 0));
+}
+/** The bar from left to right, More always last. */
+export function barOrder(s, dock = dockIds(s)) {
+  const ids = dock.slice();
+  ids.splice(todayIndex(s, dock), 0, 'today');
+  return [...ids, 'more'];
+}
+/** Today is a big round button only when it's exactly in the middle (and that's switched on). */
+export function todayIsRing(s, dock = dockIds(s)) {
+  const n = dock.length + 2;
+  return s.settings.todayRing !== false && n % 2 === 1 && todayIndex(s, dock) === (n - 1) / 2;
 }
 
 function Page({ title, children }) {
@@ -215,7 +233,18 @@ function DockEditor() {
     else if (dock.length >= MAX_DOCK) toast(`Up to ${MAX_DOCK} – remove one first`, 'warn');
     else set([...dock, id]);
   };
-  const move = (id, d) => { const i = dock.indexOf(id), j = i + d; if (j < 0 || j >= dock.length) return; const n = dock.slice(); [n[i], n[j]] = [n[j], n[i]]; set(n); };
+  // the bar's order with Today in it; moving anything (Today included) reorders this list
+  const order = barOrder(s, dock).filter((x) => x !== 'more');
+  const centre = (n) => Math.floor(n / 2);
+  const move = (id, d) => {
+    const i = order.indexOf(id), j = i + d; if (j < 0 || j >= order.length) return;
+    const n = order.slice(); [n[i], n[j]] = [n[j], n[i]];
+    const t = n.indexOf('today');
+    // landing in the middle keeps Today centred as pages come and go
+    updateSettings({ todayPos: t === centre(n.length) ? 'centre' : t });
+    set(n.filter((x) => x !== 'today'));
+  };
+  const ring = todayIsRing(s, dock);
   return (
     <div class="form">
       {kids.length > 1 && (
@@ -223,29 +252,33 @@ function DockEditor() {
           {kids.map((k) => <button type="button" key={k.id} class={`chip ${k.id === s.baby.id ? 'on' : ''}`} onClick={() => k.id !== s.baby.id && switchChild(k.id)}>{k.emoji || '👶'} {k.name || 'Baby'}</button>)}
         </div>
       )}
-      <p class="muted small">{kids.length > 1 ? `This bar is ${s.baby.name || 'this child'}'s. Pick another child above to set theirs. ` : ''}Today and More are always there. Everything else lives in More, so nothing is ever lost.</p>
+      <p class="muted small">{kids.length > 1 ? `This bar is ${s.baby.name || 'this child'}'s. Pick another child above to set theirs. ` : ''}Today and More are always there; move Today anywhere with ◀ ▶. Everything else lives in More, so nothing is ever lost.</p>
       <div class="dock-preview glass">
-        <span><Icon name="today" size={20} /><small>Today</small></span>
-        {dock.map((id) => { const p = PAGES.find((x) => x.id === id); return <span key={id} class="pop-in"><Icon name={p.icon} size={20} /><small>{p.label}</small></span>; })}
+        {order.map((id) => {
+          const p = id === 'today' ? { icon: 'today', label: 'Today' } : PAGES.find((x) => x.id === id);
+          return <span key={id} class={`pop-in ${id === 'today' && ring ? 'dp-ring' : ''}`}>{id === 'today' && ring ? <i><Icon name="today" size={22} /></i> : <Icon name={p.icon} size={20} />}<small>{p.label}</small></span>;
+        })}
         <span><Icon name="more" size={20} /><small>More</small></span>
       </div>
       <SectionTitle>In the bar</SectionTitle>
-      {dock.map((id, i) => {
-        const p = PAGES.find((x) => x.id === id);
+      {order.map((id, i) => {
+        const p = id === 'today' ? { emoji: '🏠', label: 'Today' } : PAGES.find((x) => x.id === id);
         return (
           <div class="dock-row" key={id}>
-            <span class="row-ico">{p.emoji}</span><b class="grow">{p.label}</b>
+            <span class="row-ico">{p.emoji}</span><b class="grow">{p.label}{id === 'today' && <small class="muted"> · {(s.settings.todayPos ?? 'centre') === 'centre' ? 'in the middle' : 'always here'}</small>}</b>
             <button type="button" class="mini-btn" disabled={i === 0} onClick={() => move(id, -1)} aria-label="Move left">◀</button>
-            <button type="button" class="mini-btn" disabled={i === dock.length - 1} onClick={() => move(id, 1)} aria-label="Move right">▶</button>
-            <button type="button" class="mini-btn" onClick={() => toggle(id)} aria-label="Remove">✕</button>
+            <button type="button" class="mini-btn" disabled={i === order.length - 1} onClick={() => move(id, 1)} aria-label="Move right">▶</button>
+            {id !== 'today' ? <button type="button" class="mini-btn" onClick={() => toggle(id)} aria-label="Remove">✕</button> : <span class="mini-btn-gap" />}
           </div>
         );
       })}
+      <Toggle label="Big round Today button" sub={ring || (s.settings.todayRing !== false) ? 'When Today is in the middle of the bar, it\'s a bigger circle. Anywhere else it\'s a normal tab.' : 'Today looks like the other tabs.'} value={s.settings.todayRing !== false} onChange={(v) => updateSettings({ todayRing: v })} />
+      {s.settings.todayRing !== false && !ring && <p class="muted small">{(dock.length + 2) % 2 === 0 ? `With ${dock.length + 2} buttons there's no exact middle, so Today shows as a normal tab. Add or remove a page to centre it.` : 'Move Today to the middle to make it round.'}</p>}
       <SectionTitle>Available</SectionTitle>
       <div class="chips">
         {visiblePages(s).filter((p) => !dock.includes(p.id)).map((p) => <button type="button" key={p.id} class="chip" onClick={() => toggle(p.id)}>{p.emoji} {p.label} ＋</button>)}
       </div>
-      <Btn kind="ghost" class="full" onClick={() => set(DOCK_DEFAULT.slice())}>Reset to default</Btn>
+      <Btn kind="ghost" class="full" onClick={() => { updateSettings({ todayPos: 'centre', todayRing: true }); set(DOCK_DEFAULT.slice()); }}>Reset to default</Btn>
     </div>
   );
 }

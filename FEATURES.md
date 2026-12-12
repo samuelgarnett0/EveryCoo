@@ -141,6 +141,7 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | Bottom bar with thumb glide (slide along to magnify, release to open) | FREE |
 | Choose the bottom bar pages, different per child | PRO |
+| Today as a big round button in the middle of the bar (move it anywhere, or switch the circle off) | FREE (moving it or turning the circle off is PRO, in the bar editor) |
 | More page: grid of category tiles (anything not on the bar), Customise categories (hide categories you'll never use, turn extras on or off) | FREE (hiding); extras PRO |
 | Grouped pages: **Growing** (Moments, Growth, Progress), **Everyday** (Play, Books, Screens, Baths), **Family life** (School, Occasions); Allergies is a Health tab; any single page can still be pinned to the bar | FREE |
 | Category settings (feeding methods, units, bottle times, etc.) | FREE |

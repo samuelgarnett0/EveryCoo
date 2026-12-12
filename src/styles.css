@@ -2371,3 +2371,29 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .sleep-swap { flex: none; margin-left: 8px; display: inline-flex; align-items: center; gap: 1px; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--mcG, var(--glass-border)); background: var(--chip-bg); font-size: 14px; line-height: 1; }
 .sleep-swap small { font-size: 11px; font-weight: 900; opacity: .7; }
 .sleep-swap:active { transform: scale(.92); }
+
+/* Today as a big round button when it's in the middle of the bar */
+.tab.ring { flex: 0 0 76px; margin: -28px 2px 0; padding: 0 0 6px; justify-content: flex-end; gap: 3px; }
+.tab.ring.on { color: var(--text); }
+/* not selected: looks like the other tabs (muted icon, plain glass disc) and a touch smaller */
+.ring-btn { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-style: normal; color: var(--muted);
+  background: var(--tools-bg, var(--chip-bg)); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 1px var(--tools-hi, rgba(255,255,255,.4)), 0 6px 16px -8px rgba(0,0,0,.3);
+  transform: scale(.84) translateY(5px); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  transition: background 300ms, color 300ms, box-shadow 300ms, border-color 300ms, transform 600ms var(--spring); }
+.tab.ring.on .ring-btn { color: #fff; border-color: transparent; background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--accent));
+  box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 1px rgba(255,255,255,.5); transform: translateY(-2px); }
+/* with the round button on, the selected tab gets the same accent fill */
+.tabbar.has-ring .tab-ind, :root[data-theme='light'] .tabbar.has-ring .tab-ind { background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--accent));
+  border-color: transparent; box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 1px rgba(255,255,255,.5); }
+.tabbar.has-ring .tab.on:not(.ring), .tabbar.has-ring .tab.on:not(.ring) .ico { color: #fff; }
+.tab.ring .ring-btn .ico, .tab.ring.on .ring-btn .ico { transform: none; color: inherit; }
+.tab-ind.under-ring { opacity: 0; transition: transform 700ms var(--spring), width 700ms var(--spring), opacity 200ms; }
+.tab-ind { transition: transform 700ms var(--spring), width 700ms var(--spring), opacity 300ms 150ms; }
+/* scrubbing over the round button: a glowing ring instead of the square highlight */
+.tabbar.gliding .tab.ring.under-thumb::before { content: none; }
+.tabbar.gliding .tab.ring.under-thumb .ring-btn { transform: translateY(-2px); color: var(--accent); box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--accent) 65%, transparent), 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); }
+.tabbar.gliding .tab.ring.under-thumb .ring-btn .ico { color: inherit; }
+.tabbar.gliding .tab.ring.on.under-thumb .ring-btn { color: #fff; }
+.dock-preview .dp-ring i { width: 34px; height: 34px; margin-top: -14px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+.mini-btn-gap { width: 44px; flex: none; }

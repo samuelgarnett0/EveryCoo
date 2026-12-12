@@ -2,6 +2,12 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.5-alpha · A round Today button
+
+- Today now sits in the middle of the bottom bar as a big round button. When it's not the page you're on it matches the other tabs and shrinks a little, so you can always tell where you are.
+- The page you're on is filled with your accent colour, the same as the round Today button, and sliding your thumb along the bar still magnifies each tab, with a glow round Today as you pass it.
+- Move Today anywhere in the bar in Customise, Bottom bar. It's only round in the exact middle, and you can switch the round button off.
+
 ## 1.0.4-alpha · Sleep, fixed in a tap
 
 - Forgot to start the timer? Under Start nap and Bedtime, "Already asleep?" starts it from 5 minutes to an hour ago, or any time you pick.

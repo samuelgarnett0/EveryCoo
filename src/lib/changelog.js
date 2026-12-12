@@ -1,9 +1,17 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.4-alpha';
+export const VERSION = '1.0.5-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.5', title: 'A round Today button', was: null,
+    items: [
+      'Today now sits in the middle of the bottom bar as a big round button. When it\'s not the page you\'re on it matches the other tabs and shrinks a little, so you can always tell where you are.',
+      'The page you\'re on is filled with your accent colour, the same as the round Today button, and sliding your thumb along the bar still magnifies each tab, with a glow round Today as you pass it.',
+      'Move Today anywhere in the bar in Customise, Bottom bar. It\'s only round in the exact middle, and you can switch the round button off.',
+    ],
+  },
   {
     v: '1.0.4', title: 'Sleep, fixed in a tap', was: null,
     items: [
