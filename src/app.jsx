@@ -24,7 +24,6 @@ import { fmtAge } from './lib/format.js';
 import { MoreScreen, GrowthScreen, AllergyScreen, PAGES, barOrder, todayIsRing } from './screens/More.jsx';
 import { setNavigator, runBack } from './lib/nav.js';
 import { SleepModeHost } from './screens/SleepMode.jsx';
-import { DevelopmentScreen } from './screens/Development.jsx';
 import { MomentViewerHost } from './screens/Moments.jsx';
 import { StoryHost, StoriesScreen } from './screens/Stories.jsx';
 import { fitCols } from './lib/cols.js';
@@ -38,7 +37,7 @@ import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
-  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, progress: DevelopmentScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
+  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
 const TODAY = { id: 'today', label: 'Today', icon: 'today' };
 const MORE = { id: 'more', label: 'More', icon: 'more' };

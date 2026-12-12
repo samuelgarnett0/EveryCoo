@@ -27,7 +27,7 @@ export const PAGES = [
   { id: 'nappy', label: 'Nappy', icon: 'nappy', emoji: '🧷', desc: 'Wet & dirty nappies, colours' },
   { id: 'health', label: 'Health', icon: 'health', emoji: '💊', desc: 'Medicines, sickness & illness' },
   // Groups: one tile in More, with the pages below as tabs inside. Any page can still go in the bottom bar on its own.
-  { id: 'growing', label: 'Growing', icon: 'star', emoji: '🌱', desc: 'Moments, growth, teeth and progress, one tab each', isGroup: true },
+  { id: 'growing', label: 'Growing', icon: 'star', emoji: '🌱', desc: 'Moments, growth and teeth, one tab each', isGroup: true },
   { id: 'activities', label: 'Everyday', icon: 'sun', emoji: '🌈', desc: 'Play, books, screen time & baths together, one tab each', isGroup: true },
   { id: 'family', label: 'Family life', icon: 'gift', emoji: '🏡', desc: 'School or nursery and occasions, one tab each', isGroup: true },
   { id: 'allergy', label: 'Allergy', icon: 'shield', emoji: '🛡️', desc: 'Allergies & the milk ladder', group: 'health' },
@@ -35,7 +35,6 @@ export const PAGES = [
   { id: 'growth', label: 'Growth', icon: 'ruler', emoji: '📏', desc: 'Weight, height & centiles', group: 'growing' },
   { id: 'potty', label: 'Potty', icon: 'drop', emoji: '🚽', desc: 'Potty training: progress, stickers and a guide', feature: 'potty', group: 'growing', when: (s) => featureOn(s, 'potty') },
   { id: 'teeth', label: 'Teeth', icon: 'sparkle', emoji: '🦷', desc: 'Tooth chart, teething help and looking after new teeth', group: 'growing' },
-  { id: 'progress', label: 'Progress', icon: 'chart', emoji: '📈', desc: 'Every chart in one place: how far they\'ve come', group: 'growing' },
   { id: 'play', label: 'Play', icon: 'blocks', emoji: '🧸', desc: 'Play & tummy time, with ideas', feature: 'play', group: 'activities', when: (s) => featureOn(s, 'play') },
   { id: 'books', label: 'Books', icon: 'book', emoji: '📚', desc: 'Their library and every story read', feature: 'books', group: 'activities', when: (s) => featureOn(s, 'books') },
   { id: 'stories', label: 'Stories', icon: 'book', emoji: '🕊️', desc: 'Picture books starring Coo the dove', when: (s) => !featureOn(s, 'books') },
@@ -164,7 +163,6 @@ function CategoryGrid({ go }) {
               <span class="cat-emoji">{p.emoji}</span>
               <span class="cat-label">{p.label}</span>
               {p.isGroup && <span class="cat-sub">{groupMembers(s, p.id).map((m) => m.label).join(' · ')}</span>}
-              {p.id === 'progress' && !pro && <span class="cat-pro"><ProPill /></span>}
             </button>
           ))}
         </div>
@@ -213,7 +211,7 @@ function CategoryEditor() {
           ? <span class="row-flex">{eye(p)}<button type="button" class="mini-btn" onClick={() => turnOff(f.id)} aria-label={`Turn ${p.label} off`}>✕</button></span>
           : <button type="button" class="foot-pill" onClick={() => turnOn(f.id)}>{pro ? '＋ Add' : <>＋ <ProPill /></>}</button>);
       })}
-      <p class="muted small">Moments, Growth, Teeth, Potty and Progress live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
+      <p class="muted small">Moments, Growth, Teeth and Potty live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
       <div class="grid2">
         <Btn kind="secondary" onClick={() => openTrackers()}>⚙️ Category settings</Btn>
         <Btn kind="secondary" onClick={() => (pro ? openDockEditor() : openPro('Customising the bottom bar'))}>🧭 Bottom bar</Btn>

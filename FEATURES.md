@@ -92,8 +92,8 @@ These tags show the *current* split, which is what's up for discussion.
 | Medicine photos, icons (bottle, syringe, drops, tablets…), colours, tinted dose history | FREE |
 | Coloured edges on every history row, a clearly different colour for each kind of log | FREE |
 | **Log colours & icons**: choose the colour and icon for each kind of log (Customise) | PRO |
-| Stock tracking (bottle volume or tablet count), low-stock and opened-expiry warnings, Restocked button | FREE |
-| First dose of an untracked medicine asks: new bottle, or how much is left? (Not now asks again next dose; Don't ask again stops it) | FREE |
+| Stock tracking (bottle volume, or a count of tablets, sachets, patches or inhaler puffs), worded to match ("Track the patches", "Sachets in a box"), shows packs when there's more than one ("48 tablets · 2 packs of 24"), low-stock and opened-expiry warnings, Restocked button | FREE |
+| First dose of an untracked medicine asks: new bottle (pack, box, inhaler), how many of them, or how much is left? (Not now asks again next dose; Don't ask again stops it) | FREE |
 | Medicines shared between siblings, with double-dose checks per child | PRO (needs more than one child) |
 | Deleted-medicine undo and restore; reassign orphaned doses | FREE |
 | **Vaccines** (new in 0.29): NHS schedule from the birthday, one-tap logging per appointment, date, place, reactions, notes, NHS links, reminder two weeks before, Today card when due, catch-up "mark earlier as done", BCG and Hep B extras | FREE |
@@ -114,7 +114,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Potty training**: one-tap wee / poo / tried / accident / woke dry, 'they asked' flag, sticker chart with a treat, progress (success rate, accident-free streak, wee rhythm, accident times), stages, reminders, NHS-based checklist and guide | PRO (optional category) |
 | UK-WHO and WHO centile charts: Weight, Height and Head on one card (buttons or swipe) | PRO |
 | Latest measurements card: weight, height and head side by side with centiles; large size adds change since last time and centile drift | FREE |
-| **Progress** page: every chart in one place, week by week (growth, milk, weaning, sleep, nappies, words, milestones) | PRO |
+| **Milestones snapshot** card for Today: how many suggested milestones they've reached in each area (＋ Add a card → Growing) | PRO |
 | Milestones with categories (including Languages & signing) | FREE |
 | Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter | FREE |
 | **Key moments**: photos and videos on milestones, a Look back card with swipe, full screen | FREE |
@@ -147,9 +147,9 @@ These tags show the *current* split, which is what's up for discussion.
 | Choose the bottom bar pages, different per child | PRO |
 | Today as a big round button in the middle of the bar (move it anywhere, or switch the circle off) | FREE (moving it or turning the circle off is PRO, in the bar editor) |
 | More page: grid of category tiles (anything not on the bar), Customise categories (hide categories you'll never use, turn extras on or off) | FREE (hiding); extras PRO |
-| Grouped pages: **Growing** (Moments, Growth, Teeth, Potty, Progress), **Everyday** (Play, Books, Screens, Baths), **Family life** (School, Occasions); Allergies is a Health tab; any single page can still be pinned to the bar | FREE |
+| Grouped pages: **Growing** (Moments, Growth, Teeth, Potty), **Everyday** (Play, Books, Screens, Baths), **Family life** (School, Occasions); Allergies is a Health tab; any single page can still be pinned to the bar | FREE |
 | Category settings (feeding methods, units, bottle times, etc.) | FREE |
-| Arranging cards on every page (Feed, Sleep, Nappies, Health, Milestones, Growth, Allergies, Solids, the Everyday pages, Progress) | PRO |
+| Arranging cards on every page (Feed, Sleep, Nappies, Health, Milestones, Growth, Allergies, Solids, the Everyday pages) | PRO |
 | Light, dark or system theme | FREE |
 | Colours and ambient glow (several palettes), glow intensity | PRO |
 | Moving background glow (slow drift) and tilt-to-move glow, each with an off switch | PRO |
@@ -245,7 +245,7 @@ These are listed there as always free:
    - Quick log editing;
    - bottom bar;
    - colours and moving background.
-3. Insights: trends, charts, week view, centile charts and the Progress page.
+3. Insights: trends, charts, week view, centile charts and the Milestones snapshot card.
 4. PDF reports.
 5. The big home-screen widget and widget styles (the small widget is free).
 6. All sleep sounds, and the sleep-mode glow.

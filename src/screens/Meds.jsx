@@ -10,7 +10,7 @@ import { haptic, alarmBuzz, scheduleReminder, notifyNow, scheduleDaily, cancelRe
 import { useCardSize } from '../ui/CardBoard.jsx';
 import { Card, SectionTitle, Empty, Btn, Field, Chips, Ring, Stepper, Segmented, Toggle, useNow, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
-import { medChildren, isForChild, isPill, fmtDoseAmt, packWord, unitPlural, requiredStatus, earlyDoseWarning } from '../lib/meds.js';
+import { medChildren, isForChild, isPill, isCounted, packCount, stockWords, fmtDoseAmt, packWord, unitPlural, requiredStatus, earlyDoseWarning } from '../lib/meds.js';
 import { getSyncStatus } from '../lib/sync.js';
 import { syncMedReminders } from '../lib/medReminders.js';
 import { MedGlyph, MED_HUES, MED_SHAPES, MED_EMOJIS, emojiColor, suggestMedLook, hexA, defaultShape } from '../ui/medicon.jsx';
@@ -120,12 +120,13 @@ function StockGauge({ med, info, compact }) {
   if (!info) return null;
   const u = unitPlural(med);
   const pw = packWord(med);
+  const many = packCount(med, info.remaining, info.size);
   const cls = info.empty || info.expired ? 'bad' : info.low || info.expiringSoon ? 'warn' : 'ok';
   return (
     <div class={`stock ${cls}`}>
       <div class="stock-bar"><span style={{ width: `${(info.pct ?? (info.empty ? 0 : 1)) * 100}%` }} /></div>
       <div class="stock-txt">
-        <span>{isPill(med) ? '💊' : '🧴'} {info.empty ? 'Empty' : `${+info.remaining.toFixed(1)}${info.size ? ` / ${info.size}` : ''} ${u}`}</span>
+        <span>{med.unit === 'patch' ? '🩹' : med.unit === 'sachet' ? '📦' : med.unit === 'puff' ? '🌬️' : isPill(med) ? '💊' : '🧴'} {info.empty ? 'Empty' : many ? `${+info.remaining.toFixed(1)} ${u} · ${many}` : `${+info.remaining.toFixed(1)}${info.size ? ` / ${info.size}` : ''} ${u}`}</span>
         {info.dosesLeft != null && !info.empty && <span>· {info.dosesLeft} dose{info.dosesLeft === 1 ? '' : 's'} left</span>}
         {!compact && info.daysLeft != null && !info.empty && <span>· ~{info.daysLeft < 1 ? '<1' : Math.round(info.daysLeft)} day{Math.round(info.daysLeft) === 1 ? '' : 's'}</span>}
       </div>
@@ -136,7 +137,7 @@ function StockGauge({ med, info, compact }) {
   );
 }
 
-/** After a dose of a medicine whose stock isn't tracked: a new bottle, or how much is left? */
+/** After a dose of a medicine whose stock isn't tracked: a new bottle (pack, box…), or how much is left? */
 export function openStockAsk(medId, justGiven = 0) {
   const med = getState().meds.find((m) => m.id === medId);
   if (!med) return;
@@ -144,16 +145,18 @@ export function openStockAsk(medId, justGiven = 0) {
 }
 
 function StockAsk({ med, justGiven, close }) {
-  const pill = isPill(med);
+  const pill = isCounted(med);
   const unit = unitPlural(med) || 'ml';
-  const word = pill ? 'pack' : 'bottle';
+  const word = packWord(med);
   const [which, setWhich] = useState(null); // 'new' | 'opened'
   const [size, setSize] = useState(+med.stock?.size || (pill ? 16 : 100));
   const [left, setLeft] = useState(() => Math.round((+med.stock?.size || (pill ? 16 : 100)) / 2));
-  const sizes = pill ? [8, 12, 16, 24, 32] : [50, 100, 150, 200];
+  const [packs, setPacks] = useState(1);
+  const words = word === 'box' ? 'boxes' : `${word}s`;
+  const sizes = med.unit === 'puff' ? [60, 100, 120, 200] : pill ? [8, 12, 16, 24, 32] : [50, 100, 150, 200];
   const save = () => {
-    const remaining = which === 'new' ? Math.max(0, size - (justGiven || 0)) : Math.max(0, +left || 0);
-    const stock = { lowAt: 3, lowBy: 'doses', expiryDays: 0, ...(med.stock || {}), track: true, size: Math.max(size, remaining), remaining, openedAt: Date.now() };
+    const remaining = which === 'new' ? Math.max(0, size * packs - (justGiven || 0)) : Math.max(0, +left || 0);
+    const stock = { lowAt: 3, lowBy: 'doses', expiryDays: 0, ...(med.stock || {}), track: true, size, remaining, openedAt: Date.now() };
     setState((st) => ({ meds: st.meds.map((m) => (m.id === med.id ? { ...m, stock, stockAsk: null } : m)) }));
     checkStock({ ...med, stock });
     haptic('success');
@@ -178,13 +181,16 @@ function StockAsk({ med, justGiven, close }) {
       </div>
       <div class="sa-choices">
         <Choice value="new" ico="✨" title={`A new ${word}`} sub="This dose was the first from it" />
-        <Choice value="opened" ico="🧴" title="Already opened" sub="Say roughly how much is left" />
+        <Choice value="opened" ico={pill ? '📦' : '🧴'} title="Already opened" sub="Say roughly how much is left" />
       </div>
       {which === 'new' && (
         <div class="sa-amount pop-in">
-          <span class="sa-label">{pill ? 'How many in the pack?' : 'Bottle size'}</span>
+          <span class="sa-label">{pill ? `How many in the ${word}?` : 'Bottle size'}</span>
           <Chips options={sizes.map((v) => ({ value: v, label: `${v}${pill ? '' : ' ml'}` }))} value={size} onChange={setSize} />
           <Stepper value={size} onChange={setSize} step={pill ? 1 : 5} min={1} unit={unit} />
+          <span class="sa-label">How many {words} have you got?</span>
+          <Stepper value={packs} onChange={setPacks} step={1} min={1} max={20} unit={packs === 1 ? word : words} />
+          {packs > 1 && <small class="muted">That's {+(size * packs).toFixed(1)} {unit} in all.</small>}
         </div>
       )}
       {which === 'opened' && (
@@ -240,6 +246,7 @@ function DoseForm({ medId, initial, close }) {
     else after = Math.max(0, (+med.stock.remaining || 0) - amt);
   }
   const notEnough = tracking && !initial && bottle === 'same' && amt > (+med.stock.remaining || 0) + 1e-6;
+  const sw = stockWords(med || {});
 
   const save = (overridden = false) => {
     const prevStock = tracking ? { remaining: med.stock.remaining, openedAt: med.stock.openedAt } : null;
@@ -259,7 +266,7 @@ function DoseForm({ medId, initial, close }) {
     }
     upsert('doses', { id: initial?.id, medId: mid, medName: med.name, t, dose: String(dose), unit: med.unit, note, overridden, bottle: initial ? initial.bottle : bottle, stockUsed, prevStock: initial ? initial.prevStock : prevStock }, 't');
     haptic(overridden ? 'warning' : 'success');
-    toast(overridden ? 'Dose logged (warning overridden)' : bottle === 'last' ? 'Dose logged · bottle finished 🧴' : 'Dose logged 💊', overridden ? 'warn' : 'ok');
+    toast(overridden ? 'Dose logged (warning overridden)' : bottle === 'last' ? `Dose logged · ${packWord(med)} finished 🧴` : 'Dose logged 💊', overridden ? 'warn' : 'ok');
     scheduleAfterDose(med);
     const inf = checkStock(med);
     if (inf?.low && !inf.empty) setTimeout(() => toast(`🧴 ${med.name} running low – ${inf.dosesLeft ?? 'few'} doses left`, 'warn'), 700);
@@ -326,14 +333,14 @@ function DoseForm({ medId, initial, close }) {
         </Field>
       )}
       {tracking && !initial && (
-        <Field label={isPill(med) ? 'Pack' : 'Bottle'}>
+        <Field label={sw.pack[0].toUpperCase() + sw.pack.slice(1)}>
           {isPill(med)
-            ? <Segmented options={[{ value: 'same', label: 'From what\'s left' }, { value: 'new', label: `New pack (+${med.stock.size || 0})`, icon: '✨' }, { value: 'last', label: 'Last ones', icon: '🏁' }]} value={bottle} onChange={setBottle} />
-            : <Segmented options={[{ value: 'same', label: 'Same bottle' }, { value: 'new', label: 'New bottle', icon: '✨' }, { value: 'last', label: 'Last dose', icon: '🏁' }]} value={bottle} onChange={setBottle} />}
+            ? <Segmented options={[{ value: 'same', label: 'From what\'s left' }, { value: 'new', label: `New ${sw.pack} (+${med.stock.size || 0})`, icon: '✨' }, { value: 'last', label: 'Last ones', icon: '🏁' }]} value={bottle} onChange={setBottle} />
+            : <Segmented options={[{ value: 'same', label: sw.sameLabel }, { value: 'new', label: sw.newLabel, icon: '✨' }, { value: 'last', label: 'Last dose', icon: '🏁' }]} value={bottle} onChange={setBottle} />}
           <StockGauge med={med} info={info} compact />
           <div class={`after-pill ${after === 0 ? 'warn' : ''}`}>
-            {bottle === 'new' ? (isPill(med) ? `Adds a pack of ${med.stock.size || ''} · ` : `Opens a fresh ${med.stock.size || ''} ${med.unit} bottle · `) : ''}
-            {bottle === 'last' ? `Marks the ${packWord(med)} as finished – you'll get a reminder to buy more` : `Leaves ${+after.toFixed(1)} ${unitPlural(med)}${isPill(med) ? '' : ' in the bottle'}`}
+            {bottle === 'new' ? (isPill(med) ? `Adds a ${sw.pack} of ${med.stock.size || ''} · ` : `Opens a fresh ${sw.pack} of ${med.stock.size || ''} ${isCounted(med) ? sw.items : med.unit} · `) : ''}
+            {bottle === 'last' ? `Marks the ${packWord(med)} as finished – you'll get a reminder to buy more` : `Leaves ${+after.toFixed(1)} ${unitPlural(med)}${sw.inIt}`}
           </div>
           {notEnough && <div class="alert info pop-in"><Icon name="alert" size={20} /><div><b>Not enough left?</b><p>This dose is more than what's recorded. Choose <b>New {packWord(med)}</b> if you opened one, or <b>{isPill(med) ? 'Last ones' : 'Last dose'}</b> if this finished it.</p></div></div>}
         </Field>
@@ -457,6 +464,7 @@ function MedEditor({ med, close }) {
   const dosesInBottle = parseDose(m.dose) ? Math.floor((+st.remaining || 0) / parseDose(m.dose)) : null;
   const pill = m.form === 'pill';
   const pu = pill ? `${m.unit === 'tab' || !['tablet', 'capsule', 'chewable', 'sachet'].includes(m.unit) ? 'tablet' : m.unit}s` : m.unit;
+  const swm = stockWords(m);
   // Adding times to a required medicine: keep the minimum gap shorter than the gap between times.
   const addTime = (tm) => {
     if (!tm || (m.schedule || []).includes(tm)) return;
@@ -524,20 +532,20 @@ function MedEditor({ med, close }) {
       </Card>
 
       <Card class="sub-card">
-        <Toggle label={pill ? 'Track how many I have' : 'Track the bottle'} sub={pill ? 'Counts down with every dose and reminds you before you run out' : 'Counts down with every dose and reminds you before it runs out'} value={st.track} onChange={(v) => setStock({ track: v })} />
+        <Toggle label={swm.track} sub={pill ? 'Counts down with every dose and reminds you before you run out' : 'Counts down with every dose and reminds you before it runs out'} value={st.track} onChange={(v) => setStock({ track: v })} />
         {st.track && (
           <div class="form pop-in">
             <div class="grid2">
-              <Field label={pill ? `${pu[0].toUpperCase()}${pu.slice(1)} in a pack` : `Bottle size (${m.unit})`}><Stepper value={st.size} step={m.unit === 'ml' ? 5 : 1} min={0} max={5000} onChange={(v) => setStock({ size: v })} /></Field>
-              <Field label={pill ? `${pu[0].toUpperCase()}${pu.slice(1)} I have now` : `Left now (${m.unit})`}><Stepper value={st.remaining} step={m.unit === 'ml' ? 2.5 : pill ? 0.5 : 1} decimals={1} min={0} max={5000} onChange={(v) => setStock({ remaining: v })} /></Field>
+              <Field label={swm.size}><Stepper value={st.size} step={m.unit === 'ml' ? 5 : 1} min={0} max={5000} onChange={(v) => setStock({ size: v })} /></Field>
+              <Field label={swm.left}><Stepper value={st.remaining} step={m.unit === 'ml' ? 2.5 : pill ? 0.5 : 1} decimals={1} min={0} max={5000} onChange={(v) => setStock({ remaining: v })} /></Field>
             </div>
-            {dosesInBottle != null && <div class="hint-pill">That's <b>{dosesInBottle}</b> dose{dosesInBottle === 1 ? '' : 's'} of {fmtDoseAmt({ ...m, form: m.form }, m.dose)}{pill && m.kind === 'required' && m.schedule?.length ? ` · about ${Math.floor(dosesInBottle / m.schedule.length)} days` : ''}</div>}
+            {dosesInBottle != null && <div class="hint-pill">That's <b>{dosesInBottle}</b> dose{dosesInBottle === 1 ? '' : 's'} of {fmtDoseAmt({ ...m, form: m.form }, m.dose)}{pill && m.kind === 'required' && m.schedule?.length ? ` · about ${Math.floor(dosesInBottle / m.schedule.length)} days` : ''}{packCount(m, +st.remaining, +st.size) ? ` · ${packCount(m, +st.remaining, +st.size)}` : ''}</div>}
             <Field label="Remind me when it's running low">
               <Segmented small options={[{ value: 'doses', label: 'Doses left' }, { value: 'days', label: 'Days left' }]} value={st.lowBy} onChange={(v) => setStock({ lowBy: v })} />
               <Stepper value={st.lowAt} step={1} min={0} max={60} unit={st.lowBy === 'days' ? 'days' : 'doses'} onChange={(v) => setStock({ lowAt: v })} />
               <span class="field-hint">{st.lowBy === 'days' ? 'Uses how often you\'ve actually been giving it this week.' : 'Doses left is worked out from the usual dose.'}</span>
             </Field>
-            {!pill && (
+            {!isCounted(m) && (
               <Field label="Use within (days after opening)" hint="Some liquids (e.g. antibiotics) expire once opened. 0 = not tracked.">
                 <Stepper value={st.expiryDays} step={1} min={0} max={365} unit="days" onChange={(v) => setStock({ expiryDays: v })} />
               </Field>
@@ -568,7 +576,7 @@ function restock(med) {
   const remaining = isPill(med) ? (+med.stock.remaining || 0) + (+med.stock.size || 0) : +med.stock.size || 0;
   const stock = { ...med.stock, remaining, openedAt: Date.now() };
   setState((st) => ({ meds: st.meds.map((m) => (m.id === med.id ? { ...m, stock } : m)) }));
-  haptic('success'); toast(isPill(med) ? `Pack added – ${remaining} ${unitPlural(med)} now ✨` : `New ${med.name} bottle opened ✨`);
+  haptic('success'); toast(isPill(med) ? `${packWord(med)[0].toUpperCase()}${packWord(med).slice(1)} added – ${remaining} ${unitPlural(med)} now ✨` : `New ${med.name} ${packWord(med)} opened ✨`);
   checkStock({ ...med, stock });
 }
 
@@ -611,7 +619,7 @@ export function MedCard({ med, compact, delay = 0 }) {
             {med.max24 ? ` · ${st.in24}/${med.max24} in 24h` : ''} · every {fmtDur(med.minGapH * HOUR)}
           </div>
           {nextSched && !req && <div class="muted small">⏰ Scheduled next {fmtTime(nextSched)}</div>}
-          {others.length > 0 && <div class="muted small shared-line">🧴 Same bottle as {others.map((k) => { const l = childDoses(s, k.id).filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t)[0]; return `${k.name || 'baby'}${l ? ` (their last dose ${ago(l.t)})` : ''}`; }).join(', ')} · doses are counted separately</div>}
+          {others.length > 0 && <div class="muted small shared-line">🧴 Same {packWord(med)} as {others.map((k) => { const l = childDoses(s, k.id).filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t)[0]; return `${k.name || 'baby'}${l ? ` (their last dose ${ago(l.t)})` : ''}`; }).join(', ')} · doses are counted separately</div>}
         </div>
       </div>
       {med.max24 > 0 && <div class="dose-dots">{Array.from({ length: med.max24 }, (_, i) => <span key={i} class={i < st.in24 ? 'on' : ''} style={{ '--c': med.color }} />)}</div>}
@@ -738,7 +746,7 @@ function DoseHistory() {
             <button type="button" class="list-row dose-row pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, '--mc': c, '--mcA': hexA(c, 0.16), '--mcG': hexA(c, 0.32) }} onClick={() => (m ? openDose(d.medId, d) : openFixDoses(d))}>
               <span class="row-ico med-ico">{m ? <MedGlyph m={m} photo={!m.icon} size={28} /> : '💊'}</span>
               <span class="row-main">
-                <span class="row-title">{m?.name || d.medName || 'Deleted medicine'}{(!m || m.deleted) && <span class="tag">deleted</span>}{m?.stopped && !m.deleted && <span class="tag">not needed now</span>}{d.overridden && <span class="tag danger">override</span>}{d.bottle === 'new' && <span class="tag">new bottle</span>}{d.bottle === 'last' && <span class="tag">last dose</span>}</span>
+                <span class="row-title">{m?.name || d.medName || 'Deleted medicine'}{(!m || m.deleted) && <span class="tag">deleted</span>}{m?.stopped && !m.deleted && <span class="tag">not needed now</span>}{d.overridden && <span class="tag danger">override</span>}{d.bottle === 'new' && <span class="tag">new {m ? packWord(m) : 'bottle'}</span>}{d.bottle === 'last' && <span class="tag">last dose</span>}</span>
                 <span class="row-sub">{d.dose ? (m ? fmtDoseAmt(m, d.dose) : `${d.dose} ${d.unit || ''}`) : 'dose not recorded'}{d.note ? ` · ${d.note}` : ''}</span>
               </span>
               <RowTime x={d}>{fmtTime(d.t)}</RowTime>

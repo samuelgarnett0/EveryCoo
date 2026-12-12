@@ -25,8 +25,27 @@ export function fmtDoseAmt(m, n) {
   return `${half} ${unit}${num > 1 ? 's' : ''}`.trim();
 }
 
-export const packWord = (m) => (isPill(m) ? 'pack' : 'bottle');
-export const unitPlural = (m) => (isPill(m) ? `${m.unit === 'tab' ? 'tablet' : m.unit || 'tablet'}s` : m.unit);
+// "Other" medicines counted one by one (sachets, patches, puffs) rather than measured out of a bottle.
+const COUNTED = { sachet: 'sachets', patch: 'patches', puff: 'puffs' };
+export const isCounted = (m) => isPill(m) || !!COUNTED[m?.unit];
+/** What the stock comes in: a pack of tablets, a box of sachets or patches, an inhaler, a bottle. */
+export const packWord = (m) => (m?.unit === 'sachet' || m?.unit === 'patch' ? 'box' : isPill(m) ? 'pack' : m?.unit === 'puff' ? 'inhaler' : 'bottle');
+export const unitPlural = (m) => (isPill(m) ? `${m.unit === 'tab' ? 'tablet' : m.unit || 'tablet'}s` : COUNTED[m?.unit] || m?.unit);
+/** "2 packs of 24", "1 pack of 24 + 6" – only when there's more than one pack's worth, else null. */
+export function packCount(m, remaining, size) {
+  if (!size || !(remaining > size + 1e-6)) return null;
+  const pw = packWord(m), full = Math.floor(remaining / size + 1e-6), extra = +(remaining - full * size).toFixed(1);
+  const pl = (n) => (n === 1 ? pw : pw === 'box' ? 'boxes' : `${pw}s`);
+  return `${full} ${pl(full)} of ${size}${extra > 0 ? ` + ${extra}` : ''}`;
+}
+const cap = (w) => (w ? w[0].toUpperCase() + w.slice(1) : w);
+/** Labels for stock tracking that fit the medicine: "Track the sachets", "Sachets in a box", "Bottle size (ml)". */
+export function stockWords(m) {
+  const pack = packWord(m), items = unitPlural(m), packs = pack === 'box' ? 'boxes' : `${pack}s`;
+  if (m?.unit === 'puff') return { pack, packs, items, track: 'Track the inhaler', size: 'Puffs in a new inhaler', left: 'Puffs left now', sameLabel: 'Same inhaler', newLabel: 'New inhaler', inIt: ' in the inhaler' };
+  if (isCounted(m)) return { pack, packs, items, track: `Track the ${items}`, size: `${cap(items)} in a ${pack}`, left: `${cap(items)} I have now`, sameLabel: 'From what\'s left', newLabel: `New ${pack}`, inIt: '' };
+  return { pack, packs, items, track: 'Track the bottle', size: `Bottle size (${m?.unit || 'ml'})`, left: `Left now (${m?.unit || 'ml'})`, sameLabel: 'Same bottle', newLabel: 'New bottle', inIt: ' in the bottle' };
+}
 
 /** Scheduled slot timestamps for the day containing `at`. */
 function slotsFor(med, at) {

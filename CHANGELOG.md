@@ -2,6 +2,13 @@
 
 EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.0.8-alpha · Medicines in their own words
+
+- Medicine stock is worded for what it is: "Track the patches", "Sachets in a box", "Puffs in a new inhaler", "New box" instead of always talking about a bottle.
+- With more than one pack, the stock line shows both the total and the packs, like "48 tablets · 2 packs of 24", instead of "48 / 24".
+- The first-dose pop-up asks how many packs (or bottles, boxes) you've got, so two packs of 24 start at 48.
+- The Progress page is gone: each page's own cards can be added to Today now. Its milestones card lives on: add "Milestones" from ＋ Add a card → Growing for a quick look at each area.
+
 ## 1.0.7-alpha · Search that floats
 
 - Search is now a round 🔍 button floating bottom right on More. Tap it and it stretches into a search bar just above the bottom bar, with the results rising above it. Back, ✕ or tapping outside closes it.

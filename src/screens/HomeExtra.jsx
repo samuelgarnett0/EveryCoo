@@ -18,7 +18,7 @@ import { AllergyPanel } from './Allergy.jsx';
 import { AppointmentsPanel } from './Appointments.jsx';
 import { GrowthPanel } from './Growth.jsx';
 import { MilestonesScreen } from './Milestones.jsx';
-import { DevelopmentScreen } from './Development.jsx';
+import { MilestoneSnapshotHost } from './MilestoneSnapshot.jsx';
 import { TvPanel, PlayPanel, BooksPanel, BathPanel } from './Activities.jsx';
 import { SchoolScreen } from './School.jsx';
 import { PottyPanel } from './Potty.jsx';
@@ -52,7 +52,7 @@ export const HOSTS = [
   { board: 'growth', cat: 'growing', page: 'growth', label: 'Growth', icon: '📏', Host: GrowthPanel },
   { board: 'milestones', cat: 'growing', page: 'milestones', label: 'Moments', icon: '⭐', Host: MilestonesScreen },
   { board: 'teeth', cat: 'growing', page: 'teeth', label: 'Teeth', icon: '🦷', Host: TeethPanel },
-  { board: 'progress', cat: 'growing', page: 'progress', label: 'Progress', icon: '📈', Host: DevelopmentScreen },
+  { board: 'progress', cat: 'growing', page: 'milestones', label: 'Milestones', icon: '🏅', Host: MilestoneSnapshotHost },
   { board: 'act-play', cat: 'everyday', page: 'play', label: 'Play', icon: '🧸', Host: PlayPanel, when: (s) => featureOn(s, 'play') },
   { board: 'act-books', cat: 'everyday', page: 'books', label: 'Books', icon: '📚', Host: BooksPanel, when: (s) => featureOn(s, 'books') },
   { board: 'act-tv', cat: 'everyday', page: 'tv', label: 'Screens', icon: '📺', Host: TvPanel, when: (s) => featureOn(s, 'tv') },
@@ -63,7 +63,8 @@ export const HOSTS = [
 const HOST = Object.fromEntries(HOSTS.map((h) => [h.board, h]));
 
 export const extraId = (board, card) => `x:${board}:${card}`;
-export const homeExtras = (s = getState()) => (s.settings.homeExtras || []).filter((x) => HOST[x.board]);
+// The old Progress page's charts are gone (each page's own cards cover them); only its Milestones card lives on.
+export const homeExtras = (s = getState()) => (s.settings.homeExtras || []).filter((x) => HOST[x.board] && (x.board !== 'progress' || x.card === 't:Milestones#1'));
 
 /** One borrowed card on Today: a small "from Nappies ›" link, then the card itself. */
 function ExtraCard({ x, size = 'normal' }) {

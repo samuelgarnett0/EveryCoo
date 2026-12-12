@@ -1,9 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.7-alpha';
+export const VERSION = '1.0.8-alpha';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.8', title: 'Medicines in their own words', was: null,
+    items: [
+      'Medicine stock is worded for what it is: "Track the patches", "Sachets in a box", "Puffs in a new inhaler", "New box" instead of always talking about a bottle.',
+      'With more than one pack, the stock line shows both the total and the packs, like "48 tablets · 2 packs of 24", instead of "48 / 24".',
+      'The first-dose pop-up asks how many packs (or bottles, boxes) you\'ve got, so two packs of 24 start at 48.',
+      'The Progress page is gone: each page\'s own cards can be added to Today now. Its milestones card lives on: add "Milestones" from ＋ Add a card → Growing for a quick look at each area.',
+    ],
+  },
   {
     v: '1.0.7', title: 'Search that floats', was: null,
     items: [
