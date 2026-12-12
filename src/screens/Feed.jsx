@@ -322,7 +322,7 @@ export function FeedScreen() {
     { value: 'overview', label: 'Insights' },
     on.solids && { value: 'solids', label: 'Solids' },
     on.pump && { value: 'pump', label: 'Pump' },
-    (on.bottle || on.pump) && { value: 'stock', label: 'Milk stock' },
+    (on.bottle || on.pump) && { value: 'stock', label: 'Milk Stock' },
     { value: 'guide', label: 'Guide' },
     !wide && { value: 'history', label: 'History' },
   ].filter(Boolean);

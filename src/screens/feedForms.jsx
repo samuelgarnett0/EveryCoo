@@ -339,7 +339,7 @@ export function FormulaPick({ milk, value, amount, onChange }) {
       <Chips options={[...list.map((x) => ({ value: x.id, label: <><span class="f-dot" style={{ background: formulaColour(x) }} />{pillName(x)}</> })), { value: '+', label: '＋ New' }]} value={cur?.id || null}
         onChange={(v) => (v === '+' ? openFormulaEdit(null, (fm) => onChange(fm.id)) : onChange(v))} />
       {i && <div class={`formula-left muted small ${i.empty || i.low ? 'warn' : ''}`}>
-        {i.empty ? `⚠️ None left – tap Feed › Milk stock to add a tub` : `${fmtAmt(cur, i.left)} left in the ${cur.rtf ? 'carton' : 'tub'}${i.spare ? ` + ${i.spare} spare` : ''}${amount > 0 ? ` · this bottle uses ${fmtAmt(cur, powderFor(cur, formulaShare(milk, amount)))}` : ''}`}
+        {i.empty ? `⚠️ None left – tap Feed › Milk Stock to add a tub` : `${fmtAmt(cur, i.left)} left in the ${cur.rtf ? 'carton' : 'tub'}${i.spare ? ` + ${i.spare} spare` : ''}${amount > 0 ? ` · this bottle uses ${fmtAmt(cur, powderFor(cur, formulaShare(milk, amount)))}` : ''}`}
       </div>}
     </Field>
   );
