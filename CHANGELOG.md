@@ -2,6 +2,13 @@
 
 EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.2.1-beta · Little hands stay in the book
+
+- While a story is open, the back button and back swipe no longer close it. Hold ✕ for a second to close the book, and a quick tap tells you how.
+- The phone's top and bottom bars stay hidden while reading, so a stray swipe only peeks at them, and swipes near the side edges turn pages instead of going back.
+- New 📌 button: pins the screen so home, other apps and the notification shade are blocked until you hold ✕ to close the book. Your phone asks once each time; if nothing happens, switch on App pinning in its Settings.
+- Taps and page turns now work while someone else's finger is also on the screen, like when you're guiding their hand or a palm is resting on the page.
+
 ## 1.2.0-beta · Welcome, tips and beta
 
 - EveryCoo is now in beta 🎉

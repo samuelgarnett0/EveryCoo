@@ -128,6 +128,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Play**: tummy time, outdoor, messy, music and more; WHO-based daily goal; ideas by age; who they played with | PRO |
 | **Books**: personal library with covers (now searched online with real covers), favourites, read counts, reading log, story streak | PRO |
 | **Stories with EveryCoo**: seven built-in picture books starring Coo the dove, interactive for toddlers (hide and seek, animal sounds, counting), full-screen reader. "Goodnight, Coo" is a fully illustrated rhyming book (painted pages with the cover as its tile) and is free; the rest are Pro | FREE taster (1 story); PRO for all |
+| Story reader child lock: Android's back does nothing (it says "Hold ✕ to close"), ✕ must be held for a second, the status and navigation bars stay hidden and the side edges don't start the back gesture; 📌 pins the screen (Android's screen pinning) to block home, other apps and notifications; taps and page turns work while a grown-up's hand or a palm also touches the screen | FREE |
 | Your own books: import Canva PDFs, PNGs or ZIPs | PRO (inside Books) |
 | Parent narration: record each page, auto page-turn playback | PRO (inside Books) |
 | **Book spreads** on foldables and tablets: cover on its own, then pages side by side; drag a page to turn it with a curl and spring physics, tap the left or right side to go back or forward | FREE |

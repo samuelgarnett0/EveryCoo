@@ -74,6 +74,7 @@ export function BookSpread({ pages, i, ratio, onPage, onTap }) {
   const [flip, setFlip] = useState(null);          // { dir, theta }
   const anim = useRef(null);
   const drag = useRef(null);
+  const taps = useRef({});   // every finger on the page, so a tap counts even while another finger rests
   const sim = useRef({ theta: 0, v: 0 });
 
   useEffect(() => {
@@ -134,11 +135,17 @@ export function BookSpread({ pages, i, ratio, onPage, onTap }) {
   };
 
   const down = (e) => {
-    if (anim.current) return;
+    taps.current[e.pointerId] = { x0: e.clientX, y0: e.clientY, t0: e.timeStamp };
+    if (anim.current || drag.current) return;   // another finger is already on the page: it can still tap
     drag.current = { x0: e.clientX, y0: e.clientY, t0: e.timeStamp, dir: 0, pts: [[e.timeStamp, e.clientX]], id: e.pointerId };
   };
   const move = (e) => {
-    const d = drag.current;
+    let d = drag.current;
+    // a resting finger (a grown-up's hand) owns nothing until it moves: another finger can take the swipe
+    if (d && e.pointerId !== d.id && !d.dir && !anim.current) {
+      const t = taps.current[e.pointerId];
+      if (t && Math.abs(e.clientX - t.x0) >= 10) d = drag.current = { ...t, dir: 0, pts: [[t.t0, t.x0]], id: e.pointerId };
+    }
     if (!d || e.pointerId !== d.id) return;
     d.pts.push([e.timeStamp, e.clientX]); if (d.pts.length > 6) d.pts.shift();
     if (!d.dir) {
@@ -157,12 +164,16 @@ export function BookSpread({ pages, i, ratio, onPage, onTap }) {
     setFlip({ dir: d.dir, theta });
   };
   const up = (e) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d) return;
-    if (!d.dir) {
+    const t = taps.current[e.pointerId];
+    delete taps.current[e.pointerId];
+    const d = drag.current && drag.current.id === e.pointerId ? drag.current : null;
+    if (d) drag.current = null;
+    if (e.type === 'pointercancel' && !d?.dir) return;
+    if (!d?.dir) {
+      if (!t || anim.current) return;
+      const tp = t;
       // a tap: left or right side of the screen
-      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 12 && e.timeStamp - d.t0 < 500) {
+      if (Math.hypot(e.clientX - tp.x0, e.clientY - tp.y0) < 14 && e.timeStamp - tp.t0 < 600) {
         const side = e.clientX < window.innerWidth * 0.4 ? -1 : e.clientX > window.innerWidth * 0.6 ? 1 : 0;
         if (side && canTurn(side)) { sim.current = { theta: 0, v: 0.22 }; run(side, 180); }
         else if (side > 0) onTap?.(1);
@@ -236,6 +247,7 @@ export function BookPage({ pages, i, ratio, onPage, onTap }) {
   const [flip, setFlip] = useState(null);          // { dir, theta }: theta 0 → 180 is the turn's progress
   const anim = useRef(null);
   const drag = useRef(null);
+  const taps = useRef({});   // every finger on the page, so a tap counts even while another finger rests
   const sim = useRef({ theta: 0, v: 0 });
 
   useEffect(() => {
@@ -289,11 +301,17 @@ export function BookPage({ pages, i, ratio, onPage, onTap }) {
   const hingeX = () => box.current.getBoundingClientRect().left;
 
   const down = (e) => {
-    if (anim.current) return;
+    taps.current[e.pointerId] = { x0: e.clientX, y0: e.clientY, t0: e.timeStamp };
+    if (anim.current || drag.current) return;   // another finger is already on the page: it can still tap
     drag.current = { x0: e.clientX, y0: e.clientY, t0: e.timeStamp, dir: 0, pts: [[e.timeStamp, e.clientX]], id: e.pointerId };
   };
   const move = (e) => {
-    const d = drag.current;
+    let d = drag.current;
+    // a resting finger (a grown-up's hand) owns nothing until it moves: another finger can take the swipe
+    if (d && e.pointerId !== d.id && !d.dir && !anim.current) {
+      const t = taps.current[e.pointerId];
+      if (t && Math.abs(e.clientX - t.x0) >= 10) d = drag.current = { ...t, dir: 0, pts: [[t.t0, t.x0]], id: e.pointerId };
+    }
     if (!d || e.pointerId !== d.id) return;
     d.pts.push([e.timeStamp, e.clientX]); if (d.pts.length > 6) d.pts.shift();
     if (!d.dir) {
@@ -311,11 +329,15 @@ export function BookPage({ pages, i, ratio, onPage, onTap }) {
     setFlip({ dir: d.dir, theta });
   };
   const up = (e) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d) return;
-    if (!d.dir) {
-      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 12 && e.timeStamp - d.t0 < 500) {
+    const t = taps.current[e.pointerId];
+    delete taps.current[e.pointerId];
+    const d = drag.current && drag.current.id === e.pointerId ? drag.current : null;
+    if (d) drag.current = null;
+    if (e.type === 'pointercancel' && !d?.dir) return;
+    if (!d?.dir) {
+      if (!t || anim.current) return;
+      const tp = t;
+      if (Math.hypot(e.clientX - tp.x0, e.clientY - tp.y0) < 14 && e.timeStamp - tp.t0 < 600) {
         const side = e.clientX < window.innerWidth * 0.4 ? -1 : e.clientX > window.innerWidth * 0.6 ? 1 : 0;
         if (side && canTurn(side)) { sim.current = { theta: 0, v: 0.22 }; run(side, 180); }
         else if (side > 0) onTap?.(1);

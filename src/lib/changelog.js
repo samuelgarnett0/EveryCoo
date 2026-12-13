@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.0-beta';
+export const VERSION = '1.2.1-beta';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.1', stage: 'beta', title: 'Little hands stay in the book', was: null,
+    items: [
+      'While a story is open, the back button and back swipe no longer close it. Hold ✕ for a second to close the book, and a quick tap tells you how.',
+      'The phone\'s top and bottom bars stay hidden while reading, so a stray swipe only peeks at them, and swipes near the side edges turn pages instead of going back.',
+      'New 📌 button: pins the screen so home, other apps and the notification shade are blocked until you hold ✕ to close the book. Your phone asks once each time; if nothing happens, switch on App pinning in its Settings.',
+      'Taps and page turns now work while someone else\'s finger is also on the screen, like when you\'re guiding their hand or a palm is resting on the page.',
+    ],
+  },
   {
     v: '1.2.0', stage: 'beta', title: 'Welcome, tips and beta', was: null,
     items: [

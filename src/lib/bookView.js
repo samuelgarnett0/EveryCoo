@@ -18,3 +18,26 @@ export async function setBookView(on) {
     }
   } catch { /* not allowed here: the spread still shows */ }
 }
+
+/** Child lock while a book is open: bars stay hidden and the side edges don't start Android's back gesture. */
+export async function setChildLock(on) {
+  if (Screen) { try { await Screen.childLock({ on }); } catch { /* older app */ } }
+}
+
+/** Android screen pinning: blocks home, recent apps and the notification shade until unpinned. */
+export const canPin = !!Screen;
+export async function setPinned(on) {
+  if (!Screen) return false;
+  try {
+    await Screen.pin({ on });
+    if (!on) return false;
+    // Android asks first; give the grown-up a moment to tap "Pin" before checking
+    for (let k = 0; k < 16; k++) {
+      await new Promise((r) => setTimeout(r, 500));
+      const { pinned } = await Screen.pinned();
+      if (pinned) return true;
+    }
+  } catch { /* not allowed on this phone */ }
+  return false;
+}
+export async function isPinned() { if (!Screen) return false; try { return (await Screen.pinned()).pinned; } catch { return false; } }

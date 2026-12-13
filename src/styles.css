@@ -2542,3 +2542,13 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .welcome-card p { margin: 0 0 12px; line-height: 1.45; }
 .welcome-q { padding: 12px; border-radius: 18px; background: var(--chip-bg); }
 .welcome-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+/* Story reader child lock: no browser gestures (a second finger or palm can't zoom or cancel a tap),
+   hold-to-close ✕ with a filling ring, and a little hint bubble */
+.sr-full { touch-action: none; }
+.sr-full .story-end, .sr-full .sr-choose-card { touch-action: pan-y; }
+.sr-close { position: relative; }
+.sr-hold-ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); transform: rotate(-90deg); pointer-events: none; }
+.sr-hold-ring circle { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 126; stroke-dashoffset: 126; opacity: 0; }
+.sr-close.holding .sr-hold-ring circle { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 900ms linear; }
+.sr-hint { position: absolute; z-index: 6; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 54px); transform: translateX(-50%); max-width: min(92vw, 420px); padding: 10px 16px; border-radius: 18px;
+  background: rgba(0,0,0,.72); color: #fff; font-size: 14px; font-weight: 700; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: fadeIn .25s ease; pointer-events: none; }
