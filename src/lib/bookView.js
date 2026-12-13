@@ -5,6 +5,8 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 
 const NATIVE = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 const Screen = NATIVE ? registerPlugin('Screen') : null;
+/** The Android window background, matched to the app's theme (see themes.js). */
+export function setWindowBg(color) { Screen?.background({ color }).catch(() => { /* older app */ }); }
 
 export async function setBookView(on) {
   if (Screen) { try { await Screen.bookView({ on }); return; } catch { /* older app: fall through */ } }

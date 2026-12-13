@@ -2,6 +2,10 @@
 
 EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.2.3-beta · No more bright flashes
+
+- Fixed a bright flash in dark mode when opening a form or tapping into a text box (for example notes on a vaccine). Pop-up forms keep their glass steady as they open, and the phone's own background behind EveryCoo now follows the app's light or dark theme instead of the phone's.
+
 ## 1.2.2-beta · No false alarms
 
 - Fixed a red warning that flashed for a moment after logging a dose, even when the dose was fine. The sheet was re-checking while it closed and seeing the dose you had just given.

@@ -68,6 +68,23 @@ public class ScreenPlugin extends Plugin {
         });
     }
 
+    /** The window and web view background behind the app, matched to the app's own light or dark theme. */
+    @PluginMethod
+    public void background(PluginCall call) {
+        String hex = call.getString("color", "#0b0716");
+        Activity a = getActivity();
+        a.runOnUiThread(() -> {
+            try {
+                int c = android.graphics.Color.parseColor(hex);
+                a.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(c));
+                if (getBridge() != null && getBridge().getWebView() != null) getBridge().getWebView().setBackgroundColor(c);
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(e.getMessage());
+            }
+        });
+    }
+
     /** Screen pinning: Android asks the user to confirm the first time and shows how to unpin. */
     @PluginMethod
     public void pin(PluginCall call) {

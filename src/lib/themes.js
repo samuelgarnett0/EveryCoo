@@ -1,5 +1,9 @@
 import { setTilt } from './tilt.js';
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { setWindowBg } from './bookView.js';
+
+let lastBg = '';
+function windowBg(color) { if (color !== lastBg) { lastBg = color; setWindowBg(color); } }
 // Ambient glow palettes. `blobs` drive the animated background, `accent` the UI.
 export const GLOWS = {
   // the logo's own colours: terracotta, sage and taupe on cream. The default, and the free one.
@@ -63,5 +67,8 @@ export function applyTheme(settings) {
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.content = theme === 'light' ? '#ece8de' : '#0b0716';
   // Status-bar icons: dark icons on the light theme, light icons on the dark theme.
+  // Android's own window behind the app follows the phone's light/dark setting, not ours; match it to the
+  // app's theme so resizing for the keyboard (or a sheet opening) can't flash the wrong colour.
+  if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') windowBg(theme === 'light' ? '#ece8de' : '#0b0716');
   if (Capacitor.isNativePlatform()) SystemBars.setStyle({ style: theme === 'light' ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {});
 }
