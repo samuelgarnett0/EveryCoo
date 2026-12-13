@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.2.4 (beta). It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.2.5 (beta). It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -219,6 +219,7 @@ All FREE:
 | In-app updates as a small "Update available" pill (personal build only; the store build updates through Play) | FREE |
 | What's new changelog, check for updates | FREE |
 | Onboarding: name, child, choose categories, demo week | FREE |
+| High refresh rate option (Customise): asks the screen for its fastest rate, e.g. 120 Hz; off by default; per phone | FREE |
 | Welcome pop-up after onboarding with your names and one question: would you like quick tips? (Yes / No) | FREE |
 | First-time tips: one small bubble per page (Today, Feed, Sleep, Nappies, Health, Growing, More) the first time it's opened, pointing at its most useful feature; remembered per phone; Settings → You → "Show tips again" | FREE |
 | The Feed tip gently shows how to hide feeding methods you don't use (hold a button, tap 👁) | FREE |

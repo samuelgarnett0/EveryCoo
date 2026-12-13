@@ -2552,3 +2552,10 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .sr-close.holding .sr-hold-ring circle { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 900ms linear; }
 .sr-hint { position: absolute; z-index: 6; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 54px); transform: translateX(-50%); max-width: min(92vw, 420px); padding: 10px 16px; border-radius: 18px;
   background: rgba(0,0,0,.72); color: #fff; font-size: 14px; font-weight: 700; text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: fadeIn .25s ease; pointer-events: none; }
+
+/* Long lists (feed history, dose history…): only the first rows fade in, rows have no soft glow, and a card
+   holding a long list is solid rather than live-blurred, so fast scrolling doesn't have to redraw it all. */
+.list-row.pop-in:nth-of-type(n+13) { animation: none; }
+.list-row.tinted, .list-row.dose-row { box-shadow: none; }
+.glass:has(.list-row:nth-of-type(13)), .glass-strong:has(.list-row:nth-of-type(13)) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 92%, white); }

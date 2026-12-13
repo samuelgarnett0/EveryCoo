@@ -23,17 +23,23 @@ public class MainActivity extends BridgeActivity {
         FlavorSetup.register(this);   // personal: self-updater · store: Play Billing, no updater
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        preferFastestRefresh();
+        applyRefreshRate();
         FileInboxPlugin.receive(this, getIntent());
     }
 
     /**
-     * Ask for the screen's fastest refresh rate (e.g. 120 Hz) at the current resolution. Some phones keep
-     * web-based apps at 60 Hz unless asked; adaptive screens still slow down when nothing is moving.
+     * High refresh rate (an option in Settings → Customise, off by default): ask for the screen's fastest
+     * refresh rate (e.g. 120 Hz) at the current resolution, as some phones keep web-based apps at 60 Hz.
+     * Off: no preference, so Android decides. Adaptive screens still slow down when nothing is moving.
      */
-    private void preferFastestRefresh() {
+    public void applyRefreshRate() {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) return;
         try {
+            if (!getSharedPreferences("everycoo", MODE_PRIVATE).getBoolean("fastRefresh", false)) {
+                android.view.WindowManager.LayoutParams off = getWindow().getAttributes();
+                if (off.preferredDisplayModeId != 0) { off.preferredDisplayModeId = 0; getWindow().setAttributes(off); }
+                return;
+            }
             android.view.Display d = getWindowManager().getDefaultDisplay();
             android.view.Display.Mode cur = d.getMode(), best = cur;
             for (android.view.Display.Mode m : d.getSupportedModes()) {
@@ -49,13 +55,13 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onConfigurationChanged(android.content.res.Configuration c) {
         super.onConfigurationChanged(c);
-        preferFastestRefresh();   // folding or unfolding switches screens, each with its own modes
+        applyRefreshRate();   // folding or unfolding switches screens, each with its own modes
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        preferFastestRefresh();
+        applyRefreshRate();
     }
 
     @Override

@@ -85,6 +85,18 @@ public class ScreenPlugin extends Plugin {
         });
     }
 
+    /** High refresh rate on or off (Settings → Customise); remembered for the next launch. */
+    @PluginMethod
+    public void refresh(PluginCall call) {
+        boolean fast = call.getBoolean("fast", false);
+        Activity a = getActivity();
+        a.getSharedPreferences("everycoo", Context.MODE_PRIVATE).edit().putBoolean("fastRefresh", fast).apply();
+        a.runOnUiThread(() -> {
+            if (a instanceof MainActivity) ((MainActivity) a).applyRefreshRate();
+            call.resolve();
+        });
+    }
+
     /** Screen pinning: Android asks the user to confirm the first time and shows how to unpin. */
     @PluginMethod
     public void pin(PluginCall call) {

@@ -43,3 +43,11 @@ export async function setPinned(on) {
   return false;
 }
 export async function isPinned() { if (!Screen) return false; try { return (await Screen.pinned()).pinned; } catch { return false; } }
+
+/** High refresh rate (Settings → Customise): ask Android for the screen's fastest rate. Kept on this phone. */
+export const canFastRefresh = !!Screen;
+export const fastRefreshOn = () => { try { return localStorage.getItem('everycoo:fastRefresh') === '1'; } catch { return false; } };
+export async function setFastRefresh(on) {
+  try { localStorage.setItem('everycoo:fastRefresh', on ? '1' : '0'); } catch { /* ignore */ }
+  if (Screen) { try { await Screen.refresh({ fast: on }); } catch { /* older app */ } }
+}

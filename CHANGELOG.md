@@ -2,6 +2,11 @@
 
 EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.2.5-beta · Smooth fast scrolling
+
+- Long lists like feed and dose history scroll smoothly when you flick fast: only the first rows fade in, rows skip the soft glow, and a card holding a long list no longer blurs what's behind it live.
+- High refresh rate is now a choice in More → Customise (off unless you switch it on): it asks your screen for its fastest rate, such as 120 Hz. It uses a little more battery.
+
 ## 1.2.4-beta · Smoother and snappier
 
 - Forms slide up faster and glide in smoothly instead of a long, springy settle, and close quicker too.

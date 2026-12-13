@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.4-beta';
+export const VERSION = '1.2.5-beta';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.5', stage: 'beta', title: 'Smooth fast scrolling', was: null,
+    items: [
+      'Long lists like feed and dose history scroll smoothly when you flick fast: only the first rows fade in, rows skip the soft glow, and a card holding a long list no longer blurs what\'s behind it live.',
+      'High refresh rate is now a choice in More → Customise (off unless you switch it on): it asks your screen for its fastest rate, such as 120 Hz. It uses a little more battery.',
+    ],
+  },
   {
     v: '1.2.4', stage: 'beta', title: 'Smoother and snappier', was: null,
     items: [
