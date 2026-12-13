@@ -162,6 +162,12 @@ export const DEV_IDEAS = [
     prompt: ask('Let "Your own books" pages be animated: accept GIF, WebP, MP4 (muted loop) and Lottie JSON pages alongside PDFs and images, including inside a ZIP, and play them in the book reader and page-turn view. Keep files in IndexedDB like the others.'),
   },
   {
+    id: 'book-art', area: 'New features', title: 'New art for the built-in books',
+    summary: 'Replace the stretched, pixelated emoji pictures in the built-in books with proper Canva art',
+    detail: 'The built-in books (all but Goodnight, Coo) draw their pictures with emojis blown up to fill the page, which look pixelated on big screens. They\'ll be redrawn in Canva and swapped in the same way as Goodnight, Coo: one picture per page, the words kept in the app so narration and text size still work. Design pages 3:4 (e.g. 1500 × 2000), or wide with a safe middle if "Extra art on big screens" is built first. Until then, a quick improvement: draw the emojis smaller with a soft scene behind, so they are never scaled past their sharp size.',
+    prompt: ask('Swap in new art for the built-in books: I\'ll provide one image per page (exported from Canva) for each book. Convert them to WebP (about 1200 px on the long side, quality ~80), put them in public/stories/<book-id>/ like goodnight-coo, set art: true, ratio, coverImg and src/bg per page in src/lib/stories.js, keep each page\'s text as it is, and check the app size afterwards. Remove the emoji-scene drawing for books that now have art.'),
+  },
+  {
     id: 'book-stickers', area: 'New features', title: 'Tap and drag things in your own books',
     summary: 'Canva pages with pieces a child can tap (a sound, a wiggle) or drag around the page',
     detail: 'Canva downloads every page as one flat picture, so nothing in it can be tapped or moved. Instead: in Canva, download the background on its own, and each thing to play with (a duck, a ball, a star) as its own PNG with a transparent background (Download → PNG → "Transparent background", one element selected at a time). In EveryCoo, an "Add pieces" step on each page lets you drop those PNGs where they belong and pick what each one does: tap to wiggle, bounce or play a sound (your own recording or a built-in one), or drag freely, or drag to a spot ("put the duck in the pond") that cheers when it lands. Works with the child lock and multitouch the reader already has.',
