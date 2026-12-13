@@ -168,7 +168,7 @@ function CategoryGrid({ go }) {
         </div>
       )}
       <button type="button" class="settings-hero glass cat-custom" onClick={() => { haptic('light'); openCategories(); }}>
-        <span class="sh-top"><span class="sh-ico">🧩</span><span class="sh-text"><b>Customise categories</b><small>Add school, baths, books and more · hide the ones you don't use · their settings</small></span><Icon name="chevron" size={20} /></span>
+        <span class="sh-top"><span class="sh-ico">🧩</span><span class="sh-text"><b>Customise categories</b><small>Add school, baths, books and more · hide the ones you don't use · change their settings</small></span><Icon name="chevron" size={20} /></span>
       </button>
     </>
   );
