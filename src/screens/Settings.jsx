@@ -9,6 +9,7 @@ import { haptic, isNative } from '../lib/native.js';
 import { fmtAge, todayIso, toDisplayVol, fromDisplayVol } from '../lib/format.js';
 import { isShared } from '../ui/who.jsx';
 import { isStoreBuild } from '../lib/native.js';
+import { tipPrefs, onTips, setTipsOn } from '../lib/tips.js';
 import { Segmented, Field, Toggle, Btn, Card, SectionTitle, Stepper, openSheet, toast, confirmDelete, closeAllSheets } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { openMedEditor } from './Health.jsx';
@@ -165,7 +166,7 @@ function Settings({ close }) {
       <Card class="more-list">
         <Row ico="🔔" title="Reminders" sub="Medicines, stock, feeds, growth – all in one place" onClick={sub('Reminders', ReminderSettings)} />
         <Row ico="📏" title="Units & time" sub={units} onClick={sub('Units & time', UnitSettings)} />
-        <Row ico="👨‍👩‍👧" title="You & your children" sub={`${childList(s).length} child${childList(s).length === 1 ? '' : 'ren'} · your name · daily check-in`} onClick={sub('You & your children', YouSettings)} />
+        <Row ico="👨‍👩‍👧" title="You & your children" sub={`${childList(s).length} child${childList(s).length === 1 ? '' : 'ren'} · your name · daily check-in · tips`} onClick={sub('You & your children', YouSettings)} />
         <Row ico="🔐" title="App lock" sub={!isNative ? 'In the Android app' : lockPrefs().on ? 'On · fingerprint, face or screen lock' : 'Off · anyone with your unlocked phone can open it'} onClick={sub('App lock', LockSettings)} />
         <Row ico="💾" title="Backup & restore" sub={s.settings.lastBackup ? `Last backup ${new Date(s.settings.lastBackup).toLocaleDateString()}` : 'Not backed up yet – keep a copy safe'} onClick={openBackup} />
         <Row ico="📤" title="Data" sub="Export, share, import from other apps, start again" onClick={sub('Data', DataSettings)} />
@@ -213,6 +214,7 @@ function YouSettings() {
           <Segmented options={[{ value: 'auto', label: 'Auto' }, { value: 'always', label: 'Always' }, { value: 'never', label: 'Never' }]} value={st.loggedBy || 'auto'} onChange={(v) => updateSettings({ loggedBy: v })} />
         </Field>
         <Toggle label="Daily check-in for you" sub="A quick 'how are you doing?' on the Today screen" value={st.wellbeing} onChange={(v) => updateSettings({ wellbeing: v })} />
+        <TipsToggle />
       </Card>
       <Card>
         <Field label="Name (active child)"><input class="input" value={s.baby.name} onInput={(e) => setState((x) => ({ baby: { ...x.baby, name: e.currentTarget.value } }))} /></Field>
@@ -383,6 +385,7 @@ function searchIndex(s) {
     { ico: '📏', t: 'Units & time', w: 'ml fl oz ounces volume temperature celsius fahrenheit °c °f clock 12 24 hour am pm night hours', where: S, open: sub('Units & time', UnitSettings) },
     { ico: '🌙', t: 'Night hours', w: 'night starts ends bedtime night feeds', where: `${S} › Units & time`, open: sub('Units & time', UnitSettings) },
     { ico: '👨‍👩‍👧', t: 'You & your children', w: 'name parent child children baby add child twins sibling birthday date of birth avatar check-in wellbeing mood', where: S, open: sub('You & your children', YouSettings) },
+    { ico: '💡', t: 'Show tips again', w: 'tips tutorial help guide hints walkthrough how to first time bubbles', where: `${S} › You & your children`, open: sub('You & your children', YouSettings) },
     { ico: '👶', t: 'Add or edit a child', w: 'child baby name birthday avatar picture photo twins sibling switch', where: S, open: go(() => openChildren()) },
     { ico: '🔐', t: 'App lock', w: 'lock fingerprint face pin password biometric security privacy hide recent apps screenshots', where: S, open: sub('App lock', LockSettings) },
     { ico: '💾', t: 'Backup & restore', w: 'backup restore save copy new phone transfer file', where: S, open: openBackup },
@@ -619,7 +622,7 @@ export function Onboarding() {
   const finish = (demo) => {
     setState((x) => {
       const extra = FEATURES.filter((f) => x.settings.features?.[f.id]).map((f) => f.quick);
-      return { onboarded: true, settings: { ...x.settings, parentName: parent.trim(), trackersIntro: true, trackersIntro2: true, quickPickPending: true }, baby: { ...x.baby, name: name.trim() || x.baby.name, birth: birth || x.baby.birth }, quick: [...quickDefaultFor(birth || x.baby.birth), ...extra] };
+      return { onboarded: true, settings: { ...x.settings, parentName: parent.trim(), trackersIntro: true, trackersIntro2: true, quickPickPending: true, welcomePending: true }, baby: { ...x.baby, name: name.trim() || x.baby.name, birth: birth || x.baby.birth }, quick: [...quickDefaultFor(birth || x.baby.birth), ...extra] };
     });
     if (demo) loadDemoData();
     haptic('success');
@@ -678,4 +681,11 @@ function FeedMethodsCard() {
       </div>
     </Field>
   );
+}
+
+/** "Show tips again": one small tip the first time each page is opened. Kept on this phone only. */
+function TipsToggle() {
+  const [on, setOn] = useState(tipPrefs().on);
+  useEffect(() => onTips((p) => setOn(p.on)), []);
+  return <Toggle label="Show tips again" sub="One small tip the first time you open each page" value={on} onChange={(v) => { setTipsOn(v); if (v) toast('Tips are back on – open any page to see its tip'); }} />;
 }

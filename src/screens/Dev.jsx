@@ -73,7 +73,7 @@ function AddIdea({ close, onChange }) {
 
 /** Features as plain bullet points, from FEATURES.md (tables turned into "Feature (Free)" lines). */
 export function featuresText() {
-  const out = [`EveryCoo ${VERSION.replace(/-alpha$/, '')}: every feature`, ''];
+  const out = [`EveryCoo ${VERSION.replace(/-(alpha|beta)$/, '')}: every feature`, ''];
   let skip = true; // the notes before the first section are for us, not for pasting
   featuresMd.split('\n').forEach((line) => {
     if (/^## /.test(line)) { skip = /Questions to think about/i.test(line); if (!skip) out.push('', line.replace(/^##\s*(\d+\.\s*)?/, '').toUpperCase()); return; }

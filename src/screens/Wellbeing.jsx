@@ -108,7 +108,7 @@ export function CheckInPopup() {
   const name = parentName(s);
   const today = todaysCheck(s);
   const dismissedToday = s.settings.checkinDismissed === todayKey();
-  if (!s.settings.wellbeing || hidden || !show) return null;
+  if (!s.settings.wellbeing || s.settings.welcomePending || hidden || !show) return null;
   if ((today || dismissedToday) && stage === 'ask') return null;
 
   const close = () => { setHidden(true); };

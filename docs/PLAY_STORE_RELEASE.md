@@ -54,7 +54,7 @@ Every upload needs a higher `versionCode` (`android/app/build.gradle`). Each rel
 - Every Play Console answer, ready to paste: `docs/PLAY_CONSOLE_ANSWERS.md`.
 - The store app never asks to install other apps: `android/app/src/store/AndroidManifest.xml` removes `REQUEST_INSTALL_PACKAGES`, which only the personal app's self-updater needs.
 - `android.permission.DUMP` in the merged manifest is not a request. It's the lock AndroidX's ProfileInstaller puts on its own receiver.
-- Versions: the store app is `1.0.0` on Play; inside the app it still says alpha.
+- Versions: the store app is `1.0.0` on Play; inside the app it says beta.
 
 What the store app sends off the phone:
 - **No** analytics, crash reporting, ads or Firebase. Live family sync is not in the store app.

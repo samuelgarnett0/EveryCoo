@@ -34,6 +34,7 @@ import { PottyScreen } from './screens/Potty.jsx';
 import { TeethScreen } from './screens/Teeth.jsx';
 import { scheduleOccasionReminders } from './lib/occasions.js';
 import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
+import { PageTip, WelcomeHost } from './ui/Tips.jsx';
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
@@ -272,6 +273,8 @@ export function App() {
       {onboarded && <MomentViewerHost />}
       {onboarded && <StoryHost />}
       <SheetHost />
+      {onboarded && <WelcomeHost />}
+      {onboarded && <PageTip page={tab} />}
       {onboarded && <LockScreen />}
     </>
   );

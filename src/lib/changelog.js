@@ -1,9 +1,21 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.1.0-alpha';
+export const VERSION = '1.2.0-beta';
+/** The stage in the version name: alpha or beta. */
+export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.0', stage: 'beta', title: 'Welcome, tips and beta', was: null,
+    items: [
+      'EveryCoo is now in beta 🎉',
+      'A warm welcome straight after you add your names, with one question: would you like quick tips as you look around? Yes or no.',
+      'First-time tips: the first time you open each page, one small bubble points at its most useful feature. Tap Got it and it won\'t come back.',
+      'The feeding tip shows how to hide the ways of feeding you don\'t use (hold a button, then tap 👁). Every way of feeding is a good one.',
+      'Settings → You → Show tips again brings every tip back. Tips are remembered on each phone, not shared.',
+    ],
+  },
   {
     v: '1.1.0', title: 'Pro for both parents', was: null,
     items: [
@@ -758,6 +770,6 @@ export const CHANGELOG = [
 ];
 
 export function changelogMarkdown() {
-  return [`# ${APP_NAME} changelog`, '', `EveryCoo is in **alpha**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.`, '',
-    ...CHANGELOG.flatMap((r) => [`## ${r.v}-alpha · ${r.title}`, ...(r.was ? [`_was v${r.was}_`, ''] : ['']), ...r.items.map((i) => `- ${i}`), ''])].join('\n');
+  return [`# ${APP_NAME} changelog`, '', `EveryCoo is in **${STAGE}**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.`, '',
+    ...CHANGELOG.flatMap((r) => [`## ${r.v}-${r.stage || 'alpha'} · ${r.title}`, ...(r.was ? [`_was v${r.was}_`, ''] : ['']), ...r.items.map((i) => `- ${i}`), ''])].join('\n');
 }
