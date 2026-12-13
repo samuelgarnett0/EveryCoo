@@ -126,6 +126,12 @@ export const DEV_IDEAS = [
     prompt: ask('Add "Phlegmy / mucus" to the sick log: a new option in the sick form (next to the colour or type choices, with a fitting icon), shown in history rows, the Recent card, PDF/CSV reports and the Today sick alerts. Keep it with the next bigger release rather than its own update.'),
   },
   {
+    id: 'watch', area: 'New features', title: 'Watch app',
+    summary: 'Log feeds, nappies and sleep from your wrist, and see the next feed or dose at a glance',
+    detail: 'A small companion app for Wear OS watches (Galaxy Watch, Pixel Watch). One-tap buttons for the logs you use most (wet, dirty, bottle, breast left/right, start and stop sleep), the running feed or sleep timer, and a glance at the next feed, nap and when the next medicine dose is allowed. A watch face tile and complication show the time since the last feed. Everything goes through the phone, so nothing new leaves the family. Apple Watch would come with an iPhone version.',
+    prompt: ask('A Wear OS companion app for EveryCoo: a small native Kotlin/Compose for Wear OS module in the same Android project, paired with the phone app through the Wearable Data Layer (MessageClient/DataClient), no internet or account. On the watch: buttons for the quick logs (wet, dirty, bottle with an amount, breast left/right, start/stop sleep), the running timer with Stop, and a glance at the next feed, nap and next allowed medicine dose; plus a Tile and a complication showing time since the last feed. Logs are sent to the phone, which saves them through the same code as the widgets and notification buttons, and the phone sends a small summary back after each change. Check what Google Play needs for a Wear OS listing and tell me before publishing.'),
+  },
+  {
     id: 'recovery', area: 'New features', title: 'Parent recovery',
     summary: 'For the birthing parent: postnatal check, their own medicines, pelvic floor reminders',
     detail: 'A small optional section for the parent: the 6–8 week postnatal check reminder, their own medicines with the same double-dose protection, gentle pelvic floor exercise reminders, and links to NHS postnatal and mental health support. Fits with the daily check-in.',
