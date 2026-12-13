@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.1-beta';
+export const VERSION = '1.2.2-beta';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.2', stage: 'beta', title: 'No false alarms', was: null,
+    items: [
+      'Fixed a red warning that flashed for a moment after logging a dose, even when the dose was fine. The sheet was re-checking while it closed and seeing the dose you had just given.',
+      'Fixed text and pictures sometimes not showing (most often on the Recent card) until you tapped or scrolled. Cards now stop animating once they\'ve appeared, so the phone redraws them properly.',
+    ],
+  },
   {
     v: '1.2.1', stage: 'beta', title: 'Little hands stay in the book', was: null,
     items: [

@@ -2,6 +2,11 @@
 
 EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.2.2-beta · No false alarms
+
+- Fixed a red warning that flashed for a moment after logging a dose, even when the dose was fine. The sheet was re-checking while it closed and seeing the dose you had just given.
+- Fixed text and pictures sometimes not showing (most often on the Recent card) until you tapped or scrolled. Cards now stop animating once they've appeared, so the phone redraws them properly.
+
 ## 1.2.1-beta · Little hands stay in the book
 
 - While a story is open, the back button and back swipe no longer close it. Hold ✕ for a second to close the book, and a quick tap tells you how.

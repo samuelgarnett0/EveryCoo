@@ -226,11 +226,14 @@ function DoseForm({ medId, initial, close }) {
   const [note, setNote] = useState(initial?.note || '');
   const [bottle, setBottle] = useState(initial?.bottle || 'same');
   const [seenAlert, setSeenAlert] = useState(null);
+  // once logged, the sheet keeps the checks it showed: while it slides away it would otherwise see the
+  // dose that was just given and flash a "too soon" alert for it
+  const frozen = useRef(null);
   useEffect(() => { if (!initial && med) { setDose(med.dose || ''); setBottle('same'); } }, [mid]);
   if (!meds.length) return <Empty icon="💊" text="Add a medicine first." action={<Btn onClick={() => { close(); openMedEditor(); }}>Add medicine</Btn>} />;
   if (!med) return null;
-  let warnings = doseWarnings(med, s.meds, doses, t, initial?.id);
-  const early = earlyDoseWarning(med, doses, t, initial?.id);
+  let warnings = frozen.current ? [...frozen.current] : doseWarnings(med, s.meds, doses, t, initial?.id);
+  const early = frozen.current ? null : earlyDoseWarning(med, doses, t, initial?.id);
   if (early) warnings.splice(0, warnings.length, ...warnings.filter((w) => w.title !== 'Too soon for another dose'));
   if (early) warnings.unshift({ level: 'danger', title: 'Not due yet', text: `The next ${med.name} dose is due at ${fmtTime(early.dueAt)} (${until(early.dueAt)}${t > Date.now() + MIN ? ' after this time' : ''}).${early.last ? ` Last given ${fmtDateTime(early.last)}.` : ''} Giving it now could mean an extra dose.` });
   const lastDose = doses.filter((d) => d.medId === med.id && d.id !== initial?.id).sort((a, b) => b.t - a.t)[0];
@@ -238,7 +241,7 @@ function DoseForm({ medId, initial, close }) {
   const partnerByFile = !initial && Object.keys(swapPartners()).length > 0 && !['synced', 'syncing'].includes(getSyncStatus().state);
   const danger = warnings.some((w) => w.level === 'danger');
   const alertKey = danger ? `${mid}|${warnings.filter((w) => w.level === 'danger').map((w) => w.title).join('|')}` : '';
-  const showAlert = danger && !initial && seenAlert !== alertKey;
+  const showAlert = danger && !initial && seenAlert !== alertKey && !frozen.current;
   const tracking = med.stock?.track;
   const amt = parseDose(dose) || 0;
   const info = stockInfo(med, allDoses(s));
@@ -253,6 +256,7 @@ function DoseForm({ medId, initial, close }) {
   const sw = stockWords(med || {});
 
   const save = (overridden = false) => {
+    frozen.current = warnings;
     const prevStock = tracking ? { remaining: med.stock.remaining, openedAt: med.stock.openedAt } : null;
     let stockUsed = 0;
     if (tracking && !initial) {
