@@ -42,6 +42,16 @@ Go to **Clients → Create client → Android**. Create one client for each app:
 
 Google matches the app by package name + signing certificate. Nothing has to be copied into the code.
 
+## 4b. For the real Play Store app (do this after your first upload to Play)
+The Play client in step 4 needs the **App signing key** SHA-1, and Play Console only shows it once a bundle has been uploaded. So, in this order:
+1. Upload key made and its 4 secrets added (Actions → "Make Play upload key"), so CI publishes a signed `everycoo-play.aab`.
+2. Play Console → create the app → **Test and release → Testing → Internal testing → Create new release** → upload `everycoo-play.aab` (keep **Play App Signing** on).
+3. Play Console → **Test and release → Setup → App signing** → copy the **App signing key certificate** SHA-1 (not the upload key one).
+4. Google Cloud → **Clients → Create client → Android**: name `EveryCoo (Play Store)`, package `app.eyebaby.tracker.store`, that SHA-1.
+5. Google Auth Platform → **Audience → Publish app** (move from Testing to In production), otherwise only your test users can sign in.
+   - Use only the `drive.file` scope and **don't upload a logo**. Non-sensitive scopes with no logo shouldn't need Google's brand verification. If the console asks for verification anyway, it will want the home page (`https://samuelgarnett0.github.io/EveryCoo/`), the privacy policy (`…/EveryCoo/privacy/`) and ownership of the domain in Search Console.
+6. Install EveryCoo from the internal testing link on two phones and try step 5 below.
+
 ## 5. Try it
 1. Phone 1: **More → Family sharing → Google Drive → Start sharing**. Pick your Google account, allow access, then type your partner's Gmail and tap **Share**.
 2. Phone 2: **More → Family sharing → Google Drive → Join my partner's family**. Sign in with that Gmail, then tap **Join …'s family**.
