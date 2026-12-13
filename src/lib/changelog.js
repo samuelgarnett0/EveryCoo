@@ -1,11 +1,17 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.5-beta';
+export const VERSION = '1.2.6-beta';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.6', stage: 'beta', title: 'Tidy-up', was: null,
+    items: [
+      'Removed the High refresh rate option: it made no noticeable difference, so your phone decides the refresh rate as it always did.',
+    ],
+  },
   {
     v: '1.2.5', stage: 'beta', title: 'Smooth fast scrolling', was: null,
     items: [

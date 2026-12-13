@@ -2,6 +2,10 @@
 
 EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.2.6-beta · Tidy-up
+
+- Removed the High refresh rate option: it made no noticeable difference, so your phone decides the refresh rate as it always did.
+
 ## 1.2.5-beta · Smooth fast scrolling
 
 - Long lists like feed and dose history scroll smoothly when you flick fast: only the first rows fade in, rows skip the soft glow, and a card holding a long list no longer blurs what's behind it live.

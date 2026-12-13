@@ -10,7 +10,6 @@ import { fmtAge, todayIso, toDisplayVol, fromDisplayVol } from '../lib/format.js
 import { isShared } from '../ui/who.jsx';
 import { isStoreBuild } from '../lib/native.js';
 import { tipPrefs, onTips, setTipsOn } from '../lib/tips.js';
-import { canFastRefresh, fastRefreshOn, setFastRefresh } from '../lib/bookView.js';
 import { Segmented, Field, Toggle, Btn, Card, SectionTitle, Stepper, openSheet, toast, confirmDelete, closeAllSheets } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { openMedEditor } from './Health.jsx';
@@ -268,7 +267,6 @@ function LookSettings() {
           <Toggle label="Tilt to move the glow" sub="Tilt your phone and the glow shifts a little, as if it sits behind the screen" value={st.bgTilt !== false} onChange={(v) => set({ bgTilt: v })} />
         </> : <ProRow ico="🌊" title="Moving background" sub="The glow slowly drifts, and shifts as you tilt your phone" />}
         <Toggle label="Haptic feedback" value={st.haptics} onChange={(v) => set({ haptics: v })} />
-        {canFastRefresh && <FastRefreshToggle />}
       </Card>
     </div>
   );
@@ -397,7 +395,6 @@ function searchIndex(s) {
     { ico: '🎨', t: 'Theme: light, dark or system', w: 'dark mode light mode night theme colours colors', where: C, open: go(() => openCustomise()) },
     { ico: '✨', t: 'Colours and glow', w: 'colour color accent palette glow background ambient', where: C, open: go(() => openCustomise()) },
     { ico: '🪟', t: 'Card style and animations', w: 'glass frosted raised soft solid blur animation bouncy calm smooth motion moving background tilt haptics vibration two-column', where: C, open: go(() => openCustomise()) },
-    ...(canFastRefresh ? [{ ico: '⚡', t: 'High refresh rate', w: 'hz 120 90 60 refresh rate smooth smoother scrolling animation jitter lag frame', where: C, open: go(() => openCustomise()) }] : []),
     { ico: '🧭', t: 'Bottom bar', w: 'tabs navigation dock bar pages today button round circle middle move', where: C, open: gated('Customising the bottom bar', go(() => openDockEditor())) },
     { ico: '🖌️', t: 'Log colours & icons', w: 'colour color icon history rows edge emoji', where: C, open: gated('Log colours & icons', sub('Log colours & icons', LogLooks)) },
     { ico: '📱', t: 'Home-screen widgets', w: 'widget home screen launcher buttons', where: C, open: sub('Home-screen widgets', WidgetSettings) },
@@ -693,8 +690,3 @@ function TipsToggle() {
   return <Toggle label="Show tips again" sub="One small tip the first time you open each page" value={on} onChange={(v) => { setTipsOn(v); if (v) toast('Tips are back on – open any page to see its tip'); }} />;
 }
 
-/** High refresh rate: some phones keep apps like this at 60 Hz unless asked. Off unless you switch it on. */
-function FastRefreshToggle() {
-  const [on, setOn] = useState(fastRefreshOn());
-  return <Toggle label="High refresh rate" sub="Ask your screen for its fastest rate (e.g. 120 Hz) for smoother scrolling and animations. Uses a little more battery." value={on} onChange={(v) => { setOn(v); setFastRefresh(v); }} />;
-}
