@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.3-beta';
+export const VERSION = '1.2.4-beta';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.4', stage: 'beta', title: 'Smoother and snappier', was: null,
+    items: [
+      'Forms slide up faster and glide in smoothly instead of a long, springy settle, and close quicker too.',
+      'EveryCoo now asks the phone for its fastest screen refresh (120 Hz on phones that have it), including after folding or unfolding, so animations and scrolling look smoother.',
+    ],
+  },
   {
     v: '1.2.3', stage: 'beta', title: 'No more bright flashes', was: null,
     items: [

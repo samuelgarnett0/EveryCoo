@@ -471,10 +471,10 @@ textarea.input { resize: none; }
 .sheet-backdrop { position: absolute; inset: 0; background: rgba(5, 2, 14, 0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: fadeIn 300ms ease both; }
 :root[data-theme='light'] .sheet-backdrop { background: rgba(40, 20, 80, 0.2); }
 .sheet { position: relative; width: 100%; max-width: 620px; max-height: 92vh; display: flex; flex-direction: column;
-  border-radius: 32px 32px 0 0; padding-bottom: var(--safe-bottom); animation: sheetUp 720ms var(--spring) both;
+  border-radius: 32px 32px 0 0; padding-bottom: var(--safe-bottom); animation: sheetUp 420ms cubic-bezier(.2, .9, .25, 1) both; will-change: transform;
   transition: transform 500ms var(--spring); border-bottom: 0; }
 .sheet.dragging { transition: none; }
-.sheet-wrap.closing .sheet { animation: sheetDown 300ms cubic-bezier(.4, 0, 1, 1) both; }
+.sheet-wrap.closing .sheet { animation: sheetDown 240ms cubic-bezier(.4, 0, 1, 1) both; }
 .sheet-wrap.closing .sheet-backdrop { animation: fadeOut 300ms ease both; }
 @keyframes sheetUp { from { transform: translateY(100%); } }
 @keyframes sheetDown { to { transform: translateY(105%); } }
@@ -2442,7 +2442,7 @@ html[data-flick="down"] .baby-name, html[data-flick="down"] .tb-name { animation
 .center-link { display: block; margin: 8px auto 0; font-weight: 800; }
 /* centred pop-up (openSheet with { center: true }) */
 .sheet-wrap.center { align-items: center; padding: 20px; }
-.sheet-wrap.center .sheet { max-width: 420px; border-radius: 30px; border-bottom: 1px solid var(--glass-border); padding: 22px 4px 18px; animation: popCenter 520ms var(--spring) both; max-height: calc(100vh - 40px); }
+.sheet-wrap.center .sheet { max-width: 420px; border-radius: 30px; border-bottom: 1px solid var(--glass-border); padding: 22px 4px 18px; animation: popCenter 380ms cubic-bezier(.2, .9, .25, 1.1) both; will-change: transform, opacity; max-height: calc(100vh - 40px); }
 .sheet-wrap.center.closing .sheet { animation: popCenterOut 220ms ease both; }
 @keyframes popCenter { from { opacity: 0; transform: scale(.88) translateY(14px); } }
 @keyframes popCenterOut { to { opacity: 0; transform: scale(.94); } }
