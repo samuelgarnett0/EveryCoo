@@ -212,10 +212,10 @@ export const DEV_IDEAS = [
     prompt: ask('A "Country" setting (UK default, US): for the US use fl oz and °F by default, CDC/WHO growth charts as recommended in the US, the CDC vaccine schedule instead of the NHS one, US wording (diaper, pacifier, formula brands) and no NHS links. List the changes before starting.'),
   },
   {
-    id: 'i18n', area: 'Reaching more people', title: 'Translations',
-    summary: 'The app in other languages',
-    detail: 'Move all text into a translation file so the app can be offered in other languages. A big job, best done once the wording has settled.',
-    prompt: ask('Prepare EveryCoo for translation: move all user-facing text into language files with a small t() helper, keep English as it is, and add one more language as a test. Tell me how big the job is before starting.'),
+    id: 'i18n', area: 'Reaching more people', title: 'Regions and languages',
+    summary: 'The app in other languages, with health advice from each country\'s own health service, not just the NHS',
+    detail: 'Two parts. Languages: move all text into translation files so the app can be offered in other languages. Regions: everything medical follows the parent\'s country, chosen at setup and changeable in Settings: the vaccination schedule (UK NHS, US CDC, Ireland HSE, Australia, Canada, Germany STIKO and so on), growth charts (UK-WHO, CDC/WHO for the US), medicine doses and minimum ages, symptom-helper advice and links (NHS 111 becomes the local equivalent, emergency numbers 999/911/112/000), safe sleep and feeding guidance, units (ml/oz, kg/lb, °C/°F) and date formats. Each region\'s medical content is checked against its official source before that region goes live; until then a region falls back to WHO guidance with a clear note. A big job, best done once the wording has settled.',
+    prompt: ask('Regions and languages for EveryCoo. 1) Languages: move all user-facing text into language files with a small t() helper, keep English as it is, and add one more language as a test. 2) Regions: add a region setting (asked at onboarding, guessed from the phone locale, changeable in Settings) and move every piece of region-specific health content behind it: vaccination schedule, growth chart reference, medicine dosing and age limits, symptom-helper wording and links, emergency and advice numbers, safe sleep and feeding guidance, units and date format. Structure it as one data module per region (uk first, from the current NHS content), each listing its official sources and the date checked, with a WHO-based fallback clearly labelled. Do not invent medical content: list what each new region needs and its official sources, and tell me how big the job is before starting.'),
   },
 
   // ---- Home-screen widgets ----
