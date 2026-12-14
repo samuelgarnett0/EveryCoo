@@ -40,10 +40,10 @@ export function swapSleepKind(sl) {
 }
 
 /** "Already asleep?" – start the timer from a few minutes back. */
-function AgoStart({ kind }) {
+function AgoStart({ kind, bare }) {
   return (
     <div class="sleep-ago">
-      <span class="muted small">Already asleep? Started</span>
+      {!bare && <span class="muted small">Already asleep? Started</span>}
       <div class="chips ago-chips">
         {[5, 10, 15, 20, 30, 45, 60].map((m) => <button type="button" key={m} class="chip" onClick={() => startSleep(kind, Date.now() - m * 60e3)}>{m < 60 ? `${m}m` : '1h'} ago</button>)}
         <button type="button" class="chip" onClick={() => openSleepForm({ kind: kind || (isNight(Date.now() - HOUR) ? 'night' : 'nap'), start: Date.now() - HOUR, end: null, note: '', where: null, fresh: true })}>Other time…</button>
@@ -100,33 +100,43 @@ function SleepForm({ initial, start, close }) {
   );
 }
 
-export function SleepTimerCard() {
+/** Small pill that folds the "fell asleep earlier / already asleep" chips away on the small Today card. */
+function EarlierPill({ open, set, label }) {
+  return <button type="button" class={`earlier-pill${open ? ' on' : ''}`} onClick={(e) => { e.stopPropagation(); haptic('light'); set(!open); }}>{label}<span class="chev">▾</span></button>;
+}
+
+export function SleepTimerCard({ size }) {
   const sleeps = useStore((s) => s.sleeps);
   const birth = useStore((s) => s.baby.birth);
   const now = useNow(1000);
+  const [earlier, setEarlier] = useState(false);
+  const small = size === 'compact';
   const p = predictSleep(sleeps, birth, now);
   if (p.asleep) {
     const el = now - p.current.start;
     const prog = p.wakeAt ? Math.min(1, el / (p.wakeAt - p.current.start)) : 0;
+    const chips = <div class="chips ago-chips sleep-earlier">
+      {!small && <span class="muted small">Fell asleep earlier?</span>}
+      {[5, 10, 15, 30].map((m) => <button type="button" key={m} class="chip" onClick={() => { haptic('light'); upsert('sleeps', { ...p.current, start: p.current.start - m * 60e3 }); toast(`Asleep since ${fmtTime(p.current.start - m * 60e3)}`); setEarlier(false); }}>−{m}m</button>)}
+    </div>;
     return (
       <Card class="sleep-live glow-card">
         <div class="sleep-live-top">
           <div class="moon-orb breathe">{p.current.kind === 'night' ? '🌙' : '💤'}</div>
           <div>
             <div class="muted small">{p.current.kind === 'night' ? 'Night sleep' : 'Napping'} since {fmtTime(p.current.start)}</div>
-            <div class="big-clock">{fmtElapsed(el)}</div>
+            <div class="big-clock">{fmtElapsed(el)}{small && p.wakeAt ? <span class="wake-at">⏰ wake <b>~{fmtTime(p.wakeAt)}</b></span> : null}</div>
           </div>
+          {small && <EarlierPill open={earlier} set={setEarlier} label="Earlier?" />}
         </div>
         <div class="progress"><span style={{ width: `${prog * 100}%` }} /></div>
-        <NextSleepPill p={p} now={now} />
+        {!small && <NextSleepPill p={p} now={now} />}
+        {small && earlier && chips}
         <div class="row gap">
           <Btn class="grow" onClick={wakeUp}><Icon name="sun" size={18} /> Wake up</Btn>
           <Btn kind="secondary" onClick={() => swapSleepKind(p.current)}>{p.current.kind === 'night' ? '💤 Make it a nap' : '🌙 Make it night'}</Btn>
         </div>
-        <div class="chips ago-chips sleep-earlier">
-          <span class="muted small">Fell asleep earlier?</span>
-          {[5, 10, 15, 30].map((m) => <button type="button" key={m} class="chip" onClick={() => { haptic('light'); upsert('sleeps', { ...p.current, start: p.current.start - m * 60e3 }); toast(`Asleep since ${fmtTime(p.current.start - m * 60e3)}`); }}>−{m}m</button>)}
-        </div>
+        {!small && chips}
       </Card>
     );
   }
@@ -137,21 +147,22 @@ export function SleepTimerCard() {
         <div>
           <div class="muted small">Awake{p.awakeSince ? ` since ${fmtTime(p.awakeSince)}` : ''}</div>
           <div class="big-clock">{p.awakeSince ? fmtElapsed(now - p.awakeSince) : '—'}</div>
-          <div class="muted small">Wake window ≈ {fmtDur(p.wakeWindow)}{p.stats.usingAgeDefault ? ' (age-based)' : ' (learned)'}</div>
+          {!small && <div class="muted small">Wake window ≈ {fmtDur(p.wakeWindow)}{p.stats.usingAgeDefault ? ' (age-based)' : ' (learned)'}</div>}
         </div>
+        {small && <EarlierPill open={earlier} set={setEarlier} label="Already asleep?" />}
       </div>
       {p.awakeSince && <div class="progress"><span style={{ width: `${Math.min(100, ((now - p.awakeSince) / p.wakeWindow) * 100)}%` }} class={now - p.awakeSince > p.wakeWindow ? 'over' : ''} /></div>}
       <NextSleepPill p={p} now={now} />
+      {small && earlier && <AgoStart bare />}
       <div class="row gap">
         <Btn class="grow" onClick={() => startSleep('nap')}>💤 Start nap</Btn>
         <Btn class="grow" kind="secondary" onClick={() => startSleep('night')}>🌙 Bedtime</Btn>
       </div>
-      <AgoStart />
+      {!small && <AgoStart />}
     </Card>
   );
 }
 
-/** The next thing to expect: when they'll probably wake (asleep), or the next nap / bedtime (awake). */
 function NextSleepPill({ p, now }) {
   const soon = (t) => (t > now ? `in ${fmtDur(t - now)}` : t > now - 90 * 60e3 ? `${fmtDur(now - t)} ago` : null);
   if (p.asleep) {

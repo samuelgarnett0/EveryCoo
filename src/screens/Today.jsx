@@ -658,7 +658,7 @@ const RENDER = {
   quick: (size) => <HomeActions size={size} />,
   coming: (size) => <Coming size={size} />,
   tummy: (size) => <TummyCard size={size} />,
-  sleep: (size) => <div class={`sleepcard-${size}`}><SleepTimerCard />{size === 'big' && <TodaySleeps />}</div>,
+  sleep: (size) => <div class={`sleepcard-${size}`}><SleepTimerCard size={size} />{size === 'big' && <TodaySleeps />}</div>,
   supplies: (size) => <SuppliesCard size={size} />,
   upnext: (size) => <UpNext size={size} />,
   summary: (size) => <TodaySummary size={size} />,

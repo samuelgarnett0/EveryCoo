@@ -2567,3 +2567,13 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .next-list.clipped { overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); }
 .next-list.clipped::-webkit-scrollbar { display: none; }
 .next-list.clipped .next-row { scroll-snap-align: start; }
+/* Sleep card, small: one line for since + wake, and the "earlier" chips fold into a pill */
+.earlier-pill { margin-left: auto; align-self: flex-start; flex: none; border: 0; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); font: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.earlier-pill .chev { display: inline-block; transition: transform 240ms ease; }
+.earlier-pill.on .chev { transform: rotate(180deg); }
+.earlier-pill:active { transform: scale(.95); }
+.sleepcard-compact .sleep-live-top > div:nth-child(2) { display: block; flex: 1; min-width: 0; }
+.sleepcard-compact .big-clock { display: flex; align-items: baseline; gap: 10px; }
+.sleepcard-compact .wake-at { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+.sleepcard-compact .wake-at b { color: var(--text); }
+.sleepcard-compact .sleep-ago, .sleepcard-compact .sleep-earlier { margin-top: 0; }
