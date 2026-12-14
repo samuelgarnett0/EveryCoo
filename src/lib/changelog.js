@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.6-beta';
+export const VERSION = '1.2.7-beta';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.2.7', stage: 'beta', title: 'See everything that\'s up next', was: null,
+    items: [
+      'Up next on Today, when small: swipe the list up to see the rest, or tap "+3 more" to open them all (and "Show less" to tuck them away).',
+      'Clearer wording on the Customise categories row in More.',
+    ],
+  },
   {
     v: '1.2.6', stage: 'beta', title: 'Tidy-up', was: null,
     items: [

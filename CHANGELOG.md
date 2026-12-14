@@ -2,6 +2,11 @@
 
 EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
 
+## 1.2.7-beta · See everything that's up next
+
+- Up next on Today, when small: swipe the list up to see the rest, or tap "+3 more" to open them all (and "Show less" to tuck them away).
+- Clearer wording on the Customise categories row in More.
+
 ## 1.2.6-beta · Tidy-up
 
 - Removed the High refresh rate option: it made no noticeable difference, so your phone decides the refresh rate as it always did.

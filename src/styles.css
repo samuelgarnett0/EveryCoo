@@ -2559,3 +2559,11 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .list-row.tinted, .list-row.dose-row { box-shadow: none; }
 .glass:has(.list-row:nth-of-type(13)), .glass-strong:has(.list-row:nth-of-type(13)) {
   -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 92%, white); }
+/* Up next, compact: two rows show, the rest scroll inside the card; "+N more" opens them all */
+.up-more { border: 0; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); font: inherit; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+.up-more:active { transform: scale(.95); }
+.up-more-chev { display: inline-block; transition: transform 240ms ease; }
+.up-more-chev.up { transform: rotate(180deg); }
+.next-list.clipped { overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent); }
+.next-list.clipped::-webkit-scrollbar { display: none; }
+.next-list.clipped .next-row { scroll-snap-align: start; }

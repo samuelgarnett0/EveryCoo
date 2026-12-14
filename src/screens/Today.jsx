@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState, useRef, useLayoutEffect } from 'preact/hooks';
 import { SuppliesCard } from './Supplies.jsx';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Fragment } from 'preact';
@@ -329,20 +329,37 @@ function UpNext({ size = 'normal' }) {
   lockedMeds.forEach(({ m, st }) => items.push({ icon: <MedGlyph m={m} photo={false} size={22} />, title: m.name, time: st.nextAllowed, sub: st.safeNow ? 'can be given if needed' : st.limitHit ? '24h limit reached' : 'next dose allowed (if needed)', ok: st.safeNow, onClick: () => openDose(m.id) }));
   items.sort((a, b) => a.time - b.time);
   if (!items.length) return null;
-  const shown = size === 'compact' ? items.slice(0, 2) : items;
+  const compact = size === 'compact', extra = compact ? items.length - 2 : 0;
+  return <UpNextCard size={size} items={items} compact={compact} extra={extra} />;
+}
+
+/** Up next rows. Compact shows two rows; the rest scroll inside the card, or "+N more" opens them all. */
+function UpNextCard({ size, items, compact, extra }) {
+  const [open, setOpen] = useState(false);
+  const list = useRef(null);
+  const [h, setH] = useState(null);
+  const clipped = compact && extra > 0 && !open;
+  useLayoutEffect(() => {
+    if (!clipped || !list.current) return;
+    const rows = list.current.children;
+    if (rows.length >= 2) setH(rows[1].offsetTop + rows[1].offsetHeight - rows[0].offsetTop);
+  }, [clipped, items.length]);
+  const toggle = (e) => { e.stopPropagation(); haptic('light'); setOpen(!open); if (open && list.current) list.current.scrollTop = 0; };
   return (
     <Card class={`upnext up-${size}`} delay={80}>
-      <SectionTitle>Up next <span class="muted small">{size === 'compact' && items.length > 2 ? `+${items.length - 2} more` : 'smart estimates'}</span></SectionTitle>
-      {shown.map((it, i) => (
-        <div class="next-row pop-in" key={it.key || it.title} style={{ '--d': `${100 + i * 50}ms` }} onClick={it.onClick}>
-          <span class="row-ico">{it.icon}</span>
-          <span class="row-main"><span class="row-title">{it.title}</span><span class="row-sub">{it.sub}</span></span>
-          <span class="next-time">
-            <b>{fmtTime(it.time)}</b>
-            <small class={it.warn ? 'warn-txt' : it.ok ? 'ok-txt' : ''}>{it.ok ? '✓ now' : it.warn ? 'overdue' : until(it.time)}</small>
-          </span>
-        </div>
-      ))}
+      <SectionTitle action={compact && extra > 0 ? <button class="up-more" onClick={toggle}>{open ? 'Show less' : `+${extra} more`}<span class={`up-more-chev${open ? ' up' : ''}`}>▾</span></button> : null}>Up next {!(compact && extra > 0) && <span class="muted small">smart estimates</span>}</SectionTitle>
+      <div class={`next-list${clipped ? ' clipped' : ''}`} ref={list} style={clipped && h ? { maxHeight: `${h}px` } : null}>
+        {items.map((it, i) => (
+          <div class="next-row pop-in" key={it.key || it.title} style={{ '--d': `${100 + Math.min(i, 4) * 50}ms` }} onClick={it.onClick}>
+            <span class="row-ico">{it.icon}</span>
+            <span class="row-main"><span class="row-title">{it.title}</span><span class="row-sub">{it.sub}</span></span>
+            <span class="next-time">
+              <b>{fmtTime(it.time)}</b>
+              <small class={it.warn ? 'warn-txt' : it.ok ? 'ok-txt' : ''}>{it.ok ? '✓ now' : it.warn ? 'overdue' : until(it.time)}</small>
+            </span>
+          </div>
+        ))}
+      </div>
     </Card>
   );
 }
