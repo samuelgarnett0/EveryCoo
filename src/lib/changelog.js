@@ -1,53 +1,61 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.2.7-beta';
+export const VERSION = '1.0.0';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
   {
-    v: '1.2.7', stage: 'beta', title: 'See everything that\'s up next', was: null,
+    v: '1.0.0', stage: 'release', title: 'First release', was: null,
+    items: [
+      'EveryCoo 1.0 🎉 Thank you to everyone who tested the alpha and beta builds. Everything before this was a test version (0.x).',
+      'The sleep card on Today, when small: the expected wake time sits next to the timer, and "Earlier?" and "Already asleep?" fold into small pills so the card stays tidy.',
+      'Sick log: new "Phlegmy / mucusy" option for sick that\'s stringy or full of mucus, common with a cold, a cough or after crying. It shows in the history and in reports.',
+    ],
+  },
+  {
+    v: '0.58.0', stage: 'alpha', title: 'See everything that\'s up next', was: '1.2.7',
     items: [
       'Up next on Today, when small: swipe the list up to see the rest, or tap "+3 more" to open them all (and "Show less" to tuck them away).',
       'Clearer wording on the Customise categories row in More.',
     ],
   },
   {
-    v: '1.2.6', stage: 'beta', title: 'Tidy-up', was: null,
+    v: '0.57.0', stage: 'alpha', title: 'Tidy-up', was: '1.2.6',
     items: [
       'Removed the High refresh rate option: it made no noticeable difference, so your phone decides the refresh rate as it always did.',
     ],
   },
   {
-    v: '1.2.5', stage: 'beta', title: 'Smooth fast scrolling', was: null,
+    v: '0.56.0', stage: 'alpha', title: 'Smooth fast scrolling', was: '1.2.5',
     items: [
       'Long lists like feed and dose history scroll smoothly when you flick fast: only the first rows fade in, rows skip the soft glow, and a card holding a long list no longer blurs what\'s behind it live.',
       'High refresh rate is now a choice in More → Customise (off unless you switch it on): it asks your screen for its fastest rate, such as 120 Hz. It uses a little more battery.',
     ],
   },
   {
-    v: '1.2.4', stage: 'beta', title: 'Smoother and snappier', was: null,
+    v: '0.55.0', stage: 'alpha', title: 'Smoother and snappier', was: '1.2.4',
     items: [
       'Forms slide up faster and glide in smoothly instead of a long, springy settle, and close quicker too.',
       'EveryCoo now asks the phone for its fastest screen refresh (120 Hz on phones that have it), including after folding or unfolding, so animations and scrolling look smoother.',
     ],
   },
   {
-    v: '1.2.3', stage: 'beta', title: 'No more bright flashes', was: null,
+    v: '0.54.0', stage: 'alpha', title: 'No more bright flashes', was: '1.2.3',
     items: [
       'Fixed a bright flash in dark mode when opening a form or tapping into a text box (for example notes on a vaccine). Pop-up forms keep their glass steady as they open, and the phone\'s own background behind EveryCoo now follows the app\'s light or dark theme instead of the phone\'s.',
     ],
   },
   {
-    v: '1.2.2', stage: 'beta', title: 'No false alarms', was: null,
+    v: '0.53.0', stage: 'alpha', title: 'No false alarms', was: '1.2.2',
     items: [
       'Fixed a red warning that flashed for a moment after logging a dose, even when the dose was fine. The sheet was re-checking while it closed and seeing the dose you had just given.',
       'Fixed text and pictures sometimes not showing (most often on the Recent card) until you tapped or scrolled. Cards now stop animating once they\'ve appeared, so the phone redraws them properly.',
     ],
   },
   {
-    v: '1.2.1', stage: 'beta', title: 'Little hands stay in the book', was: null,
+    v: '0.52.0', stage: 'alpha', title: 'Little hands stay in the book', was: '1.2.1',
     items: [
       'While a story is open, the back button and back swipe no longer close it. Hold ✕ for a second to close the book, and a quick tap tells you how.',
       'The phone\'s top and bottom bars stay hidden while reading, so a stray swipe only peeks at them, and swipes near the side edges turn pages instead of going back.',
@@ -56,7 +64,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.2.0', stage: 'beta', title: 'Welcome, tips and beta', was: null,
+    v: '0.51.0', stage: 'alpha', title: 'Welcome, tips and beta', was: '1.2.0',
     items: [
       'EveryCoo is now in beta 🎉',
       'A warm welcome straight after you add your names, with one question: would you like quick tips as you look around? Yes or no.',
@@ -66,7 +74,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.1.0', title: 'Pro for both parents', was: null,
+    v: '0.50.0', stage: 'alpha', title: 'Pro for both parents', was: '1.1.0',
     items: [
       'EveryCoo Pro is now £19.99, paid once, and it covers both parents: when your partner joins your live Google Drive sharing, their phone gets Pro too.',
       'Live sharing through Google Drive is part of Pro. Starting it needs Pro; joining a partner who has Pro is free. Swapping updates by file stays free for everyone.',
@@ -75,13 +83,13 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.9', title: 'Supplies show the full size', was: null,
+    v: '0.49.0', stage: 'alpha', title: 'Supplies show the full size', was: '1.0.9',
     items: [
       'The Supplies card shows what\'s left next to the full size again, like "25 / 100 ml" or "180 g / 800 g + 1 spare tub". With more than one pack it still shows "47 tablets · 2 packs of 24, 1 opened".',
     ],
   },
   {
-    v: '1.0.8', title: 'Supplies at a glance', was: null,
+    v: '0.48.0', stage: 'alpha', title: 'Supplies at a glance', was: '1.0.8',
     items: [
       'New Supplies card on Today: formula, pumped milk and every tracked medicine in one place, whatever\'s running low or needs using first at the top, with how many days each will last. Tap a row to go straight to it. Make it small to see only what needs a look.',
       'Medicine stock is worded for what it is: "Track the patches", "Sachets in a box", "Puffs in a new inhaler", "New box" instead of always talking about a bottle.',
@@ -93,13 +101,13 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.7', title: 'Search that floats', was: null,
+    v: '0.47.0', stage: 'alpha', title: 'Search that floats', was: '1.0.7',
     items: [
       'Search is now a round 🔍 button floating bottom right on More. Tap it and it stretches into a search bar just above the bottom bar, with the results rising above it. Back, ✕ or tapping outside closes it.',
     ],
   },
   {
-    v: '1.0.6', title: 'Teeth, timers and a lock', was: null,
+    v: '0.46.0', stage: 'alpha', title: 'Teeth, timers and a lock', was: '1.0.6',
     items: [
       'Search at the top of More finds anything in EveryCoo: settings ("dark", "lock", "bottle sizes"), pages, things to log ("nap", "nappy"), your medicines, milestones, first words and books. Everyday words work too, like "diaper".',
       'Teeth (in Growing): tap each milk tooth on the chart as it comes through. It shows which are likely next for their age, a "Teething" card with what helps, how to look after new teeth, and the NHS guide. The first tooth goes into Moments too.',
@@ -114,7 +122,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.5', title: 'A round Today button', was: null,
+    v: '0.45.0', stage: 'alpha', title: 'A round Today button', was: '1.0.5',
     items: [
       'Today now sits in the middle of the bottom bar as a big round button. When it\'s not the page you\'re on it matches the other tabs and shrinks a little, so you can always tell where you are.',
       'The page you\'re on is filled with your accent colour, the same as the round Today button, and sliding your thumb along the bar still magnifies each tab, with a glow round Today as you pass it.',
@@ -122,7 +130,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.4', title: 'Sleep, fixed in a tap', was: null,
+    v: '0.44.0', stage: 'alpha', title: 'Sleep, fixed in a tap', was: '1.0.4',
     items: [
       'Forgot to start the timer? Under Start nap and Bedtime, "Already asleep?" starts it from 5 minutes to an hour ago, or any time you pick.',
       'While they\'re asleep: one tap turns a nap into night sleep (or back), and "Fell asleep earlier?" moves the start back by 5 to 30 minutes.',
@@ -130,7 +138,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.3', title: 'Potty training', was: null,
+    v: '0.43.0', stage: 'alpha', title: 'Potty training', was: '1.0.3',
     items: [
       'Potty training (switch it on in Customise categories; it sits in Growing): one tap for a wee or poo in the potty, a try or an accident, with 🙋 when they asked to go, and Woke dry once you get to naps and nights.',
       'A sticker chart that fills with every success, with your choice of sticker, size and the treat at the end, and a celebration when it\'s full.',
@@ -140,7 +148,7 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.2', title: 'Growth on one card', was: null,
+    v: '0.42.0', stage: 'alpha', title: 'Growth on one card', was: '1.0.2',
     items: [
       'Latest measurements shows weight, height and head side by side, each with its centile, so you don\'t have to switch pages, and it only shows the ones you take.',
       'The centile chart has Weight, Height and Head buttons on the same card, and you can swipe the chart to go between them. Tap a measurement to jump to its chart.',
@@ -148,13 +156,13 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.1', title: 'Pages that turn, one at a time', was: null,
+    v: '0.41.0', stage: 'alpha', title: 'Pages that turn, one at a time', was: '1.0.1',
     items: [
       'Picture books turn like real pages on a phone held upright too: drag a page and it lifts, curls and turns over to the left, with the next page underneath. Drag right to bring the last page back, flick to turn quickly, or tap the right or left side.',
     ],
   },
   {
-    v: '1.0.0', title: 'Ready for Google Play', was: null,
+    v: '0.40.0', stage: 'alpha', title: 'Ready for Google Play', was: '1.0.0',
     items: [
       'Picture books open like a real book on foldables and tablets: the cover first, then the pages side by side. Hold the corner and drag to turn a page, with a curl and a little physics, or tap the right or left side to go forward or back.',
       'Book view on phones: in a picture book, tap ⛶ and the phone turns sideways, goes full screen and shows the book as a two-page spread. Tap ↙ to go back.',
@@ -819,6 +827,6 @@ export const CHANGELOG = [
 ];
 
 export function changelogMarkdown() {
-  return [`# ${APP_NAME} changelog`, '', `EveryCoo is in **${STAGE}**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.`, '',
-    ...CHANGELOG.flatMap((r) => [`## ${r.v}-${r.stage || 'alpha'} · ${r.title}`, ...(r.was ? [`_was v${r.was}_`, ''] : ['']), ...r.items.map((i) => `- ${i}`), ''])].join('\n');
+  return [`# ${APP_NAME} changelog`, '', `EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.`, '',
+    ...CHANGELOG.flatMap((r) => [`## ${r.stage === 'release' ? r.v : `${r.v}-${r.stage || 'alpha'}`} · ${r.title}`, ...(r.was ? [`_was v${r.was}_`, ''] : ['']), ...r.items.map((i) => `- ${i}`), ''])].join('\n');
 }

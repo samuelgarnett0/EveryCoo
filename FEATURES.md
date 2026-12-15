@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.2.7 (beta). It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.0. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -99,7 +99,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Deleted-medicine undo and restore; reassign orphaned doses | FREE |
 | **Vaccines** (new in 0.29): NHS schedule from the birthday, one-tap logging per appointment, date, place, reactions, notes, NHS links, reminder two weeks before, Today card when due, catch-up "mark earlier as done", BCG and Hep B extras | FREE |
 | Paracetamol-after-MenB guide (3 doses) with reminders for doses 2 and 3 | FREE |
-| Sick tracker (vomits and similar); logging a sick within 2 hours of a medicine warns not to double dose and shows when the next dose is allowed | FREE |
+| Sick tracker (vomits and similar: amount, colour, projectile, phlegmy); logging a sick within 2 hours of a medicine warns not to double dose and shows when the next dose is allowed | FREE |
 | Illness tracking with temperatures, symptoms, mood faces, severity and temperature advice | FREE |
 | **Symptom helper** (yes/no questions, emergency signs first, NHS links, saved checks to show a GP) | FREE |
 | Doctor's appointments (GP, health visitor, jabs, hospital, dentist), reminders, questions to ask, notes afterwards | FREE |

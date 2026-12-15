@@ -143,6 +143,7 @@ function SickForm({ initial, close }) {
       {col && NEXT_STEPS[col.level] && <SickAlert a={{ level: col.level, ...NEXT_STEPS[col.level] }} />}
       <Card class="sub-card">
         <Toggle label="Projectile / forceful" sub="Shot out with force rather than dribbling" value={v.projectile} onChange={(x) => set({ projectile: x })} />
+        <Toggle label="Phlegmy / mucusy" sub="Stringy or full of mucus – common with a cold, a cough or after crying" value={!!v.phlegmy} onChange={(x) => set({ phlegmy: x })} />
         <Toggle label="Soon after a feed" value={v.afterFeed} onChange={(x) => set({ afterFeed: x })} />
       </Card>
       <Field label="Time">
@@ -189,7 +190,7 @@ export function SickPanel() {
                 <button type="button" class="list-row tinted pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, ...tint('sick') }} key={x.id} onClick={() => openSick(x)}>
                   <span class="row-ico"><LookIcon k="sick" /></span>
                   <span class="row-main">
-                    <span class="row-title">{SICK_AMOUNTS.find((a) => a.value === x.amount)?.label}{x.projectile && <span class="tag danger">projectile</span>}{c && c.level !== 'ok' && c.level !== 'watch' && <span class="tag danger">check</span>}</span>
+                    <span class="row-title">{SICK_AMOUNTS.find((a) => a.value === x.amount)?.label}{x.projectile && <span class="tag danger">projectile</span>}{x.phlegmy && <span class="tag">phlegmy</span>}{c && c.level !== 'ok' && c.level !== 'watch' && <span class="tag danger">check</span>}</span>
                     <span class="row-sub">{c?.label}{x.note ? ` · ${x.note}` : ''}</span>
                   </span>
                   {c && <span class="dot-col" style={{ background: c.hex }} />}

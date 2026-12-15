@@ -240,7 +240,7 @@ function illnessBlocks(d, since) {
       : { t: 'p', text: 'No temperature or symptom checks recorded in this period.' },
     { t: 'h2', text: 'Being sick / vomiting' },
     sick.length
-      ? { t: 'table', head: ['Date & time', 'Amount', 'Colour', 'Projectile', 'Note'], rows: sick.map((x) => [dt(x.t), SICK_AMOUNTS.find((a) => a.value === x.amount)?.label || '', SICK_COLOURS.find((c) => c.id === x.colour)?.label || '', x.projectile ? 'Yes' : '', x.note || '']) }
+      ? { t: 'table', head: ['Date & time', 'Amount', 'Colour', 'Projectile', 'Phlegmy', 'Note'], rows: sick.map((x) => [dt(x.t), SICK_AMOUNTS.find((a) => a.value === x.amount)?.label || '', SICK_COLOURS.find((c) => c.id === x.colour)?.label || '', x.projectile ? 'Yes' : '', x.phlegmy ? 'Yes' : '', x.note || '']) }
       : { t: 'p', text: 'None recorded in this period.' },
   ];
 }
@@ -442,7 +442,7 @@ export function buildCsv(id) {
   d.nappies.forEach((n) => rows.push([nm, `Nappy (${n.kind})`, iso(n.t), '', '', '', [POO_COLOURS.find((c) => c.id === n.colour)?.label, n.consistency, n.bypass && 'bypassed'].filter(Boolean).join('; '), n.note || '']));
   d.doses.forEach((x) => rows.push([nm, 'Medicine', iso(x.t), '', '', '', `${s.meds.find((m) => m.id === x.medId)?.name || x.medName || ''} ${x.dose || ''} ${x.unit || ''}`.trim(), x.note || '']));
   d.readings.forEach((r) => rows.push([nm, 'Temperature / symptoms', iso(r.t), '', '', '', [r.temp && `${r.temp} C`, r.severity && `severity ${r.severity}`, r.mood && `mood ${r.mood}`, ...(r.symptoms || [])].filter(Boolean).join('; '), r.note || '']));
-  (d.sick || []).forEach((x) => rows.push([nm, 'Sick', iso(x.t), '', '', '', [x.amount, SICK_COLOURS.find((c) => c.id === x.colour)?.label, x.projectile && 'projectile'].filter(Boolean).join('; '), x.note || '']));
+  (d.sick || []).forEach((x) => rows.push([nm, 'Sick', iso(x.t), '', '', '', [x.amount, SICK_COLOURS.find((c) => c.id === x.colour)?.label, x.projectile && 'projectile', x.phlegmy && 'phlegmy'].filter(Boolean).join('; '), x.note || '']));
   d.growth.forEach((g) => rows.push([nm, 'Growth', iso(g.t), '', '', '', [g.weight && `${g.weight} kg`, g.length && `${g.length} cm`, g.head && `head ${g.head} cm`].filter(Boolean).join('; '), g.note || '']));
   d.milestones.forEach((m) => rows.push([nm, 'Milestone', m.date || 'not sure', '', '', '', m.word ? `${m.title}: ${m.word}` : m.title, m.note || '']));
   return '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');

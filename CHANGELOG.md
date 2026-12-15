@@ -1,43 +1,57 @@
 # EveryCoo changelog
 
-EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby.
+EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
-## 1.2.7-beta · See everything that's up next
+## 1.0.0 · First release
+
+- EveryCoo 1.0 🎉 Thank you to everyone who tested the alpha and beta builds. Everything before this was a test version (0.x).
+- The sleep card on Today, when small: the expected wake time sits next to the timer, and "Earlier?" and "Already asleep?" fold into small pills so the card stays tidy.
+- Sick log: new "Phlegmy / mucusy" option for sick that's stringy or full of mucus, common with a cold, a cough or after crying. It shows in the history and in reports.
+
+## 0.58.0-alpha · See everything that's up next
+_was v1.2.7_
 
 - Up next on Today, when small: swipe the list up to see the rest, or tap "+3 more" to open them all (and "Show less" to tuck them away).
 - Clearer wording on the Customise categories row in More.
 
-## 1.2.6-beta · Tidy-up
+## 0.57.0-alpha · Tidy-up
+_was v1.2.6_
 
 - Removed the High refresh rate option: it made no noticeable difference, so your phone decides the refresh rate as it always did.
 
-## 1.2.5-beta · Smooth fast scrolling
+## 0.56.0-alpha · Smooth fast scrolling
+_was v1.2.5_
 
 - Long lists like feed and dose history scroll smoothly when you flick fast: only the first rows fade in, rows skip the soft glow, and a card holding a long list no longer blurs what's behind it live.
 - High refresh rate is now a choice in More → Customise (off unless you switch it on): it asks your screen for its fastest rate, such as 120 Hz. It uses a little more battery.
 
-## 1.2.4-beta · Smoother and snappier
+## 0.55.0-alpha · Smoother and snappier
+_was v1.2.4_
 
 - Forms slide up faster and glide in smoothly instead of a long, springy settle, and close quicker too.
 - EveryCoo now asks the phone for its fastest screen refresh (120 Hz on phones that have it), including after folding or unfolding, so animations and scrolling look smoother.
 
-## 1.2.3-beta · No more bright flashes
+## 0.54.0-alpha · No more bright flashes
+_was v1.2.3_
 
 - Fixed a bright flash in dark mode when opening a form or tapping into a text box (for example notes on a vaccine). Pop-up forms keep their glass steady as they open, and the phone's own background behind EveryCoo now follows the app's light or dark theme instead of the phone's.
 
-## 1.2.2-beta · No false alarms
+## 0.53.0-alpha · No false alarms
+_was v1.2.2_
 
 - Fixed a red warning that flashed for a moment after logging a dose, even when the dose was fine. The sheet was re-checking while it closed and seeing the dose you had just given.
 - Fixed text and pictures sometimes not showing (most often on the Recent card) until you tapped or scrolled. Cards now stop animating once they've appeared, so the phone redraws them properly.
 
-## 1.2.1-beta · Little hands stay in the book
+## 0.52.0-alpha · Little hands stay in the book
+_was v1.2.1_
 
 - While a story is open, the back button and back swipe no longer close it. Hold ✕ for a second to close the book, and a quick tap tells you how.
 - The phone's top and bottom bars stay hidden while reading, so a stray swipe only peeks at them, and swipes near the side edges turn pages instead of going back.
 - New 📌 button: pins the screen so home, other apps and the notification shade are blocked until you hold ✕ to close the book. Your phone asks once each time; if nothing happens, switch on App pinning in its Settings.
 - Taps and page turns now work while someone else's finger is also on the screen, like when you're guiding their hand or a palm is resting on the page.
 
-## 1.2.0-beta · Welcome, tips and beta
+## 0.51.0-alpha · Welcome, tips and beta
+_was v1.2.0_
 
 - EveryCoo is now in beta 🎉
 - A warm welcome straight after you add your names, with one question: would you like quick tips as you look around? Yes or no.
@@ -45,18 +59,21 @@ EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the a
 - The feeding tip shows how to hide the ways of feeding you don't use (hold a button, then tap 👁). Every way of feeding is a good one.
 - Settings → You → Show tips again brings every tip back. Tips are remembered on each phone, not shared.
 
-## 1.1.0-alpha · Pro for both parents
+## 0.50.0-alpha · Pro for both parents
+_was v1.1.0_
 
 - EveryCoo Pro is now £19.99, paid once, and it covers both parents: when your partner joins your live Google Drive sharing, their phone gets Pro too.
 - Live sharing through Google Drive is part of Pro. Starting it needs Pro; joining a partner who has Pro is free. Swapping updates by file stays free for everyone.
 - The privacy policy now mentions App lock and the yes/no Pro marker on your phone's file in your family's Drive folder.
 - The Play Store version no longer carries a debugging permission (DUMP) from a library it didn't need.
 
-## 1.0.9-alpha · Supplies show the full size
+## 0.49.0-alpha · Supplies show the full size
+_was v1.0.9_
 
 - The Supplies card shows what's left next to the full size again, like "25 / 100 ml" or "180 g / 800 g + 1 spare tub". With more than one pack it still shows "47 tablets · 2 packs of 24, 1 opened".
 
-## 1.0.8-alpha · Supplies at a glance
+## 0.48.0-alpha · Supplies at a glance
+_was v1.0.8_
 
 - New Supplies card on Today: formula, pumped milk and every tracked medicine in one place, whatever's running low or needs using first at the top, with how many days each will last. Tap a row to go straight to it. Make it small to see only what needs a look.
 - Medicine stock is worded for what it is: "Track the patches", "Sachets in a box", "Puffs in a new inhaler", "New box" instead of always talking about a bottle.
@@ -66,11 +83,13 @@ EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the a
 - Customise → Ambient glow → Everyone works again when a child had their own glow: picking one for everyone now applies to everyone (and tells you whose own glow it replaced).
 - The Progress page is gone: each page's own cards can be added to Today now. Its milestones card lives on: add "Milestones" from ＋ Add a card → Growing for a quick look at each area.
 
-## 1.0.7-alpha · Search that floats
+## 0.47.0-alpha · Search that floats
+_was v1.0.7_
 
 - Search is now a round 🔍 button floating bottom right on More. Tap it and it stretches into a search bar just above the bottom bar, with the results rising above it. Back, ✕ or tapping outside closes it.
 
-## 1.0.6-alpha · Teeth, timers and a lock
+## 0.46.0-alpha · Teeth, timers and a lock
+_was v1.0.6_
 
 - Search at the top of More finds anything in EveryCoo: settings ("dark", "lock", "bottle sizes"), pages, things to log ("nap", "nappy"), your medicines, milestones, first words and books. Everyday words work too, like "diaper".
 - Teeth (in Growing): tap each milk tooth on the chart as it comes through. It shows which are likely next for their age, a "Teething" card with what helps, how to look after new teeth, and the NHS guide. The first tooth goes into Moments too.
@@ -83,19 +102,22 @@ EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the a
 - Calmer edit mode: big cards sway gently instead of shaking.
 - A medicine used by more than one child now says "Same bottle as…", so it's clear only the bottle is shared and doses are counted separately.
 
-## 1.0.5-alpha · A round Today button
+## 0.45.0-alpha · A round Today button
+_was v1.0.5_
 
 - Today now sits in the middle of the bottom bar as a big round button. When it's not the page you're on it matches the other tabs and shrinks a little, so you can always tell where you are.
 - The page you're on is filled with your accent colour, the same as the round Today button, and sliding your thumb along the bar still magnifies each tab, with a glow round Today as you pass it.
 - Move Today anywhere in the bar in Customise, Bottom bar. It's only round in the exact middle, and you can switch the round button off.
 
-## 1.0.4-alpha · Sleep, fixed in a tap
+## 0.44.0-alpha · Sleep, fixed in a tap
+_was v1.0.4_
 
 - Forgot to start the timer? Under Start nap and Bedtime, "Already asleep?" starts it from 5 minutes to an hour ago, or any time you pick.
 - While they're asleep: one tap turns a nap into night sleep (or back), and "Fell asleep earlier?" moves the start back by 5 to 30 minutes.
 - Every sleep in the history has a 🌙⇄ / 💤⇄ button to switch it between nap and night sleep without opening it.
 
-## 1.0.3-alpha · Potty training
+## 0.43.0-alpha · Potty training
+_was v1.0.3_
 
 - Potty training (switch it on in Customise categories; it sits in Growing): one tap for a wee or poo in the potty, a try or an accident, with 🙋 when they asked to go, and Woke dry once you get to naps and nights.
 - A sticker chart that fills with every success, with your choice of sticker, size and the treat at the end, and a celebration when it's full.
@@ -103,17 +125,20 @@ EveryCoo is in **beta**. Builds before 0.11 were numbered 1.0–1.10 while the a
 - Plan & reminders: stages from getting ready to done, an optional reminder to offer the potty, and the good moments to try. A getting-ready checklist and a guide follow the NHS's current advice, with links to the NHS pages.
 - The self-updating version finds its updates again.
 
-## 1.0.2-alpha · Growth on one card
+## 0.42.0-alpha · Growth on one card
+_was v1.0.2_
 
 - Latest measurements shows weight, height and head side by side, each with its centile, so you don't have to switch pages, and it only shows the ones you take.
 - The centile chart has Weight, Height and Head buttons on the same card, and you can swipe the chart to go between them. Tap a measurement to jump to its chart.
 - Every growth card has real sizes. Small: the three figures and centiles, a compact chart, the last 3 entries. Medium: dates, the full chart and notes. Large: the change since last time and whether they're on the same centile line, a bigger chart with a table of every measurement, and the full history.
 
-## 1.0.1-alpha · Pages that turn, one at a time
+## 0.41.0-alpha · Pages that turn, one at a time
+_was v1.0.1_
 
 - Picture books turn like real pages on a phone held upright too: drag a page and it lifts, curls and turns over to the left, with the next page underneath. Drag right to bring the last page back, flick to turn quickly, or tap the right or left side.
 
-## 1.0.0-alpha · Ready for Google Play
+## 0.40.0-alpha · Ready for Google Play
+_was v1.0.0_
 
 - Picture books open like a real book on foldables and tablets: the cover first, then the pages side by side. Hold the corner and drag to turn a page, with a curl and a little physics, or tap the right or left side to go forward or back.
 - Book view on phones: in a picture book, tap ⛶ and the phone turns sideways, goes full screen and shows the book as a two-page spread. Tap ↙ to go back.

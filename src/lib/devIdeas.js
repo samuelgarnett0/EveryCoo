@@ -120,12 +120,6 @@ export const DEV_IDEAS = [
     prompt: ask('Medicine search when adding a medicine: research which UK source we can use (NHS dm+d via the NHS Terminology Server/TRUD, NHS website medicines A to Z, or another open dataset with a licence that allows it in an app) and tell me the options and any sign-up before building. Then add a search box at the top of the medicine editor that looks up products by name, shows matches with strength and form, and on picking one fills in name, strength, form (liquid/tablet/sachet/etc.), unit, pack size and active ingredients. Store the ingredients on the medicine and use them in the double-dose check (two products sharing an ingredient count together). The parent still confirms the dose. Keep manual entry, work offline after picking, and never send anything about the child. Free.'),
   },
   {
-    id: 'phlegmy-sick', area: 'Small fixes', title: 'Phlegmy sick in the sick log (next update)',
-    summary: 'Add "phlegmy / mucus" as a type of sick. Small: do it with the next bigger update',
-    detail: 'Add a phlegmy (mucus) option to the sick log alongside the existing amounts and colours, show it in history, reports and the sick alerts, and include it in the symptom helper where sick is asked about.',
-    prompt: ask('Add "Phlegmy / mucus" to the sick log: a new option in the sick form (next to the colour or type choices, with a fitting icon), shown in history rows, the Recent card, PDF/CSV reports and the Today sick alerts. Keep it with the next bigger release rather than its own update.'),
-  },
-  {
     id: 'watch', area: 'New features', title: 'Watch app',
     summary: 'Log feeds, nappies and sleep from your wrist, and see the next feed or dose at a glance',
     detail: 'A small companion app for Wear OS watches (Galaxy Watch, Pixel Watch). One-tap buttons for the logs you use most (wet, dirty, bottle, breast left/right, start and stop sleep), the running feed or sleep timer, and a glance at the next feed, nap and when the next medicine dose is allowed. A watch face tile and complication show the time since the last feed. Everything goes through the phone, so nothing new leaves the family. Apple Watch would come with an iPhone version.',

@@ -104,7 +104,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-${{ github.ref_name == 'main' && 'main' || 'dev' }}
-          name: everycoo beta (latest ${{ github.ref_name }} build)
+          name: everycoo (latest ${{ github.ref_name }} build)
           prerelease: ${{ github.ref_name != 'main' }}
           make_latest: ${{ github.ref_name == 'main' }}
           body: |
