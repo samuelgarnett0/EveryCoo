@@ -33,6 +33,7 @@ import { SchoolScreen } from './screens/School.jsx';
 import { PottyScreen } from './screens/Potty.jsx';
 import { TeethScreen } from './screens/Teeth.jsx';
 import { scheduleOccasionReminders } from './lib/occasions.js';
+import { syncTesterReminders } from './lib/testers.js';
 import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
 import { PageTip, WelcomeHost } from './ui/Tips.jsx';
 
@@ -223,7 +224,7 @@ export function App() {
   useEffect(() => { initWidgets((s) => quickCatalog(s)); initLiveTimers(); initAppLock(); }, []);
   // Birthday / Christmas / Easter reminders: refresh once a day-ish and whenever the app opens.
   useEffect(() => {
-    const go = () => { if (!document.hidden) scheduleOccasionReminders(getState()); };
+    const go = () => { if (!document.hidden) { scheduleOccasionReminders(getState()); syncTesterReminders(); } };
     const t = setTimeout(go, 2500);
     document.addEventListener('visibilitychange', go);
     return () => { clearTimeout(t); document.removeEventListener('visibilitychange', go); };

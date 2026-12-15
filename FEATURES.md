@@ -192,6 +192,7 @@ These tags show the *current* split, which is what's up for discussion.
 ## 11. Reminders and notifications
 
 All FREE:
+- Daily tester reminder while in testing: a gentle nudge at 18:30 and a last call at 21:45 on days the app hasn't been opened (on by default in the Play build, can be turned off)
 - Medicine schedule
 - Overdue medicines
 - Low stock
@@ -220,6 +221,7 @@ All FREE:
 |---|---|
 | In-app updates as a small "Update available" pill (personal build only; the store build updates through Play) | FREE |
 | What's new changelog, check for updates | FREE |
+| **Coo Catch** (testing only, More › Testers): a little game where Coo catches bottles, teddies and ducks and dodges the poos, with a best score | FREE |
 | Onboarding: name, child, choose categories, demo week | FREE |
 | Welcome pop-up after onboarding with your names and one question: would you like quick tips? (Yes / No) | FREE |
 | First-time tips: one small bubble per page (Today, Feed, Sleep, Nappies, Health, Growing, More) the first time it's opened, pointing at its most useful feature; remembered per phone; Settings → You → "Show tips again" | FREE |

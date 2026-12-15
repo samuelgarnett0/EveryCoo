@@ -2585,3 +2585,16 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .sleep-training .st-row{display:flex;gap:12px;align-items:flex-start}
 .sleep-training .st-row p{margin:2px 0 0}
 .tip-banner{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:14px;padding:10px 12px;font-size:13.5px}
+/* Coo Catch */
+.coo-catch{display:grid;gap:10px}
+.cc-bar{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.cc-field{position:relative;container-type:inline-size;height:min(62vh,520px);border-radius:22px;overflow:hidden;touch-action:none;user-select:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,#bfe3ff) 0%,color-mix(in srgb,var(--accent) 8%,#fff6e8) 100%)}
+[data-theme="dark"] .cc-field{background:linear-gradient(180deg,#1d2840,#2a2235)}
+.cc-item,.cc-coo,.cc-pop{position:absolute;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.cc-item{font-size:9cqw}
+.cc-coo{bottom:2cqw;transform:translateX(-50%) scaleX(-1);font-size:13cqw;transition:left .06s linear}
+.cc-pop{font-weight:800;font-size:5cqw;color:var(--accent);animation:ccpop .7s ease-out forwards}
+@keyframes ccpop{to{opacity:0;transform:translate(-50%,-160%)}}
+.cc-panel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:24px}
+.cc-big{font-size:64px;line-height:1}

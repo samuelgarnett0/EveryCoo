@@ -2,6 +2,7 @@ import { openSymptomHelper } from './SymptomHelper.jsx';
 import { anyFeature, featureOn, setFeature, FEATURES } from './Activities.jsx';
 import { openChangelog } from './Changelog.jsx';
 import { isStoreBuild } from '../lib/native.js';
+import { TESTING } from '../lib/testers.js';
 import { openFamily } from './Family.jsx';
 import { VERSION } from '../lib/changelog.js';
 import { useStore, updateSettings, childList, getState, switchChild } from '../lib/store.js';
@@ -128,6 +129,13 @@ export function MoreScreen({ go }) {
         <Row ico="📤" title="Export, share & import" sub="PDFs for GP & nursery, spreadsheets, imports" onClick={openExport} />
         <Row ico="💛" title="Invite friends" sub="Share EveryCoo – unlock exclusive glows and free Pro" onClick={openInvite} />
       </Card>
+
+      {TESTING && <>
+        <h3 class="more-head">Testers</h3>
+        <Card class="more-list">
+          <Row ico="🎮" title="Coo Catch" sub="A little game for when there's no baby to log. Catch the bottles, dodge the poos" onClick={() => import('./CooCatch.jsx').then((m) => m.openCooCatch())} />
+        </Card>
+      </>}
 
       <h3 class="more-head">App</h3>
       <Card class="more-list">

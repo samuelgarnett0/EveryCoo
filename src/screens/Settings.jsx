@@ -16,6 +16,7 @@ import { openMedEditor } from './Health.jsx';
 import { restoreMed } from './Meds.jsx';
 import { openChangelog } from './Changelog.jsx';
 import { NapControl, openSleepTraining } from './Sleep.jsx';
+import { TESTING, testerReminders, syncTesterReminders } from '../lib/testers.js';
 import { VERSION } from '../lib/changelog.js';
 import { openChildren } from './Children.jsx';
 import { openExport, BackupPanel } from './Export.jsx';
@@ -312,6 +313,7 @@ function ReminderSettings() {
   return (
     <div class="form">
       <Card>
+        {TESTING && <Toggle label="Daily tester reminder" sub="While EveryCoo is being tested: a gentle nudge in the evening if you haven't opened it, and a last call before bedtime" value={testerReminders(st)} onChange={(v) => { set({ testerReminders: v }); setTimeout(syncTesterReminders, 50); }} />}
         <Toggle label="Running timers in the notification bar" sub="A sleep or breastfeed you're timing shows on the lock screen with a live clock and Woke up, Switch side and Pause buttons" value={st.liveTimers !== false} onChange={(v) => set({ liveTimers: v })} />
         <Toggle label="Medicine window reminders" sub="Notify when the next dose is allowed, and when a required dose is due" value={st.medReminders} onChange={(v) => set({ medReminders: v })} />
         <Toggle label="Medicine running low" sub="Notify when a tracked bottle is low, empty or past its use-by" value={st.stockReminders} onChange={(v) => set({ stockReminders: v })} />
@@ -413,6 +415,10 @@ function searchIndex(s) {
     { ico: '💤', t: 'Sleep settings', w: 'sleep night starts ends nap', where: K, open: go(() => openTrackers('Sleep')) },
     { ico: '😴', t: 'Nap suggestions: auto, one a day or off', w: 'nap naps suggestions sweet spot turn off stop toddler no naps dropped one nap night only', where: `${K} › Sleep`, open: go(() => openTrackers('Sleep')) },
     { ico: '🧸', t: 'Sleep training and settling tips', w: 'sleep training settling bedtime routine controlled comforting gradual retreat chair method night waking toddler clock', where: 'Sleep', open: go(() => openSleepTraining()) },
+    ...(TESTING ? [
+      { ico: '🎮', t: 'Coo Catch (game)', w: 'game play bored coo catch tester fun', where: 'More › Testers', open: go(() => import('./CooCatch.jsx').then((m) => m.openCooCatch())) },
+      { ico: '🧪', t: 'Daily tester reminder', w: 'tester testing reminder daily notification nudge', where: `${S} › Reminders`, open: sub('Reminders', ReminderSettings) },
+    ] : []),
     { ico: '🎵', t: 'Sleep sounds', w: 'white noise shush rain sounds sleep music', where: 'Sleep', open: page('sleep') },
     { ico: '🌑', t: 'Sleep mode (night screen)', w: 'night screen clock black dim', where: 'Sleep', open: page('sleep') },
     { ico: '💊', t: 'Medicines', w: 'medicine medication calpol paracetamol ibuprofen nurofen tablets add medicine dose deleted restore', where: K, open: go(() => openTrackers('Health')) },
