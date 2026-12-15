@@ -5,7 +5,7 @@ import { guardDouble } from '../ui/double.jsx';
 import { useState } from 'preact/hooks';
 import { fitCols } from '../lib/cols.js';
 import { useWide } from '../ui/CardBoard.jsx';
-import { useStore, upsert, remove, getState } from '../lib/store.js';
+import { useStore, upsert, remove, getState, updateChild } from '../lib/store.js';
 import { predictSleep, lastNDays } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtElapsed, fmtDay, toLocalInput, fromLocalInput, until, isNight, HOUR } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
@@ -111,7 +111,8 @@ export function SleepTimerCard({ size }) {
   const now = useNow(1000);
   const [earlier, setEarlier] = useState(false);
   const small = size === 'compact';
-  const p = predictSleep(sleeps, birth, now);
+  const napSet = useStore((s) => s.baby.naps);
+  const p = predictSleep(sleeps, birth, now, napSet);
   if (p.asleep) {
     const el = now - p.current.start;
     const prog = p.wakeAt ? Math.min(1, el / (p.wakeAt - p.current.start)) : 0;
@@ -147,11 +148,12 @@ export function SleepTimerCard({ size }) {
         <div>
           <div class="muted small">Awake{p.awakeSince ? ` since ${fmtTime(p.awakeSince)}` : ''}</div>
           <div class="big-clock">{p.awakeSince ? fmtElapsed(now - p.awakeSince) : '—'}</div>
-          {!small && <div class="muted small">Wake window ≈ {fmtDur(p.wakeWindow)}{p.stats.usingAgeDefault ? ' (age-based)' : ' (learned)'}</div>}
+          {!small && (p.nextNap ? <div class="muted small">Wake window ≈ {fmtDur(p.wakeWindow)}{p.stats.usingAgeDefault ? ' (age-based)' : ' (learned)'}</div>
+            : p.napMode === 'off' ? <div class="muted small">Nap suggestions off · bedtime estimate only</div> : p.napMode === 'dropped' ? <div class="muted small">No naps lately · bedtime estimate only</div> : null)}
         </div>
         {small && <EarlierPill open={earlier} set={setEarlier} label="Already asleep?" />}
       </div>
-      {p.awakeSince && <div class="progress"><span style={{ width: `${Math.min(100, ((now - p.awakeSince) / p.wakeWindow) * 100)}%` }} class={now - p.awakeSince > p.wakeWindow ? 'over' : ''} /></div>}
+      {p.awakeSince && p.nextNap && <div class="progress"><span style={{ width: `${Math.min(100, ((now - p.awakeSince) / p.wakeWindow) * 100)}%` }} class={now - p.awakeSince > p.wakeWindow ? 'over' : ''} /></div>}
       <NextSleepPill p={p} now={now} />
       {small && earlier && <AgoStart bare />}
       <div class="row gap">
@@ -185,27 +187,94 @@ function NextSleepPill({ p, now }) {
 
 function SleepPredict({ sleeps, birth }) {
   useNow(30e3);
-  const p = predictSleep(sleeps, birth);
+  const napSet = useStore((s) => s.baby.naps);
+  const p = predictSleep(sleeps, birth, Date.now(), napSet);
   if (p.asleep) return null;
+  const noNaps = p.napMode === 'off' || p.napMode === 'dropped';
   return (
     <Card class="predict" delay={40}>
       <div class="predict-head"><Icon name="sparkle" /> <b>Sleep estimates</b><span class="muted small">7-day averages</span></div>
       <div class="predict-pair">
-        <div>
+        {!noNaps && <div>
           <div class="muted small">Next nap sweet spot</div>
           <div class="big-time">{p.nextNap ? fmtTime(p.nextNap) : '—'}</div>
           {p.nextNap && <div class={`pill ${p.nextNap < Date.now() ? 'warn' : ''}`}>{p.nextNap < Date.now() ? 'overtired soon' : until(p.nextNap)}</div>}
-          {!p.nextNap && p.bedtime && <div class="muted small">next sleep is bedtime</div>}
-        </div>
+          {!p.nextNap && p.bedtime && <div class="muted small">{p.napMode === 'fewer' ? 'one nap a day · next sleep is bedtime' : 'next sleep is bedtime'}</div>}
+        </div>}
         <div>
           <div class="muted small">Typical bedtime</div>
           <div class="big-time">{p.bedtime ? fmtTime(p.bedtime) : '—'}</div>
           {p.stats.bedtimeSd > 0 && <div class="muted small">±{Math.round(p.stats.bedtimeSd)} min</div>}
         </div>
       </div>
-      {p.stats.usingAgeDefault && <p class="muted small">Using typical wake windows for baby's age until there's a few days of sleep data.</p>}
+      {p.stats.usingAgeDefault && !noNaps && <p class="muted small">Using typical wake windows for baby's age until there's a few days of sleep data.</p>}
+      {p.napMode === 'dropped' && <p class="muted small">No naps in the last week, so nap suggestions are paused. They come back if you log a nap.</p>}
+      <NapControl />
     </Card>
   );
+}
+
+const NAP_OPTS = [{ value: 'auto', label: 'Auto' }, { value: 'fewer', label: 'One a day' }, { value: 'off', label: 'Off' }];
+const NAP_SUB = {
+  auto: 'Follows the wake windows. From 18 months it drops to one nap a day if that is what you log, and stops at 2+ after a week with no naps.',
+  fewer: 'At most one nap suggestion a day. Bedtime and wake-up estimates carry on.',
+  off: 'No nap suggestions. Bedtime, night and wake-up estimates carry on.',
+};
+
+/** Nap suggestions for this child: auto (age-aware), one a day, or off with night still on. */
+export function NapControl({ title = 'Nap suggestions' }) {
+  const baby = useStore((s) => s.baby);
+  const v = baby.naps || 'auto';
+  return (
+    <div class="nap-control">
+      <div class="muted small">{title}{baby.name ? ` for ${baby.name}` : ''}</div>
+      <Segmented small options={NAP_OPTS} value={v} onChange={(x) => { haptic('light'); updateChild(baby.id, { naps: x }); }} />
+      <div class="muted small">{NAP_SUB[v]}</div>
+    </div>
+  );
+}
+
+const NHS_SLEEP = 'https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/';
+const SAFER_SLEEP = 'https://www.lullabytrust.org.uk/safer-sleep-advice/';
+const TRAINING = [
+  { ico: '🛁', t: 'A calm bedtime routine', b: 'The same few steps in the same order every night: bath, night clothes and a fresh nappy, teeth, a story, lights down, a cuddle and goodnight. Keep the last hour calm and screen-free.' },
+  { ico: '🪑', t: 'Gradual retreat (the chair method)', b: 'Sit by the cot or bed until they fall asleep, keeping talk and touch to a minimum. Every few nights move the chair a little further away, until you are out of the door.' },
+  { ico: '😘', t: 'The kissing game', b: 'Tuck them in and promise to come back to give them a kiss. Pop back often at first, before they call, and kiss them while they lie quietly. Slowly leave longer between visits.' },
+  { ico: '⏲️', t: 'Controlled comforting', b: 'Settle them, say goodnight and leave. If they cry, wait a few minutes, go back in and reassure them briefly without picking them up, then leave again. Make the gaps a little longer each time. Usually only from around 6 months, and not if it doesn’t feel right for you.' },
+  { ico: '⏰', t: 'Toddler clocks and staying in bed', b: 'A clock that changes colour when it’s time to get up helps toddlers know if it’s still night. If they come out, walk them back to bed calmly with as few words as possible, every time.' },
+  { ico: '🌤️', t: 'When naps stop', b: 'Most children drop their last nap somewhere between 2 and 3, some later. Swap it for quiet time with books, and bring bedtime a little earlier while they adjust. If a long nap pushes bedtime late, a shorter or earlier nap can help.' },
+  { ico: '🤝', t: 'Stick with it', b: 'Pick one approach and give it a week or two. It works best when everyone who puts them to bed does the same thing. Expect a wobble or two along the way.' },
+];
+
+function SleepTraining({ months }) {
+  return (
+    <div class="form sleep-training">
+      <p class="muted small">Sleep training means gently teaching your child to settle and go back to sleep on their own. There is no right age or method, and you don’t have to do it at all.</p>
+      {months != null && months < 6 && <div class="tip-banner">Under 6 months, babies still need feeds and comfort in the night. Responding to them is right – a routine helps, but sleep training is usually for later.</div>}
+      {TRAINING.map((x) => (
+        <div class="st-row" key={x.t}>
+          <span class="st-ico">{x.ico}</span>
+          <div><b>{x.t}</b><p class="muted small">{x.b}</p></div>
+        </div>
+      ))}
+      <div class="st-row">
+        <span class="st-ico">🩺</span>
+        <div><b>Before you start, and when to get help</b><p class="muted small">Check they aren’t unwell, teething or hungry, and don’t start during big changes like a new sibling or starting nursery. Your health visitor can help with a plan. See a GP if they snore loudly, pause in their breathing or seem very tired in the day.</p></div>
+      </div>
+      <p class="muted small">Always follow safer sleep advice: on their back, in a clear cot, in your room for the first 6 months.</p>
+      <div class="chips">
+        <a class="btn btn-secondary" href={NHS_SLEEP} target="_blank" rel="noopener">NHS: helping your baby sleep ↗</a>
+        <a class="btn btn-secondary" href={SAFER_SLEEP} target="_blank" rel="noopener">Safer sleep advice ↗</a>
+      </div>
+    </div>
+  );
+}
+
+export function openSleepTraining() {
+  const st = getState();
+  const b = st.baby.birth ? new Date(st.baby.birth) : null;
+  const months = b ? (Date.now() - b) / (30.44 * 86400e3) : null;
+  openSheet(() => <SleepTraining months={months} />, { title: 'Sleep training and settling 🧸' });
 }
 
 function WeekRibbons({ sleeps, feeds }) {
@@ -262,6 +331,13 @@ export function SleepScreen() {
         {cur === 'insights' && (
           <Board id="sleep-insights" title="Sleep insights">
             <SleepPredict key="sleep-predict" sleeps={sleeps} birth={birth} />
+            <Card key="sleep-training" delay={60} class="st-card">
+              <button type="button" class="st-open" onClick={openSleepTraining}>
+                <span class="st-ico">🧸</span>
+                <span><b>Sleep training and settling</b><span class="muted small">Gentle ways to help them settle, from routines to toddler clocks</span></span>
+                <span class="muted">›</span>
+              </button>
+            </Card>
             <Card key="card" delay={80}>
               <SectionTitle>7-day averages</SectionTitle>
               <div class="stats-grid">

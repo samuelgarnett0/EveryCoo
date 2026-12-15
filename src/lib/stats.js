@@ -304,8 +304,24 @@ export function sleepStats(sleeps, birth, now = Date.now()) {
   };
 }
 
-export function predictSleep(sleeps, birth, now = Date.now()) {
+// Nap suggestions per child: 'auto' (age-aware), 'fewer' (one a day at most) or 'off' (night and bedtime only).
+// Auto stops suggesting naps for children 2 and over with no naps logged in the last week, and suggests just one
+// a day from 18 months when they are only having one.
+export function napMode(sleeps, birth, setting = 'auto', now = Date.now()) {
+  if (setting === 'off' || setting === 'fewer') return setting;
+  const months = ageMonths(birth, now);
+  if (months == null || months < 18) return 'auto';
+  const week = sleeps.filter((s) => s.start > now - 7 * DAY);
+  const naps = week.filter((s) => s.kind === 'nap').length;
+  const tracked = sleeps.some((s) => s.start < now - 5 * DAY); // enough history to judge
+  if (months >= 24 && tracked && naps === 0) return 'dropped';
+  if (tracked && naps <= 9) return 'fewer';
+  return 'auto';
+}
+
+export function predictSleep(sleeps, birth, now = Date.now(), napSetting = 'auto') {
   const st = sleepStats(sleeps, birth, now);
+  const mode = napMode(sleeps, birth, napSetting, now);
   const open = sleeps.find((s) => !s.end);
   if (open) {
     // Asleep now -> predict wake-up from average length of that kind of sleep
@@ -322,8 +338,15 @@ export function predictSleep(sleeps, birth, now = Date.now()) {
   const bedtimeTs = st.bedtime != null ? minutesToNextTs(st.bedtime, now) : null;
   // If the next nap would land within 45 min of bedtime, it is really bedtime.
   const napIsBedtime = nextNap && bedtimeTs && Math.abs(nextNap - bedtimeTs) < 75 * MIN;
+  if (mode === 'off' || mode === 'dropped') nextNap = null;
+  if (mode === 'fewer' && nextNap) {
+    // one nap a day at most: none once a nap has been had since the morning wake-up
+    const dayStart = new Date(now).setHours(5, 0, 0, 0);
+    if (sleeps.some((s) => s.kind === 'nap' && s.start >= dayStart)) nextNap = null;
+  }
   return {
     asleep: false,
+    napMode: mode,
     awakeSince: lastEnd ? lastEnd.end : null,
     wakeWindow: ww,
     wakeWindowSd: wwSd,

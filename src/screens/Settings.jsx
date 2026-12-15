@@ -15,6 +15,7 @@ import { Icon } from '../ui/icons.jsx';
 import { openMedEditor } from './Health.jsx';
 import { restoreMed } from './Meds.jsx';
 import { openChangelog } from './Changelog.jsx';
+import { NapControl, openSleepTraining } from './Sleep.jsx';
 import { VERSION } from '../lib/changelog.js';
 import { openChildren } from './Children.jsx';
 import { openExport, BackupPanel } from './Export.jsx';
@@ -410,6 +411,8 @@ function searchIndex(s) {
     { ico: '🥕', t: 'Your foods', w: 'food solids weaning add food custom', where: `${K} › Feeding`, open: go(() => openTrackers('Feeding')) },
     { ico: '🥫', t: 'Milk Stock: formula tubs and pumped milk', w: 'formula tub stock scoop pumped milk stash freezer fridge', where: 'Feed › Milk Stock', open: page('feed') },
     { ico: '💤', t: 'Sleep settings', w: 'sleep night starts ends nap', where: K, open: go(() => openTrackers('Sleep')) },
+    { ico: '😴', t: 'Nap suggestions: auto, one a day or off', w: 'nap naps suggestions sweet spot turn off stop toddler no naps dropped one nap night only', where: `${K} › Sleep`, open: go(() => openTrackers('Sleep')) },
+    { ico: '🧸', t: 'Sleep training and settling tips', w: 'sleep training settling bedtime routine controlled comforting gradual retreat chair method night waking toddler clock', where: 'Sleep', open: go(() => openSleepTraining()) },
     { ico: '🎵', t: 'Sleep sounds', w: 'white noise shush rain sounds sleep music', where: 'Sleep', open: page('sleep') },
     { ico: '🌑', t: 'Sleep mode (night screen)', w: 'night screen clock black dim', where: 'Sleep', open: page('sleep') },
     { ico: '💊', t: 'Medicines', w: 'medicine medication calpol paracetamol ibuprofen nurofen tablets add medicine dose deleted restore', where: K, open: go(() => openTrackers('Health')) },
@@ -573,6 +576,7 @@ function TrackerSettings() {
           <Field label="Night starts"><Stepper value={st.nightStart} step={1} min={0} max={23} unit=":00" onChange={(v) => set({ nightStart: +v })} /></Field>
           <Field label="Night ends"><Stepper value={st.nightEnd} step={1} min={0} max={23} unit=":00" onChange={(v) => set({ nightEnd: +v })} /></Field>
         </div>
+        <NapControl />
       </TrackerCard>
 
       <TrackerCard emoji="🧷" title="Nappies" page="nappy" sub="Wet and dirty, with colours and textures" />

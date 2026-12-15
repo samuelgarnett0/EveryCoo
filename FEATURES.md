@@ -66,6 +66,8 @@ These tags show the *current* split, which is what's up for discussion.
 | **Running timers in the notification bar**: a sleep or breastfeed being timed shows on the lock screen with a live clock and Woke up / Switch side / Pause buttons (can be turned off) | FREE |
 | Sleep card shows what to expect next: next nap or bedtime while awake (amber once due), expected wake time while asleep | FREE |
 | Sleep predictions (wake windows, nap sweet spots, likely wake and bedtime) | FREE |
+| **Nap suggestions per child**: Auto, One a day or Off (bedtime, night and wake estimates carry on). Auto is age-aware: from 18 months it suggests one nap a day if that's what's logged, and from 2 it pauses nap suggestions after a week with no naps | FREE |
+| **Sleep training and settling** tips: bedtime routine, gradual retreat, the kissing game, controlled comforting, toddler clocks, when naps stop, when to get help, with NHS and safer sleep links | FREE |
 | Week view (seven days of sleep and feeds side by side) | PRO |
 | **Sleep sounds**, generated on the phone, keep playing with the screen off, with a volume control and a fade-out timer. White noise and Shush are free | FREE (2 sounds) |
 | All sleep sounds: pink, brown, rain, waves, heartbeat, womb, fan | PRO |

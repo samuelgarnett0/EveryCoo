@@ -309,7 +309,8 @@ function UpNext({ size = 'normal' }) {
   const doses = useStore((s) => s.doses);
   const now = useNow(20e3);
   const pf = predictFeeds(feeds, now);
-  const ps = predictSleep(sleeps, birth, now);
+  const napSet = useStore((s) => s.baby.naps);
+  const ps = predictSleep(sleeps, birth, now, napSet);
   const nappies = useStore((s) => s.nappies);
   const ns = nappyStats(nappies, now);
   const st0 = useStore();
