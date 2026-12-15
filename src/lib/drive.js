@@ -165,6 +165,7 @@ export async function leaveFamilyDrive({ deleteMine = false } = {}) {
 // ---------- syncing ----------
 let running = null;
 let dirty = true;
+let mediaDirty = true;
 
 /** Download partners' changes, merge, then upload ours if anything changed. */
 export function syncNow(opts = {}) {
@@ -181,7 +182,7 @@ async function doSync({ interactive = false } = {}) {
   let brought = 0;
   try {
     // 1. partners' files that changed since we last looked
-    const j = await api(`/files?q=${q(`'${d.folder}' in parents and trashed=false`)}&fields=files(id,name,modifiedTime,appProperties)&pageSize=50`, { interactive });
+    const j = await api(`/files?q=${q(`'${d.folder}' in parents and trashed=false and mimeType != '${FOLDER_MIME}'`)}&fields=files(id,name,modifiedTime,appProperties)&pageSize=100`, { interactive });
     const files = j.files || [];
     // Pro covers both parents: a partner's file marked pro unlocks Pro here too. Live sharing needs Pro on one phone.
     const theirPro = files.some((f) => f.appProperties?.device !== DEVICE && f.appProperties?.pro === '1');
@@ -235,6 +236,8 @@ async function doSync({ interactive = false } = {}) {
     const last = Date.now();
     save({ last, error: '' });
     emit({ state: 'synced', last, error: '' });
+    // 3. photos and videos for key moments and milestones, in the background (never holds up the logs)
+    if (mediaOn() && (brought || dirty || mediaDirty || Date.now() - (read().mediaLast || 0) > 5 * 60e3)) shareMedia().catch(() => {});
     return brought;
   } catch (e) {
     dirty = true;
@@ -250,11 +253,117 @@ export function startDriveSync() {
   started = true;
   let t = 0;
   const soon = (ms) => { clearTimeout(t); t = setTimeout(() => { if (driveOn() && !document.hidden) syncNow().catch(() => {}); }, ms); };
-  subscribe(() => { dirty = true; if (driveOn()) soon(12e3); });
+  subscribe(() => { dirty = true; mediaDirty = true; if (driveOn()) soon(12e3); });
   document.addEventListener('visibilitychange', () => {
     if (!driveOn()) return;
     if (document.hidden) { if (dirty) syncNow().catch(() => {}); } else soon(800);
   });
   setInterval(() => { if (driveOn() && !document.hidden) syncNow().catch(() => {}); }, 60e3);
   if (driveOn()) soon(2500);
+}
+
+// ---------- photos and videos ----------
+// Key moment and milestone photos (and videos) go in a "Photos" folder inside the family folder, one Drive
+// file per photo, named by its id. Each phone uploads the ones only it has and downloads the ones it's
+// missing. A photo whose moment was deleted everywhere is removed after a day.
+const MEDIA_FOLDER = 'Photos';
+const MAX_VIDEO = 150e6;
+export const mediaOn = () => getState().settings.driveMedia !== false;
+let mediaRunning = null;
+let mediaProgress = { up: 0, down: 0 };
+export const driveMediaProgress = () => mediaProgress;
+
+function allMoments(st = getState()) {
+  return [st, ...Object.values(st.profiles || {})].flatMap((c) => c.moments || []).filter((m) => m?.mediaId);
+}
+
+async function mediaFolder() {
+  const d = read();
+  if (d.mediaFolder) {
+    try { await api(`/files/${d.mediaFolder}?fields=id,trashed`).then((f) => { if (f.trashed) throw new Error('trashed'); }); return d.mediaFolder; }
+    catch { save({ mediaFolder: null }); }
+  }
+  const j = await api(`/files?q=${q(`'${d.folder}' in parents and name='${MEDIA_FOLDER}' and mimeType='${FOLDER_MIME}' and trashed=false`)}&fields=files(id)&orderBy=createdTime&pageSize=5`);
+  let id = j.files?.[0]?.id;
+  if (!id) {
+    const f = await api('/files?fields=id', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: MEDIA_FOLDER, mimeType: FOLDER_MIME, parents: [d.folder], appProperties: { everycoo: 'media-folder' } }),
+    });
+    id = f.id;
+  }
+  save({ mediaFolder: id });
+  return id;
+}
+
+async function listRemoteMedia(folder) {
+  const out = new Map();
+  let page = '';
+  do {
+    const j = await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&fields=nextPageToken,files(id,createdTime,appProperties)&pageSize=1000${page ? `&pageToken=${page}` : ''}`);
+    (j.files || []).forEach((f) => { const mid = f.appProperties?.mediaId; if (mid && !out.has(mid)) out.set(mid, f); });
+    page = j.nextPageToken || '';
+  } while (page);
+  return out;
+}
+
+/** Upload one file with Drive's resumable upload (works for big videos too). */
+async function uploadMedia(folder, mediaId, blob, type) {
+  const t = await getToken();
+  const ext = type === 'video' ? 'mp4' : 'jpg';
+  const start = await fetch(`${UP}/files?uploadType=resumable&fields=id`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': blob.type || (type === 'video' ? 'video/mp4' : 'image/jpeg'), 'X-Upload-Content-Length': String(blob.size) },
+    body: JSON.stringify({ name: `${mediaId}.${ext}`, parents: [folder], appProperties: { everycoo: 'media', mediaId, device: DEVICE } }),
+  });
+  const loc = start.ok && start.headers.get('Location');
+  if (!loc) {
+    // the upload address can be hidden from a web view; small files go in one request instead
+    if (blob.size > 5e6) throw new Error(`Video upload failed (${start.status})`);
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify({ name: `${mediaId}.${ext}`, parents: [folder], appProperties: { everycoo: 'media', mediaId, device: DEVICE } })], { type: 'application/json' }));
+    form.append('file', blob);
+    await api('/files?uploadType=multipart&fields=id', { method: 'POST', base: UP, body: form });
+    return;
+  }
+  const r = await fetch(loc, { method: 'PUT', body: blob });
+  if (!r.ok) throw new Error(`Photo upload failed (${r.status})`);
+}
+
+/** Copy key moment photos and videos both ways. */
+export function shareMedia() {
+  if (mediaRunning) return mediaRunning;
+  mediaRunning = (async () => {
+    if (!driveOn() || !mediaOn()) return;
+    mediaDirty = false;
+    const { getMediaBlob, putMedia } = await import('./media.js');
+    const folder = await mediaFolder();
+    const remote = await listRemoteMedia(folder);
+    const moments = allMoments();
+    const wanted = new Set(moments.map((m) => m.mediaId));
+    const ups = [], downs = [];
+    for (const m of moments) {
+      const blob = await getMediaBlob(m.mediaId);
+      if (blob && !remote.has(m.mediaId)) { if (blob.size <= MAX_VIDEO) ups.push([m, blob]); }
+      else if (!blob && remote.has(m.mediaId)) downs.push(m);
+    }
+    mediaProgress = { up: ups.length, down: downs.length };
+    // a few at a time, so one sync never runs for ages; the rest follow on the next one
+    for (const m of downs.slice(0, 12)) {
+      const r = await api(`/files/${remote.get(m.mediaId).id}?alt=media`, { raw: true });
+      await putMedia(m.mediaId, await r.blob());
+      mediaProgress.down -= 1;
+    }
+    for (const [m, blob] of ups.slice(0, 6)) {
+      await uploadMedia(folder, m.mediaId, blob, m.type);
+      mediaProgress.up -= 1;
+    }
+    // photos whose moment is gone from every phone (give new ones a day for their moment to arrive)
+    for (const [mid, f] of remote) {
+      if (!wanted.has(mid) && Date.parse(f.createdTime) < Date.now() - 864e5) await api(`/files/${f.id}`, { method: 'DELETE' }).catch(() => {});
+    }
+    if (downs.length > 12 || ups.length > 6) mediaDirty = true;
+    save({ mediaLast: Date.now() });
+  })().finally(() => { mediaRunning = null; });
+  return mediaRunning;
 }

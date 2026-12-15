@@ -8,6 +8,7 @@ import { haptic } from '../lib/native.js';
 import { Card, Btn, Field, Chips, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { saveMedia, deleteMedia, useMediaUrl } from '../lib/media.js';
+import { driveOn, mediaOn } from '../lib/drive.js';
 import { onBack } from '../lib/nav.js';
 import { WherePill } from './Places.jsx';
 
@@ -26,7 +27,7 @@ function Media({ m, play, sound, controls, fit = 'cover', vref }) {
     // with sound, a browser may refuse to start until tapped – fall back to muted rather than not playing
     if (play) v.play().catch(() => { if (sound) { v.muted = true; v.play().catch(() => {}); } }); else v.pause();
   }, [play, sound, url]);
-  if (url === false) return <div class="mo-missing"><span>📷</span><small>This one is on another phone</small></div>;
+  if (url === false) return <div class="mo-missing"><span>📷</span><small>{driveOn() && mediaOn() ? 'On its way from Google Drive…' : 'This one is on another phone'}</small></div>;
   if (!url) return <div class="mo-missing loading" />;
   return m.type === 'video'
     ? <video ref={ref} class={`mo-media ${fit}`} src={url} muted={!sound} loop={!controls} playsInline controls={controls} preload="metadata" />

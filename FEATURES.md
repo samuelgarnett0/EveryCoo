@@ -174,6 +174,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **More than one child**, each with separate logs, buttons, bar and glow | PRO |
 | **Partner swap by file** (no server; small file through Quick Share, WhatsApp or email; merges entry by entry, carries deletes, duplicate review) | FREE |
 | **Live sharing through the family's own Google Drive** (one folder in one parent's Drive, shared with the partner; a file per phone; merges every minute while open; no EveryCoo server) | PRO (one Pro covers both parents: a partner who joins gets Pro too; joining is free) |
+| **Photos and videos shared too**: key moment and milestone photos and videos go in a Photos folder in the family Drive and appear on every phone (videos up to 150 MB; can be turned off to share just the words) | PRO (part of live sharing) |
 | Live sharing with a family code (Firebase) | Personal build only; replaced by Google Drive in the store build |
 | Medicine reminders that follow doses synced from a partner | FREE |
 

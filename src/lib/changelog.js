@@ -12,6 +12,7 @@ export const CHANGELOG = [
       'Nap suggestions per child: Auto, One a day or Off. Bedtime, night and wake-up estimates carry on either way. Find it on the Sleep page under the estimates, or in Settings → Sleep.',
       'Auto now grows with your child: from 18 months it suggests one nap a day if that\'s what you log, and from 2 it stops suggesting naps after a week with none (they come back if you log a nap).',
       'Sleep training and settling: gentle tips on the Sleep page, from bedtime routines and the chair method to toddler clocks and when naps stop, with NHS and safer sleep links.',
+      'Google Drive sharing now shares milestone and key moment photos and videos too, so everyone sees them. Turn it off in Family sharing to share just the words.',
       'For testers: a thank-you card on Today with Coo Catch, a little game for when there\'s no baby to log, and a gentle daily reminder (turn it off in Settings → Reminders). These go when testing ends.',
     ],
   },

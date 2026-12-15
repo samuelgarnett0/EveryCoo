@@ -1,12 +1,12 @@
 // Family sharing → Google Drive: live sharing kept in the family's own Drive.
 import { useEffect, useState } from 'preact/hooks';
-import { getState, useStore } from '../lib/store.js';
+import { getState, useStore, updateSettings } from '../lib/store.js';
 import { isPro, ownPro, partnerPro } from '../lib/pro.js';
 import { openPro, ProPill } from '../ui/pro.jsx';
-import { onDriveStatus, driveInfo, createFamilyDrive, findFamilies, joinFamilyDrive, parseFamilyCode, invitePartner, familyMembers, removeMember, leaveFamilyDrive, syncNow } from '../lib/drive.js';
+import { onDriveStatus, driveInfo, createFamilyDrive, findFamilies, joinFamilyDrive, parseFamilyCode, invitePartner, familyMembers, removeMember, leaveFamilyDrive, syncNow, mediaOn, shareMedia } from '../lib/drive.js';
 import { shareText, haptic } from '../lib/native.js';
 import { ago } from '../lib/format.js';
-import { Btn, Field, Segmented, SectionTitle, toast, confirmDelete } from '../ui/kit.jsx';
+import { Btn, Field, Segmented, SectionTitle, Toggle, toast, confirmDelete } from '../ui/kit.jsx';
 
 const LABEL = { idle: 'Connected', syncing: 'Syncing…', synced: 'Up to date', offline: 'Offline – changes sync when you\'re back online', error: 'Having trouble syncing', signin: 'Sign in to Google again', needspro: 'Needs Pro on one phone' };
 
@@ -50,6 +50,8 @@ export function DriveSection() {
         {st.state === 'needspro' && <Btn class="full" onClick={() => openPro('Live sharing')}>Get Pro for both of you</Btn>}
         {s.settings && !ownPro(s) && partnerPro(s) && <p class="muted small">✨ Pro is on for you too, from your partner's phone.</p>}
         <Btn kind="secondary" class="full" disabled={!!busy} onClick={() => run('sync', async () => { const n = await syncNow({ interactive: true }); toast(n ? `Synced – ${n} update${n === 1 ? '' : 's'} from your partner` : 'Up to date', 'ok'); })}>{busy === 'sync' ? 'Syncing…' : '🔄 Sync now'}</Btn>
+        <Toggle label="Share photos and videos" sub="Key moment and milestone photos and videos go in a Photos folder in the family Drive, so everyone sees them. Turn off to share just the words (it uses Drive space and data)." value={mediaOn()}
+          onChange={(v) => { updateSettings({ driveMedia: v }); if (v) setTimeout(() => shareMedia().catch(() => {}), 100); }} />
         {info.owner && (
           <>
             <SectionTitle>Shared with</SectionTitle>
@@ -64,7 +66,7 @@ export function DriveSection() {
             {others.length > 0 && <button type="button" class="link small" onClick={share}>Send them the joining steps again</button>}
           </>
         )}
-        <p class="muted small">Your logs are kept in {info.owner ? 'your' : 'your family\'s'} Google Drive, in a folder called "EveryCoo family". EveryCoo can only see files it made there – nothing else in your Drive – and no one else ever gets a copy.</p>
+        <p class="muted small">Your logs{mediaOn() ? ' and photos' : ''} are kept in {info.owner ? 'your' : 'your family\'s'} Google Drive, in a folder called "EveryCoo family". EveryCoo can only see files it made there – nothing else in your Drive – and no one else ever gets a copy.</p>
         <Btn kind="ghost" class="full" onClick={() => confirmDelete('Stop Google Drive sharing on this phone? Everything logged so far stays here. Your partner keeps their copy.', () => run('leave', async () => { await leaveFamilyDrive(); toast('Stopped Google Drive sharing on this phone'); }), 'Stop sharing')}>Stop sharing on this phone</Btn>
       </div>
     );

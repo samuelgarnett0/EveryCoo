@@ -1,5 +1,6 @@
-// Photos and videos for key moments. They live in IndexedDB (localStorage is far too small),
-// on this phone only: backups and partner swaps carry the descriptions, not the files.
+// Photos and videos for key moments. They live in IndexedDB (localStorage is far too small).
+// Backups and file swaps carry the descriptions only; Google Drive family sharing also copies the files
+// (see shareMedia in drive.js).
 import { useEffect, useState } from 'preact/hooks';
 
 const DB = 'everycoo-media';
@@ -22,7 +23,7 @@ function tx(mode, fn) {
   return db().then((d) => new Promise((res, rej) => {
     const t = d.transaction(STORE, mode);
     const out = fn(t.objectStore(STORE));
-    t.oncomplete = () => res(out?.result ?? out);
+    t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out);
     t.onerror = () => rej(t.error);
     t.onabort = () => rej(t.error || new Error('Storage is full'));
   }));
@@ -74,6 +75,19 @@ export async function saveBlob(blob, prefix = 'b') {
   return id;
 }
 
+/** The stored file itself, or null if it isn't on this phone. */
+export function getMediaBlob(id) {
+  return tx('readonly', (st) => st.get(id)).catch(() => null);
+}
+
+/** Save a file that came from another phone under its original id. */
+export async function putMedia(id, blob) {
+  await tx('readwrite', (st) => st.put(blob, id));
+  urls.set(id, URL.createObjectURL(blob));
+  mediaListeners.forEach((fn) => fn(id));
+}
+const mediaListeners = new Set();
+
 export function deleteMedia(id) {
   if (!id) return Promise.resolve();
   const u = urls.get(id);
@@ -98,7 +112,9 @@ export function useMediaUrl(id) {
     let live = true;
     if (urls.has(id)) { setU(urls.get(id)); return undefined; }
     mediaUrl(id).then((x) => live && setU(x || false));
-    return () => { live = false; };
+    const on = (got) => { if (got === id && live) setU(urls.get(id)); };
+    mediaListeners.add(on);
+    return () => { live = false; mediaListeners.delete(on); };
   }, [id]);
   return u;
 }
