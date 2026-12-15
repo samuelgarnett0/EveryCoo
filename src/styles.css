@@ -2598,3 +2598,11 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 @keyframes ccpop{to{opacity:0;transform:translate(-50%,-160%)}}
 .cc-panel{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:24px}
 .cc-big{font-size:64px;line-height:1}
+/* testing-only thank-you card */
+.tester-card{position:relative}
+.tester-top{display:flex;gap:12px;align-items:flex-start;padding-right:26px}
+.tester-top p{margin:4px 0 0}
+.tester-ico{font-size:34px;line-height:1}
+.tester-play{width:100%;margin-top:12px}
+.tester-best{opacity:.8;font-weight:600}
+.tester-x{all:unset;cursor:pointer;position:absolute;top:10px;right:12px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;opacity:.55;font-size:13px}

@@ -41,6 +41,7 @@ import { VaccineDueCard } from './Vaccines.jsx';
 import { MilkStockBanner, MilkPill } from './MilkStock.jsx';
 import { NappyBanner } from './NappyStatus.jsx';
 import { extraCards, openAddCard } from './HomeExtra.jsx';
+import { TESTING } from '../lib/testers.js';
 import { CardBoard } from '../ui/CardBoard.jsx';
 import { feedMethods, setFeedMethod } from '../lib/feedMethods.js';
 import { UpcomingApptCard, openAppt } from './Appointments.jsx';
@@ -640,10 +641,26 @@ function Coming({ size }) {
   return <><SchoolTodayCard /><VaccineDueCard /><UpcomingApptCard size={size} /><UpcomingOccasionCard size={size} /></>;
 }
 
+// Testing only: a thank-you with a little game for testers who aren't parents. Goes when TESTING is turned off.
+function TesterCard() {
+  const hidden = useStore((s) => s.settings.testerCardHidden);
+  const best = useStore((s) => s.settings.cooCatchBest || 0);
+  if (hidden) return null;
+  return (
+    <Card class="tester-card">
+      <button type="button" class="tester-x" aria-label="Hide" onClick={() => { updateSettings({ testerCardHidden: true }); toast('Coo Catch is still in More › Testers'); }}>✕</button>
+      <div class="tester-top"><span class="tester-ico">🕊️</span><div><b>Thank you for testing EveryCoo 💛</b>
+        <p class="muted small">Every day you open it helps get it ready for parents everywhere. No baby to log? Here's a little game to keep you busy.</p></div></div>
+      <button type="button" class="btn btn-primary tester-play" onClick={() => import('./CooCatch.jsx').then((m) => m.openCooCatch())}>🎮 Play Coo Catch{best ? <span class="tester-best"> · best {best}</span> : null}</button>
+    </Card>
+  );
+}
+
 // Everything that can live on the home screen, in its default order.
 // `tall` cards sit in the right-hand column on tablets and unfolded foldables.
 export const HOME_CARDS = [
   { id: 'alerts', label: 'Alerts & live timers', icon: '🔔', hideable: false, sizes: false, empty: 'Live feeds, due medicines and warnings appear here' },
+  ...(TESTING ? [{ id: 'testers', label: 'Thanks for testing', icon: '🧪', sizes: false }] : []),
   { id: 'quick', label: 'Quick log', icon: '⚡' },
   { id: 'coming', label: 'Coming up', icon: '📅', empty: 'School days, birthdays, occasions and appointments coming up' },
   { id: 'tummy', label: 'Tummy', icon: '😋', empty: 'Turn on the tummy gauge in Settings → Feeding' },
@@ -656,6 +673,7 @@ export const HOME_CARDS = [
 ];
 const RENDER = {
   alerts: () => <Alerts />,
+  testers: () => <TesterCard />,
   quick: (size) => <HomeActions size={size} />,
   coming: (size) => <Coming size={size} />,
   tummy: (size) => <TummyCard size={size} />,

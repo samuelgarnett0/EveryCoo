@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.1', stage: 'release', title: 'Naps your way, and a thank-you to testers', was: null,
+    items: [
+      'Nap suggestions per child: Auto, One a day or Off. Bedtime, night and wake-up estimates carry on either way. Find it on the Sleep page under the estimates, or in Settings → Sleep.',
+      'Auto now grows with your child: from 18 months it suggests one nap a day if that\'s what you log, and from 2 it stops suggesting naps after a week with none (they come back if you log a nap).',
+      'Sleep training and settling: gentle tips on the Sleep page, from bedtime routines and the chair method to toddler clocks and when naps stop, with NHS and safer sleep links.',
+      'For testers: a thank-you card on Today with Coo Catch, a little game for when there\'s no baby to log, and a gentle daily reminder (turn it off in Settings → Reminders). These go when testing ends.',
+    ],
+  },
   {
     v: '1.0.0', stage: 'release', title: 'First release', was: null,
     items: [
