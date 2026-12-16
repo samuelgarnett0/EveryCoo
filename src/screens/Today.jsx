@@ -2,7 +2,7 @@ import { useState, useRef, useLayoutEffect } from 'preact/hooks';
 import { SuppliesCard } from './Supplies.jsx';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Fragment } from 'preact';
-import { useStore, getState, setState, childList, quickDefaultFor, updateSettings } from '../lib/store.js';
+import { useStore, getState, setState, childList, quickDefaultFor, updateSettings, boardLayout, setBoardLayout } from '../lib/store.js';
 import { predictFeeds, predictSleep, medStatus, nappyStats } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtClock, fmtAge, fmtVol, fmtDay, ago, until, DAY } from '../lib/format.js';
 import { Card, SectionTitle, Stat, DayRibbon, Btn, useNow, openSheet, toast } from '../ui/kit.jsx';
@@ -708,7 +708,7 @@ const RENDER = {
 export function TodayScreen() {
   const baby = useStore((s) => s.baby);
   const s = useStore();
-  const layout = s.settings.homeLayout || {};
+  const layout = boardLayout(s, '__home') || {};
   const [editing, setEditing] = useState(false);
   const pro = useIsPro();
   const cards = [...HOME_CARDS.map((c) => ({ ...c, render: RENDER[c.id] })), ...extraCards(s)];
@@ -729,9 +729,9 @@ export function TodayScreen() {
         </div>
       </header>
       <CardBoard cards={cards} layout={layout} editing={editing} setEditing={setEditing} locked={pro ? null : () => openPro('Arranging the Today screen')}
-        onChange={(l) => updateSettings({ homeLayout: l })} comeBack="＋ Add a card brings it back" />
+        onChange={(l) => setBoardLayout('__home', l)} comeBack="＋ Add a card brings it back" />
       <button type="button" class={`add-card-btn ${editing ? 'big' : ''}`} onClick={pro ? () => { haptic('light'); openAddCard(HOME_CARDS.map((c) => ({ ...c, render: RENDER[c.id] }))); } : () => openPro('Adding cards to Today')}>＋ Add a card{!pro && <> <ProPill /></>}</button>
-      {!editing && !s.settings.homeLayout && <p class="muted small center board-hint">{pro ? 'Hold any card to move, resize, hide or delete it' : 'Adding, moving, hiding and deleting cards is part of Pro'}</p>}
+      {!editing && !boardLayout(s, '__home') && <p class="muted small center board-hint">{pro ? 'Hold any card to move, resize, hide or delete it' : 'Adding, moving, hiding and deleting cards is part of Pro'}</p>}
       <CheckInPopup />
     </div>
   );

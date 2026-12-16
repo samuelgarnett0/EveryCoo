@@ -2,7 +2,7 @@
 // component is rendered out of sight and its Board hands over just the chosen card (see PickCtx), so a card
 // on Today is the real thing – same data, same buttons – and needs no copy kept in step.
 import { useState, useEffect, useMemo } from 'preact/hooks';
-import { useStore, getState, updateSettings } from '../lib/store.js';
+import { useStore, getState, updateSettings, boardLayout, setBoardLayout } from '../lib/store.js';
 import { navigate } from '../lib/nav.js';
 import { haptic } from '../lib/native.js';
 import { openSheet } from '../ui/kit.jsx';
@@ -90,21 +90,21 @@ export function addExtra(board, card, label) {
   const s = getState();
   const list = s.settings.homeExtras || [];
   const id = extraId(board, card);
-  const layout = s.settings.homeLayout || {};
+  const layout = boardLayout(s, '__home') || {};
   updateSettings({
     homeExtras: list.some((x) => x.board === board && x.card === card) ? list : [...list, { board, card, label }],
-    homeLayout: { ...layout, hidden: (layout.hidden || []).filter((h) => h !== id) },
   });
+  setBoardLayout('__home', { ...layout, hidden: (layout.hidden || []).filter((h) => h !== id) });
 }
 
 export function removeExtra(board, card) {
   const s = getState();
   const id = extraId(board, card);
-  const layout = s.settings.homeLayout || {};
+  const layout = boardLayout(s, '__home') || {};
   updateSettings({
     homeExtras: (s.settings.homeExtras || []).filter((x) => !(x.board === board && x.card === card)),
-    homeLayout: { ...layout, hidden: (layout.hidden || []).filter((h) => h !== id), order: (layout.order || []).filter((h) => h !== id) },
   });
+  setBoardLayout('__home', { ...layout, hidden: (layout.hidden || []).filter((h) => h !== id), order: (layout.order || []).filter((h) => h !== id) });
 }
 
 export function openAddCard(homeCards) {
@@ -164,7 +164,7 @@ function AddCard({ homeCards }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState(null);
   const { node, hosts, map } = useCatalog();
-  const layout = s.settings.homeLayout || {};
+  const layout = boardLayout(s, '__home') || {};
   const hidden = new Set(layout.hidden || []);
   const removed = new Set(layout.removed || []);
   const extras = homeExtras(s);
@@ -176,7 +176,7 @@ function AddCard({ homeCards }) {
     const h = new Set(layout.hidden || []);
     const r = new Set(layout.removed || []);
     if (onHome(c)) r.add(c.id); else { h.delete(c.id); r.delete(c.id); }
-    updateSettings({ homeLayout: { ...layout, hidden: [...h], removed: [...r] } });
+    setBoardLayout('__home', { ...layout, hidden: [...h], removed: [...r] });
   };
   const toggle = (h, c) => {
     haptic('light');

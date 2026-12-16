@@ -1,9 +1,9 @@
 // Makes any page's cards movable: hold a card to move it (drag or ▲▼), hide it with 👁.
-// Each child becomes a card. Layouts are saved per board in settings.boards.
+// Each child becomes a card. Layouts are saved per child and per board (boardLayout in store.js).
 import { toChildArray, createContext, Fragment } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useState, useContext } from 'preact/hooks';
-import { useStore, getState, updateSettings } from '../lib/store.js';
+import { useStore, getState, updateSettings, boardLayout, setBoardLayout } from '../lib/store.js';
 import { useIsPro } from '../lib/pro.js';
 import { openPro, ProLockCard } from './pro.jsx';
 import { CardBoard, SizeCtx } from './CardBoard.jsx';
@@ -41,7 +41,7 @@ function labelOf(k, i) {
 export const PickCtx = createContext(null);
 
 export function Board({ id, title = 'this page', children }) {
-  const layout = useStore((s) => s.settings.boards?.[id]) || {};
+  const layout = useStore((s) => boardLayout(s, id)) || {};
   const pro = useIsPro();
   const [editing, setEditing] = useState(false);
   const pick = useContext(PickCtx);
@@ -64,6 +64,6 @@ export function Board({ id, title = 'this page', children }) {
   return (
     <CardBoard cards={cards} layout={layout} editing={editing} setEditing={setEditing} title={title} columns={false}
       locked={pro ? null : () => openPro(`Arranging ${title}`)}
-      onChange={(l) => updateSettings({ boards: { ...(getState().settings.boards || {}), [id]: l } })} />
+      onChange={(l) => setBoardLayout(id, l)} />
   );
 }

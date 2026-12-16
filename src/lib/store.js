@@ -455,3 +455,10 @@ export function loadDemoData() {
     meds: s.meds.map((m) => (m.id === 'med-paracetamol' ? { ...m, dose: m.dose || '2.5', stock: { track: true, size: 100, remaining: 12.5, lowAt: 5, lowBy: 'doses', openedAt: now - 20 * D, expiryDays: 0, ...(m.stock?.track ? m.stock : {}) } } : m)),
   }));
 }
+
+/** Card layouts are per child: a child with none of their own starts from the shared one (from before layouts were per child). */
+export const boardLayout = (s, id) => s.settings.childBoards?.[s.baby.id]?.[id] ?? (id === '__home' ? s.settings.homeLayout : s.settings.boards?.[id]);
+export function setBoardLayout(id, l) {
+  const s = getState(), cb = s.settings.childBoards || {}, k = s.baby.id;
+  updateSettings({ childBoards: { ...cb, [k]: { ...(cb[k] || {}), [id]: l } } });
+}
