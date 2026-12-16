@@ -150,3 +150,11 @@
 /* Emoji still waiting for a hand-drawn icon: muted so they don't shout */
 :root[data-look='drawn'] .em-soft { filter: saturate(.35) sepia(.3) brightness(.95); opacity: .85; }
 :root[data-look='drawn'][data-theme='dark'] .em-soft { filter: saturate(.3) sepia(.35) brightness(.72); opacity: .8; }
+/* Row icons: bigger, on a tile that contrasts with the drawing (light paper by day, deep by night) */
+:root[data-look='drawn'] .row-ico { width: 44px; height: 44px; }
+:root[data-look='drawn'] .row-ico .ei { width: 40px; height: 40px; vertical-align: middle; }
+:root[data-look='drawn'][data-theme='dark'] .row-ico .ei { filter: brightness(1.3) drop-shadow(0 0 2px rgba(255, 236, 205, 0.12)); }
+:root[data-look='drawn'][data-theme='light'] .row-ico, :root[data-look='drawn'][data-theme='light'] .list-row.tinted .row-ico, :root[data-look='drawn'][data-theme='light'] .list-row.dose-row .row-ico {
+  background: color-mix(in srgb, var(--mc, var(--accent)) 10%, #fffaf3); border-color: color-mix(in srgb, var(--mc, var(--accent)) 35%, transparent); }
+:root[data-look='drawn'][data-theme='dark'] .row-ico, :root[data-look='drawn'][data-theme='dark'] .list-row.tinted .row-ico, :root[data-look='drawn'][data-theme='dark'] .list-row.dose-row .row-ico {
+  background: color-mix(in srgb, var(--mc, var(--accent)) 12%, #17110d); border-color: color-mix(in srgb, var(--mc, var(--accent)) 30%, transparent); }
