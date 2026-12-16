@@ -119,7 +119,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Latest measurements card: weight, height and head side by side with centiles; large size adds change since last time and centile drift | FREE |
 | **Milestones snapshot** card for Today: how many suggested milestones they've reached in each area (＋ Add a card → Growing) | PRO |
 | Milestones with categories (including Languages & signing) | FREE |
-| Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter | FREE |
+| Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter; shows the real word by default (switch to how they say it) and sorts by newest, oldest or A–Z | FREE |
 | **Key moments**: photos and videos on milestones, a Look back card with swipe, full screen | FREE |
 | Milestones: "Where?" (home, nursery, school… or your own) as a coloured pill; Look back as a photo overview of milestones with their words under the picture (scrolls when long); key moments with a separate header and story | FREE |
 

@@ -1,7 +1,7 @@
 import { ChildChip } from './Children.jsx';
 import { Board } from '../ui/Board.jsx';
 import { useState } from 'preact/hooks';
-import { useStore, upsert, remove, uid } from '../lib/store.js';
+import { useStore, upsert, remove, uid, updateSettings } from '../lib/store.js';
 import { fmtDate, fmtAge, todayIso } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
 import { Card, Segmented, SectionTitle, Empty, Btn, Field, Chips, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
@@ -210,8 +210,13 @@ function Timeline({ items, birth }) {
   );
 }
 
+const realWord = (w) => (!isSign(w) && w.meaning?.trim()) || w.word;
+const WORD_SORTS = { new: 'Newest', old: 'Oldest', az: 'A–Z' };
+
 function Words({ words: allWords, birth }) {
   const [group, setGroup] = useState('all');
+  const show = useStore((s) => s.settings.wordsShow || 'real'); // 'real' word, or 'said' (how they say it)
+  const sortBy = useStore((s) => s.settings.wordsSort || 'new');
   const counts = {};
   allWords.forEach((w) => { const g = wordGroup(w); counts[g] = (counts[g] || 0) + 1; });
   const groups = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
@@ -258,10 +263,24 @@ function Words({ words: allWords, birth }) {
           </div>
         </Card>
       )}
+      {words.length > 1 && (
+        <div class="word-tools">
+          <Segmented small options={[{ value: 'real', label: 'Real word' }, { value: 'said', label: 'How they say it' }]} value={show} onChange={(v) => { haptic('light'); updateSettings({ wordsShow: v }); }} />
+          <div class="chips">
+            {Object.entries(WORD_SORTS).map(([k, l]) => <button key={k} type="button" class={`chip ${sortBy === k ? 'on' : ''}`} onClick={() => { haptic('light'); updateSettings({ wordsSort: k }); }}>{l}</button>)}
+          </div>
+        </div>
+      )}
       <div class="word-cloud">
-        {sorted.slice().reverse().map((w, i) => (
+        {(sortBy === 'az' ? words.slice().sort((a, b) => (show === 'real' ? realWord(a) : a.word).localeCompare(show === 'real' ? realWord(b) : b.word, undefined, { sensitivity: 'base' }))
+          : sortBy === 'old' ? sorted : sorted.slice().reverse()).map((w, i) => (
           <button type="button" key={w.id} class="word-chip glass pop-in" style={{ '--d': `${Math.min(i, 20) * 30}ms` }} onClick={() => openWord(w)}>
-            <b>{isSign(w) ? '🤟 ' : ''}{w.word}</b>{!isSign(w) && w.meaning && w.meaning.toLowerCase() !== w.word.toLowerCase() ? <span class="muted"> = {w.meaning}</span> : null}
+            {(() => {
+              const real = realWord(w), said = w.word;
+              const differs = !isSign(w) && real.toLowerCase() !== said.toLowerCase();
+              const main = show === 'real' ? real : said, other = show === 'real' ? `“${said}”` : real;
+              return <><b>{isSign(w) ? '🤟 ' : ''}{main}</b>{differs ? <span class="muted"> {show === 'real' ? 'says' : '='} {other}</span> : null}</>;
+            })()}
             {(isSign(w) || (w.lang && w.lang !== 'English')) && <span class="word-lang">{wordGroup(w)}</span>}
             <small>{w.date ? fmtDate(w.date) : 'Date not sure'}</small>
           </button>
