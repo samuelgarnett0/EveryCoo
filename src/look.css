@@ -158,3 +158,4 @@
   background: color-mix(in srgb, var(--mc, var(--accent)) 10%, #fffaf3); border-color: color-mix(in srgb, var(--mc, var(--accent)) 35%, transparent); }
 :root[data-look='drawn'][data-theme='dark'] .row-ico, :root[data-look='drawn'][data-theme='dark'] .list-row.tinted .row-ico, :root[data-look='drawn'][data-theme='dark'] .list-row.dose-row .row-ico {
   background: color-mix(in srgb, var(--mc, var(--accent)) 12%, #17110d); border-color: color-mix(in srgb, var(--mc, var(--accent)) 30%, transparent); }
+:root[data-look='drawn'] .row-ico .log-svg { width: 38px; height: 38px; }

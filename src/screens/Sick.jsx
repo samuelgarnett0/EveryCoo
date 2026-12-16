@@ -188,7 +188,7 @@ export function SickPanel() {
               const c = colourOf(x.colour);
               return (
                 <button type="button" class="list-row tinted pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, ...tint('sick') }} key={x.id} onClick={() => openSick(x)}>
-                  <span class="row-ico"><LookIcon k="sick" /></span>
+                  <span class="row-ico"><LookIcon k="sick" stuff={c?.hex} /></span>
                   <span class="row-main">
                     <span class="row-title">{SICK_AMOUNTS.find((a) => a.value === x.amount)?.label}{x.projectile && <span class="tag danger">projectile</span>}{x.phlegmy && <span class="tag">phlegmy</span>}{c && c.level !== 'ok' && c.level !== 'watch' && <span class="tag danger">check</span>}</span>
                     <span class="row-sub">{c?.label}{x.note ? ` · ${x.note}` : ''}</span>

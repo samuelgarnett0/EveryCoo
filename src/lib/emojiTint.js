@@ -3,6 +3,8 @@
 // (Customise → Log colours & icons). Colours live in CSS variables, so a change shows everywhere at once.
 import { h, Fragment } from 'preact';
 import { useStore, getState } from './store.js';
+import { isDrawn } from './look.jsx';
+import { DrawnLog, DRAWN_KINDS } from '../ui/logicon.jsx';
 
 export const LOOKS = [
   { k: 'breast', label: 'Breastfeed', icon: '🤱', color: '#ec4899', group: 'Feeding' },
@@ -41,8 +43,11 @@ export function tint(k, colour) {
 }
 
 /** The icon for a kind of log: the person's choice if they made one, otherwise the row's own. */
-export function LookIcon({ k, fallback }) {
+export function LookIcon({ k, fallback, stuff }) {
   const own = useStore((s) => s.settings.logLooks?.[k]?.icon);
+  const color = useStore((s) => s.settings.logLooks?.[k]?.color) || BY[k]?.color;
+  // hand-drawn look: a drawing washed in the kind's colour (poo and sick in the colour picked)
+  if (!own && isDrawn() && DRAWN_KINDS.has(k)) return h(DrawnLog, { k, color, stuff });
   // wrapped so the hand-drawn look can swap the emoji for its icon
   return h(Fragment, null, own || fallback || BY[k]?.icon || '•');
 }
