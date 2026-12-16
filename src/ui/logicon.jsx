@@ -9,19 +9,19 @@ let n = 0;
 
 function art(k, c, c2, dark) {
   const u = `l${++n}`;
-  const ink = dark ? '#d6c6b6' : '#5b4338', paper = dark ? '#b9ab9c' : '#fbf5ec';
-  const wash = (col) => [mix(col, dark ? '#3a2e27' : '#f6eee4', dark ? 0.62 : 0.38), mix(col, dark ? '#4a3d35' : '#fbf5ec', dark ? 0.5 : 0.62)];
+  const ink = dark ? '#cbbcad' : '#5e4a40', paper = dark ? '#b3a597' : '#fdf9f3';
+  const wash = (col) => [mix(col, dark ? '#3a2e27' : '#f8f1e7', dark ? 0.6 : 0.5), mix(col, dark ? '#4a3d35' : '#fdf9f3', dark ? 0.5 : 0.72)];
   const [f, f2] = wash(c), deep = mix(c, ink, 0.35);
   const [g, g2] = wash(c2), deep2 = mix(c2, ink, 0.3);
-  const S = `stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+  const S = `stroke="${ink}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
   const grad = (id, a, b) => `<radialGradient id="${id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${b}"/><stop offset=".75" stop-color="${a}"/><stop offset="1" stop-color="${mix(a, ink, 0.12)}"/></radialGradient>`;
   const W = `fill="url(#a${u})"`, W2 = `fill="url(#b${u})"`;
-  const shine = (d) => `<path d="${d}" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const shine = () => '';
   const drop = (x, y, s, fill) => `<path d="M${x} ${y}c0 0-${s} ${s * 1.3}-${s} ${s * 2}a${s} ${s} 0 0 0 ${s * 2} 0c0-${s * 0.7}-${s}-${s * 2}-${s}-${s * 2}z" fill="${fill}" ${S}/>`;
   const nappy = `<path d="M9 17h46a2 2 0 0 1 2 2v7c0 15-11 27-25 27S7 41 7 26v-7a2 2 0 0 1 2-2z" ${W} ${S}/><path d="M7 25h50" stroke="${ink}" stroke-opacity=".35" stroke-width="1.6"/><rect x="10" y="19" width="7" height="5" rx="1.5" fill="${paper}" ${S}/><rect x="47" y="19" width="7" height="5" rx="1.5" fill="${paper}" ${S}/>${shine('M12 30c1 6 4 11 8 14')}`;
-  const poo = (dx = 0, dy = 0, s = 1) => `<g transform="translate(${dx} ${dy}) scale(${s})"><path d="M12 54c-5 0-6-7-1-8-2-5 3-8 7-7 0-5 5-8 10-7 1-5 6-8 8-12 4 3 5 8 2 11 5 0 8 4 7 8 5 1 7 7 2 9 4 2 3 6-2 6z" ${W2} ${S}/><path d="M20 46c6 2 14 2 22 0M25 38c4 1.5 9 1.5 13 0" stroke="${deep2}" stroke-opacity=".7" stroke-width="1.8" fill="none" stroke-linecap="round"/>${shine('M18 50c-2-1-3-2-2-4')}</g>`;
+  const poo = (dx = 0, dy = 0, k = 1) => `<g transform="translate(${dx} ${dy}) scale(${k})"><path d="M9 53C3 53 3 43 10 42 6 35 12 29 18 30 16 23 23 19 29 20 28 14 32 9 38 7 37 12 41 15 40 20 46 20 50 26 46 31 53 31 57 38 53 42 60 43 60 53 54 53Z" ${W2} ${S}/><path d="M13 42c11 3.5 28 3.5 40 0M19 30.5c8 2.6 19 2.6 27 0" stroke="${ink}" stroke-opacity=".55" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`;
   const shapes = {
-    bottle: `<path d="M28 4c-2 0-3 2-3 4v4h14V8c0-2-1-4-3-4z" fill="${paper}" ${S}/><rect x="21" y="12" width="22" height="7" rx="2.5" fill="${deep}" ${S}/><path d="M23 19h18c3 0 5 3 5 6v27a7 7 0 0 1-7 7H25a7 7 0 0 1-7-7V25c0-3 2-6 5-6z" ${W} ${S}/><path d="M18 32h7M18 39h5M18 46h7" stroke="${ink}" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>${shine('M40 25v24')}`,
+    bottle: `<g transform="rotate(35 32 32) translate(0 1)"><path d="M25.5 13c0-4 2-5.5 3.8-6.5 1-.6 1-3 2.7-3s1.7 2.4 2.7 3c1.8 1 3.8 2.5 3.8 6.5z" fill="${paper}" ${S}/><rect x="22" y="13" width="20" height="6" rx="2" fill="${deep}" ${S}/><rect x="21" y="19" width="22" height="39" rx="7" ${W} ${S}/><path d="M21 30h6M21 37h4M21 44h6M21 51h4" stroke="${ink}" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round"/></g>`,
     breast: `<path d="M32 55S9 41 9 24a11.5 11.5 0 0 1 23-4 11.5 11.5 0 0 1 23 4c0 17-23 31-23 31z" ${W} ${S}/>${drop(32, 24, 6, paper)}${shine('M15 22a7 7 0 0 1 6-6')}`,
     pump: `<path d="M12 7h40l-13 16v6H25v-6z" fill="${paper}" ${S}/><path d="M23 29h18v22a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z" ${W} ${S}/><path d="M23 37h5M23 44h4" stroke="${ink}" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>${drop(32, 12, 3.5, f)}`,
     solids: `<path d="M46 5l-12 25" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/><path d="M46 5l-12 25" stroke="${paper}" stroke-width="2" stroke-linecap="round"/><path d="M16 30c4-7 12-9 18-6 4-3 11-2 14 6z" fill="${paper}" ${S}/><path d="M6 30h52c0 13-11 23-26 23S6 43 6 30z" ${W} ${S}/><path d="M6 30h52" ${S}/>${shine('M12 36c2 6 7 10 13 12')}`,
@@ -38,7 +38,9 @@ function art(k, c, c2, dark) {
   };
   const s = shapes[k];
   if (!s) return null;
-  return `<defs>${grad(`a${u}`, f, f2)}${grad(`b${u}`, g, g2)}</defs>${s}`;
+  const wc = `<filter id="f${u}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="${n % 7}"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>`;
+  const css = `<style>.w${u} *{stroke:none!important}.o${u} *{fill:none!important}</style>`;
+  return `<defs>${grad(`a${u}`, f, f2)}${grad(`b${u}`, g, g2)}${wc}</defs>${css}<g class="w${u}" filter="url(#f${u})" transform="translate(.8 .8)">${s}</g><g class="o${u}">${s}</g>`;
 }
 
 export const DRAWN_KINDS = new Set(['bottle', 'breast', 'pump', 'solids', 'wet', 'dirty', 'mixed', 'dry', 'sick', 'nap', 'night', 'temp', 'bath', 'growth']);
