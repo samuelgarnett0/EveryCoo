@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.6. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.7. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -129,7 +129,7 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | **Play**: tummy time, outdoor, messy, music and more; WHO-based daily goal; ideas by age; who they played with | PRO |
 | **Books**: personal library with covers (now searched online with real covers), favourites, read counts, reading log, story streak | PRO |
-| **Stories with EveryCoo**: nine built-in picture books starring Coo the dove, interactive for toddlers (hide and seek, animal sounds, counting), full-screen reader. "Goodnight, Coo" is a fully illustrated rhyming book (painted pages with the cover as its tile) and is free; the rest are Pro. Two "tap and play" books have painted scenes with characters that move when tapped, turn like real pages (characters keep their state as the page curls), have a full-screen view, and show more of the scene and two-page spreads on unfolded phones and tablets: "Goodnight, Coo: tap and play", and "Count the Stars: wake up and count", where each friend wakes as it is counted and the numbers 1 to 10 above light up in step | FREE taster (1 story); PRO for all |
+| **Stories with EveryCoo**: nine built-in picture books starring Coo the dove, interactive for toddlers (hide and seek, animal sounds, counting), full-screen reader. "Goodnight, Coo" is a fully illustrated rhyming book (painted pages with the cover as its tile) and is free; the rest are Pro. Two "tap and play" books have painted scenes with characters that move when tapped, turn like real pages (characters keep their state as the page curls), have normal, full-screen (one page filling the screen) and two-page views, and show more of the scene and two-page spreads on unfolded phones and tablets: "Goodnight, Coo: tap and play", and "Count the Stars: wake up and count", where each friend wakes as it is counted and the numbers 1 to 10 above light up in step | FREE taster (1 story); PRO for all |
 | Story reader child lock: Android's back does nothing (it says "Hold ✕ to close"), ✕ must be held for a second, the status and navigation bars stay hidden and the side edges don't start the back gesture; 📌 pins the screen (Android's screen pinning) to block home, other apps and notifications; taps and page turns work while a grown-up's hand or a palm also touches the screen | FREE |
 | Your own books: import Canva PDFs, PNGs or ZIPs | PRO (inside Books) |
 | Parent narration: record each page, auto page-turn playback | PRO (inside Books) |

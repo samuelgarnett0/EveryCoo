@@ -17,15 +17,27 @@ export const ICONS = {
   '🌱': 'cat-growing', '🌈': 'cat-activities', '🏡': 'cat-family', '⚙': 'cat-settings', '💾': 'cat-backup', '📤': 'cat-share',
   '📺': 'tv', '🛁': 'bath', '🚽': 'potty', '📚': 'books', '📖': 'books', '🎒': 'school', '🧸': 'play', '🐢': 'tummy-time',
   '🌳': 'outdoors', '🎶': 'music', '🎨': 'arts', '🧱': 'building', '🫧': 'sensory', '🎭': 'pretend', '🧩': 'puzzles', '👫': 'playdate',
-  '😩': 'face-struggling', '🤔': 'face-getting-by', '😋': 'face-great',
+  '😩': 'face-struggling',
+  // tummy, allergy and symptom faces: babies, so they read as your child rather than you
+  '😊': 'face-happy', '😋': 'face-yum', '🤔': 'face-unsure', '😣': 'face-sore', '😖': 'face-grimace', '🤢': 'face-queasy',
+  '🥄': 'spoon', '🍽': 'plate', '🥛': 'milk', '💦': 'splash', '🪨': 'stone', '🕊': 'coo',
+  '✏': 'edit', '🗑': 'bin', '👁': 'eye', '💡': 'tip', '📝': 'notes', '📋': 'clipboard', '📄': 'document', '📌': 'pin',
+  '💬': 'speech', '📱': 'mobile', '🎮': 'game', '📸': 'camera',
+  '🏠': 'house', '🏫': 'nursery', '🏥': 'hospital', '🧭': 'compass', '📦': 'box', '🛒': 'basket', '🧺': 'basket', '📥': 'import',
+  '➕': 'add', '💞': 'hearts', '🧪': 'tester', '🔐': 'app-lock', '🎙': 'mic',
+  '👩': 'mum', '👨': 'dad', '👶': 'baby', '👧': 'girl', '🕐': 'clock', '🪟': 'window', '🌟': 'star', '🔇': 'mute', '🩲': 'pants',
+  '🙋': 'hand-up', '🪑': 'chair', '🥪': 'sandwich', '👕': 'tshirt', '🏊': 'swim', '✉': 'letter', '✈': 'plane', '🌴': 'palm',
 };
+/** Drawn people and faces keep their own colours (skin, a queasy green), whatever the theme. */
+const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo']);
 
 /** The app's line icons that have a hand-drawn version (others, like the tab bar's, stay as lines). */
 export const LINE_ICONS = { bottle: 'bottle', breast: 'breast', pump: 'pump', nappy: 'nappy', pill: 'medicine', thermo: 'temp', spoon: 'solids', drop: 'wet', moon: 'sleep', sun: 'awake', ruler: 'measure', gift: 'gift', school: 'school', book: 'books', blocks: 'building' };
 const NAMES = [...new Set(Object.values(ICONS))];
 const LEAVES = [1, 2, 3, 4, 5, 6];
 const KEYS = Object.keys(ICONS).sort((a, b) => b.length - a.length);
-const RE = new RegExp(`(${KEYS.map((k) => k.replace(/[*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\uFE0F?`, 'g');
+// an emoji inside a skin-tone or joined sequence (👶🏽, 👩‍🍼) stays whole as an emoji
+const RE = new RegExp(`(?<!\\u200D)(${KEYS.map((k) => k.replace(/[*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\uFE0F?(?!\\uD83C[\\uDFFB-\\uDFFF]|\\u200D)`, 'g');
 const QUICK = /[☀-➿⏰-⏺⭐]|\uD83C|\uD83D|\uD83E/;
 const SKIP = new Set(['option', 'textarea', 'title', 'style', 'script', 'svg', 'text', 'tspan', 'input', 'select']);
 
@@ -121,12 +133,13 @@ function hsv2rgb(hh, s, v) {
 const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /** Light: the art as drawn, its colours turned to the theme's hue. Dark: softer and dimmer for night feeds. */
-function recolour(img, hue, dark, leaf, asDrawn) {
+function recolour(img, hue, dark, leaf, asDrawn, natural) {
   const c = document.createElement('canvas');
   c.width = img.naturalWidth; c.height = img.naturalHeight;
   const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(img, 0, 0);
-  if (asDrawn) return c;
+  if (asDrawn || (natural && !dark)) return c;
+  if (natural) { x.filter = 'brightness(.86) saturate(.9)'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); return c; }
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
   for (let k = 0; k < p.length; k += 4) {
     if (!p[k + 3]) continue;
@@ -162,7 +175,7 @@ async function paint(key, hue, dark, asDrawn) {
   const made = [];
   await Promise.all([
     ...NAMES.map(async (n) => {
-      try { const u = await toUrl(recolour(await load(base(`icons/${n}`)), hue, dark, false, asDrawn)); made.push(u); rules.push(`.ei-${n}{background-image:url(${u})}`); } catch { /* keep the plain one */ }
+      try { const u = await toUrl(recolour(await load(base(`icons/${n}`)), hue, dark, false, asDrawn, NATURAL.has(n))); made.push(u); rules.push(`.ei-${n}{background-image:url(${u})}`); } catch { /* keep the plain one */ }
     }),
     ...LEAVES.map(async (n) => {
       try { const u = await toUrl(recolour(await load(base(`leaves/leaf-${n}`)), hue, dark, true, asDrawn)); made.push(u); rules.push(`:root{--leaf-${n}:url(${u})}`); } catch { /* keep the plain one */ }

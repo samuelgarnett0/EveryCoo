@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.6';
+export const VERSION = '1.0.7';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.7', stage: 'release', title: 'Lots more hand-drawn pictures', was: null,
+    items: [
+      'About 50 new hand-drawn pictures replace the emoji that were left: baby faces for the tummy, allergy and symptom screens, family, home, nursery and hospital, potty and school things, and everyday buttons like edit, delete and tips.',
+      'Baby and people pictures keep their own colours on every theme; everything else takes your theme colour.',
+      'Tap-and-play books have three views: normal, full screen (one page filling the screen) and two pages side by side.',
+      'Speech bubbles in the books sit above each character again.',
+    ],
+  },
   {
     v: '1.0.6', stage: 'release', title: 'Books you can turn', was: null,
     items: [
