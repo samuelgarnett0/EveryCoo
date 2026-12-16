@@ -35,17 +35,29 @@ const ico = (name) => h('i', { class: `ei ei-${name}`, 'aria-hidden': 'true' });
 function swap(str) {
   if (!QUICK.test(str)) return str;
   RE.lastIndex = 0;
-  if (!RE.test(str)) return str;
-  RE.lastIndex = 0;
   const out = [];
   let last = 0, m;
   while ((m = RE.exec(str))) {
-    if (m.index > last) out.push(str.slice(last, m.index));
+    if (m.index > last) soft(str.slice(last, m.index), out);
     out.push(ico(ICONS[m[1]]));
     last = m.index + m[0].length;
   }
+  if (last < str.length) soft(str.slice(last), out);
+  return out.length === 1 && out[0] === str ? str : out;
+}
+// Emoji with no hand-drawn icon yet: softened (muted colour) so they sit quietly with the drawings.
+const ANY = /(?:\p{Extended_Pictographic}(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*)/gu;
+function soft(str, out) {
+  if (!QUICK.test(str)) { out.push(str); return; }
+  let last = 0, m;
+  ANY.lastIndex = 0;
+  while ((m = ANY.exec(str))) {
+    if (m[0].codePointAt(0) < 0x2190) continue;
+    if (m.index > last) out.push(str.slice(last, m.index));
+    out.push(h('span', { class: 'em-soft', 'aria-hidden': 'true', 'data-emoji': '1' }, m[0]));
+    last = m.index + m[0].length;
+  }
   if (last < str.length) out.push(str.slice(last));
-  return out;
 }
 function walk(c) {
   if (typeof c === 'string') return swap(c);

@@ -147,3 +147,6 @@
 :root[data-look='drawn'] .glow-prev.drawn { background: var(--sw-paper) !important; border: 1.5px solid var(--sw-line); box-shadow: none; position: relative; overflow: hidden; }
 :root[data-look='drawn'] .glow-prev.drawn::before { content: ''; position: absolute; inset: 22% 22%; border-radius: 50%; background: var(--sw-fill); }
 :root[data-look='drawn'] .glow-prev.drawn svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Emoji still waiting for a hand-drawn icon: muted so they don't shout */
+:root[data-look='drawn'] .em-soft { filter: saturate(.35) sepia(.3) brightness(.95); opacity: .85; }
+:root[data-look='drawn'][data-theme='dark'] .em-soft { filter: saturate(.3) sepia(.35) brightness(.72); opacity: .8; }

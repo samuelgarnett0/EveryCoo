@@ -7,3 +7,6 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 3. **More hand-drawn icons.** The list of emoji still without a hand-drawn icon is in `branding/icons-needed.md`. Add each new one to `public/look/icons` and the emoji list in `src/lib/look.jsx`.
 4. **Customise matches Hand-drawn.** In the Hand-drawn style, the card-style previews (Raised, Liquid glass, Frosted glass, Soft, Solid) and the glow intensity slider still look Modern (glassy cards, gradient blobs, dark track). Redraw them flat and papery in the theme colour, like the theme swatches. Modern stays as it is.
 5. **Sort the home-screen widget.** Details to follow (there's a related entry in the idea log the user will send).
+6. **Hand-drawn baby faces that match the child.** When the drawn faces arrive (one sheet per skin tone and hair style, each with the same set of expressions), the child picks their face once and every face shown for that child (header, tummy card, moods, symptom helper) uses their own version. Parent faces (wellbeing) stay generic. Emoji avatars stay for Modern.
+
+Already built for the next push (not released): emoji with no hand-drawn icon yet are muted to sit with the drawings; the small Recent card on Today scrolls inside with a "+N more" button, like Up next.

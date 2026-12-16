@@ -448,11 +448,29 @@ function Recent({ size = 'normal' }) {
     ...useStore((s) => s.nappies).slice(0, size === 'big' ? 20 : 10).map((n) => { const x = nappySummary(n); return { t: n.t, k: n.kind, icon: <LookIcon k={n.kind} fallback={x.icon} />, title: x.title + (n.bypass ? ' · bypassed' : ''), sub: x.detail, open: () => openNappy(n.kind, n), x: n }; }),
     ...useStore((s) => s.sick).slice(0, 4).map((x) => ({ t: x.t, k: 'sick', icon: <LookIcon k="sick" />, title: 'Sick', sub: [SICK_AMOUNTS.find((a) => a.value === x.amount)?.label, SICK_COLOURS.find((c) => c.id === x.colour)?.label, x.projectile && 'projectile'].filter(Boolean).join(' · '), open: () => openSick(x), x })),
     ...doses.slice(0, size === 'big' ? 10 : 4).map((d) => { const m = meds.find((x) => x.id === d.medId); return { t: d.t, icon: m ? <MedGlyph m={m} photo={false} size={22} /> : '💊', title: m?.name || d.medName || 'Medicine', sub: d.dose ? (m ? fmtDoseAmt(m, d.dose) : `${d.dose} ${d.unit || ''}`) : '', open: () => (m ? openDose(d.medId, d) : openFixDoses(d)), x: d, color: m?.color }; }),
-  ].sort((a, b) => b.t - a.t).slice(0, size === 'compact' ? 4 : size === 'big' ? 30 : 8);
+  ].sort((a, b) => b.t - a.t).slice(0, size === 'compact' ? 12 : size === 'big' ? 30 : 8);
   if (!events.length) return null;
+  return <RecentCard size={size} events={events} />;
+}
+
+/** Recent rows. Compact shows three; the rest scroll inside the card, or "+N more" opens them all (like Up next). */
+const REC_SHOWN = 3;
+function RecentCard({ size, events }) {
+  const compact = size === 'compact', extra = compact ? events.length - REC_SHOWN : 0;
+  const [open, setOpen] = useState(false);
+  const list = useRef(null);
+  const [h, setH] = useState(null);
+  const clipped = extra > 0 && !open;
+  useLayoutEffect(() => {
+    if (!clipped || !list.current) return;
+    const rows = list.current.children;
+    if (rows.length >= REC_SHOWN) setH(rows[REC_SHOWN - 1].offsetTop + rows[REC_SHOWN - 1].offsetHeight - rows[0].offsetTop);
+  }, [clipped, events.length]);
+  const toggle = (e) => { e.stopPropagation(); haptic('light'); setOpen(!open); if (open && list.current) list.current.scrollTop = 0; };
   return (
     <Card class={`list-card rec-${size}`} delay={200}>
-      <SectionTitle>Recent</SectionTitle>
+      <SectionTitle action={extra > 0 ? <button class="up-more" onClick={toggle}>{open ? 'Show less' : `+${extra} more`}<span class={`up-more-chev${open ? ' up' : ''}`}>▾</span></button> : null}>Recent</SectionTitle>
+      <div class={`rec-list${clipped ? ' next-list clipped' : ''}`} ref={list} style={clipped && h ? { maxHeight: `${h}px` } : null}>
       {events.map((e, i) => (
         <Fragment key={i}>
         {size === 'big' && (i === 0 || fmtDay(events[i - 1].t) !== fmtDay(e.t)) && <div class="rec-day" key={`d${i}`}>{fmtDay(e.t)}</div>}
@@ -463,6 +481,7 @@ function Recent({ size = 'normal' }) {
         </button>
         </Fragment>
       ))}
+      </div>
     </Card>
   );
 }

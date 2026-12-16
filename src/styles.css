@@ -2609,3 +2609,4 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .sleep-fix{all:unset;cursor:pointer;display:block;margin-bottom:10px;padding:9px 12px;border-radius:14px;font-size:13px;background:color-mix(in srgb,#f5a524 20%,transparent)}
 .word-tools{display:grid;gap:8px;margin:4px 0 10px}
 .word-tools .chips{justify-content:flex-start}
+.rec-list.clipped .list-row { scroll-snap-align: start; }
