@@ -380,10 +380,15 @@ function SoundsPage({ page, onDone }) {
  * page looks the same while it turns, and when you come back to it.
  * A narrow page shows the middle 3:4 of the 4:3 painting; a wide one (spreads, tablets) shows all of it.
  */
-const CROP_L = 21.875, CROP_F = 0.5625;   // the middle 3:4 of a 4:3 picture
+const CROP_F = 0.5625;   // the middle 3:4 of a 4:3 picture
 const BAND = 0.27;                         // the words under the picture, as a share of the page's width
 export const playPageRatio = (scene) => 1 / (1 / scene + BAND);
 export const isPlayBook = (story) => story.pages.some((p) => p.kind === 'layers' || p.kind === 'countplay');
+/** Full screen: the picture shape that fills a box this size with one page (between 3:4 and the whole 4:3 painting). */
+export function fillScene(w, h) {
+  if (!w || !h) return 3 / 4;
+  return Math.min(4 / 3, Math.max(3 / 4, w / Math.max(1, h - BAND * w)));
+}
 /** The picture shape that gives the biggest page in a box this size. */
 export function playScene(w, h) {
   if (!w || !h) return 3 / 4;
@@ -401,11 +406,12 @@ const Sprite = ({ src, x, y, w, h, cls, d, bubble, bubbleKey, children }) => (
 );
 
 function layersPage(page, scene, st, set, live) {
-  const wide = scene > 1;
+  // the painting is 4:3; a narrower page shows its middle (never less than the middle 3:4)
+  const f = Math.min(1, Math.max(CROP_F, scene / (4 / 3))), L = ((1 - f) / 2) * 100;
   const base = page.bg.slice(0, page.bg.lastIndexOf('/') + 1);
   const alt = st.alt || {}, said = live ? st.said : null;
-  const items = page.items.map((it, k) => ({ ...it, k, ...(wide ? {} : { x: (it.x - CROP_L) / CROP_F, w: it.w / CROP_F }) }))
-    .filter((it) => wide || (it.x > -2 && it.x < 102));
+  const items = page.items.map((it, k) => ({ ...it, k, x: (it.x - L) / f, w: it.w / f }))
+    .filter((it) => it.x > -2 && it.x < 102);
   const tap = (i) => {
     const it = items[i];
     haptic('light');
@@ -554,13 +560,16 @@ function Reader({ story, opts }) {
   const [wide, setWide] = useState(false);
   // book view: sideways, full screen and always as spreads (the phone's own choice for picture books)
   const [bookView, setBV] = useState(false);
-  const spread = picture && (wide || bookView);
+  // tap-and-play books have three views: normal, full screen (one page filling the screen) and two pages
+  const [view, setView] = useState('normal');
+  const spread = picture && (play ? view === 'two' || (view === 'normal' && wide) : wide || bookView);
   useEffect(() => {
     const el = stageRef.current;
     if (!el || !picture) return undefined;
     const fit = () => {
       const r = el.getBoundingClientRect();
-      setStage({ w: r.width - 28, h: r.height - 12 });
+      const cs = getComputedStyle(el);
+      setStage({ w: el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8, h: el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) });
       setWide(wantsSpread(r.width, r.height, play ? playPageRatio(4 / 3) : story.ratio || 4 / 3));
     };
     fit();
@@ -573,7 +582,7 @@ function Reader({ story, opts }) {
     return () => { setBookView(false); };
   }, [bookView]);
   // tap-and-play books: each page's taps are kept here, so pages look the same mid-turn and when you come back
-  const scene = play ? (spread ? 4 / 3 : playScene(stage?.w, stage?.h)) : 0;
+  const scene = play ? (spread ? 4 / 3 : view === 'full' ? fillScene(stage?.w, stage?.h) : playScene(stage?.w, stage?.h)) : 0;
   const ratio = play ? playPageRatio(scene) : story.ratio || 4 / 3;
   const [pst, setPst] = useState({});
   const render = play ? (k, live) => {
@@ -583,6 +592,12 @@ function Reader({ story, opts }) {
     return live ? <PlayPage key={k} {...p} live /> : <StillPage key={k} {...p} />;
   } : null;
   const toggleBook = () => { haptic('light'); setBV((v) => !v); };
+  const VIEWS = { normal: ['full', 'Full screen'], full: ['two', 'Two pages'], two: ['normal', 'Normal size'] };
+  const nextView = () => {
+    haptic('light');
+    const [n, label] = VIEWS[view];
+    setView(n); setBV(n === 'two'); say(label);
+  };
   const go = (d) => {
     if (spread && i < pages.length) {
       const s = spreadOf(i), last = spreadOf(pages.length - 1);
@@ -710,7 +725,7 @@ function Reader({ story, opts }) {
   const recorded = nar?.pages?.[i];
 
   return (
-    <div class={`sr-full ${story.custom ? 'custom' : ''} ${story.art ? 'art' : ''} ${bookView ? 'bookview' : ''}`}>
+    <div class={`sr-full ${story.custom ? 'custom' : ''} ${story.art ? 'art' : ''} ${bookView || view === 'full' ? 'bookview' : ''} ${view === 'full' ? 'fullpage' : ''}`}>
       <div class="sr-bg" style={{ background: bg }} />
       <div class="sr-top">
         <HoldClose onHint={() => say('Hold ✕ to close the book')} />
@@ -720,7 +735,10 @@ function Reader({ story, opts }) {
             {mode === 'listen' ? '🔊' : '🔇'}
           </button>
         )}
-        {picture && (bookView || !wide) && mode !== 'record' && mode !== 'record-setup' && (
+        {play && mode !== 'record' && mode !== 'record-setup' && (
+          <button type="button" class={`sr-btn ${view !== 'normal' ? 'on' : ''}`} onClick={nextView} aria-label={`Switch to ${VIEWS[view][1].toLowerCase()}`}>{view === 'normal' ? '⛶' : view === 'full' ? '📖' : '↙'}</button>
+        )}
+        {picture && !play && (bookView || !wide) && mode !== 'record' && mode !== 'record-setup' && (
           <button type="button" class={`sr-btn ${bookView ? 'on' : ''}`} onClick={toggleBook} aria-label={bookView ? 'Leave book view' : 'Book view: sideways, full screen'}>{bookView ? '↙' : '⛶'}</button>
         )}
         {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
