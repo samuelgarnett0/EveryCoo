@@ -19,3 +19,4 @@ export function feedbackLink() {
 }
 
 export const PRIVACY_URL = 'https://samuelgarnett0.github.io/EveryCoo/privacy/';
+export const TERMS_URL = 'https://samuelgarnett0.github.io/EveryCoo/terms/';

@@ -26,7 +26,7 @@ import { openDockEditor, Row, dockIds, PAGES, visiblePages } from './More.jsx';
 import { navigate } from '../lib/nav.js';
 import { ProRow, proGate, openPro, ProPill } from '../ui/pro.jsx';
 import { Logo } from '../ui/Logo.jsx';
-import { SUPPORT_EMAIL, feedbackLink, PRIVACY_URL } from '../lib/feedback.js';
+import { SUPPORT_EMAIL, feedbackLink, PRIVACY_URL, TERMS_URL } from '../lib/feedback.js';
 import { isPro, useIsPro, PRO_PRICE } from '../lib/pro.js';
 import { openAddFood } from './Solids.jsx';
 import { FoodIcon } from '../ui/FoodIcon.jsx';
@@ -177,6 +177,7 @@ function Settings({ close }) {
       <Card class="more-list">
         <Row ico="💬" title="Send feedback or report a problem" sub={`Opens an email to ${SUPPORT_EMAIL}`} onClick={() => { window.location.href = feedbackLink(); }} />
         <Row ico="🔒" title="Privacy policy" sub="Everything you log stays on your phone" onClick={() => { if (isNative) window.location.href = PRIVACY_URL; else window.open(PRIVACY_URL, '_blank', 'noopener'); }} />
+        <Row ico="📄" title="Terms of use" sub="The rules for using EveryCoo and Pro" onClick={() => { if (isNative) window.location.href = TERMS_URL; else window.open(TERMS_URL, '_blank', 'noopener'); }} />
       </Card>
       <p class="muted small center disclaimer settings-help"><b>EveryCoo is a personal tracker only – it isn't medical advice.</b> If you're worried about your child, contact your GP, health visitor or NHS 111. In an emergency, call 999.</p>
       <p class="muted small center disclaimer">Category settings (feeding, sleep, medicines and more) live in More → Customise categories. Colours, glow and the bottom bar are in More → Customise.</p>
@@ -395,6 +396,7 @@ function searchIndex(s) {
     { ico: '📤', t: 'Export, share & import', w: 'export pdf csv spreadsheet gp nursery report import other apps data erase delete all demo start again', where: S, open: sub('Data', DataSettings) },
     { ico: '💬', t: 'Send feedback or report a problem', w: 'help support bug email contact problem', where: S, open: () => { window.location.href = feedbackLink(); } },
     { ico: '🔒', t: 'Privacy policy', w: 'privacy data policy', where: S, open: () => { if (isNative) window.location.href = PRIVACY_URL; else window.open(PRIVACY_URL, '_blank', 'noopener'); } },
+    { ico: '📄', t: 'Terms of use', w: 'terms conditions tos legal refund', where: S, open: () => { if (isNative) window.location.href = TERMS_URL; else window.open(TERMS_URL, '_blank', 'noopener'); } },
     { ico: '🎨', t: 'Theme: light, dark or system', w: 'dark mode light mode night theme colours colors', where: C, open: go(() => openCustomise()) },
     { ico: '✨', t: 'Colours and glow', w: 'colour color accent palette glow background ambient', where: C, open: go(() => openCustomise()) },
     { ico: '🪟', t: 'Card style and animations', w: 'glass frosted raised soft solid blur animation bouncy calm smooth motion moving background tilt haptics vibration two-column', where: C, open: go(() => openCustomise()) },
