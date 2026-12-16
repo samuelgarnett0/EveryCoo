@@ -2,7 +2,7 @@
 // The reader is full screen. Taps are forgiving for little fingers: a touch counts the moment it lands,
 // even if it slides, and it goes to the nearest picture as long as it's roughly in the right place.
 import { useState, useEffect, useRef } from 'preact/hooks';
-import { createPortal } from 'preact/compat';
+import { createPortal, memo } from 'preact/compat';
 import { useStore, getState, updateSettings, upsert, uid } from '../lib/store.js';
 import { ageMonths } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
@@ -264,11 +264,12 @@ export function StoryHost() {
  * A picture page. `targets` are the tappable things ({ x, y, s } in % of the picture). A touch fires the
  * moment it lands (no clean tap needed, slides are fine) and goes to the closest target within reach.
  */
-function Scene({ bg, ratio = 4 / 3, targets, onHit, children }) {
+function Scene({ bg, ratio = 4 / 3, targets, onHit, children, cls = '', tapOnUp }) {
   const ref = useRef(null);
   const last = useRef({});
-  const down = (e) => {
-    if (!targets?.length || !onHit) return;
+  const press = useRef({});
+  const hit = (e) => {
+    if (!targets?.length || !onHit) return false;
     const r = ref.current.getBoundingClientRect();
     const px = e.clientX - r.left, py = e.clientY - r.top;
     let best = -1, bestD = Infinity;
@@ -280,14 +281,23 @@ function Scene({ bg, ratio = 4 / 3, targets, onHit, children }) {
       if (d < bestD) { bestD = d; best = i; }
     });
     const reach = r.width * 0.16;   // "close enough": about a sixth of the page beyond the picture
-    if (best < 0 || bestD > reach) return;
+    if (best < 0 || bestD > reach) return false;
     const now = Date.now();
-    if (now - (last.current[best] || 0) < 350) return;   // a wobbly double-press counts once
+    if (now - (last.current[best] || 0) < 350) return true;   // a wobbly double-press counts once
     last.current[best] = now;
     onHit(best);
+    return true;
+  };
+  // in a book, a tap lands when the finger lifts, so a swipe can turn the page without waking anyone
+  const down = (e) => { if (tapOnUp) press.current[e.pointerId] = [e.clientX, e.clientY]; else hit(e); };
+  const up = (e) => {
+    const p0 = press.current[e.pointerId];
+    delete press.current[e.pointerId];
+    if (!tapOnUp || !p0 || Math.hypot(e.clientX - p0[0], e.clientY - p0[1]) > 18) return;
+    if (hit(e)) e.coHit = true;   // the book sees this and doesn't turn the page
   };
   return (
-    <div class="story-scene" ref={ref} style={{ background: bg, '--ratio': ratio }} onPointerDown={down}>
+    <div class={`story-scene ${cls}`} ref={ref} style={{ background: bg, '--ratio': ratio }} onPointerDown={down} onPointerUp={up}>
       {children}
     </div>
   );
@@ -364,45 +374,60 @@ function SoundsPage({ page, onDone }) {
   );
 }
 
-/** A painted scene with drawn friends on top. Phones see the middle of the picture; wide screens see all of it. */
+/**
+ * Tap-and-play books: a painted scene with drawn friends on top and the words underneath, laid out as a real
+ * book page so it turns like one. The page's state (who's awake, who's been counted) lives in the reader, so a
+ * page looks the same while it turns, and when you come back to it.
+ * A narrow page shows the middle 3:4 of the 4:3 painting; a wide one (spreads, tablets) shows all of it.
+ */
 const CROP_L = 21.875, CROP_F = 0.5625;   // the middle 3:4 of a 4:3 picture
-function useWideScene() {
-  const get = () => window.innerWidth / Math.max(1, window.innerHeight) >= 0.72;
-  const [wide, setWide] = useState(get);
-  useEffect(() => { const f = () => setWide(get()); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
-  return wide;
+const BAND = 0.27;                         // the words under the picture, as a share of the page's width
+export const playPageRatio = (scene) => 1 / (1 / scene + BAND);
+export const isPlayBook = (story) => story.pages.some((p) => p.kind === 'layers' || p.kind === 'countplay');
+/** The picture shape that gives the biggest page in a box this size. */
+export function playScene(w, h) {
+  if (!w || !h) return 3 / 4;
+  const area = (r) => { const pr = playPageRatio(r), W = Math.min(w, h * pr); return (W * W) / pr; };
+  return area(4 / 3) > area(3 / 4) ? 4 / 3 : 3 / 4;
 }
-function LayersPage({ page, onDone }) {
-  const wide = useWideScene();
-  const [alt, setAlt] = useState({});
-  const [said, setSaid] = useState(null);
+
+// one friend on the page: the wrapper stands on its feet, so its speech bubble always sits just above its head
+const Sprite = ({ src, x, y, w, h, cls, d, bubble, bubbleKey, children }) => (
+  <span class="story-sp" style={{ left: `${x}%`, top: `${y}%`, ...(h ? { height: `${h}%` } : { width: `${w}%` }) }}>
+    <img class={`story-sprite ${cls}`} src={src} alt="" draggable={false} style={{ '--d': d }} />
+    {children}
+    {bubble && <span class="story-bubble" key={bubbleKey}>{bubble}</span>}
+  </span>
+);
+
+function layersPage(page, scene, st, set, live) {
+  const wide = scene > 1;
   const base = page.bg.slice(0, page.bg.lastIndexOf('/') + 1);
+  const alt = st.alt || {}, said = live ? st.said : null;
   const items = page.items.map((it, k) => ({ ...it, k, ...(wide ? {} : { x: (it.x - CROP_L) / CROP_F, w: it.w / CROP_F }) }))
     .filter((it) => wide || (it.x > -2 && it.x < 102));
-  const ratio = wide ? 4 / 3 : 3 / 4;
   const tap = (i) => {
     const it = items[i];
     haptic('light');
-    if (it.alt) setAlt((a) => ({ ...a, [it.k]: !a[it.k] }));
-    setSaid({ k: it.k, n: Date.now() });
-    onDone?.();
+    set({ ...st, alt: it.alt ? { ...alt, [it.k]: !alt[it.k] } : alt, said: { k: it.k, n: Date.now() } });
+    return true;
   };
-  return (
+  const art = (
     <>
-      <Scene bg={`url(${page.bg}) center / cover no-repeat`} ratio={ratio} targets={items.map((it) => ({ x: it.x, y: it.y - it.w * ratio * 0.55, s: it.w * 1.1 }))} onHit={tap}>
-        {page.night && <div class="story-night" />}
-        {items.map((it) => (
-          <img key={said?.k === it.k ? `${it.k}-${said.n}` : it.k} class={`story-sprite ${said?.k === it.k ? (it.hop && alt[it.k] ? 'hop' : 'boing') : 'breathe'} ${page.night ? 'night' : ''}`}
-            src={`${base}${alt[it.k] && it.alt ? it.alt : it.src}.webp`} alt="" draggable={false}
-            style={{ left: `${it.x}%`, top: `${it.y}%`, width: `${it.w}%`, '--d': `${(it.k % 3) * 0.7}s` }} />
-        ))}
-        {items.filter((it) => said?.k === it.k && it.say).map((it) => (
-          <span class="story-bubble" key={said.n} style={{ left: `${it.x}%`, top: `${it.y - it.w * ratio * 1.05}%` }}>{it.say}</span>
-        ))}
-      </Scene>
-      <p class="story-text">{page.text}</p>
+      {page.night && <div class="story-night" />}
+      {items.map((it) => {
+        const now = said?.k === it.k;
+        return (
+          <Sprite key={now ? `${it.k}-${said.n}` : it.k} x={it.x} y={it.y} w={it.w} d={`${(it.k % 3) * 0.7}s`}
+            src={`${base}${alt[it.k] && it.alt ? it.alt : it.src}.webp`}
+            cls={`${now ? (it.hop && alt[it.k] ? 'hop' : 'boing') : 'breathe'} ${page.night ? 'night' : ''}`}
+            bubble={now && it.say} bubbleKey={said?.n} />
+        );
+      })}
     </>
   );
+  const ratio = scene;
+  return { art, text: page.text, targets: items.map((it) => ({ x: it.x, y: it.y - it.w * ratio * 0.55, s: it.w * 1.1 })), tap, done: true };
 }
 
 /** Count-and-wake: sleepy friends wake up one by one as they're counted, and the numbers above light up in step. */
@@ -421,53 +446,61 @@ function countSpots(kinds, ratio) {
     return { what, x, y, h, w };
   });
 }
-function CountPlayPage({ page, onDone }) {
-  const wide = useWideScene();
-  const ratio = wide ? 4 / 3 : 3 / 4;
+function countPage(page, scene, st, set, live) {
   const base = page.bg.slice(0, page.bg.lastIndexOf('/') + 1);
   const kinds = Array.isArray(page.what) ? page.what : Array(page.n).fill(page.what);
-  const spots = countSpots(kinds, ratio);
-  const [seen, setSeen] = useState([]);   // spot indexes in the order they were counted
-  const [last, setLast] = useState(null);
+  const spots = countSpots(kinds, scene);
+  const seen = st.seen || [], last = live ? st.last : null;
   const all = seen.length === kinds.length;
   const tap = (i) => {
-    const next = seen.includes(i) ? seen : [...seen, i];
-    if (next !== seen) setSeen(next);
-    setLast({ i, n: Date.now() });
-    haptic(next.length === kinds.length && next !== seen ? 'success' : 'light');
-    if (next.length === kinds.length) onDone?.();
+    const fresh = !seen.includes(i);
+    const next = fresh ? [...seen, i] : seen;
+    set({ ...st, seen: next, last: { i, n: Date.now() } });
+    haptic(fresh && next.length === kinds.length ? 'success' : 'light');
+    return next.length === kinds.length;
   };
-  const lastNum = last ? seen.indexOf(last.i) + 1 : 0;
-  return (
+  const art = (
     <>
-      <Scene bg={`url(${page.bg}) center / cover no-repeat`} ratio={ratio} onHit={tap}
-        targets={spots.map((p) => ({ x: p.x, y: p.y - p.h * 0.5, s: Math.max(p.w, 12) * 1.1 }))}>
-        <div class={`count-row ${all ? 'all' : ''}`} aria-label={`${seen.length} of ${kinds.length}`}>
-          {kinds.map((_, k) => (
-            <img key={k < seen.length ? `on${k}` : `off${k}`} class={`count-num ${k < seen.length ? 'on' : ''}`} style={{ '--k': k }}
-              src={`${base}n${k + 1}${k < seen.length ? '-on' : ''}.webp`} alt="" draggable={false} />
-          ))}
-        </div>
-        {spots.map((p, i) => {
-          const n = seen.indexOf(i);
-          return (
-            <span key={i}>
-              <img key={last?.i === i ? `${i}-${last.n}` : i} class={`story-sprite ${last?.i === i ? 'boing' : n < 0 ? 'breathe' : 'awake'}`}
-                src={`${base}${p.what}${n >= 0 ? '-on' : ''}.webp`} alt="" draggable={false}
-                style={{ left: `${p.x}%`, top: `${p.y}%`, height: `${p.h}%`, width: 'auto', '--d': `${(i % 4) * 0.6}s` }} />
-              {n >= 0 && <img class="count-badge" src={`${base}n${n + 1}-on.webp`} alt="" draggable={false}
-                style={{ left: `${p.x + p.w * 0.42}%`, top: `${p.y - p.h * 0.95}%`, height: `${Math.max(7, p.h * 0.3)}%` }} />}
-            </span>
-          );
-        })}
-        {last && lastNum > 0 && (
-          <span class="story-bubble" key={last.n} style={{ left: `${spots[last.i].x}%`, top: `${spots[last.i].y - spots[last.i].h - 1}%` }}>{WORDS[lastNum - 1]}!</span>
-        )}
-      </Scene>
-      <p class="story-text" aria-live="polite">{all ? page.done : seen.length ? `${WORDS[seen.length - 1]}…` : page.text}</p>
+      <div class={`count-row ${all && live ? 'all' : ''}`} aria-label={`${seen.length} of ${kinds.length}`}>
+        {kinds.map((_, k) => (
+          <img key={k < seen.length ? `on${k}` : `off${k}`} class={`count-num ${k < seen.length ? 'on' : ''}`} style={{ '--k': k }}
+            src={`${base}n${k + 1}${k < seen.length ? '-on' : ''}.webp`} alt="" draggable={false} />
+        ))}
+      </div>
+      {spots.map((p, i) => {
+        const n = seen.indexOf(i), now = last?.i === i;
+        return (
+          <Sprite key={now ? `${i}-${last.n}` : i} x={p.x} y={p.y} h={p.h} d={`${(i % 4) * 0.6}s`}
+            src={`${base}${p.what}${n >= 0 ? '-on' : ''}.webp`} cls={now ? 'boing' : n < 0 ? 'breathe' : 'awake'}
+            bubble={now && n >= 0 && `${WORDS[n]}!`} bubbleKey={last?.n}>
+            {n >= 0 && <img class="count-badge" src={`${base}n${n + 1}-on.webp`} alt="" draggable={false} />}
+          </Sprite>
+        );
+      })}
     </>
   );
+  return {
+    art, done: all,
+    text: all ? page.done : seen.length ? `${WORDS[seen.length - 1]}…` : page.text,
+    targets: spots.map((p) => ({ x: p.x, y: p.y - p.h * 0.5, s: Math.max(p.w, 12) * 1.1 })), tap,
+  };
 }
+
+function PlayPage({ page, scene, st = {}, set, live, onDone }) {
+  const pg = (page.kind === 'countplay' ? countPage : layersPage)(page, scene, st, set, live);
+  return (
+    <div class={`pp ${live ? 'live' : 'still'}`}>
+      <Scene bg={`url(${page.bg}) center / cover no-repeat`} ratio={scene} cls="pp-scene" tapOnUp
+        targets={live ? pg.targets : null} onHit={live ? (i) => { if (pg.tap(i)) onDone?.(); } : null}>
+        {pg.art}
+      </Scene>
+      <p class="pp-text" aria-live={live ? 'polite' : undefined}>{pg.text}</p>
+    </div>
+  );
+}
+// the same page, drawn on a turning leaf: it only redraws when the page itself changes
+const NONE = {};
+const StillPage = memo((p) => <PlayPage {...p} live={false} />, (a, b) => a.st === b.st && a.scene === b.scene && a.page === b.page);
 
 const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 function CountPage({ page, onDone }) {
@@ -515,8 +548,9 @@ function Reader({ story, opts }) {
 
   // wide screens show picture books as two-page spreads
   const stageRef = useRef(null);
-  const picture = !!(story.custom || story.art);
-  const ratio = story.ratio || 4 / 3;
+  const play = isPlayBook(story);
+  const picture = !!(story.custom || story.art || play);
+  const [stage, setStage] = useState(null);
   const [wide, setWide] = useState(false);
   // book view: sideways, full screen and always as spreads (the phone's own choice for picture books)
   const [bookView, setBV] = useState(false);
@@ -524,16 +558,30 @@ function Reader({ story, opts }) {
   useEffect(() => {
     const el = stageRef.current;
     if (!el || !picture) return undefined;
-    const fit = () => { const r = el.getBoundingClientRect(); setWide(wantsSpread(r.width, r.height, ratio)); };
+    const fit = () => {
+      const r = el.getBoundingClientRect();
+      setStage({ w: r.width - 28, h: r.height - 12 });
+      setWide(wantsSpread(r.width, r.height, play ? playPageRatio(4 / 3) : story.ratio || 4 / 3));
+    };
     fit();
     const ro = new ResizeObserver(fit); ro.observe(el);
     return () => ro.disconnect();
-  }, [picture, ratio]);
+  }, [picture]);
   useEffect(() => {
     if (!bookView) return undefined;
     setBookView(true);
     return () => { setBookView(false); };
   }, [bookView]);
+  // tap-and-play books: each page's taps are kept here, so pages look the same mid-turn and when you come back
+  const scene = play ? (spread ? 4 / 3 : playScene(stage?.w, stage?.h)) : 0;
+  const ratio = play ? playPageRatio(scene) : story.ratio || 4 / 3;
+  const [pst, setPst] = useState({});
+  const render = play ? (k, live) => {
+    const pg = pages[k];
+    if (!pg) return null;
+    const p = { page: pg, scene, st: pst[k] || NONE, set: (v) => setPst((x) => ({ ...x, [k]: v })), onDone: () => setDone((x) => ({ ...x, [k]: true })) };
+    return live ? <PlayPage key={k} {...p} live /> : <StillPage key={k} {...p} />;
+  } : null;
   const toggleBook = () => { haptic('light'); setBV((v) => !v); };
   const go = (d) => {
     if (spread && i < pages.length) {
@@ -658,7 +706,7 @@ function Reader({ story, opts }) {
   };
 
   const others = storiesFor(ageMonths(getState().baby.birth)).filter((x) => x.id !== story.id).slice(0, 2);
-  const bg = page?.bg || (story.custom || story.art ? '#141018' : 'linear-gradient(180deg, #fff3e6, #ffe0ec)');
+  const bg = (play ? null : page?.bg) || (story.custom || story.art || play ? '#141018' : 'linear-gradient(180deg, #fff3e6, #ffe0ec)');
   const recorded = nar?.pages?.[i];
 
   return (
@@ -682,12 +730,14 @@ function Reader({ story, opts }) {
       <div class={`sr-stage ${spread && !end ? 'spread' : ''}`} ref={stageRef}>
         {end ? (
           <div class="story-end">
-            <Scene bg="linear-gradient(180deg, #fff3e6, #ffe0ec)">
-              <Item e="🕊️" x={50} y={40} s={30} anim="float" />
-              <Item e="💛" x={72} y={22} s={10} anim="breathe" />
-            </Scene>
-            <h3>The End</h3>
-            <Btn onClick={() => { setDone({}); setHeard({}); setI(0); }}>Read again</Btn>
+            <div class="se-top">
+              <Cover story={story} big />
+              <div class="se-words">
+                <h3>The End</h3>
+                <p>{story.title}</p>
+              </div>
+            </div>
+            <Btn onClick={() => { setDone({}); setHeard({}); setPst({}); setI(0); }}>Read again</Btn>
             {others.length > 0 && !story.custom && (
               <div class="sr-others">
                 {others.map((o) => (
@@ -698,13 +748,11 @@ function Reader({ story, opts }) {
               </div>
             )}
           </div>
-        ) : picture && spread ? <div class="bk-holder"><BookSpread pages={pages} i={i} ratio={ratio} onPage={(n) => setI(n)} onTap={(d) => d > 0 && go(1)} /></div>
-          : picture ? <div class="bk-holder"><BookPage pages={pages} i={i} ratio={ratio} onPage={(n) => setI(n)} onTap={(d) => d > 0 && go(1)} /></div>
+        ) : picture && spread ? <div class="bk-holder"><BookSpread pages={pages} i={i} ratio={ratio} render={render} onPage={(n) => setI(n)} onTap={(d) => d > 0 && go(1)} /></div>
+          : picture ? <div class="bk-holder"><BookPage pages={pages} i={i} ratio={ratio} render={render} onPage={(n) => setI(n)} onTap={(d) => d > 0 && go(1)} /></div>
           : page.kind === 'find' ? <FindPage key={i} page={page} onDone={markDone} />
             : page.kind === 'sounds' ? <SoundsPage key={i} page={page} onDone={markDone} />
               : page.kind === 'count' ? <CountPage key={i} page={page} onDone={markDone} />
-              : page.kind === 'countplay' ? <CountPlayPage key={i} page={page} onDone={markDone} />
-              : page.kind === 'layers' ? <LayersPage key={i} page={page} onDone={markDone} />
                 : <TextPage key={i} page={page} i={i} />}
       </div>
 

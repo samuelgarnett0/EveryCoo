@@ -1480,7 +1480,7 @@ html[data-boardedit='1'] .top-bar { transform: translate(-50%, -160%); opacity: 
 
 @keyframes storyWiggle { 0%, 80%, 100% { transform: translate(-50%, -50%) rotate(0); } 85% { transform: translate(-50%, -50%) rotate(-6deg); } 90% { transform: translate(-50%, -50%) rotate(6deg); } 95% { transform: translate(-50%, -50%) rotate(-3deg); } }
 @keyframes storyPeek { from { transform: translate(-50%, -50%) scale(0); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
-@keyframes storyPop { from { transform: translate(-50%, -100%) scale(0); opacity: 0; } to { transform: translate(-50%, -100%) scale(1); opacity: 1; } }
+@keyframes storyPop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes storyNum { from { transform: translate(-50%, 0) scale(0); } to { transform: translate(-50%, 0) scale(1); } }
 @keyframes storyBoing { 0% { transform: translate(-50%, -50%) scale(1); } 40% { transform: translate(-50%, -50%) scale(1.3) rotate(-6deg); } 100% { transform: translate(-50%, -50%) scale(1); } }
 @keyframes storyGlow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255,230,120,.6)); } 50% { filter: drop-shadow(0 0 12px rgba(255,230,120,1)); } }
@@ -2611,15 +2611,15 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .word-tools .chips{justify-content:flex-start}
 .rec-list.clipped .list-row { scroll-snap-align: start; }
 /* Layered story scenes: drawn friends standing on a painted background */
-.story-sprite { position: absolute; transform: translate(-50%, -100%); transform-origin: 50% 100%; pointer-events: none; user-select: none; filter: drop-shadow(0 4px 5px rgba(40, 25, 15, .18)); }
+.story-sprite { position: absolute; transform-origin: 50% 100%; pointer-events: none; user-select: none; filter: drop-shadow(0 4px 5px rgba(40, 25, 15, .18)); }
 .story-sprite.breathe { animation: spriteBreathe 3.4s ease-in-out var(--d, 0s) infinite; }
 .story-sprite.boing { animation: spriteBoing .55s cubic-bezier(.3, 1.6, .5, 1); }
 .story-sprite.hop { animation: spriteHop .7s cubic-bezier(.3, 1.2, .5, 1); }
 .story-sprite.night { filter: brightness(.82) drop-shadow(0 4px 5px rgba(0, 0, 0, .25)); }
 .story-night { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 24, 70, .72), rgba(30, 30, 80, .55)); mix-blend-mode: multiply; pointer-events: none; }
-@keyframes spriteBreathe { 0%, 100% { transform: translate(-50%, -100%) scale(1, 1); } 50% { transform: translate(-50%, -100%) scale(1.015, .985); } }
-@keyframes spriteBoing { 0% { transform: translate(-50%, -100%) scale(1); } 35% { transform: translate(-50%, -100%) scale(1.12, .9); } 70% { transform: translate(-50%, -100%) scale(.95, 1.06); } 100% { transform: translate(-50%, -100%) scale(1); } }
-@keyframes spriteHop { 0% { transform: translate(-50%, -100%); } 45% { transform: translate(-50%, -135%) rotate(-6deg); } 100% { transform: translate(-50%, -100%); } }
+@keyframes spriteBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, .985); } }
+@keyframes spriteBoing { 0% { transform: scale(1); } 35% { transform: scale(1.12, .9); } 70% { transform: scale(.95, 1.06); } 100% { transform: scale(1); } }
+@keyframes spriteHop { 0% { transform: none; } 45% { transform: translateY(-35%) rotate(-6deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .story-sprite { animation: none !important; } }
 /* counting book: the numbers wake up above as each friend is counted */
 .count-row { position: absolute; left: 3%; right: 3%; top: 3%; height: 15%; display: flex; justify-content: center; align-items: flex-end; gap: 1.2%; pointer-events: none; }
@@ -2627,7 +2627,30 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .count-num.on { opacity: 1; animation: numWake .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 .count-row.all .count-num { animation: numWave .7s ease-in-out calc(var(--k) * .09s) 2 both; }
 .story-sprite.awake { animation: spriteBreathe 2.6s ease-in-out var(--d, 0s) infinite; filter: drop-shadow(0 0 10px rgba(255, 220, 140, .55)); }
-.count-badge { position: absolute; translate: -50% 0; pointer-events: none; animation: numWake .5s cubic-bezier(.3, 1.6, .5, 1) both; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.count-badge { position: absolute; pointer-events: none; animation: numWake .5s cubic-bezier(.3, 1.6, .5, 1) both; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
 @keyframes numWake { 0% { transform: scale(.4); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
 @keyframes numWave { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14%; } }
 @media (prefers-reduced-motion: reduce) { .count-num, .count-badge { animation: none !important; } }
+/* tap-and-play books: a painted picture with the words underneath, as one book page */
+.pp { position: absolute; inset: 0; display: flex; flex-direction: column; background: #f1e6d4; container-type: inline-size; overflow: hidden; }
+.pp .pp-scene { width: 100%; flex: none; aspect-ratio: var(--ratio); border-radius: 0; box-shadow: none; animation: none; touch-action: none; }
+.pp-text { flex: 1; margin: 0; display: grid; place-items: center; text-align: center; padding: 1.5cqw 6cqw 2cqw; font-family: 'Young Serif', Georgia, serif; font-size: 4.8cqw; line-height: 1.28; color: #4a362c; text-wrap: balance; }
+.pp .story-bubble { font-size: 5cqw; }
+.pp.still *, .bk-face * { animation: none !important; }
+.bk-face-in { position: absolute; top: 0; }
+.bk-face { overflow: hidden; }
+.bk-page { overflow: hidden; }
+.bk-page .pp ~ .bk-spine, .bk-page .pp ~ .bk-cast { z-index: 1; }
+/* a friend stands on its feet; its bubble sits just above its head */
+.story-sp { position: absolute; translate: -50% -100%; display: block; pointer-events: none; }
+.story-sp > .story-sprite { position: static; display: block; width: 100%; height: auto; translate: none; transform: none; }
+.story-sp[style*="height"] > .story-sprite { width: auto; height: 100%; }
+.story-sp > .story-bubble { left: 50%; top: -2%; }
+.story-sp > .count-badge { position: absolute; left: 92%; top: -4%; height: 32%; min-height: 0; }
+/* The End */
+.story-end { overflow-y: auto; max-height: 100%; padding: 8px 2px 16px; gap: 14px; }
+.se-top { display: flex; align-items: center; gap: 16px; }
+.se-top .story-cover { width: 96px; flex: 0 0 96px; border-radius: 16px; overflow: hidden; }
+.se-words h3 { text-align: left; margin: 0; font-family: 'Young Serif', Georgia, serif; font-size: 30px; }
+.se-words p { margin: 2px 0 0; opacity: .7; }
+@container (min-width: 700px) { .sr-others { grid-template-columns: 1fr 1fr; } .story-end { max-width: 640px; } }

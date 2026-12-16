@@ -150,6 +150,8 @@
 /* Emoji still waiting for a hand-drawn icon: muted so they don't shout */
 :root[data-look='drawn'] .em-soft { filter: saturate(.35) sepia(.3) brightness(.95); opacity: .85; }
 :root[data-look='drawn'][data-theme='dark'] .em-soft { filter: saturate(.3) sepia(.35) brightness(.72); opacity: .8; }
+:root[data-look='drawn'] .em-soft.face { filter: saturate(.8) sepia(.12); opacity: 1; }
+:root[data-look='drawn'][data-theme='dark'] .em-soft.face { filter: saturate(.75) sepia(.15) brightness(.9) contrast(1.1); opacity: 1; }
 /* Row icons: bigger, on a tile that contrasts with the drawing (light paper by day, deep by night) */
 :root[data-look='drawn'] .row-ico { width: 44px; height: 44px; }
 :root[data-look='drawn'] .row-ico .ei { width: 40px; height: 40px; vertical-align: middle; }
@@ -159,3 +161,6 @@
 :root[data-look='drawn'][data-theme='dark'] .row-ico, :root[data-look='drawn'][data-theme='dark'] .list-row.tinted .row-ico, :root[data-look='drawn'][data-theme='dark'] .list-row.dose-row .row-ico {
   background: color-mix(in srgb, var(--mc, var(--accent)) 12%, #17110d); border-color: color-mix(in srgb, var(--mc, var(--accent)) 30%, transparent); }
 :root[data-look='drawn'] .row-ico .log-svg { width: 38px; height: 38px; }
+/* the round Today button, when another tab is open: a soft paper circle in the theme colour, no glass */
+:root[data-look='drawn'] .ring-btn { background: color-mix(in srgb, var(--matte) 16%, var(--bg)); color: var(--matte);
+  border: 1px solid color-mix(in srgb, var(--matte) 35%, transparent); box-shadow: 0 2px 6px rgba(40, 25, 15, 0.16); backdrop-filter: none; -webkit-backdrop-filter: none; }

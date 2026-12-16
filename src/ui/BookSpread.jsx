@@ -26,15 +26,18 @@ function usePageUrls(pages) {
   const [urls, setUrls] = useState(() => pages.map((p) => p.src || null));
   useEffect(() => {
     let live = true;
-    Promise.all(pages.map((p) => (p.src ? p.src : mediaUrl(p.img)))).then((u) => live && setUrls(u));
+    Promise.all(pages.map((p) => (p.src ? p.src : p.img ? mediaUrl(p.img) : null))).then((u) => live && setUrls(u));
     return () => { live = false; };
   }, [pages]);
   return urls;
 }
 
+// a page is a picture (its url) or, for books with moving parts, a function that draws it as it is right now
 function Face({ url, w, h, x, back, shade }) {
+  const live = typeof url === 'function';
   return (
-    <div class={`bk-face ${back ? 'back' : ''}`} style={{ backgroundImage: url ? `url("${url}")` : 'none', backgroundSize: `${w}px ${h}px`, backgroundPosition: `${-x}px 0` }}>
+    <div class={`bk-face ${back ? 'back' : ''}`} style={live ? null : { backgroundImage: url ? `url("${url}")` : 'none', backgroundSize: `${w}px ${h}px`, backgroundPosition: `${-x}px 0` }}>
+      {live && <div class="bk-face-in" style={{ width: `${w}px`, height: `${h}px`, left: `${-x}px` }}>{url()}</div>}
       <i style={{ opacity: shade }} />
     </div>
   );
@@ -64,7 +67,7 @@ function Leaf({ dir, theta, front, back, W, H }) {
   return <div class={`bk-leaf ${dir > 0 ? 'fwd' : 'bwd'}`} style={{ width: `${W}px`, height: `${H}px` }}>{strip(0)}</div>;
 }
 
-export function BookSpread({ pages, i, ratio, onPage, onTap }) {
+export function BookSpread({ pages, i, ratio, onPage, onTap, render }) {
   const box = useRef(null);
   const [size, setSize] = useState({ W: 0, H: 0 });
   const urls = usePageUrls(pages);
@@ -170,7 +173,7 @@ export function BookSpread({ pages, i, ratio, onPage, onTap }) {
     if (d) drag.current = null;
     if (e.type === 'pointercancel' && !d?.dir) return;
     if (!d?.dir) {
-      if (!t || anim.current) return;
+      if (!t || anim.current || e.coHit) return;   // a tap on a character is for the character, not the page
       const tp = t;
       // a tap: left or right side of the screen
       if (Math.hypot(e.clientX - tp.x0, e.clientY - tp.y0) < 14 && e.timeStamp - tp.t0 < 600) {
@@ -201,19 +204,22 @@ export function BookSpread({ pages, i, ratio, onPage, onTap }) {
   // a closed book (cover only, or nothing after the last page) sits centred on its one page
   const closedNow = s === 0, closedNext = f ? (s + f.dir === 0) : closedNow;
   const shift = (closedNow ? 1 - (f ? p : 0) : 0) * (-W / 2) + (f && closedNext && !closedNow ? p * (-W / 2) : 0);
-  const pageAt = (k) => (k >= 0 && k < pages.length ? urls[k] : null);
+  const pageAt = (k) => (k >= 0 && k < pages.length ? (render ? () => render(k, false) : urls[k]) : null);
+  const flat = (k) => (render ? { style: {}, kids: render(k, true) } : { style: { backgroundImage: pageAt(k) ? `url("${pageAt(k)}")` : 'none' }, kids: null });
   const shade = f ? Math.sin(p * Math.PI) : 0;
   return (
     <div class="bk-wrap" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div ref={box} class="bk" style={{ width: `${2 * W}px`, height: `${H}px`, transform: `translateX(${shift}px)` }}>
         {L >= 0 && (pageAt(L) || L < pages.length) && (
-          <div class="bk-page left" style={{ width: `${W}px`, height: `${H}px`, backgroundImage: pageAt(L) ? `url("${pageAt(L)}")` : 'none' }}>
+          <div class="bk-page left" style={{ width: `${W}px`, height: `${H}px`, ...flat(L).style }}>
+            {flat(L).kids}
             <i class="bk-spine" />
             {f && f.dir > 0 && <i class="bk-cast" style={{ opacity: Math.max(0, p - 0.5) * 0.9 }} />}
           </div>
         )}
         {R >= 0 && R < pages.length && (
-          <div class="bk-page right" style={{ width: `${W}px`, height: `${H}px`, backgroundImage: pageAt(R) ? `url("${pageAt(R)}")` : 'none' }}>
+          <div class="bk-page right" style={{ width: `${W}px`, height: `${H}px`, ...flat(R).style }}>
+            {flat(R).kids}
             {(L >= 0 || f) && <i class="bk-spine" />}
             {f && f.dir < 0 && <i class="bk-cast" style={{ opacity: Math.max(0, p - 0.5) * 0.9 }} />}
           </div>
@@ -237,7 +243,7 @@ export function BookSpread({ pages, i, ratio, onPage, onTap }) {
  * a book. Turning forward lifts it, curls it and lays it over to the left, showing the next page underneath;
  * turning back brings the previous page in from the left. Same finger-following, flicks and springs as spreads.
  */
-export function BookPage({ pages, i, ratio, onPage, onTap }) {
+export function BookPage({ pages, i, ratio, onPage, onTap, render }) {
   const box = useRef(null);
   const [size, setSize] = useState({ W: 0, H: 0 });
   const urls = usePageUrls(pages);
@@ -335,7 +341,7 @@ export function BookPage({ pages, i, ratio, onPage, onTap }) {
     if (d) drag.current = null;
     if (e.type === 'pointercancel' && !d?.dir) return;
     if (!d?.dir) {
-      if (!t || anim.current) return;
+      if (!t || anim.current || e.coHit) return;   // a tap on a character is for the character, not the page
       const tp = t;
       if (Math.hypot(e.clientX - tp.x0, e.clientY - tp.y0) < 14 && e.timeStamp - tp.t0 < 600) {
         const side = e.clientX < window.innerWidth * 0.4 ? -1 : e.clientX > window.innerWidth * 0.6 ? 1 : 0;
@@ -355,7 +361,7 @@ export function BookPage({ pages, i, ratio, onPage, onTap }) {
 
   const { W, H } = size;
   const f = flip;
-  const pageAt = (k) => (k >= 0 && k <= last ? urls[k] : null);
+  const pageAt = (k) => (k >= 0 && k <= last ? (render ? () => render(k, false) : urls[k]) : null);
   // forward: the shown page lifts off the next one; back: the previous page comes down onto the shown one
   const under = f ? (f.dir > 0 ? shown + 1 : shown) : shown;
   const leafPage = f ? (f.dir > 0 ? shown : shown - 1) : -1;
@@ -364,7 +370,8 @@ export function BookPage({ pages, i, ratio, onPage, onTap }) {
   return (
     <div class="bk-wrap" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       <div ref={box} class="bk one" style={{ width: `${W}px`, height: `${H}px` }}>
-        <div class="bk-page right" style={{ width: `${W}px`, height: `${H}px`, backgroundImage: pageAt(under) ? `url("${pageAt(under)}")` : 'none' }}>
+        <div class="bk-page right" style={{ width: `${W}px`, height: `${H}px`, ...(render ? {} : { backgroundImage: pageAt(under) ? `url("${pageAt(under)}")` : 'none' }) }}>
+          {render && render(under, true)}
           <i class="bk-spine" />
         </div>
         {f && <i class="bk-under one" style={{ width: `${W}px`, opacity: Math.sin(p * Math.PI) * 0.55 }} />}

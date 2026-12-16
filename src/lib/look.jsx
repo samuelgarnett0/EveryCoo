@@ -54,7 +54,10 @@ function soft(str, out) {
   while ((m = ANY.exec(str))) {
     if (m[0].codePointAt(0) < 0x2190) continue;
     if (m.index > last) out.push(str.slice(last, m.index));
-    out.push(h('span', { class: 'em-soft', 'aria-hidden': 'true', 'data-emoji': '1' }, m[0]));
+    const c = m[0].codePointAt(0);
+    // faces keep most of their colour, so eyes and mouths stay easy to read
+    const face = (c >= 0x1F600 && c <= 0x1F64F) || (c >= 0x1F910 && c <= 0x1F92F) || (c >= 0x1F970 && c <= 0x1F97F) || (c >= 0x1F466 && c <= 0x1F487) || c === 0x1F9D2;
+    out.push(h('span', { class: face ? 'em-soft face' : 'em-soft', 'aria-hidden': 'true', 'data-emoji': '1' }, m[0]));
     last = m.index + m[0].length;
   }
   if (last < str.length) out.push(str.slice(last));
