@@ -71,8 +71,10 @@
 :root[data-look='drawn'] h2, :root[data-look='drawn'] h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: 0; }
 
 /* bigger icons where they're the main thing */
-:root[data-look='drawn'] .quick-ico { font-size: 34px; }
-:root[data-look='drawn'] .quick-ico .ei { width: 1.25em; height: 1.25em; }
+:root[data-look='drawn'] .quick-ico { font-size: 32px; }
+:root[data-look='drawn'] .quick-ico .ei { width: 1.15em; height: 1.15em; }
+/* keep the tiles close to square: the drawings are bigger than emoji, so trim the padding and gap to match */
+:root[data-look='drawn'] .quick-grid > .quick, :root[data-look='drawn'] .qg-cell > .quick { padding: 9px 3px 8px; gap: 5px; }
 :root[data-look='drawn'] .qa-compact .quick-ico { font-size: 26px; }
 
 /* the leaves: still, in set places, round the edges and faintly behind the cards */
