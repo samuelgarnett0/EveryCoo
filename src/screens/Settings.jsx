@@ -190,11 +190,22 @@ export function openCustomise() {
   openSheet(({ close }) => <Customise close={close} />, { title: 'Customise' });
 }
 
+/** Hand-drawn (the default) or Modern (the glow and glass). Free for everyone. */
+export function StylePicker({ hint = true }) {
+  const look = useStore((s) => (s.settings.look === 'modern' ? 'modern' : 'drawn'));
+  return (
+    <Field label="Style" hint={hint ? (look === 'drawn' ? 'Hand-drawn icons, paper and leaves, soft and dim at night.' : 'Glowing colours and frosted glass.') : null}>
+      <Segmented options={[{ value: 'drawn', label: 'Hand-drawn' }, { value: 'modern', label: 'Modern' }]} value={look} onChange={(v) => updateSettings({ look: v })} />
+    </Field>
+  );
+}
+
 /** Everything about how the app looks and feels, in one place. */
 function Customise() {
   const pro = useIsPro();
   return (
     <div class="form">
+      <Card><StylePicker /></Card>
       <LookSettings />
       <Card class="more-list">
         <Row ico="🧭" title="Bottom bar" sub="Pick the pages that sit one tap away" pro={!pro} onClick={proGate('Customising the bottom bar', openDockEditor)} />
@@ -396,6 +407,7 @@ function searchIndex(s) {
     { ico: '📤', t: 'Export, share & import', w: 'export pdf csv spreadsheet gp nursery report import other apps data erase delete all demo start again', where: S, open: sub('Data', DataSettings) },
     { ico: '💬', t: 'Send feedback or report a problem', w: 'help support bug email contact problem', where: S, open: () => { window.location.href = feedbackLink(); } },
     { ico: '🔒', t: 'Privacy policy', w: 'privacy data policy', where: S, open: () => { if (isNative) window.location.href = PRIVACY_URL; else window.open(PRIVACY_URL, '_blank', 'noopener'); } },
+    { ico: '🎨', t: 'Style: Hand-drawn or Modern', w: 'look style hand drawn modern glow glass paper leaves icons font', where: 'Customise', open: openCustomise },
     { ico: '📄', t: 'Terms of use', w: 'terms conditions tos legal refund', where: S, open: () => { if (isNative) window.location.href = TERMS_URL; else window.open(TERMS_URL, '_blank', 'noopener'); } },
     { ico: '🎨', t: 'Theme: light, dark or system', w: 'dark mode light mode night theme colours colors', where: C, open: go(() => openCustomise()) },
     { ico: '✨', t: 'Colours and glow', w: 'colour color accent palette glow background ambient', where: C, open: go(() => openCustomise()) },
@@ -650,6 +662,7 @@ export function Onboarding() {
             <Field label="Your name"><input class="input" value={parent} onInput={(e) => setParent(e.currentTarget.value)} placeholder="e.g. Sam" /></Field>
             <Field label="Baby's name"><input class="input" value={name} onInput={(e) => setName(e.currentTarget.value)} placeholder="e.g. Luna" /></Field>
             <Field label="Birthday"><input class="input" type="date" max={todayIso()} value={birth} onInput={(e) => setBirth(e.currentTarget.value)} /></Field>
+            <StylePicker hint={false} />
             <div class="onboard-extras">
               <b>Want to track anything else?</b>
               <p class="muted small">All optional – change them later in Settings.</p>

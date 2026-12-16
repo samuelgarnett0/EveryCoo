@@ -1,0 +1,109 @@
+/* ================= Hand-drawn look (the default; "Modern" is the glow and glass) ================= */
+@import '@fontsource/hanken-grotesk/latin-400.css';
+@import '@fontsource/hanken-grotesk/latin-500.css';
+@import '@fontsource/hanken-grotesk/latin-600.css';
+@import '@fontsource/hanken-grotesk/latin-700.css';
+@import '@fontsource/hanken-grotesk/latin-800.css';
+@import '@fontsource/young-serif/latin-400.css';
+
+/* the icons that replace emoji: recoloured backgrounds, sized like the emoji they stand in for */
+.ei { display: inline-block; width: 1.2em; height: 1.2em; background: center / contain no-repeat; vertical-align: -0.2em; flex: none; }
+:root[data-theme='light'] .ei { filter: contrast(1.2) saturate(1.1); }
+:root[data-theme='dark'] .ei { filter: drop-shadow(0 0 2px rgba(255, 236, 205, 0.12)); }
+
+:root[data-look='drawn'] {
+  --paper: color-mix(in srgb, var(--accent) 9%, #f2ebe0);
+  --card-paper: color-mix(in srgb, var(--accent) 3%, #fcf8f2);
+  --line: color-mix(in srgb, var(--accent) 40%, transparent);
+  --ink-accent: color-mix(in srgb, var(--accent) 70%, #3b2a22);
+  --bg: var(--paper);
+  --glass-bg: color-mix(in srgb, var(--card-paper) 88%, transparent);
+  --glass-strong-bg: color-mix(in srgb, var(--card-paper) 94%, transparent);
+  --scroll-glass-bg: var(--glass-bg);
+  --scroll-strong-bg: var(--glass-strong-bg);
+  --glass-border: var(--line);
+  --glass-hi: transparent;
+  --glass-shadow: 0 2px 8px rgba(60, 40, 20, 0.06);
+  --chip-bg: rgba(255, 255, 255, 0.6);
+  font-family: 'Hanken Grotesk', 'Nunito', system-ui, sans-serif;
+}
+:root[data-look='drawn'][data-theme='dark'] {
+  --paper: color-mix(in srgb, var(--accent) 7%, #1f1813);
+  --card-paper: color-mix(in srgb, var(--accent) 6%, #2c221c);
+  --line: color-mix(in srgb, var(--accent) 22%, transparent);
+  --ink-accent: color-mix(in srgb, var(--accent) 72%, #5a4a40);
+  --glass-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --chip-bg: rgba(255, 255, 255, 0.05);
+  /* night feeds: nothing too bright */
+  --text: #ddd0c3;
+  --muted: rgba(221, 208, 195, 0.58);
+  --warn: #c4a066;
+  --ok: #8daf98;
+  --danger: #c07b85;
+}
+:root[data-look='drawn'] body, :root[data-look='drawn'] button, :root[data-look='drawn'] input,
+:root[data-look='drawn'] select, :root[data-look='drawn'] textarea { font-family: 'Hanken Grotesk', 'Nunito', system-ui, sans-serif; }
+:root[data-look='drawn'] body {
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-look='drawn'][data-theme='dark'] body {
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-look='drawn'] .ambient { display: none; }
+
+/* flat paper cards with a thin line in the theme colour */
+:root[data-look='drawn'] .glass, :root[data-look='drawn'] .glass-strong {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: var(--glass-bg); border: 1.5px solid var(--line); box-shadow: var(--glass-shadow);
+}
+:root[data-look='drawn'] .glass-strong { background: var(--glass-strong-bg); }
+:root[data-look='drawn'] .glass::before, :root[data-look='drawn'] .glass-strong::before { display: none !important; }
+:root[data-look='drawn'] .card, :root[data-look='drawn'] .glass.card { border-radius: 18px; }
+:root[data-look='drawn'] .quick { border-radius: 16px; }
+:root[data-look='drawn'] .tabbar { border-radius: 24px; }
+:root[data-look='drawn'] .tab-ind { background: color-mix(in srgb, var(--accent) 16%, transparent) !important; box-shadow: none !important; border-radius: 16px; }
+:root[data-look='drawn'] .tab.on, :root[data-look='drawn'] .tabbar.has-ring .tab.on:not(.ring),
+:root[data-look='drawn'] .tabbar.has-ring .tab.on:not(.ring) .ico { color: var(--ink-accent); }
+
+/* Young Serif for headings and the child's name; the greeting stays small above it */
+:root[data-look='drawn'] h1, :root[data-look='drawn'] .baby-name, :root[data-look='drawn'] .screen-title,
+:root[data-look='drawn'] .onboard h1 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: 0; color: var(--ink-accent); }
+:root[data-look='drawn'] h2, :root[data-look='drawn'] h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: 0; }
+
+/* bigger icons where they're the main thing */
+:root[data-look='drawn'] .quick-ico { font-size: 34px; }
+:root[data-look='drawn'] .quick-ico .ei { width: 1.25em; height: 1.25em; }
+:root[data-look='drawn'] .qa-compact .quick-ico { font-size: 26px; }
+
+/* dark: buttons and highlights muted to match */
+:root[data-look='drawn'][data-theme='dark'] .btn-primary, :root[data-look='drawn'][data-theme='dark'] .fab-small {
+  background: color-mix(in srgb, var(--accent) 38%, #2b211b); color: #ead9c8; box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+:root[data-look='drawn'][data-theme='dark'] .btn-primary::after { display: none; }
+:root[data-look='drawn'][data-theme='dark'] .btn-secondary, :root[data-look='drawn'][data-theme='dark'] .btn-ghost {
+  background: color-mix(in srgb, var(--accent) 12%, #2b211b); color: #e0d1c2; box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+:root[data-look='drawn'][data-theme='dark'] .ring-btn { background: color-mix(in srgb, var(--accent) 45%, #2b211b) !important; box-shadow: none !important; }
+:root[data-look='drawn'][data-theme='dark'] .chip.on { background: color-mix(in srgb, var(--accent) 22%, #2b211b); color: #e6d6c6; }
+:root[data-look='drawn'][data-theme='dark'] .row-photo, :root[data-look='drawn'][data-theme='dark'] .quick-photo { filter: brightness(0.85); }
+
+/* the leaves: still, in set places, round the edges and faintly behind the cards */
+.look-leaves { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+:root:not([data-look='drawn']) .look-leaves { display: none; }
+.lf { position: absolute; display: block; background: center / contain no-repeat; }
+.lf-a { top: calc(var(--safe-top) - 6px); right: -16px; width: 120px; height: 120px; background-image: var(--leaf-4); transform: scaleX(-1) rotate(8deg); opacity: .9; }
+.lf-b { top: calc(var(--safe-top) + 40px); right: 150px; width: 40px; height: 40px; background-image: var(--leaf-5); opacity: .6; }
+.lf-c { top: 46%; left: -26px; width: 80px; height: 80px; background-image: var(--leaf-1); transform: rotate(-14deg); opacity: .85; }
+.lf-d { top: 60%; right: -14px; width: 76px; height: 76px; background-image: var(--leaf-6); opacity: .85; }
+.lf-e { bottom: 120px; right: -12px; width: 64px; height: 64px; background-image: var(--leaf-3); opacity: .8; }
+.lf-f { bottom: 70px; left: -16px; width: 76px; height: 76px; background-image: var(--leaf-2); transform: scaleX(-1); opacity: .8; }
+.lf-g { top: 32%; left: 22%; width: 250px; height: 250px; background-image: var(--leaf-4); transform: rotate(-24deg); opacity: .28; }
+.lf-h { top: 68%; left: 36%; width: 200px; height: 200px; background-image: var(--leaf-1); transform: rotate(30deg) scaleX(-1); opacity: .26; }
+:root[data-theme='dark'] .look-leaves { opacity: .7; }
+:root[data-theme='dark'] .lf-g, :root[data-theme='dark'] .lf-h { opacity: .2; }
+:root[data-look='drawn'][data-theme='dark'] .tab.ring.on .ring-btn { background: color-mix(in srgb, var(--accent) 45%, #2b211b); color: #ead9c8; box-shadow: none; }
+:root[data-look='drawn'][data-theme='dark'] .med-state.wait { color: #c49a6a; }
+:root[data-look='drawn'][data-theme='dark'] .med-state.ok { color: #8daf98; }
+:root[data-look='drawn'][data-theme='dark'] .med-state.due { color: #c98a7a; }

@@ -1,3 +1,4 @@
+import { isDrawn } from '../lib/look.jsx';
 // Medicine look: a drawn icon in the medicine's own colour (purple Calpol bottle, orange Nurofen…),
 // an emoji, or the photo. Picking an emoji sets the accent from the emoji's main colour.
 import { isPill } from '../lib/meds.js';
@@ -134,11 +135,39 @@ function Shape({ id, c }) {
   }
 }
 
+
+// ---- hand-drawn shapes (the Hand-drawn look) ----
+const mixHex = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+let drawnN = 0;
+function drawnShape(id, c, dark) {
+  const mix = mixHex; const u = id + (++drawnN);
+const ink=dark?'#d6c6b6':'#5b4338', paper=dark?'#b9ab9c':'#fbf5ec';
+  const f=mix(c,dark?'#3a2e27':'#f6eee4',dark?.62:.38), f2=mix(c,dark?'#4a3d35':'#fbf5ec',dark?.5:.62), deep=mix(c,ink,.35);
+  const S=`stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+  const wash=`<radialGradient id="w${u}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${f2}"/><stop offset=".7" stop-color="${f}"/><stop offset="1" stop-color="${mix(f,deep,.25)}"/></radialGradient>`;
+  const W=`fill="url(#w${u})"`;
+  const shapes={
+   bottle:`<rect x="23" y="5" width="18" height="10" rx="3" fill="${deep}" ${S}/><path d="M27 7.5v5M32 7.5v5M37 7.5v5" stroke="${ink}" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/><path d="M26 15h12v3.5H26z" fill="${f2}" ${S}/><path d="M26 18.5h12c6 0 11 4 11 10V52a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6V28.5c0-6 5-10 11-10z" ${W} ${S}/><rect x="19.5" y="31" width="25" height="15" rx="3.5" fill="${paper}" ${S}/><path d="M25 38.5h14" stroke="${deep}" stroke-width="2.2" stroke-linecap="round"/><path d="M20.5 26c-1 2-1.5 4-1.5 6v16" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+   syringe:`<g transform="rotate(45 32 32)"><path d="M24 5h16M32 5v9" fill="none" ${S}/><rect x="23" y="14" width="18" height="30" rx="3" fill="${paper}" ${S}/><rect x="25" y="28" width="14" height="14" rx="2" ${W}/><path d="M23 20h5M23 25h5M23 30h5M23 35h5" stroke="${ink}" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/><path d="M29 44h6v6h-6z" fill="${deep}" ${S}/><path d="M32 50v10" ${S}/></g><path d="M52 52c0 0-3 3.5-3 5.5a3 3 0 0 0 6 0c0-2-3-5.5-3-5.5z" fill="${f}" ${S}/>`,
+   drops:`<path d="M27 4h10a3 3 0 0 1 3 3v8H24V7a3 3 0 0 1 3-3z" fill="${deep}" ${S}/><path d="M28 15h8v5h-8z" fill="${paper}" ${S}/><path d="M18 20h28a4 4 0 0 1 4 4v28a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7V24a4 4 0 0 1 4-4z" ${W} ${S}/><path d="M32 29c0 0-7 8-7 12a7 7 0 0 0 14 0c0-4-7-12-7-12z" fill="${paper}" ${S}/><path d="M18.5 27v22" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>`,
+   tablet:`<ellipse cx="25" cy="38" rx="16" ry="15" ${W} ${S}/><path d="M14 38h22" stroke="${deep}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><path d="M17 30a10 10 0 0 1 7-5" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="45" cy="21" rx="12" ry="11" fill="${paper}" ${S}/><path d="M36 21h18" stroke="${f}" stroke-width="2.4" stroke-linecap="round"/>`,
+   capsule:`<g transform="rotate(-40 32 32)"><path d="M32 6a12 12 0 0 0-12 12v14h24V18A12 12 0 0 0 32 6z" ${W} ${S}/><path d="M20 32v14a12 12 0 0 0 24 0V32z" fill="${paper}" ${S}/><path d="M25 14v12" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/></g>`,
+   sachet:`<path d="M13 11l3.25-3 3.25 3 3.25-3 3.25 3 3.25-3 3.25 3 3.25-3 3.25 3 3.25-3 3.25 3 3.25-3 3.25 3V53a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z" ${W} ${S}/><path d="M13 17h38" stroke="${ink}" stroke-opacity=".3" stroke-width="1.6"/><rect x="19" y="26" width="26" height="17" rx="3.5" fill="${paper}" ${S}/><path d="M25 34.5h14" stroke="${deep}" stroke-width="2.2" stroke-linecap="round"/><path d="M17.5 22v28" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>`,
+   cream:`<g transform="rotate(-30 32 32)"><rect x="26" y="3" width="12" height="9" rx="2" fill="${deep}" ${S}/><path d="M22 12h20l4 38H18z" ${W} ${S}/><path d="M16 50h32v6H16z" fill="${deep}" ${S}/><rect x="25" y="22" width="14" height="14" rx="2.5" fill="${paper}" ${S}/><path d="M28.5 29h7" stroke="${deep}" stroke-width="2.2" stroke-linecap="round"/></g>`,
+   inhaler:`<rect x="28" y="4" width="16" height="34" rx="5" fill="${paper}" ${S}/><path d="M16 34h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H24a8 8 0 0 1-8-8z" ${W} ${S}/><rect x="8" y="40" width="10" height="12" rx="3" fill="${deep}" ${S}/><path d="M33 10v20" stroke="${f}" stroke-width="2.4" stroke-linecap="round"/>`};
+  return `<defs>${wash}</defs>${shapes[id] || shapes.bottle}`;
+}
+
 /** The medicine's picture: photo, emoji or drawn icon in its colour. */
 export function MedGlyph({ m, size = 26, photo = true }) {
   if (photo && m?.photo) return <img class="row-photo" src={m.photo} alt="" />;
   const ic = m?.icon;
   if (ic && ic.startsWith('e:')) return <span class="med-emoji" style={{ fontSize: `${Math.round(size * 0.85)}px` }}>{ic.slice(2)}</span>;
+  const col = /^#[0-9a-f]{6}$/i.test(m?.color || '') ? m.color : '#8b5cf6';
+  if (isDrawn()) {
+    const dark = document.documentElement.dataset.theme !== 'light';
+    return <svg class="med-svg drawn" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawnShape(ic || defaultShape(m), col, dark) }} />;
+  }
   return (
     <svg class="med-svg" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
       <Shape id={ic || defaultShape(m)} c={m?.color || '#8b5cf6'} />

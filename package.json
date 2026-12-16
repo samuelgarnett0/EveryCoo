@@ -26,6 +26,8 @@
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/share": "^9.0.2",
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "fflate": "^0.8.4",
     "firebase": "^13.4.0",
     "jspdf": "^4.2.1",

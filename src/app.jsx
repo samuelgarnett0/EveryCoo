@@ -1,3 +1,5 @@
+import { Fragment } from 'preact';
+import { syncLook, Leaves } from './lib/look.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { App as CapApp } from '@capacitor/app';
 import { useStore, getState } from './lib/store.js';
@@ -154,7 +156,7 @@ export function App() {
   const scroller = useRef();
 
   const childGlow = useStore((s) => s.baby.glow);
-  useEffect(() => { applyTheme(lookSettings(settings)); }, [childId, childGlow, settings.glow, settings.theme, settings.glass, settings.cards, settings.glowIntensity, settings.bgAnim, settings.bgTilt, settings.pro]);
+  useEffect(() => { applyTheme(lookSettings(settings)); }, [childId, childGlow, settings.glow, settings.theme, settings.glass, settings.cards, settings.glowIntensity, settings.bgAnim, settings.bgTilt, settings.pro, settings.look]);
   // Pause the moving background while the app is in the background (saves battery).
   useEffect(() => {
     const v = () => { document.documentElement.dataset.hidden = document.hidden ? '1' : '0'; };
@@ -257,9 +259,11 @@ export function App() {
   }, []);
 
   const Active = SCREENS[tab] || TodayScreen;
+  const drawn = syncLook(settings);
   return (
-    <>
+    <Fragment key={drawn ? 'drawn' : 'modern'}>
       <Glow />
+      {drawn && <Leaves />}
       {!onboarded ? <Onboarding /> : (
         <>
           <TopBar onTop={() => scroller.current?.scrollTo({ top: 0, behavior: 'smooth' })} />
@@ -277,7 +281,7 @@ export function App() {
       {onboarded && <WelcomeHost />}
       {onboarded && <PageTip page={tab} />}
       {onboarded && <LockScreen />}
-    </>
+    </Fragment>
   );
 }
 

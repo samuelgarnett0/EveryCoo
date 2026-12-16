@@ -1,9 +1,16 @@
 import { render } from 'preact';
 import { App } from './app.jsx';
 import './styles.css';
+import './look.css';
+import { installLook } from './lib/look.jsx';
+import { applyTheme } from './lib/themes.js';
+import { lookSettings } from './lib/pro.js';
+import { getState } from './lib/store.js';
 import { installGlide } from './ui/glide.js';
 
 installGlide();
+installLook();
+try { applyTheme(lookSettings(getState().settings)); } catch { /* the app applies it again once it starts */ }
 // pick up family sharing if this phone is linked (loads Firebase only then)
 import('./lib/sync.js').then((m) => m.resumeSync());
 // swap-by-file: track edits so a partner's update file can be merged entry by entry

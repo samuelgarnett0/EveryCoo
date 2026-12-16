@@ -1,11 +1,22 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.2';
+export const VERSION = '1.0.3';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.3', stage: 'release', title: 'A hand-drawn look', was: null,
+    items: [
+      'New hand-drawn style: hand-drawn icons, a paper background, flat cards and leaves round the edges and softly behind the cards.',
+      'The icons and leaves take your theme colour, so Lavender, Ocean and the rest all match.',
+      'Dark mode is calmer for night feeds: softer icons, dimmer buttons and gentler text.',
+      'New hand-drawn medicine pictures (bottle, sachet, drops and the rest), still in each medicine\'s own colour.',
+      'New fonts: Hanken Grotesk, with Young Serif for headings and your child\'s name.',
+      'Prefer the glowing look? Customise → Style → Modern brings it back. You can also pick on the welcome screen.',
+    ],
+  },
   {
     v: '1.0.2', stage: 'release', title: 'Sleep timer fix and tidier words', was: null,
     items: [

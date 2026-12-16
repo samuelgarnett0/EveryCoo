@@ -2,6 +2,15 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.3 · A hand-drawn look
+
+- New hand-drawn style: hand-drawn icons, a paper background, flat cards and leaves round the edges and softly behind the cards.
+- The icons and leaves take your theme colour, so Lavender, Ocean and the rest all match.
+- Dark mode is calmer for night feeds: softer icons, dimmer buttons and gentler text.
+- New hand-drawn medicine pictures (bottle, sachet, drops and the rest), still in each medicine's own colour.
+- New fonts: Hanken Grotesk, with Young Serif for headings and your child's name.
+- Prefer the glowing look? Customise → Style → Modern brings it back. You can also pick on the welcome screen.
+
 ## 1.0.2 · Sleep timer fix and tidier words
 
 - Fixed the sleep timer getting stuck at 0 when a sleep had been saved with a wake-up time in the future (usually a wrong date). The timer now carries on, the sleep card offers to fix that entry, and sleeps can no longer be saved with a start or wake-up time in the future.

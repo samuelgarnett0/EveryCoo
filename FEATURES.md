@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.2. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.3. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -155,6 +155,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Category settings (feeding methods, units, bottle times, etc.) | FREE |
 | Arranging cards on every page (Feed, Sleep, Nappies, Health, Milestones, Growth, Allergies, Solids, the Everyday pages) | PRO |
 | Light, dark or system theme | FREE |
+| Style: Hand-drawn (default: hand-drawn icons and medicine pictures, paper, leaves, calmer dark mode, Hanken Grotesk and Young Serif) or Modern (glow and glass) | FREE |
 | Colours and ambient glow (several palettes), glow intensity | PRO |
 | Moving background glow (slow drift) and tilt-to-move glow, each with an off switch | PRO |
 | A different glow for each child | PRO |

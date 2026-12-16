@@ -1,0 +1,194 @@
+// The hand-drawn look: swaps the app's emoji for the hand-drawn icons, recoloured for the theme,
+// and adds the leaves. The other look ("Modern", the glow and glass) leaves everything as it was.
+import { options, h } from 'preact';
+
+/** Emoji → icon file (public/look/icons/<name>.webp). */
+export const ICONS = {
+  '🤱': 'breast', '🍼': 'bottle', '⏳': 'made-bottle', '🧷': 'nappy', '💧': 'wet', '💩': 'dirty', '💤': 'nap', '😴': 'add-sleep',
+  '💊': 'medicine', '🌡': 'temp', '🫙': 'pump', '🥣': 'solids', '🤮': 'sick', '📏': 'measure', '⭐': 'milestone', '🗣': 'word',
+  '🤟': 'sign', '🪜': 'ladder', '🩺': 'appointment', '📲': 'send-to-partner', '🌙': 'sleep', '☀': 'awake', '⏰': 'alarm',
+  '💉': 'vaccine', '🤒': 'illness', '🩹': 'plaster', '🧴': 'cream', '🦷': 'teeth', '📈': 'growth', '⚖': 'scales', '🛡': 'shield',
+  '📞': 'phone', '⚠': 'warning', '💛': 'heart', '✨': 'sparkle', '✅': 'tick', '❌': 'cross', '🎉': 'celebrate', '🔍': 'search',
+  '🔒': 'lock', '🔔': 'bell', '📅': 'calendar', '📷': 'camera', '🎁': 'gift',
+  '😫': 'face-struggling', '😔': 'face-low', '😐': 'face-getting-by', '🙂': 'face-pretty-good', '😄': 'face-great',
+  '❄': 'frozen-milk', '🧊': 'frozen-milk',
+  '🤍': 'sound-white', '🩷': 'sound-pink', '🤎': 'sound-brown', '🌧': 'sound-rain', '🌊': 'sound-waves', '🤫': 'sound-shush',
+  '💗': 'sound-heartbeat', '🫄': 'sound-womb', '🌀': 'sound-fan',
+  '🌱': 'cat-growing', '🌈': 'cat-activities', '🏡': 'cat-family', '⚙': 'cat-settings', '💾': 'cat-backup', '📤': 'cat-share',
+  '📺': 'tv', '🛁': 'bath', '🚽': 'potty', '📚': 'books', '📖': 'books', '🎒': 'school', '🧸': 'play', '🐢': 'tummy-time',
+  '🌳': 'outdoors', '🎶': 'music', '🎨': 'arts', '🧱': 'building', '🫧': 'sensory', '🎭': 'pretend', '🧩': 'puzzles', '👫': 'playdate',
+};
+const NAMES = [...new Set(Object.values(ICONS))];
+const LEAVES = [1, 2, 3, 4, 5, 6];
+const KEYS = Object.keys(ICONS).sort((a, b) => b.length - a.length);
+const RE = new RegExp(`(${KEYS.map((k) => k.replace(/[*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\uFE0F?`, 'g');
+const QUICK = /[☀-➿⏰-⏺⭐]|\uD83C|\uD83D|\uD83E/;
+const SKIP = new Set(['option', 'textarea', 'title', 'style', 'script', 'svg', 'text', 'tspan', 'input', 'select']);
+
+let on = false;
+const ico = (name) => h('i', { class: `ei ei-${name}`, 'aria-hidden': 'true' });
+
+function swap(str) {
+  if (!QUICK.test(str)) return str;
+  RE.lastIndex = 0;
+  if (!RE.test(str)) return str;
+  RE.lastIndex = 0;
+  const out = [];
+  let last = 0, m;
+  while ((m = RE.exec(str))) {
+    if (m.index > last) out.push(str.slice(last, m.index));
+    out.push(ico(ICONS[m[1]]));
+    last = m.index + m[0].length;
+  }
+  if (last < str.length) out.push(str.slice(last));
+  return out;
+}
+function walk(c) {
+  if (typeof c === 'string') return swap(c);
+  if (Array.isArray(c)) {
+    let changed = false;
+    const out = c.map((x) => { const y = walk(x); if (y !== x) changed = true; return y; });
+    return changed ? out : c;
+  }
+  return c;
+}
+
+/** Hooks into every element as it's made, so emoji anywhere in the app become icons. */
+export function installLook() {
+  const prev = options.vnode;
+  options.vnode = (v) => {
+    if (on && typeof v.type === 'string' && !SKIP.has(v.type) && !v.props?.['data-emoji']) {
+      const c = v.props.children;
+      if (c != null && typeof c !== 'object' ? typeof c === 'string' : Array.isArray(c)) {
+        const n = walk(c);
+        if (n !== c) v.props.children = n;
+      }
+    }
+    if (prev) prev(v);
+  };
+}
+
+/** The look in use: 'drawn' (default) or 'modern'. */
+export const lookOf = (settings) => (settings?.look === 'modern' ? 'modern' : 'drawn');
+export const isDrawn = () => on;
+/** Set straight away while rendering, so a switch redraws everything in the right look. */
+export function syncLook(settings) { on = lookOf(settings) === 'drawn'; document.documentElement.dataset.look = on ? 'drawn' : 'modern'; return on; }
+
+// ---------- recolouring for the theme ----------
+// full addresses: a url() kept in a CSS variable is otherwise read relative to the stylesheet that uses it
+const base = (p) => new URL(`${import.meta.env.BASE_URL || './'}look/${p}.webp`, document.baseURI).href;
+const imgCache = new Map();
+function load(src) {
+  if (!imgCache.has(src)) imgCache.set(src, new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }));
+  return imgCache.get(src);
+}
+function hexHue(hex) {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (!d) return 0.035;
+  const hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return ((hh / 6) + 1) % 1;
+}
+function rgb2hsv(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let hh = 0;
+  if (d) hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [((hh / 6) + 1) % 1, mx ? d / mx : 0, mx];
+}
+function hsv2rgb(hh, s, v) {
+  const i = Math.floor(hh * 6) % 6, f = hh * 6 - Math.floor(hh * 6), p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+  return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i];
+}
+const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+/** Light: the art as drawn, its colours turned to the theme's hue. Dark: softer and dimmer for night feeds. */
+function recolour(img, hue, dark, leaf, asDrawn) {
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0);
+  if (asDrawn) return c;
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let k = 0; k < p.length; k += 4) {
+    if (!p[k + 3]) continue;
+    let r = p[k] / 255, g = p[k + 1] / 255, b = p[k + 2] / 255;
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const [hh, s, v] = rgb2hsv(r, g, b);
+    let w = clip((s - (dark ? 0.05 : 0.06)) / 0.12);
+    if (leaf) w *= hh > 0.15 && hh < 0.45 ? (dark ? 0.3 : 0.35) : 1;
+    if (!dark) {
+      const s2 = s * (1 - w) + Math.min(s * 1.1, 0.52) * w;
+      const [tr, tg, tb] = hsv2rgb(hue, s2, v);
+      r = tr * w + r * (1 - w); g = tg * w + g * (1 - w); b = tb * w + b * (1 - w);
+    } else {
+      w *= 0.85;
+      const s2 = leaf ? clip(s * 1.2, 0, 0.5) : clip(s * 1.15, 0, 0.36), v2 = leaf ? clip(v * 0.85) : clip(v * 0.8, 0, 0.8);
+      const [ar, ag, ab] = hsv2rgb(hue, s2, v2), [or, og, ob] = hsv2rgb(hh, s2, v2);
+      r = ar * w + or * (1 - w); g = ag * w + og * (1 - w); b = ab * w + ob * (1 - w);
+      if (!leaf) {
+        const line = clip((0.55 - lum) / 0.3);
+        r = r * (1 - line) + 0.86 * line; g = g * (1 - line) + 0.8 * line; b = b * (1 - line) + 0.72 * line;
+      }
+    }
+    p[k] = r * 255; p[k + 1] = g * 255; p[k + 2] = b * 255;
+  }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+const toUrl = (c) => new Promise((res) => c.toBlob((b) => res(b ? URL.createObjectURL(b) : c.toDataURL()), 'image/webp', 0.9));
+
+let styleEl, current = '', urls = [];
+async function paint(key, hue, dark, asDrawn) {
+  const rules = [];
+  const made = [];
+  await Promise.all([
+    ...NAMES.map(async (n) => {
+      try { const u = await toUrl(recolour(await load(base(`icons/${n}`)), hue, dark, false, asDrawn)); made.push(u); rules.push(`.ei-${n}{background-image:url(${u})}`); } catch { /* keep the plain one */ }
+    }),
+    ...LEAVES.map(async (n) => {
+      try { const u = await toUrl(recolour(await load(base(`leaves/leaf-${n}`)), hue, dark, true, asDrawn)); made.push(u); rules.push(`:root{--leaf-${n}:url(${u})}`); } catch { /* keep the plain one */ }
+    }),
+  ]);
+  if (key !== current) { made.forEach((u) => URL.revokeObjectURL(u)); return; }
+  styleEl.textContent = rules.join('\n');
+  urls.forEach((u) => URL.revokeObjectURL(u));
+  urls = made;
+}
+
+/** Called with the theme: turns the look on or off and recolours the icons for the accent. */
+export function applyLook(settings, accent, theme) {
+  const look = lookOf(settings);
+  const root = document.documentElement;
+  root.dataset.look = look;
+  const was = on;
+  on = look === 'drawn';
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'look-icons';
+    // the plain files first, so icons show straight away while the recoloured ones are made
+    const plain = document.createElement('style');
+    plain.textContent = NAMES.map((n) => `.ei-${n}{background-image:url(${base(`icons/${n}`)})}`).join('\n')
+      + `\n:root{${LEAVES.map((n) => `--leaf-${n}:url(${base(`leaves/leaf-${n}`)})`).join(';')}}`;
+    document.head.append(plain, styleEl);
+  }
+  if (!on) return was !== on;
+  const dark = theme !== 'light';
+  const asDrawn = !dark && (settings.glow || 'coo') === 'coo';
+  const hue = hexHue(accent || '#e8937d');
+  const key = `${dark}|${asDrawn}|${hue.toFixed(3)}`;
+  if (key !== current) {
+    current = key;
+    if (asDrawn) { styleEl.textContent = ''; urls.forEach((u) => URL.revokeObjectURL(u)); urls = []; }
+    else (window.requestIdleCallback || setTimeout)(() => paint(key, hue, dark, asDrawn));
+  }
+  return was !== on;
+}
+
+/** The leaves round the edges and faintly behind the cards. */
+export function Leaves() {
+  return (
+    <div class="look-leaves" aria-hidden="true">
+      <i class="lf lf-a" /><i class="lf lf-b" /><i class="lf lf-c" /><i class="lf lf-d" /><i class="lf lf-e" /><i class="lf lf-f" /><i class="lf lf-g" /><i class="lf lf-h" />
+    </div>
+  );
+}

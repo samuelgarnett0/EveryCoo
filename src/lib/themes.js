@@ -1,6 +1,7 @@
 import { setTilt } from './tilt.js';
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { setWindowBg } from './bookView.js';
+import { applyLook, lookOf } from './look.jsx';
 
 let lastBg = '';
 function windowBg(color) { if (color !== lastBg) { lastBg = color; setWindowBg(color); } }
@@ -64,11 +65,14 @@ export function applyTheme(settings) {
   const lc = logoColours(g);
   st.setProperty('--logo-a', lc.a); st.setProperty('--logo-b', lc.b); st.setProperty('--logo-c', lc.c); st.setProperty('--logo-ring', lc.ring);
   st.setProperty('--glow-o', String(settings.glowIntensity ?? 1));
+  applyLook(settings, g.accent, theme);
+  const drawn = lookOf(settings) === 'drawn';
+  const winBg = theme === 'light' ? (drawn ? '#f2ebe0' : '#ece8de') : (drawn ? '#1f1813' : '#0b0716');
   const meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.content = theme === 'light' ? '#ece8de' : '#0b0716';
+  if (meta) meta.content = winBg;
   // Status-bar icons: dark icons on the light theme, light icons on the dark theme.
   // Android's own window behind the app follows the phone's light/dark setting, not ours; match it to the
   // app's theme so resizing for the keyboard (or a sheet opening) can't flash the wrong colour.
-  if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') windowBg(theme === 'light' ? '#ece8de' : '#0b0716');
+  if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') windowBg(winBg);
   if (Capacitor.isNativePlatform()) SystemBars.setStyle({ style: theme === 'light' ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {});
 }
