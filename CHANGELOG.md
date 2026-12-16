@@ -2,6 +2,15 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.6 · Books you can turn
+
+- The tap-and-play books now turn like real books: swipe or flick the page and it curls over, with everyone staying just as you left them, awake, asleep or counted.
+- Full-screen book view for the tap-and-play books, and two-page spreads on unfolded phones and tablets.
+- Speech bubbles sit above each character instead of covering them.
+- A new The End page that fits every screen.
+- Hand-drawn look: Quick log buttons are all the same square, with bigger pictures and words.
+- Hand-drawn look: the round Today button matches your theme, and baby faces are clearer, especially in dark mode.
+
 ## 1.0.5 · Picture books that move
 
 - New counting book, Count the Stars: wake up and count. Tap each sleepy friend to wake it and count it, and the numbers at the top light up as you go, all the way to ten.

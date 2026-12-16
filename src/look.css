@@ -73,8 +73,12 @@
 /* bigger icons where they're the main thing */
 :root[data-look='drawn'] .quick-ico { font-size: 32px; }
 :root[data-look='drawn'] .quick-ico .ei { width: 1.15em; height: 1.15em; }
-/* keep the tiles close to square: the drawings are bigger than emoji, so trim the padding and gap to match */
-:root[data-look='drawn'] .quick-grid > .quick, :root[data-look='drawn'] .qg-cell > .quick { padding: 9px 3px 8px; gap: 5px; }
+/* Quick log: every tile the same square, with a big drawing and readable words filling it */
+:root[data-look='drawn'] .quick-grid { grid-auto-rows: auto; }
+:root[data-look='drawn'] .quick-grid .quick { aspect-ratio: 1; height: auto; padding: 6px 4px; gap: 5px; border-radius: 18px; }
+:root[data-look='drawn'] .quick-grid .quick-ico { font-size: 36px; }
+:root[data-look='drawn'] .quick-grid .quick-label { font-size: 12.5px; line-height: 1.1; }
+:root[data-look='drawn'] .quick-grid .quick-label.long { font-size: 11px; letter-spacing: -0.02em; }
 :root[data-look='drawn'] .qa-compact .quick-ico { font-size: 26px; }
 
 /* the leaves: still, in set places, round the edges and faintly behind the cards */
@@ -166,3 +170,9 @@
 /* the round Today button, when another tab is open: a soft paper circle in the theme colour, no glass */
 :root[data-look='drawn'] .ring-btn { background: color-mix(in srgb, var(--matte) 16%, var(--bg)); color: var(--matte);
   border: 1px solid color-mix(in srgb, var(--matte) 35%, transparent); box-shadow: 0 2px 6px rgba(40, 25, 15, 0.16); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* the small and big Quick log sizes keep their own scale, still square */
+:root[data-look='drawn'] .qa-compact .quick-grid .quick-ico { font-size: 26px; }
+:root[data-look='drawn'] .qa-compact .quick-grid .quick-label { font-size: 10px; }
+:root[data-look='drawn'] .qa-compact .quick-grid .quick { gap: 3px; border-radius: 15px; }
+:root[data-look='drawn'] .qa-big .quick-grid .quick-ico { font-size: 46px; }
+:root[data-look='drawn'] .qa-big .quick-grid .quick-label { font-size: 14px; }
