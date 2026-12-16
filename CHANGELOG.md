@@ -2,6 +2,16 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.5 · Picture books that move
+
+- New counting book, Count the Stars: wake up and count. Tap each sleepy friend to wake it and count it, and the numbers at the top light up as you go, all the way to ten.
+- New Goodnight, Coo: tap and play. The bedtime rhyme with painted friends who flap, hop and doze when tapped. On an unfolded phone or tablet you see the whole meadow.
+- History pictures are now hand-drawn and take any colour. Poo and sick use the colour you picked when logging.
+- Bigger, clearer icons in history rows.
+- Each child keeps their own card order and sizes on every page.
+- The small Recent card on Today scrolls, with a button to see more, like Up next.
+- Emoji that don't have a hand-drawn picture yet are softened so they sit with the drawings.
+
 ## 1.0.4 · Calmer buttons and clearer cards
 
 - Buttons are now a soft matte colour instead of a gradient, with text picked so it stays easy to read on every theme.

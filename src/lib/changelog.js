@@ -1,11 +1,23 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.4';
+export const VERSION = '1.0.5';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.5', stage: 'release', title: 'Picture books that move', was: null,
+    items: [
+      'New counting book, Count the Stars: wake up and count. Tap each sleepy friend to wake it and count it, and the numbers at the top light up as you go, all the way to ten.',
+      'New Goodnight, Coo: tap and play. The bedtime rhyme with painted friends who flap, hop and doze when tapped. On an unfolded phone or tablet you see the whole meadow.',
+      'History pictures are now hand-drawn and take any colour. Poo and sick use the colour you picked when logging.',
+      'Bigger, clearer icons in history rows.',
+      'Each child keeps their own card order and sizes on every page.',
+      'The small Recent card on Today scrolls, with a button to see more, like Up next.',
+      'Emoji that don\'t have a hand-drawn picture yet are softened so they sit with the drawings.',
+    ],
+  },
   {
     v: '1.0.4', stage: 'release', title: 'Calmer buttons and clearer cards', was: null,
     items: [
