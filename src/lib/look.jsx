@@ -1,6 +1,6 @@
 // The hand-drawn look: swaps the app's emoji for the hand-drawn icons, recoloured for the theme,
 // and adds the leaves. The other look ("Modern", the glow and glass) leaves everything as it was.
-import { options, h } from 'preact';
+import { options, h, Fragment } from 'preact';
 
 /** Emoji → icon file (public/look/icons/<name>.webp). */
 export const ICONS = {
@@ -17,7 +17,11 @@ export const ICONS = {
   '🌱': 'cat-growing', '🌈': 'cat-activities', '🏡': 'cat-family', '⚙': 'cat-settings', '💾': 'cat-backup', '📤': 'cat-share',
   '📺': 'tv', '🛁': 'bath', '🚽': 'potty', '📚': 'books', '📖': 'books', '🎒': 'school', '🧸': 'play', '🐢': 'tummy-time',
   '🌳': 'outdoors', '🎶': 'music', '🎨': 'arts', '🧱': 'building', '🫧': 'sensory', '🎭': 'pretend', '🧩': 'puzzles', '👫': 'playdate',
+  '😩': 'face-struggling', '🤔': 'face-getting-by', '😋': 'face-great',
 };
+
+/** The app's line icons that have a hand-drawn version (others, like the tab bar's, stay as lines). */
+export const LINE_ICONS = { bottle: 'bottle', breast: 'breast', pump: 'pump', nappy: 'nappy', pill: 'medicine', thermo: 'temp', spoon: 'solids', drop: 'wet', moon: 'sleep', sun: 'awake', ruler: 'measure', gift: 'gift', school: 'school', book: 'books', blocks: 'building' };
 const NAMES = [...new Set(Object.values(ICONS))];
 const LEAVES = [1, 2, 3, 4, 5, 6];
 const KEYS = Object.keys(ICONS).sort((a, b) => b.length - a.length);
@@ -57,7 +61,7 @@ function walk(c) {
 export function installLook() {
   const prev = options.vnode;
   options.vnode = (v) => {
-    if (on && typeof v.type === 'string' && !SKIP.has(v.type) && !v.props?.['data-emoji']) {
+    if (on && ((typeof v.type === 'string' && !SKIP.has(v.type)) || v.type === Fragment) && !v.props?.['data-emoji']) {
       const c = v.props.children;
       if (c != null && typeof c !== 'object' ? typeof c === 'string' : Array.isArray(c)) {
         const n = walk(c);
@@ -155,6 +159,21 @@ async function paint(key, hue, dark, asDrawn) {
   urls = made;
 }
 
+const hexRgb = (hx) => { const n = parseInt(hx.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const mixRgb = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const toHex = (c) => `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+const lumOf = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+const contrast = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+/** A flat (matte) fill in the theme colour and whichever text colour reads best on it. */
+export function matteFor(accent, dark) {
+  const a = hexRgb(accent || '#e8937d');
+  const fill = dark ? mixRgb(a, [43, 33, 27], 0.58) : mixRgb(a, [59, 42, 34], 0.1);
+  const darkInk = [42, 29, 23], lightInk = dark ? [236, 222, 207] : [255, 250, 244];
+  const ink = contrast(fill, darkInk) >= contrast(fill, lightInk) ? darkInk : lightInk;
+  const soft = dark ? mixRgb(a, [43, 33, 27], 0.82) : mixRgb(a, [252, 248, 242], 0.78);
+  return { fill: toHex(fill), ink: toHex(ink), soft: toHex(soft), softInk: dark ? '#e0d1c2' : toHex(mixRgb(a, [42, 29, 23], 0.72)) };
+}
+
 /** Called with the theme: turns the look on or off and recolours the icons for the accent. */
 export function applyLook(settings, accent, theme) {
   const look = lookOf(settings);
@@ -173,6 +192,8 @@ export function applyLook(settings, accent, theme) {
   }
   if (!on) return was !== on;
   const dark = theme !== 'light';
+  const m = matteFor(accent, dark), rs = root.style;
+  rs.setProperty('--matte', m.fill); rs.setProperty('--on-matte', m.ink); rs.setProperty('--matte-soft', m.soft); rs.setProperty('--on-matte-soft', m.softInk);
   const asDrawn = !dark && (settings.glow || 'coo') === 'coo';
   const hue = hexHue(accent || '#e8937d');
   const key = `${dark}|${asDrawn}|${hue.toFixed(3)}`;

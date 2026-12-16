@@ -1,3 +1,4 @@
+import { matteFor, isDrawn } from '../lib/look.jsx';
 import { useState, useEffect, useRef } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import { onBack } from '../lib/nav.js';
@@ -54,6 +55,7 @@ export function openSettings() {
 
 export function GlowPicker() {
   const s = useStore();
+  const drawn = isDrawn();
   const kids = childList(s);
   const [who, setWho] = useState('all');
   const child = who === 'all' ? null : kids.find((k) => k.id === who);
@@ -91,7 +93,7 @@ export function GlowPicker() {
           const locked = g.reward && isStoreBuild && !(s.settings.rewards || {})[id];
           return (
           <button type="button" key={id} class={`glow-opt pop-in ${glow === id ? 'on' : ''} ${locked ? 'locked' : ''}`} style={{ '--d': `${i * 30}ms` }} onClick={() => (locked ? import('./Invite.jsx').then((m) => m.openInvite()) : pick(id))}>
-            <span class="glow-prev" style={{ background: `radial-gradient(circle at 30% 30%, ${g.blobs[0]}, transparent 60%), radial-gradient(circle at 75% 40%, ${g.blobs[1]}, transparent 55%), radial-gradient(circle at 45% 85%, ${g.blobs[2]}, transparent 60%), #0d0a1a` }} />
+            {drawn ? <DrawnSwatch g={g} /> : <span class="glow-prev" style={{ background: `radial-gradient(circle at 30% 30%, ${g.blobs[0]}, transparent 60%), radial-gradient(circle at 75% 40%, ${g.blobs[1]}, transparent 55%), radial-gradient(circle at 45% 85%, ${g.blobs[2]}, transparent 60%), #0d0a1a` }} />}
             <span>{locked ? '🔒 ' : g.reward ? '💛 ' : ''}{g.name}</span>
           </button>
           );
@@ -188,6 +190,18 @@ function Settings({ close }) {
 
 export function openCustomise() {
   openSheet(({ close }) => <Customise close={close} />, { title: 'Customise' });
+}
+
+/** The Hand-drawn style's theme swatch: a flat paper disc in the theme colour with a little leaf. */
+function DrawnSwatch({ g }) {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  const m = matteFor(g.accent, dark);
+  const paper = dark ? `color-mix(in srgb, ${g.accent} 10%, #2c221c)` : `color-mix(in srgb, ${g.accent} 14%, #f7f1e8)`;
+  return (
+    <span class="glow-prev drawn" style={{ '--sw-paper': paper, '--sw-fill': m.fill, '--sw-line': `color-mix(in srgb, ${g.accent} 45%, transparent)` }}>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 31c-4-6-5-12-2-19M25 21c3-2 6-2 8 0-2 3-5 3-8 0zM26 15c-2-3-2-6 0-8 2 2 2 5 0 8z" fill={m.soft} stroke={dark ? '#cdbdae' : '#5b4338'} stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  );
 }
 
 /** Hand-drawn (the default) or Modern (the glow and glass). Free for everyone. */

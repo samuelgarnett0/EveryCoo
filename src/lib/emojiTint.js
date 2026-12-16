@@ -1,6 +1,7 @@
 // Each kind of log has its own colour (and icon), used for the coloured edge on history rows, like the
 // medicines. Defaults are chosen to be clearly different from each other; people can change them
 // (Customise → Log colours & icons). Colours live in CSS variables, so a change shows everywhere at once.
+import { h, Fragment } from 'preact';
 import { useStore, getState } from './store.js';
 
 export const LOOKS = [
@@ -42,5 +43,6 @@ export function tint(k, colour) {
 /** The icon for a kind of log: the person's choice if they made one, otherwise the row's own. */
 export function LookIcon({ k, fallback }) {
   const own = useStore((s) => s.settings.logLooks?.[k]?.icon);
-  return own || fallback || BY[k]?.icon || '•';
+  // wrapped so the hand-drawn look can swap the emoji for its icon
+  return h(Fragment, null, own || fallback || BY[k]?.icon || '•');
 }

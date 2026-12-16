@@ -129,6 +129,15 @@ export function tummyLevel(feeds, foods, avgGap, now = Date.now()) {
   };
 }
 
+/** The tummy's state as one word and one face, for the Tummy card. */
+export function fullnessState(r) {
+  if (r > 1.25) return { word: 'Over-full', face: '😋' };
+  if (r > 0.9) return { word: 'Full', face: '😋' };
+  if (r > 0.6) return { word: 'Satisfied', face: '🙂' };
+  if (r > 0.3) return { word: 'Peckish', face: '🤔' };
+  return { word: 'Hungry', face: '😩' };
+}
+
 export function fullnessLabel(r) {
   if (r == null) return '';
   if (r > 1.25) return 'Over-full 🤰';

@@ -1,3 +1,4 @@
+import { isDrawn, LINE_ICONS } from '../lib/look.jsx';
 // Small hand-drawn stroke icon set.
 const P = {
   more: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
@@ -41,6 +42,7 @@ const P = {
 };
 
 export function Icon({ name, size = 22, stroke = 1.8, class: cls = '', fill = 'none' }) {
+  if (isDrawn() && LINE_ICONS[name]) return <i class={`ei ei-${LINE_ICONS[name]} ico ${cls}`} style={{ width: `${size}px`, height: `${size}px` }} aria-hidden="true" />;
   return (
     <svg class={`ico ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor"
       stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

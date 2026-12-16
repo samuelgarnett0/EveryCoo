@@ -150,6 +150,12 @@ export const DEV_IDEAS = [
     prompt: ask('Add clothes changes to EveryCoo. A quick log (Quick log action, optional tracker) with a time and a reason: sick, nappy leak/blowout, wee leak, food or milk spill, too hot/cold, other, plus an optional note. Offer "Needed a change of clothes?" as a one-tap follow-up after logging sick or a dirty/wet nappy, linking the two. Show changes in the day history and a weekly count by reason. Insights: 3+ leaks in 7 days suggests checking the nappy fit or going up a size; frequent sick changes show alongside the sick history; a typical number of changes a day suggests how many spare outfits to pack. Sync through sharing, include in backups, and add to search, FEATURES.md and the changelog.'),
   },
   {
+    id: 'seasons', area: 'Look and feel', title: 'Seasonal backgrounds',
+    summary: 'The Hand-drawn background changes gently with the season: blossom, summer leaves, autumn, winter',
+    detail: 'In the Hand-drawn style, the leaves and paper shift with the time of year: spring blossom and fresh green, full summer leaves, autumn oranges with a few falling leaves, and winter sprigs with berries and a little frost. It follows the date (and the hemisphere, so Australia gets summer at Christmas), stays calm and dim at night, and can be switched off to keep the usual leaves. It could also pick up occasions already in the app, like a little holly near Christmas.',
+    prompt: ask('Add seasonal backgrounds to the Hand-drawn style in EveryCoo. Using new hand-drawn leaf sets for spring, summer, autumn and winter (art to be supplied in public/look/leaves/<season>/), pick the set from the date, flipping seasons for the southern hemisphere based on the phone\'s time zone. Recolour them for the theme the same way as the current leaves (src/lib/look.jsx), keep them dim in dark mode and hidden in sleep mode. Add a Settings → Customise toggle "Seasonal leaves" (on by default) that falls back to the current leaves. Optionally add small touches near occasions the app already knows (holly at Christmas). Add to search, FEATURES.md and the changelog.'),
+  },
+  {
     id: 'recovery', area: 'New features', title: 'Parent recovery',
     summary: 'For the birthing parent: postnatal check, their own medicines, pelvic floor reminders',
     detail: 'A small optional section for the parent: the 6–8 week postnatal check reminder, their own medicines with the same double-dose protection, gentle pelvic floor exercise reminders, and links to NHS postnatal and mental health support. Fits with the daily check-in.',

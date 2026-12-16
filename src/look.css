@@ -15,7 +15,7 @@
   --paper: color-mix(in srgb, var(--accent) 9%, #f2ebe0);
   --card-paper: color-mix(in srgb, var(--accent) 3%, #fcf8f2);
   --line: color-mix(in srgb, var(--accent) 40%, transparent);
-  --ink-accent: color-mix(in srgb, var(--accent) 70%, #3b2a22);
+  --ink-accent: color-mix(in srgb, var(--accent) 52%, #3b2a22);
   --bg: var(--paper);
   --glass-bg: color-mix(in srgb, var(--card-paper) 88%, transparent);
   --glass-strong-bg: color-mix(in srgb, var(--card-paper) 94%, transparent);
@@ -75,20 +75,6 @@
 :root[data-look='drawn'] .quick-ico .ei { width: 1.25em; height: 1.25em; }
 :root[data-look='drawn'] .qa-compact .quick-ico { font-size: 26px; }
 
-/* dark: buttons and highlights muted to match */
-:root[data-look='drawn'][data-theme='dark'] .btn-primary, :root[data-look='drawn'][data-theme='dark'] .fab-small {
-  background: color-mix(in srgb, var(--accent) 38%, #2b211b); color: #ead9c8; box-shadow: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-:root[data-look='drawn'][data-theme='dark'] .btn-primary::after { display: none; }
-:root[data-look='drawn'][data-theme='dark'] .btn-secondary, :root[data-look='drawn'][data-theme='dark'] .btn-ghost {
-  background: color-mix(in srgb, var(--accent) 12%, #2b211b); color: #e0d1c2; box-shadow: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-:root[data-look='drawn'][data-theme='dark'] .ring-btn { background: color-mix(in srgb, var(--accent) 45%, #2b211b) !important; box-shadow: none !important; }
-:root[data-look='drawn'][data-theme='dark'] .chip.on { background: color-mix(in srgb, var(--accent) 22%, #2b211b); color: #e6d6c6; }
-:root[data-look='drawn'][data-theme='dark'] .row-photo, :root[data-look='drawn'][data-theme='dark'] .quick-photo { filter: brightness(0.85); }
-
 /* the leaves: still, in set places, round the edges and faintly behind the cards */
 .look-leaves { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 :root:not([data-look='drawn']) .look-leaves { display: none; }
@@ -103,7 +89,61 @@
 .lf-h { top: 68%; left: 36%; width: 200px; height: 200px; background-image: var(--leaf-1); transform: rotate(30deg) scaleX(-1); opacity: .26; }
 :root[data-theme='dark'] .look-leaves { opacity: .7; }
 :root[data-theme='dark'] .lf-g, :root[data-theme='dark'] .lf-h { opacity: .2; }
-:root[data-look='drawn'][data-theme='dark'] .tab.ring.on .ring-btn { background: color-mix(in srgb, var(--accent) 45%, #2b211b); color: #ead9c8; box-shadow: none; }
 :root[data-look='drawn'][data-theme='dark'] .med-state.wait { color: #c49a6a; }
 :root[data-look='drawn'][data-theme='dark'] .med-state.ok { color: #8daf98; }
 :root[data-look='drawn'][data-theme='dark'] .med-state.due { color: #c98a7a; }
+
+/* ---- matte: flat fills, no gloss or gradients; the text colour is picked to read on each theme colour ---- */
+:root[data-look='drawn'] .btn-primary, :root[data-look='drawn'] .fab-small, :root[data-look='drawn'] .edit-pill.on,
+:root[data-look='drawn'] .kid-add, :root[data-look='drawn'] .food-count, :root[data-look='drawn'] .centile-badge, :root[data-look='drawn'] .m-eye {
+  background: var(--matte); color: var(--on-matte);
+  border: 1px solid color-mix(in srgb, var(--matte) 70%, #000 30%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(40, 25, 15, 0.14);
+}
+:root[data-look='drawn'] .btn-primary::after { display: none; }
+:root[data-look='drawn'] .btn-secondary, :root[data-look='drawn'] .btn-ghost {
+  background: var(--matte-soft); color: var(--on-matte-soft); box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--matte) 40%, transparent);
+}
+:root[data-look='drawn'] .btn-danger { background: #c0616f; color: #fff8f6; box-shadow: none; }
+:root[data-look='drawn'][data-theme='dark'] .btn-danger { background: #7e3f48; color: #f0dcd8; }
+:root[data-look='drawn'] .tab.ring.on .ring-btn { background: var(--matte); color: var(--on-matte); box-shadow: 0 2px 6px rgba(40, 25, 15, 0.18); border-color: transparent; }
+:root[data-look='drawn'] .switch.on { background: var(--matte); }
+:root[data-look='drawn'] .tab-ind, :root[data-look='drawn'] .seg-thumb, :root[data-look='drawn'] .scroll-tabs .chip.on,
+:root[data-look='drawn'] .gut-seg button.on, :root[data-look='drawn'] .cb-thumb {
+  background: var(--matte-soft) !important; box-shadow: none !important; border-color: color-mix(in srgb, var(--matte) 35%, transparent) !important;
+}
+:root[data-look='drawn'] .side-btn.running { background: var(--matte-soft); }
+:root[data-look='drawn'] .top-bar-pill { background: var(--glass-strong-bg); border: 1.5px solid var(--line); box-shadow: var(--glass-shadow); }
+:root[data-look='drawn'] .sheet-body .sticky-actions { background: var(--card-paper); }
+/* bars: one flat colour */
+:root[data-look='drawn'] .progress span, :root[data-look='drawn'] .stock-bar span, :root[data-look='drawn'] .tried-bar span,
+:root[data-look='drawn'] .mb-bar span, :root[data-look='drawn'] .invite-bar span, :root[data-look='drawn'] .update-pill-bar span,
+:root[data-look='drawn'] .heat-bar, :root[data-look='drawn'] .sched-dot { background: var(--matte); box-shadow: none; }
+:root[data-look='drawn'] .progress span.over, :root[data-look='drawn'] .stock.bad .stock-bar span { background: #c0616f; }
+:root[data-look='drawn'] .stock.warn .stock-bar span, :root[data-look='drawn'] .mb-row.soon .mb-bar span { background: #c9944f; }
+:root[data-look='drawn'] .full-fill { background: #8fb59a; box-shadow: none; }
+:root[data-look='drawn'] .full-fill.over { background: #c9944f; }
+:root[data-look='drawn'][data-theme='dark'] .full-fill { background: #6f8f78; }
+:root[data-look='drawn'][data-theme='dark'] .full-fill.over { background: #a07a46; }
+:root[data-look='drawn'] .vocab-count { background: none; -webkit-text-fill-color: currentColor; color: var(--ink-accent); }
+:root[data-look='drawn'] .rib-pill.sleep { background: var(--rib-night); box-shadow: none; }
+:root[data-look='drawn'] .req-alert { background: color-mix(in srgb, #c9944f 16%, var(--card-paper)); }
+:root[data-look='drawn'] .req-alert.overdue { background: color-mix(in srgb, #c0616f 16%, var(--card-paper)); }
+:root[data-look='drawn'] .list-row.tinted, :root[data-look='drawn'] .list-row.dose-row { background: color-mix(in srgb, var(--mc) 9%, transparent); }
+
+/* card titles: all in Young Serif; list rows stay in Hanken Grotesk */
+:root[data-look='drawn'] .section-title h3, :root[data-look='drawn'] .predict-head > b, :root[data-look='drawn'] .tummy-word,
+:root[data-look='drawn'] .sa-head b, :root[data-look='drawn'] .row-title.big, :root[data-look='drawn'] .sh-text > b {
+  font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: 0;
+}
+:root[data-look='drawn'] .section-title h3 .muted, :root[data-look='drawn'] .section-title h3 small { font-family: 'Hanken Grotesk', sans-serif; }
+
+/* the Tummy card: one big face and the state as the title */
+.tummy-word { font-size: 18px; }
+:root[data-look='drawn'] .tummy-ico { font-size: 38px; }
+
+/* Customise → theme swatches: flat paper discs with a leaf, instead of the glowing ones */
+:root[data-look='drawn'] .glow-prev.drawn { background: var(--sw-paper) !important; border: 1.5px solid var(--sw-line); box-shadow: none; position: relative; overflow: hidden; }
+:root[data-look='drawn'] .glow-prev.drawn::before { content: ''; position: absolute; inset: 22% 22%; border-radius: 50%; background: var(--sw-fill); }
+:root[data-look='drawn'] .glow-prev.drawn svg { position: absolute; inset: 0; width: 100%; height: 100%; }

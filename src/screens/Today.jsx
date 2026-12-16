@@ -29,7 +29,7 @@ import { openLadderLog } from './Allergy.jsx';
 import { RowTime } from '../ui/who.jsx';
 import { CheckInPopup, TodayFooter, parentName } from './Wellbeing.jsx';
 import { FullnessBar } from './Solids.jsx';
-import { tummyLevel, fullnessLabel } from '../lib/hunger.js';
+import { tummyLevel, fullnessLabel, fullnessState } from '../lib/hunger.js';
 import { allFoods } from '../lib/foods.js';
 import { feedStats } from '../lib/stats.js';
 import { TvLiveCard, BathLiveCard, toggleTv, openPlay, openRead, featureOn, FeaturePicker, quickBath, setFeature } from './Activities.jsx';
@@ -571,15 +571,16 @@ function TummyCard({ size = 'normal' }) {
   const t = tummyLevel(s.feeds, foods, st.avgGap);
   if (!t) return null;
   const pct = Math.round(t.level * 100);
+  const fs = fullnessState(t.level);
   const soon = t.level > 0.08;
   const unit = (v, type) => (type === 'breast' ? `${Math.round(v)} min` : fmtVol(v));
   return (
     <Card class={`tummy-card tum-${size}`} delay={60}>
       <div class="tummy-head">
-        <span class="tummy-ico">{t.level > 1.05 ? '🤰' : t.level > 0.6 ? '😋' : t.level > 0.25 ? '🙂' : t.level > 0.08 ? '🤔' : '😩'}</span>
+        <span class="tummy-ico">{fs.face}</span>
         <div class="row-main">
-          <b>Tummy</b>
-          <span class="row-sub">{fullnessLabel(t.level)} · {soon ? `likely hungry around ${fmtTime(t.emptyAt)}` : 'probably ready for a feed'}</span>
+          <b class="tummy-word">{fs.word}</b>
+          <span class="row-sub">{soon ? `Likely hungry around ${fmtTime(t.emptyAt)}` : 'Probably ready for a feed'}</span>
         </div>
         <b class="tummy-pct">{pct}%</b>
       </div>
