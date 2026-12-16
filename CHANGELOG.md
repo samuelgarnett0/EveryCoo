@@ -2,6 +2,12 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.2 · Sleep timer fix and tidier words
+
+- Fixed the sleep timer getting stuck at 0 when a sleep had been saved with a wake-up time in the future (usually a wrong date). The timer now carries on, the sleep card offers to fix that entry, and sleeps can no longer be saved with a start or wake-up time in the future.
+- Words and signs: shows the real word first ("ball", says "ba"), with a switch to show how they say it, and sort by newest, oldest or A–Z.
+- Terms of use, linked in Settings.
+
 ## 1.0.1 · Naps your way, and a thank-you to testers
 
 - Nap suggestions per child: Auto, One a day or Off. Bedtime, night and wake-up estimates carry on either way. Find it on the Sleep page under the estimates, or in Settings → Sleep.

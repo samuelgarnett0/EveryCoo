@@ -1,11 +1,19 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.2', stage: 'release', title: 'Sleep timer fix and tidier words', was: null,
+    items: [
+      'Fixed the sleep timer getting stuck at 0 when a sleep had been saved with a wake-up time in the future (usually a wrong date). The timer now carries on, the sleep card offers to fix that entry, and sleeps can no longer be saved with a start or wake-up time in the future.',
+      'Words and signs: shows the real word first ("ball", says "ba"), with a switch to show how they say it, and sort by newest, oldest or A–Z.',
+      'Terms of use, linked in Settings.',
+    ],
+  },
   {
     v: '1.0.1', stage: 'release', title: 'Naps your way, and a thank-you to testers', was: null,
     items: [
