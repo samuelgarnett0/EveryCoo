@@ -5,6 +5,7 @@
 //   find   – tap the hiding places to see what's behind (toddlers)
 //   sounds – tap the animals to hear what they say (toddlers)
 //   count  – tap each one to count it (toddlers)
+//   layers – a painted background with drawn characters on top that change pose when tapped
 
 const SKY = 'linear-gradient(180deg, #bfe8ff 0%, #e6f6ff 70%, #c8f0c0 70%, #a8e29c 100%)';
 const DUSK = 'linear-gradient(180deg, #ffb38a 0%, #ffd6a5 45%, #c9b6ff 100%)';
@@ -30,6 +31,33 @@ export const STORIES = [
       { src: './stories/goodnight-coo/4.webp', bg: '#7a6d9c', text: 'Beside the pond where rushes sway, a tiny frog hops in. "Ribbit, ribbit," hums Little Coo, "Goodnight, my splashy friend."' },
       { src: './stories/goodnight-coo/5.webp', bg: '#c98d7c', text: 'Back in the nest of twigs and moss, Coo tucks each wing in tight. One gentle stroke from head to tail. "Coo, coo… goodnight, goodnight."' },
       { src: './stories/goodnight-coo/6.webp', bg: '#2a3560', text: 'Moonlight glows on sleepy eyes, the stars shine soft and bright. Shhh… Little Coo is fast asleep. Goodnight, sweet world, goodnight.' },
+    ],
+  },
+  {
+    // The same rhyme as a layered scene: one wide meadow, with Coo and friends on top so they move when tapped.
+    // x / y are where each one's feet stand (% of the whole meadow), w its width. A phone shows the middle of
+    // the meadow; an unfolded phone or tablet shows all of it, with extra friends at the sides.
+    id: 'goodnight-coo-play', title: 'Goodnight, Coo: tap and play', cover: '🌙', coverImg: './stories/goodnight-coo-play/meadow.webp',
+    tint: ['#c9b6ff', '#ffd6a5'], ages: [0, 36], interactive: true,
+    blurb: 'The bedtime rhyme with friends who move. Tap Coo, the lamb, the owl and the frog. On a bigger or unfolded screen you see the whole meadow.',
+    pages: [
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', text: 'Goodnight, Coo', items: [
+        { src: 'lamb', alt: 'lamb-sleep', x: 14, y: 62, w: 11, say: 'Baa!' }, { src: 'frog', alt: 'frog-hop', x: 87, y: 88, w: 8, say: 'Ribbit!', hop: true },
+        { src: 'coo', alt: 'coo-flap', x: 50, y: 96, w: 17, say: 'Coo!' }] },
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', text: 'The golden sun is sinking low, the sky turns soft and deep. Little Coo yawns a tiny yawn. It\'s nearly time for sleep.', items: [
+        { src: 'coo', alt: 'coo-flap', x: 46, y: 96, w: 16, say: 'Yawn!' }] },
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', text: 'Down in the meadow, soft and green, a woolly lamb lies down. "Baa, baa," whispers Little Coo, "Goodnight, my sleepy friend."', items: [
+        { src: 'lamb', alt: 'lamb-sleep', x: 36, y: 60, w: 12, say: 'Baa, baa!' }, { src: 'coo', alt: 'coo-flap', x: 58, y: 96, w: 14, say: 'Goodnight!' }] },
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', text: 'Up in the oak tree, tall and wide, a spotted owl blinks twice. "Too-whit, too-whoo," says Little Coo, "Goodnight, my feathered friend."', items: [
+        { src: 'lamb-sleep', alt: 'lamb', x: 12, y: 62, w: 12, say: 'Baa!' }, { src: 'owl', alt: 'owl-sleep', x: 62, y: 46, w: 7, say: 'Too-whit, too-whoo!' },
+        { src: 'coo', alt: 'coo-flap', x: 44, y: 96, w: 14, say: 'Goodnight!' }] },
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', text: 'Beside the pond where rushes sway, a tiny frog hops in. "Ribbit, ribbit," hums Little Coo, "Goodnight, my splashy friend."', items: [
+        { src: 'frog', alt: 'frog-hop', x: 37, y: 84, w: 9, say: 'Ribbit!', hop: true }, { src: 'coo', alt: 'coo-flap', x: 60, y: 96, w: 14, say: 'Coo!' }] },
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', text: 'Back in the nest of twigs and moss, Coo tucks each wing in tight. One gentle stroke from head to tail. "Coo, coo… goodnight, goodnight."', items: [
+        { src: 'coo', alt: 'coo-sleep', x: 50, y: 96, w: 18, say: 'Coo, coo…' }] },
+      { kind: 'layers', bg: './stories/goodnight-coo-play/meadow.webp', night: true, text: 'Moonlight glows on sleepy eyes, the stars shine soft and bright. Shhh… Little Coo is fast asleep. Goodnight, sweet world, goodnight.', items: [
+        { src: 'lamb-sleep', x: 30, y: 62, w: 12, say: 'Zzz' }, { src: 'owl-sleep', alt: 'owl', x: 62, y: 46, w: 7, say: 'Hoo…' },
+        { src: 'frog', x: 75, y: 86, w: 8, say: 'Zzz' }, { src: 'coo-sleep', x: 50, y: 96, w: 17, say: 'Shhh…' }] },
     ],
   },
   {
@@ -84,6 +112,29 @@ export const STORIES = [
         animals: [{ e: '🐶', x: 28, y: 66, s: 26, say: 'Woof!' }, { e: '🐱', x: 72, y: 66, s: 24, say: 'Miaow!' }],
       },
       { bg: DUSK, items: [['🕊️', 70, 32, 16, 'float'], ['🛖', 30, 64, 26], ['🐮', 60, 74, 14]], text: 'Bye-bye, farm! Moo, baa, oink, quack! Coo flies home for her tea.' },
+    ],
+  },
+  {
+    // Count-and-wake (kind 'countplay'): everyone starts asleep; each tap wakes one and lights the next number above.
+    // what is one friend for the whole page (with n), or a list for a mix. Spots are laid out to fit any screen.
+    id: 'count-stars-play', title: 'Count the Stars: wake up and count', cover: '⭐', coverImg: './stories/count-stars-play/sky.webp',
+    tint: ['#7c83fd', '#ffd27a'], ages: [18, 60], interactive: true,
+    blurb: 'Everyone in the sky is asleep. Tap each one to wake it up and count it, and watch the numbers light up as you go, all the way to ten.',
+    pages: [
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'moon', n: 1, text: 'Up in the sky, the moon is asleep. Tap to wake it up!', done: 'One sleepy moon. Hello, moon!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'planet', n: 2, text: 'Two little planets are snoozing. Can you count them?', done: 'Two round planets!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'alien', n: 3, text: 'Shh… three tiny aliens. Wake them up one by one.', done: 'Three friendly aliens!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'rocket', n: 4, text: 'Four rockets are parked for the night. Count them!', done: 'Four rockets, ready to whoosh!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'star', n: 5, text: 'Five stars are fast asleep. Tap each one.', done: 'Five twinkly stars!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'alien', n: 6, text: 'More aliens! How many can you find?', done: 'Six aliens waving hello!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'star', n: 7, text: 'Lots of sleepy stars. Count them all.', done: 'Seven shining stars!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'planet', n: 8, text: 'A whole row of planets. Let\'s count!', done: 'Eight spinning planets!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: 'rocket', n: 9, text: 'So many rockets! Wake them up and count.', done: 'Nine zooming rockets!' },
+      { kind: 'countplay', bg: './stories/count-stars-play/sky.webp', what: ['moon', 'star', 'star', 'planet', 'planet', 'alien', 'alien', 'rocket', 'rocket', 'star'], text: 'Everyone together now! Count all the way to ten.', done: 'Ten! You counted everyone!' },
+      { kind: 'layers', bg: './stories/count-stars-play/sky.webp', text: 'One moon, lots of stars, and one sleepy little you. Tap to say goodnight. Goodnight, sky!', items: [
+        { src: 'star-on', alt: 'star', x: 12, y: 40, w: 9, say: 'Night night!' }, { src: 'planet-on', alt: 'planet', x: 32, y: 42, w: 12, say: 'Goodnight!' },
+        { src: 'moon-on', alt: 'moon', x: 50, y: 78, w: 22, say: 'Goodnight!' }, { src: 'star-on', alt: 'star', x: 70, y: 34, w: 9, say: 'Twinkle!' },
+        { src: 'alien-on', alt: 'alien', x: 88, y: 80, w: 9, say: 'Bye bye!' }, { src: 'rocket-on', alt: 'rocket', x: 34, y: 92, w: 9, say: 'Whoosh!' }] },
     ],
   },
   {

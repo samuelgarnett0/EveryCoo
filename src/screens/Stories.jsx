@@ -364,6 +364,111 @@ function SoundsPage({ page, onDone }) {
   );
 }
 
+/** A painted scene with drawn friends on top. Phones see the middle of the picture; wide screens see all of it. */
+const CROP_L = 21.875, CROP_F = 0.5625;   // the middle 3:4 of a 4:3 picture
+function useWideScene() {
+  const get = () => window.innerWidth / Math.max(1, window.innerHeight) >= 0.72;
+  const [wide, setWide] = useState(get);
+  useEffect(() => { const f = () => setWide(get()); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  return wide;
+}
+function LayersPage({ page, onDone }) {
+  const wide = useWideScene();
+  const [alt, setAlt] = useState({});
+  const [said, setSaid] = useState(null);
+  const base = page.bg.slice(0, page.bg.lastIndexOf('/') + 1);
+  const items = page.items.map((it, k) => ({ ...it, k, ...(wide ? {} : { x: (it.x - CROP_L) / CROP_F, w: it.w / CROP_F }) }))
+    .filter((it) => wide || (it.x > -2 && it.x < 102));
+  const ratio = wide ? 4 / 3 : 3 / 4;
+  const tap = (i) => {
+    const it = items[i];
+    haptic('light');
+    if (it.alt) setAlt((a) => ({ ...a, [it.k]: !a[it.k] }));
+    setSaid({ k: it.k, n: Date.now() });
+    onDone?.();
+  };
+  return (
+    <>
+      <Scene bg={`url(${page.bg}) center / cover no-repeat`} ratio={ratio} targets={items.map((it) => ({ x: it.x, y: it.y - it.w * ratio * 0.55, s: it.w * 1.1 }))} onHit={tap}>
+        {page.night && <div class="story-night" />}
+        {items.map((it) => (
+          <img key={said?.k === it.k ? `${it.k}-${said.n}` : it.k} class={`story-sprite ${said?.k === it.k ? (it.hop && alt[it.k] ? 'hop' : 'boing') : 'breathe'} ${page.night ? 'night' : ''}`}
+            src={`${base}${alt[it.k] && it.alt ? it.alt : it.src}.webp`} alt="" draggable={false}
+            style={{ left: `${it.x}%`, top: `${it.y}%`, width: `${it.w}%`, '--d': `${(it.k % 3) * 0.7}s` }} />
+        ))}
+        {items.filter((it) => said?.k === it.k && it.say).map((it) => (
+          <span class="story-bubble" key={said.n} style={{ left: `${it.x}%`, top: `${it.y - it.w * ratio * 1.05}%` }}>{it.say}</span>
+        ))}
+      </Scene>
+      <p class="story-text">{page.text}</p>
+    </>
+  );
+}
+
+/** Count-and-wake: sleepy friends wake up one by one as they're counted, and the numbers above light up in step. */
+const ASPECT = { star: 1, planet: 1.6, alien: 0.7, rocket: 0.8, moon: 0.95 };   // rough width ÷ height, for laying out and tapping
+const rnd = (k) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };   // the same "random" every time
+function countSpots(kinds, ratio) {
+  const n = kinds.length, sh = kinds.map((k) => ASPECT[k] || 1), asp = Math.min(Math.max(...sh), (sh.reduce((a, b) => a + b, 0) / n) * 1.25);
+  const cols = Math.min(n, Math.max(1, Math.round(Math.sqrt(n * ratio * 1.15 / asp)))), rows = Math.ceil(n / cols);
+  const top = 26, cellH = (96 - top) / rows, cellW = 90 / cols;
+  const h = Math.min(n === 1 ? 46 : 34, cellH * 0.84, (cellW * 0.86 * ratio) / asp);
+  return kinds.map((what, i) => {
+    const r = Math.floor(i / cols), inRow = r === rows - 1 ? n - r * cols : cols, c = i - r * cols;
+    const rowW = inRow * cellW, w = (h * (ASPECT[what] || 1)) / ratio;
+    const x = 50 - rowW / 2 + cellW * (c + 0.5) + (rnd(i + n) - 0.5) * Math.max(0, cellW - w) * 0.6;
+    const y = top + cellH * r + (cellH + h) / 2 + (rnd(i * 3 + n) - 0.5) * Math.max(0, cellH - h) * 0.7;
+    return { what, x, y, h, w };
+  });
+}
+function CountPlayPage({ page, onDone }) {
+  const wide = useWideScene();
+  const ratio = wide ? 4 / 3 : 3 / 4;
+  const base = page.bg.slice(0, page.bg.lastIndexOf('/') + 1);
+  const kinds = Array.isArray(page.what) ? page.what : Array(page.n).fill(page.what);
+  const spots = countSpots(kinds, ratio);
+  const [seen, setSeen] = useState([]);   // spot indexes in the order they were counted
+  const [last, setLast] = useState(null);
+  const all = seen.length === kinds.length;
+  const tap = (i) => {
+    const next = seen.includes(i) ? seen : [...seen, i];
+    if (next !== seen) setSeen(next);
+    setLast({ i, n: Date.now() });
+    haptic(next.length === kinds.length && next !== seen ? 'success' : 'light');
+    if (next.length === kinds.length) onDone?.();
+  };
+  const lastNum = last ? seen.indexOf(last.i) + 1 : 0;
+  return (
+    <>
+      <Scene bg={`url(${page.bg}) center / cover no-repeat`} ratio={ratio} onHit={tap}
+        targets={spots.map((p) => ({ x: p.x, y: p.y - p.h * 0.5, s: Math.max(p.w, 12) * 1.1 }))}>
+        <div class={`count-row ${all ? 'all' : ''}`} aria-label={`${seen.length} of ${kinds.length}`}>
+          {kinds.map((_, k) => (
+            <img key={k < seen.length ? `on${k}` : `off${k}`} class={`count-num ${k < seen.length ? 'on' : ''}`} style={{ '--k': k }}
+              src={`${base}n${k + 1}${k < seen.length ? '-on' : ''}.webp`} alt="" draggable={false} />
+          ))}
+        </div>
+        {spots.map((p, i) => {
+          const n = seen.indexOf(i);
+          return (
+            <span key={i}>
+              <img key={last?.i === i ? `${i}-${last.n}` : i} class={`story-sprite ${last?.i === i ? 'boing' : n < 0 ? 'breathe' : 'awake'}`}
+                src={`${base}${p.what}${n >= 0 ? '-on' : ''}.webp`} alt="" draggable={false}
+                style={{ left: `${p.x}%`, top: `${p.y}%`, height: `${p.h}%`, width: 'auto', '--d': `${(i % 4) * 0.6}s` }} />
+              {n >= 0 && <img class="count-badge" src={`${base}n${n + 1}-on.webp`} alt="" draggable={false}
+                style={{ left: `${p.x + p.w * 0.42}%`, top: `${p.y - p.h * 0.95}%`, height: `${Math.max(7, p.h * 0.3)}%` }} />}
+            </span>
+          );
+        })}
+        {last && lastNum > 0 && (
+          <span class="story-bubble" key={last.n} style={{ left: `${spots[last.i].x}%`, top: `${spots[last.i].y - spots[last.i].h - 1}%` }}>{WORDS[lastNum - 1]}!</span>
+        )}
+      </Scene>
+      <p class="story-text" aria-live="polite">{all ? page.done : seen.length ? `${WORDS[seen.length - 1]}…` : page.text}</p>
+    </>
+  );
+}
+
 const WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 function CountPage({ page, onDone }) {
   const [order, setOrder] = useState([]);
@@ -598,6 +703,8 @@ function Reader({ story, opts }) {
           : page.kind === 'find' ? <FindPage key={i} page={page} onDone={markDone} />
             : page.kind === 'sounds' ? <SoundsPage key={i} page={page} onDone={markDone} />
               : page.kind === 'count' ? <CountPage key={i} page={page} onDone={markDone} />
+              : page.kind === 'countplay' ? <CountPlayPage key={i} page={page} onDone={markDone} />
+              : page.kind === 'layers' ? <LayersPage key={i} page={page} onDone={markDone} />
                 : <TextPage key={i} page={page} i={i} />}
       </div>
 

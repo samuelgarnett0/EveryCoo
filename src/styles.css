@@ -2610,3 +2610,24 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .word-tools{display:grid;gap:8px;margin:4px 0 10px}
 .word-tools .chips{justify-content:flex-start}
 .rec-list.clipped .list-row { scroll-snap-align: start; }
+/* Layered story scenes: drawn friends standing on a painted background */
+.story-sprite { position: absolute; transform: translate(-50%, -100%); transform-origin: 50% 100%; pointer-events: none; user-select: none; filter: drop-shadow(0 4px 5px rgba(40, 25, 15, .18)); }
+.story-sprite.breathe { animation: spriteBreathe 3.4s ease-in-out var(--d, 0s) infinite; }
+.story-sprite.boing { animation: spriteBoing .55s cubic-bezier(.3, 1.6, .5, 1); }
+.story-sprite.hop { animation: spriteHop .7s cubic-bezier(.3, 1.2, .5, 1); }
+.story-sprite.night { filter: brightness(.82) drop-shadow(0 4px 5px rgba(0, 0, 0, .25)); }
+.story-night { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 24, 70, .72), rgba(30, 30, 80, .55)); mix-blend-mode: multiply; pointer-events: none; }
+@keyframes spriteBreathe { 0%, 100% { transform: translate(-50%, -100%) scale(1, 1); } 50% { transform: translate(-50%, -100%) scale(1.015, .985); } }
+@keyframes spriteBoing { 0% { transform: translate(-50%, -100%) scale(1); } 35% { transform: translate(-50%, -100%) scale(1.12, .9); } 70% { transform: translate(-50%, -100%) scale(.95, 1.06); } 100% { transform: translate(-50%, -100%) scale(1); } }
+@keyframes spriteHop { 0% { transform: translate(-50%, -100%); } 45% { transform: translate(-50%, -135%) rotate(-6deg); } 100% { transform: translate(-50%, -100%); } }
+@media (prefers-reduced-motion: reduce) { .story-sprite { animation: none !important; } }
+/* counting book: the numbers wake up above as each friend is counted */
+.count-row { position: absolute; left: 3%; right: 3%; top: 3%; height: 15%; display: flex; justify-content: center; align-items: flex-end; gap: 1.2%; pointer-events: none; }
+.count-num { height: 100%; min-width: 0; flex: 0 1 auto; object-fit: contain; opacity: .78; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.count-num.on { opacity: 1; animation: numWake .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.count-row.all .count-num { animation: numWave .7s ease-in-out calc(var(--k) * .09s) 2 both; }
+.story-sprite.awake { animation: spriteBreathe 2.6s ease-in-out var(--d, 0s) infinite; filter: drop-shadow(0 0 10px rgba(255, 220, 140, .55)); }
+.count-badge { position: absolute; translate: -50% 0; pointer-events: none; animation: numWake .5s cubic-bezier(.3, 1.6, .5, 1) both; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+@keyframes numWake { 0% { transform: scale(.4); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes numWave { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14%; } }
+@media (prefers-reduced-motion: reduce) { .count-num, .count-badge { animation: none !important; } }
