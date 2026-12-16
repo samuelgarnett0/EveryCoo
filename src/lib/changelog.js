@@ -1,11 +1,22 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.3';
+export const VERSION = '1.0.4';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.4', stage: 'release', title: 'Calmer buttons and clearer cards', was: null,
+    items: [
+      'Buttons are now a soft matte colour instead of a gradient, with text picked so it stays easy to read on every theme.',
+      'Feeds, history and the tab bar use the hand-drawn icons too.',
+      'The tummy card now says how full your baby is (Hungry, Peckish, Satisfied, Full) with one big face.',
+      'Card titles all use the heading font.',
+      'Theme choices in Customise get their own hand-drawn look. Modern stays as it was.',
+      'Headings on pale themes like Peach and Rose gold are easier to read.',
+    ],
+  },
   {
     v: '1.0.3', stage: 'release', title: 'A hand-drawn look', was: null,
     items: [

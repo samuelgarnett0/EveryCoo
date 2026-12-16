@@ -2,6 +2,15 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.4 · Calmer buttons and clearer cards
+
+- Buttons are now a soft matte colour instead of a gradient, with text picked so it stays easy to read on every theme.
+- Feeds, history and the tab bar use the hand-drawn icons too.
+- The tummy card now says how full your baby is (Hungry, Peckish, Satisfied, Full) with one big face.
+- Card titles all use the heading font.
+- Theme choices in Customise get their own hand-drawn look. Modern stays as it was.
+- Headings on pale themes like Peach and Rose gold are easier to read.
+
 ## 1.0.3 · A hand-drawn look
 
 - New hand-drawn style: hand-drawn icons, a paper background, flat cards and leaves round the edges and softly behind the cards.

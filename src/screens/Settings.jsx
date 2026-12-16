@@ -199,7 +199,12 @@ function DrawnSwatch({ g }) {
   const paper = dark ? `color-mix(in srgb, ${g.accent} 10%, #2c221c)` : `color-mix(in srgb, ${g.accent} 14%, #f7f1e8)`;
   return (
     <span class="glow-prev drawn" style={{ '--sw-paper': paper, '--sw-fill': m.fill, '--sw-line': `color-mix(in srgb, ${g.accent} 45%, transparent)` }}>
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 31c-4-6-5-12-2-19M25 21c3-2 6-2 8 0-2 3-5 3-8 0zM26 15c-2-3-2-6 0-8 2 2 2 5 0 8z" fill={m.soft} stroke={dark ? '#cdbdae' : '#5b4338'} stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill={m.fill} stroke={dark ? '#cdbdae' : '#5b4338'} stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 33Q19 22 26 10" fill="none" />
+        <path d="M17 26C11.5 25.5 8.5 21.5 9.5 17C14 17.5 16.8 21 17 26z" />
+        <path d="M20.6 19.5C24.5 17 29 17.3 31.5 20.5C27.8 23.5 23.4 23 20.6 19.5z" />
+        <path d="M25.6 11C23.8 7.2 25 3.8 28 2.6C30 6 29 9 25.6 11z" />
+      </svg>
     </span>
   );
 }
