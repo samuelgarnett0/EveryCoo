@@ -319,7 +319,15 @@ export function napMode(sleeps, birth, setting = 'auto', now = Date.now()) {
   return 'auto';
 }
 
+/** A sleep that starts or ends in the future (a mistyped date), if there is one. */
+export function sleepTimeProblem(sleeps, now = Date.now()) {
+  return sleeps.find((s) => s.start > now + 2 * MIN || (s.end && s.end > now + 2 * MIN)) || null;
+}
+
 export function predictSleep(sleeps, birth, now = Date.now(), napSetting = 'auto') {
+  // A sleep saved with a start or wake-up time later than now (usually a wrong date) would freeze the
+  // timers at 0, so leave it out until it's fixed (sleepTimeProblem finds it for the card to offer a fix).
+  sleeps = sleeps.filter((s) => s.start <= now + 2 * MIN && (!s.end || s.end <= now + 2 * MIN));
   const st = sleepStats(sleeps, birth, now);
   const mode = napMode(sleeps, birth, napSetting, now);
   const open = sleeps.find((s) => !s.end);

@@ -6,7 +6,7 @@ import { useState } from 'preact/hooks';
 import { fitCols } from '../lib/cols.js';
 import { useWide } from '../ui/CardBoard.jsx';
 import { useStore, upsert, remove, getState, updateChild } from '../lib/store.js';
-import { predictSleep, lastNDays } from '../lib/stats.js';
+import { predictSleep, lastNDays, sleepTimeProblem } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtElapsed, fmtDay, toLocalInput, fromLocalInput, until, isNight, HOUR } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
 import { Card, Segmented, Stat, SectionTitle, Bars, Empty, Btn, Field, useNow, openSheet, toast, confirmDelete, DayRibbon } from '../ui/kit.jsx';
@@ -69,6 +69,8 @@ function SleepForm({ initial, start, close }) {
   const set = (p) => setF((x) => ({ ...x, ...p }));
   const save = () => {
     if (f.end && f.end <= f.start) { toast('End must be after start', 'warn'); return; }
+    if (f.end && f.end > Date.now() + 2 * 60e3) { toast("Woke up can't be in the future – check the date", 'warn'); return; }
+    if (f.start > Date.now() + 2 * 60e3) { toast("Fell asleep can't be in the future – check the date", 'warn'); return; }
     if (!f.end && f.start > Date.now() + 60e3) { toast("Can't fall asleep in the future", 'warn'); return; }
     if (!f.end && getState().sleeps.some((x) => !x.end && x.id !== f.id)) { toast('Already asleep – wake up first', 'warn'); return; }
     guardDouble('sleeps', f, () => { upsert('sleeps', f); haptic('success'); toast(f.end ? 'Sleep saved' : `${f.kind === 'night' ? 'Goodnight 🌙' : 'Nap started 💤'} · asleep since ${fmtTime(f.start)}`); close(); }, { editing: !!initial });
@@ -113,6 +115,12 @@ export function SleepTimerCard({ size }) {
   const small = size === 'compact';
   const napSet = useStore((s) => s.baby.naps);
   const p = predictSleep(sleeps, birth, now, napSet);
+  const bad = sleepTimeProblem(sleeps, now);
+  const fix = bad && (
+    <button type="button" class="sleep-fix" onClick={() => openSleepForm(bad)}>
+      ⚠️ A {bad.kind === 'night' ? 'night sleep' : 'nap'} is saved {bad.start > now ? 'starting' : 'ending'} in the future ({fmtDay(bad.start > now ? bad.start : bad.end)} {fmtTime(bad.start > now ? bad.start : bad.end)}). <b>Tap to fix it</b>
+    </button>
+  );
   if (p.asleep) {
     const el = now - p.current.start;
     const prog = p.wakeAt ? Math.min(1, el / (p.wakeAt - p.current.start)) : 0;
@@ -122,6 +130,7 @@ export function SleepTimerCard({ size }) {
     </div>;
     return (
       <Card class="sleep-live glow-card">
+        {fix}
         <div class="sleep-live-top">
           <div class="moon-orb breathe">{p.current.kind === 'night' ? '🌙' : '💤'}</div>
           <div>
@@ -143,6 +152,7 @@ export function SleepTimerCard({ size }) {
   }
   return (
     <Card class="sleep-live">
+      {fix}
       <div class="sleep-live-top">
         <div class="moon-orb">☀️</div>
         <div>
