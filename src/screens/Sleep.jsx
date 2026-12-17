@@ -15,6 +15,7 @@ import { isPro } from '../lib/pro.js';
 import { Icon } from '../ui/icons.jsx';
 import { groupByDay } from './Feed.jsx';
 import { SleepSoundsCard } from './SleepSounds.jsx';
+import { SleepPlanCard } from './SleepPlan.jsx';
 import { RowTime } from '../ui/who.jsx';
 
 /** Start a sleep now, or `at` a time already gone (forgot to tap when they dropped off). */
@@ -341,6 +342,7 @@ export function SleepScreen() {
         {cur === 'insights' && (
           <Board id="sleep-insights" title="Sleep insights">
             <SleepPredict key="sleep-predict" sleeps={sleeps} birth={birth} />
+            <SleepPlanCard key="sleep-plan" />
             <Card key="sleep-training" delay={60} class="st-card">
               <button type="button" class="st-open" onClick={openSleepTraining}>
                 <span class="st-ico">🧸</span>

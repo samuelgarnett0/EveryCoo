@@ -14,6 +14,7 @@ import { requiredStatus, fmtDoseAmt } from '../lib/meds.js';
 import { switchChild } from '../lib/store.js';
 import { openChildren, Avatar, useChildSwipe } from './Children.jsx';
 import { EmergencyTodayCard } from './Emergency.jsx';
+import { SleepPlanCard } from './SleepPlan.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { navigate } from '../lib/nav.js';
 import { MedGlyph, medEmoji } from '../ui/medicon.jsx';
@@ -690,6 +691,7 @@ export const HOME_CARDS = [
   { id: 'upnext', label: 'Up next', icon: '⏭️', tall: true, empty: 'Estimates appear after a few logs' },
   { id: 'summary', label: 'Today so far', icon: '📊', tall: true },
   { id: 'recent', label: 'Recent', icon: '🕘', tall: true, empty: 'Your latest logs appear here' },
+  { id: 'sleepplan', label: 'Sleep plan', icon: '🌙', empty: 'Start a sleep plan on the Sleep page and tonight\'s step shows here' },
   { id: 'emergency', label: 'Emergency card', icon: '🆘', sizes: false },
   { id: 'footer', label: 'Check-in & encouragement', icon: '💛', sizes: false },
 ];
@@ -704,6 +706,7 @@ const RENDER = {
   upnext: (size) => <UpNext size={size} />,
   summary: (size) => <TodaySummary size={size} />,
   recent: (size) => <Recent size={size} />,
+  sleepplan: (size) => <SleepPlanCard home compact={size === 'compact'} />,
   emergency: () => <EmergencyTodayCard />,
   footer: () => <TodayFooter />,
 };

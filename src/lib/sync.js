@@ -12,9 +12,9 @@ import { FIREBASE_CONFIG } from './firebaseConfig.js';
 import { isStoreBuild } from './native.js';
 
 const CHILD_ARRAYS = ['feeds', 'sleeps', 'nappies', 'sick', 'growth', 'doses', 'illnesses', 'readings', 'milestones', 'allergies', 'tv', 'play', 'books', 'reads', 'baths', 'checks', 'appts', 'vaccines', 'gut', 'potty', 'teeth', 'moments'];
-const CHILD_SINGLES = ['baby', 'ladder', 'timers'];
+const CHILD_SINGLES = ['baby', 'ladder', 'sleepPlan', 'timers'];
 const SHARED_ARRAYS = ['meds', 'occasions', 'presents', 'formulas', 'stash'];
-const SHARED_SINGLES = ['custom'];
+const SHARED_SINGLES = ['custom', 'thick'];
 
 const LS = 'everycoo:sync';
 export const DEVICE = (() => { let d = localStorage.getItem('everycoo:device'); if (!d) { d = uid(); localStorage.setItem('everycoo:device', d); } return d; })();
@@ -58,11 +58,13 @@ export function flatten(s) {
     CHILD_ARRAYS.forEach((k) => (src[k] || []).forEach((x) => x?.id && put(k, cid, x.id, x)));
     put('baby', cid, 'one', src.baby);
     put('ladder', cid, 'one', src.ladder ?? null);
+    put('sleepPlan', cid, 'one', src.sleepPlan ?? null);
     // only share the bits of timers that make sense on another phone
     const t = src.timers || {};
     put('timers', cid, 'one', { breast: t.breast || null, sleep: t.sleep || null, pump: t.pump || null, bottles: t.bottles || [], tv: t.tv || null });
   });
   SHARED_ARRAYS.forEach((k) => (s[k] || []).forEach((x) => x?.id && put(k, null, x.id, x)));
+  put('thick', null, 'one', s.settings?.thickener ?? null);
   const c = s.custom || {};
   put('custom', null, 'one', { symptoms: c.symptoms, milkColours: c.milkColours, bottleAmounts: c.bottleAmounts, ...(c.madeAmounts ? { madeAmounts: c.madeAmounts } : {}), customFoods: c.customFoods, foods: c.foods, weaning: c.weaning });
   return out;
@@ -94,6 +96,8 @@ export function applyRemote(changes) {
           if (deleted) removedKids.push(child);
           else { const box = container(child); box.baby = { ...data, id: child }; }
         } else if (coll === 'ladder' && child) container(child).ladder = deleted ? null : data;
+        else if (coll === 'sleepPlan' && child) container(child).sleepPlan = deleted ? null : data;
+        else if (coll === 'thick') s.settings = { ...s.settings, thickener: deleted ? null : data };
         else if (coll === 'timers' && child) { const box = container(child); box.timers = { ...(box.timers || {}), ...(deleted ? {} : data) }; }
         else if (coll === 'custom' && !deleted) s.custom = { ...s.custom, ...Object.fromEntries(Object.entries(data || {}).filter(([, v]) => v !== undefined && v !== null)) };
       });

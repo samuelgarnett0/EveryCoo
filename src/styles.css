@@ -2723,3 +2723,20 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .thick-toggle.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .tag.thick { background: color-mix(in srgb, #a3e635 30%, transparent); color: var(--text); margin-left: 4px; }
 .thick-tin { padding: 12px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- Sleep plan ---------- */
+.sp-methods { display: flex; flex-direction: column; gap: 8px; }
+.sp-method { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; text-align: left; color: var(--text); font: inherit; border: 1px solid var(--line, transparent); }
+.sp-method > span:last-child { display: flex; flex-direction: column; }
+.sp-method.on { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.sp-mico { font-size: 1.6rem; }
+.sp-card { display: flex; flex-direction: column; gap: 10px; }
+.sp-head { display: flex; align-items: center; gap: 10px; }
+.sp-step { margin: 0; font-size: 1.02rem; line-height: 1.4; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--c1) 14%, transparent); }
+.sp-chart { display: flex; align-items: flex-end; gap: 4px; height: 70px; padding-top: 14px; }
+.sp-bar { flex: 1; min-width: 6px; border-radius: 6px 6px 3px 3px; background: color-mix(in srgb, var(--c1) 70%, transparent); position: relative; }
+.sp-bar.hard { background: color-mix(in srgb, #fb923c 65%, transparent); }
+.sp-bar i { position: absolute; top: -14px; left: 0; right: 0; text-align: center; font-size: 9px; font-style: normal; color: var(--muted); }
+.sp-how { display: flex; justify-content: space-between; gap: 6px; }
+.sp-face { flex: 1; font-size: 1.8rem; padding: 6px 0; border-radius: 14px; border: 2px solid transparent; background: var(--chip-bg); opacity: .6; }
+.sp-face.on { opacity: 1; border-color: var(--accent); }
