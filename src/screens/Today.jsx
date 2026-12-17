@@ -478,7 +478,7 @@ function RecentCard({ size, events }) {
         {size === 'big' && (i === 0 || fmtDay(events[i - 1].t) !== fmtDay(e.t)) && <div class="rec-day" key={`d${i}`}>{fmtDay(e.t)}</div>}
         <button type="button" class="list-row tinted pop-in" key={i} style={{ '--d': `${220 + i * 35}ms`, ...tint(e.k, e.color) }} onClick={e.open}>
           <span class="row-ico">{e.icon}</span>
-          <span class="row-main"><span class="row-title">{e.title}<MilkTag t={e.tag} />{e.x?.thick > 0 && <span class="tag thick">thickened</span>}</span><span class="row-sub">{e.sub}</span></span>
+          <span class="row-main"><span class="row-title">{e.title}<MilkTag t={e.tag} />{e.x?.thick > 0 && <span class="tag thick">thickened</span>}{e.x?.addedMedIds?.length > 0 && <span class="tag medin">💊 med</span>}</span><span class="row-sub">{e.sub}</span></span>
           <RowTime x={e.x}>{size === 'big' ? fmtTime(e.t) : ago(e.t)}</RowTime>
         </button>
         </Fragment>

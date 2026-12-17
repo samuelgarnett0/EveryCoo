@@ -2760,3 +2760,6 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .ns-plist { display: flex; flex-direction: column; gap: 6px; }
 .ns-prow { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--chip-bg); }
 .sup-places { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag.medin { background: color-mix(in srgb, #8b5cf6 28%, transparent); color: var(--text); margin-left: 4px; }
+.bm-pick { display: flex; flex-direction: column; gap: 6px; }
+.bm-pick .chips { display: flex; flex-wrap: wrap; gap: 6px; }

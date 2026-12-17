@@ -37,7 +37,7 @@ export function FeedRow({ f, i = 0 }) {
     <button type="button" class="list-row tinted pop-in" style={{ '--d': `${Math.min(i, 12) * 35}ms`, ...tint(f.type) }} onClick={() => openFeed(f.type, f)}>
       <span class="row-ico"><LookIcon k={f.type} fallback={s.icon} /></span>
       <span class="row-main">
-        <span class="row-title">{s.title}<MilkTag t={s.tag} />{f.thick > 0 && <span class="tag thick">thickened</span>}{f.night && <span class="tag night">night</span>}</span>
+        <span class="row-title">{s.title}<MilkTag t={s.tag} />{f.thick > 0 && <span class="tag thick">thickened</span>}{f.addedMedIds?.length > 0 && <span class="tag medin">💊 med</span>}{f.night && <span class="tag night">night</span>}</span>
         <span class="row-sub">{s.detail}{f.note ? ` · ${f.note}` : ''}</span>
       </span>
       {s.col && <span class="dot-col" style={{ background: s.col.hex }} title={s.col.label} />}

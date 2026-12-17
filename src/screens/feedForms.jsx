@@ -17,6 +17,8 @@ import { milkTag, applyFormulaToPast, pillName, formulaColour, liveFormulas, def
 import { openFormulaEdit } from './MilkStock.jsx';
 import { takeFromMadeBottle, newBottleLikely, usualBottle, madeFromFeed, undoMadeFromFeed, madeSizes, saveMadeSizes, adjustMadeForEdit, ThickToggle } from './MadeBottle.jsx';
 import { thickener, thickDefaultOn, scoopsFor } from '../lib/thickener.js';
+import { BottleMedsPicker, autoPicks, blockedMeds, logBottleMeds, askDeleteBottleDoses } from '../lib/bottleMeds.jsx';
+import { uid } from '../lib/store.js';
 import { PresetChips } from '../ui/PresetChips.jsx';
 
 export const FEED_TYPES = [
@@ -139,6 +141,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
     ...preset,
     ...initial,
     thickOn: initial ? !!initial.thick : thickDefaultOn(s),
+    medIds: initial ? [] : autoPicks(Date.now(), s), medOk: [],
     ...(initial?.type === 'solids' ? { items: solidsItems(initial, allFoods(s.custom.customFoods)) } : {}),
     durLMin: initial?.durL ? Math.round(initial.durL / 60) : 0,
     durRMin: initial?.durR ? Math.round(initial.durR / 60) : 0,
@@ -172,6 +175,10 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
       if (f.fromMade) item.fromMade = true;
       if (initial?.took) item.took = initial.took;
       delete item.thickOn;
+      if (!initial && f.medIds?.length) {
+        const blocked = blockedMeds(f.medIds, f.medOk, item.start, s);
+        if (blocked.length) { toast('Check the medicine warning first, or untick it', 'warn'); return; }
+      }
       if (f.thickOn && thickener(s)) item.thick = initial?.thick && initial.amount === item.amount ? initial.thick : scoopsFor(item.amount); else delete item.thick;
       // keep the link to the made-up bottle it came from (and what's needed to undo making it)
       ['madeId', 'madeSize', 'madeTook'].forEach((k) => { if (initial?.[k] != null) item[k] = initial[k]; });
@@ -217,6 +224,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
         }
       }
       if (!item.took) delete item.took;
+      if (type === 'bottle' && !initial && f.medIds?.length) { item.id = item.id || uid(); Object.assign(item, logBottleMeds(f.medIds, f.medOk, { t: item.start, feedId: item.id })); }
       upsert('feeds', item);
       onSaved?.(item);
       haptic('success');
@@ -257,6 +265,8 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
             <Stepper value={f.amountDisplay ?? toDisplayVol(f.amount)} step={unit === 'oz' ? 0.5 : 5} decimals={unit === 'oz' ? 1 : 0} unit={unit} onChange={(v) => set({ amountDisplay: v })} />
             <PresetChips list={s.custom.bottleAmounts} value={Math.round(fromDisplayVol(f.amountDisplay ?? toDisplayVol(f.amount)))} onPick={(v) => set({ amountDisplay: toDisplayVol(v) })} onSave={(l) => updateCustom({ bottleAmounts: l })} />
           </Field>
+          {!initial && <BottleMedsPicker value={f.medIds} onChange={(v) => set({ medIds: v })} t={f.start} ok={f.medOk} onOk={(v) => set({ medOk: v })} />}
+          {initial?.addedMedIds?.length > 0 && <p class="muted small">💊 {initial.addedMedIds.map((id) => s.meds.find((m) => m.id === id)?.name).filter(Boolean).join(' & ')} went in this bottle</p>}
           <ThickToggle on={f.thickOn} ml={fromDisplayVol(f.amountDisplay ?? toDisplayVol(f.amount))} onChange={(v) => set({ thickOn: v })} />
           {f.milk === 'cow' && <CowTop value={f.milkTop} onChange={(v) => set({ milkTop: v })} />}
           {f.milk === 'lactosefree' && <LactoseFreeNote />}
@@ -299,7 +309,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
       <Field label="Notes"><textarea class="input" rows="2" placeholder="Anything to remember?" value={f.note} onInput={(e) => set({ note: e.currentTarget.value })} /></Field>
 
       <div class="row gap sticky-actions">
-        {initial && <Btn kind="ghost" onClick={() => confirmDelete('Delete this feed?', () => { deleteFeedStock(initial); undoMadeFromFeed(initial); remove('feeds', initial.id); close(); })}><Icon name="trash" size={18} /></Btn>}
+        {initial && <Btn kind="ghost" onClick={() => confirmDelete('Delete this feed?', () => { deleteFeedStock(initial); undoMadeFromFeed(initial); remove('feeds', initial.id); close(); setTimeout(() => askDeleteBottleDoses(initial), 350); })}><Icon name="trash" size={18} /></Btn>}
         {type === 'breast' && !manual && timer && <Btn kind="ghost" onClick={() => { setTimer('breast', null); toast('Timer discarded'); }}>Discard</Btn>}
         <Btn class="grow" onClick={save}>{type === 'breast' && !manual ? 'Finish & save' : 'Save'}</Btn>
       </div>

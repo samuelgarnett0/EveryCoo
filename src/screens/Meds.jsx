@@ -523,6 +523,7 @@ function MedEditor({ med, close }) {
           <Field label="Unit"><Chips options={m.form === 'other' ? ['sachet', 'drops', 'puff', 'patch', 'mg', 'ml'] : ['ml', 'mg', 'drops']} value={m.unit} onChange={(v) => v && set({ unit: v })} /></Field>
         </div>
       )}
+      <Toggle label="Can be added to a bottle" sub="Shows it under 💊 Added to this bottle when you log a bottle (e.g. sachets or drops mixed into milk)" value={m.inBottle != null ? !!m.inBottle : ['sachet', 'drops'].includes(m.unit)} onChange={(v) => set({ inBottle: v })} />
 
       <Card class="sub-card">
         <SectionTitle>{m.kind === 'required' && !m.schedule?.length ? 'Give every' : 'Time between doses'} <span class="pill">{fmtDur(m.minGapH * HOUR)}</span></SectionTitle>

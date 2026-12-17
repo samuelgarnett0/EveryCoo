@@ -424,6 +424,7 @@ function searchIndex(s) {
     { ico: '🥄', t: 'Feed thickener', w: 'thickener thicken thickened reflux carobel bottle scoops tin prescription', where: 'Feeding settings', open: go(() => import('./Thickener.jsx').then((m) => m.openThickener())) },
     { ico: '🌙', t: 'Sleep plan', w: 'sleep plan training gradual retreat chair kissing game controlled comforting bedtime fading settle settling night waking', where: 'Sleep', open: go(() => import('./SleepPlan.jsx').then((m) => m.openSleepPlan())) },
     { ico: '🧷', t: 'Nappies & wipes stock', w: 'nappies wipes stock supplies pack size changing bag places count low run out restock move', where: 'Nappy', open: page('nappy') },
+    { ico: '💊', t: 'Medicines added to a bottle', w: 'medicine bottle sachet powder drops gaviscon added mixed milk feed automatic', where: 'Feed › Bottle', open: page('feed') },
     { ico: '🆘', t: 'Emergency card', w: 'emergency nhs number gp surgery doctor blood group allergies medicines parents phone ambulance 999 a&e hospital carer pdf', where: 'Child profile', open: go(() => import('./Emergency.jsx').then((m) => m.openEmergency())) },
     { ico: '👶', t: 'Add or edit a child', w: 'child baby name birthday avatar picture photo twins sibling switch', where: S, open: go(() => openChildren()) },
     { ico: '🔐', t: 'App lock', w: 'lock fingerprint face pin password biometric security privacy hide recent apps screenshots', where: S, open: sub('App lock', LockSettings) },

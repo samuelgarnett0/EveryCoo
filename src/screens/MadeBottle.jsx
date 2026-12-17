@@ -11,6 +11,7 @@ import { PresetChips } from '../ui/PresetChips.jsx';
 import { updateCustom } from '../lib/store.js';
 import { defaultFormula, liveFormulas, formulaName, stockForBottle, undoStock, milkTag } from '../lib/milkStock.js';
 import { thickener, thickDefaultOn, scoopsFor, fmtScoops, THICK_ADVICE } from '../lib/thickener.js';
+import { BottleMedsPicker, autoPicks, blockedMeds, logBottleMeds } from '../lib/bottleMeds.jsx';
 
 // a bottle feed came from a made-up bottle if the milk matches (formula and mixed count as alike)
 const sameMilk = (a, b) => a === b || (['formula', 'mixed'].includes(a) && ['formula', 'mixed'].includes(b));
@@ -21,6 +22,7 @@ export function takeFromMadeBottle(feed) {
   const b = bottles().filter((x) => x.expires > feed.start && x.made <= feed.start + MIN && sameMilk(feed.milk, x.milk)).sort((x, y) => x.expires - y.expires)[0];
   if (!b) return null;
   if (b.thick && !feed.thick) feed.thick = scoopsFor(feed.amount);
+  if (b.addedMedIds?.length && !feed.addedMedIds) feed.addedMedIds = b.addedMedIds; // for the badge (the dose was logged with the bottle)
   const left = b.amount - feed.amount;
   if (left < 10) { drop(b.id); toast('Made-up bottle finished 🍼'); }
   else {
@@ -170,7 +172,7 @@ function MadeBottleForm({ close }) {
   useStore((st) => st.custom);
   const last = s.feeds.filter((f) => f.type === 'bottle').sort((a, b) => b.start - a.start)[0];
   const unit = volUnit();
-  const [b, setB] = useState({ amount: toDisplayVol(usualMade(s)), milk: s.settings.lastMilk || last?.milk || 'formula', milkTop: last?.milkTop || 'blue', fridge: false, agoMin: 0, formulaId: defaultFormula(s)?.id || null, thick: thickDefaultOn(s) });
+  const [b, setB] = useState({ amount: toDisplayVol(usualMade(s)), milk: s.settings.lastMilk || last?.milk || 'formula', milkTop: last?.milkTop || 'blue', fridge: false, agoMin: 0, formulaId: defaultFormula(s)?.id || null, thick: thickDefaultOn(s), medIds: autoPicks(Date.now(), s), medOk: [] });
   const set = (p) => setB((x) => ({ ...x, ...p }));
   // made: "x min ago" chips, or a time typed in (for a bottle someone forgot to log until later)
   const madeAt = () => {
@@ -187,11 +189,13 @@ function MadeBottleForm({ close }) {
     const amount = Math.round(fromDisplayVol(b.amount));
     if (!amount) { toast('Add an amount', 'warn'); return; }
     if (gone) { toast(`A bottle made at ${fmtTime(made)} is already past its time – best to make a fresh one`, 'warn'); return; }
+    if (blockedMeds(b.medIds, b.medOk, made).length) { toast('Check the medicine warning first, or untick it', 'warn'); return; }
     const fm = liveFormulas().find((x) => x.id === b.formulaId);
     const item = { id: uid(), made, expires, amount, size: amount, milk: b.milk, milkTop: b.milk === 'cow' ? b.milkTop : undefined, fridge: b.fridge, formulaId: fm?.id, formulaName: fm ? formulaName(fm) : undefined, thick: b.thick && thickener() ? scoopsFor(amount) : undefined };
     // the powder / pumped milk is used when the bottle is made, not when it's drunk
     const took = stockForBottle({ type: 'bottle', milk: b.milk, amount, formulaId: fm?.id, start: made, thick: item.thick });
     if (took) item.took = took;
+    Object.assign(item, logBottleMeds(b.medIds, b.medOk, { t: made, madeId: item.id }));
     noteMade(amount, { lastMilk: b.milk, ...(fm ? { lastFormula: fm.id } : {}) });
     // made a while ago? bottle feeds logged since then came out of this bottle
     const since = getState().feeds.filter((f) => f.type === 'bottle' && !f.fromMade && !f.madeId && f.start >= made - MIN && f.amount && sameMilk(f.milk, b.milk));
@@ -223,6 +227,7 @@ function MadeBottleForm({ close }) {
         <Stepper value={b.amount} step={unit === 'oz' ? 0.5 : 5} decimals={unit === 'oz' ? 1 : 0} unit={unit} onChange={(v) => set({ amount: v })} />
         <PresetChips list={madeSizes(s)} value={Math.round(fromDisplayVol(b.amount))} usual={usualMade(s)} onPick={(ml) => set({ amount: toDisplayVol(ml) })} onSave={saveMadeSizes} />
       </Field>
+      <BottleMedsPicker value={b.medIds} onChange={(v) => set({ medIds: v })} t={made} ok={b.medOk} onOk={(v) => set({ medOk: v })} />
       <ThickToggle on={b.thick} ml={fromDisplayVol(b.amount)} onChange={(v) => set({ thick: v })} />
       <Field label="Where is it?">
         <Segmented options={[{ value: false, label: 'Ready to use', icon: '🌡️' }, { value: true, label: 'In the fridge', icon: '❄️' }]} value={b.fridge} onChange={(v) => set({ fridge: v })} />
