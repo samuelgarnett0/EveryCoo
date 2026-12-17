@@ -91,6 +91,80 @@ public final class WidgetRenderer {
 
     /** The widget's size in dp: [width, height] (portrait uses min width and max height, as the launcher reports them). */
     private static int[] sizeOf(AppWidgetManager m, int widgetId, int defW, int defH) {
+        Bundle o = m.getAppWidgetOptions(widgetId);
+        int wDp = o != null ? o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) : 0;
+        int hDp = o != null ? o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0) : 0;
+        if (wDp <= 0) wDp = defW;
+        if (hDp <= 0) hDp = defH;
+        return new int[] { wDp, hDp };
+    }
+
+    private static float clamp(float v, float lo, float hi) {
+        return Math.max(lo, Math.min(hi, v));
+    }
+
+    /** A key-card widget (next feed, sleep, nappies, medicines). Text and button scale with its size. */
+    static void renderCard(Context ctx, AppWidgetManager m, int widgetId, String kind) {
+        JSONObject d = load(ctx);
+        boolean dark = d.optBoolean("dark", true);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_card);
+        int[] sz = sizeOf(m, widgetId, 250, 110);
+        int wDp = sz[0], hDp = sz[1];
+        v.setImageViewBitmap(R.id.bg, drawGlass(ctx, wDp, hDp, d, dark));
+        int text = dark ? 0xFFFFFFFF : 0xFF1F1A33;
+        int soft = dark ? 0xB3FFFFFF : 0xB31F1A33;
+
+        JSONObject cards = d.optJSONObject("cards");
+        JSONObject c = cards != null ? cards.optJSONObject(kind) : null;
+        boolean locked = d.optBoolean("cardsLocked", false) || c == null;
+        String emoji = locked ? "⭐" : c.optString("emoji", "✨");
+        String title = locked ? "EveryCoo" : c.optString("title", "");
+        String big = locked ? (d.optBoolean("cardsLocked", false) ? "Part of Pro" : "Open EveryCoo once") : c.optString("big", "");
+        String sub = locked ? (d.optBoolean("cardsLocked", false) ? "Tap to see what Pro includes" : "to fill in this card") : c.optString("sub", "");
+
+        float h = hDp - 16f;
+        float bigSp = clamp(h * 0.26f, 14, 30);
+        float titleSp = clamp(h * 0.13f, 10, 15);
+        float emojiSp = clamp(h * 0.30f, 18, 40);
+        boolean showSub = hDp >= 100 && !sub.isEmpty();
+        boolean showBtn = !locked && wDp >= 200 && c.has("action");
+        boolean showTitle = hDp >= 70;
+
+        v.setTextViewText(R.id.card_emoji, emoji);
+        v.setTextViewTextSize(R.id.card_emoji, TypedValue.COMPLEX_UNIT_DIP, emojiSp);
+        v.setTextViewText(R.id.card_title, title);
+        v.setTextViewTextSize(R.id.card_title, TypedValue.COMPLEX_UNIT_DIP, titleSp);
+        v.setTextColor(R.id.card_title, soft);
+        v.setViewVisibility(R.id.card_title, showTitle ? View.VISIBLE : View.GONE);
+        v.setTextViewText(R.id.card_big, big);
+        v.setTextViewTextSize(R.id.card_big, TypedValue.COMPLEX_UNIT_DIP, bigSp);
+        v.setTextColor(R.id.card_big, text);
+        v.setTextViewText(R.id.card_sub, sub);
+        v.setTextColor(R.id.card_sub, soft);
+        v.setViewVisibility(R.id.card_sub, showSub ? View.VISIBLE : View.GONE);
+
+        v.setViewVisibility(R.id.card_btn, showBtn ? View.VISIBLE : View.GONE);
+        if (showBtn) {
+            float btn = clamp(Math.min(h * 0.32f, wDp * 0.12f), 16, 30);
+            v.setInt(R.id.card_btn, "setBackgroundResource", dark ? R.drawable.widget_cell_dark : R.drawable.widget_cell_light);
+            v.setTextViewText(R.id.card_btn_emoji, c.optString("actionEmoji", "✨"));
+            v.setTextViewTextSize(R.id.card_btn_emoji, TypedValue.COMPLEX_UNIT_DIP, btn);
+            v.setTextViewText(R.id.card_btn_label, c.optString("actionLabel", ""));
+            v.setTextColor(R.id.card_btn_label, text);
+            v.setViewVisibility(R.id.card_btn_label, hDp >= 90 ? View.VISIBLE : View.GONE);
+            v.setOnClickPendingIntent(R.id.card_btn, intentFor(ctx, "everycoo://quick/" + Uri.encode(c.optString("action", "")), widgetId * 32 + 2));
+        }
+        String open = locked ? "everycoo://quick/pro" : "everycoo://open/" + Uri.encode(c.optString("page", "today"));
+        v.setOnClickPendingIntent(R.id.widget_root, intentFor(ctx, open, widgetId * 32 + 1));
+        m.updateAppWidget(widgetId, v);
+    }
+
+    static void render(Context ctx, AppWidgetManager m, int widgetId, boolean large) {
+        JSONObject d = load(ctx);
+        // Free: the resizable widget shows a "Get Pro" button instead (the small 2x2 one works as normal).
+        if (large && d.optJSONObject("locked") != null) d = d.optJSONObject("locked");
+        boolean dark = d.optBoolean("dark", true);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), large ? R.layout.widget_large : R.layout.widget_small);
         int[] sz = sizeOf(m, widgetId, large ? 320 : 160, large ? 200 : 160);
         int wDp = sz[0], hDp = sz[1];
         v.setImageViewBitmap(R.id.bg, drawGlass(ctx, wDp, hDp, d, dark));
