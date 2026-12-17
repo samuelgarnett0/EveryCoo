@@ -26,10 +26,10 @@ export const ICONS = {
   '🏠': 'house', '🏫': 'nursery', '🏥': 'hospital', '🧭': 'compass', '📦': 'box', '🛒': 'basket', '🧺': 'basket', '📥': 'import',
   '➕': 'add', '💞': 'hearts', '🧪': 'tester', '🔐': 'app-lock', '🎙': 'mic',
   '👩': 'mum', '👨': 'dad', '👶': 'baby', '👧': 'girl', '🕐': 'clock', '🪟': 'window', '🌟': 'star', '🔇': 'mute', '🩲': 'pants',
-  '🙋': 'hand-up', '🪑': 'chair', '🥪': 'sandwich', '👕': 'tshirt', '🏊': 'swim', '✉': 'letter', '✈': 'plane', '🌴': 'palm',
+  '🙋': 'hand-up', '🪑': 'chair', '🥪': 'sandwich', '👕': 'tshirt', '🏊': 'swim', '✉': 'letter', '✈': 'plane', '🌴': 'palm', '🎛': 'cat-customise',
 };
 /** Drawn people and faces keep their own colours (skin, a queasy green), whatever the theme. */
-const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo']);
+const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo', 'face-great', 'face-pretty-good', 'face-getting-by', 'face-low', 'face-struggling', 'illness']);
 
 /** The app's line icons that have a hand-drawn version (others, like the tab bar's, stay as lines). */
 export const LINE_ICONS = { bottle: 'bottle', breast: 'breast', pump: 'pump', nappy: 'nappy', pill: 'medicine', thermo: 'temp', spoon: 'solids', drop: 'wet', moon: 'sleep', sun: 'awake', ruler: 'measure', gift: 'gift', school: 'school', book: 'books', blocks: 'building' };
@@ -139,12 +139,11 @@ function recolour(img, hue, dark, leaf, asDrawn, natural) {
   const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(img, 0, 0);
   if (asDrawn || (natural && !dark)) return c;
-  if (natural) { x.filter = 'brightness(.86) saturate(.9)'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); return c; }
+  if (natural) { x.filter = 'brightness(.86) saturate(.9)'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); x.filter = 'none'; return rim(c); }
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
   for (let k = 0; k < p.length; k += 4) {
     if (!p[k + 3]) continue;
     let r = p[k] / 255, g = p[k + 1] / 255, b = p[k + 2] / 255;
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
     const [hh, s, v] = rgb2hsv(r, g, b);
     let w = clip((s - (dark ? 0.05 : 0.06)) / 0.12);
     if (leaf) w *= hh > 0.15 && hh < 0.45 ? (dark ? 0.3 : 0.35) : 1;
@@ -152,20 +151,35 @@ function recolour(img, hue, dark, leaf, asDrawn, natural) {
       const s2 = s * (1 - w) + Math.min(s * 1.1, 0.52) * w;
       const [tr, tg, tb] = hsv2rgb(hue, s2, v);
       r = tr * w + r * (1 - w); g = tg * w + g * (1 - w); b = tb * w + b * (1 - w);
-    } else {
+    } else if (leaf) {
       w *= 0.85;
-      const s2 = leaf ? clip(s * 1.2, 0, 0.5) : clip(s * 1.15, 0, 0.36), v2 = leaf ? clip(v * 0.85) : clip(v * 0.8, 0, 0.8);
+      const s2 = clip(s * 1.2, 0, 0.5), v2 = clip(v * 0.85);
       const [ar, ag, ab] = hsv2rgb(hue, s2, v2), [or, og, ob] = hsv2rgb(hh, s2, v2);
       r = ar * w + or * (1 - w); g = ag * w + og * (1 - w); b = ab * w + ob * (1 - w);
-      if (!leaf) {
-        const line = clip((0.55 - lum) / 0.3);
-        r = r * (1 - line) + 0.86 * line; g = g * (1 - line) + 0.8 * line; b = b * (1 - line) + 0.72 * line;
-      }
+    } else {
+      // keep the dark lines and the drawing's own colours: a gentle pull to the theme, brights dimmed for night
+      w *= 0.45;
+      const h2 = w ? hh + ((((hue - hh) % 1) + 1.5) % 1 - 0.5) * w : hh;
+      const v2 = v < 0.45 ? v : 0.45 + (v - 0.45) * 0.78;
+      [r, g, b] = hsv2rgb(((h2 % 1) + 1) % 1, s * 0.92, v2);
     }
     p[k] = r * 255; p[k + 1] = g * 255; p[k + 2] = b * 255;
   }
   x.putImageData(d, 0, 0);
-  return c;
+  return dark && !leaf ? rim(c) : c;
+}
+/** Dark mode: a faint paper rim just outside the drawing, so its dark outline doesn't sink into the dark card. */
+function rim(c) {
+  const W = c.width, H = c.height, r = W / 55;
+  const s = document.createElement('canvas'); s.width = W; s.height = H;
+  const sx = s.getContext('2d');
+  for (let k = 0; k < 12; k++) sx.drawImage(c, Math.cos(k * Math.PI / 6) * r, Math.sin(k * Math.PI / 6) * r);
+  sx.globalCompositeOperation = 'source-in'; sx.fillStyle = 'rgb(237,222,199)'; sx.fillRect(0, 0, W, H);
+  const o = document.createElement('canvas'); o.width = W; o.height = H;
+  const ox = o.getContext('2d');
+  ox.filter = `blur(${(W / 160).toFixed(2)}px)`; ox.globalAlpha = 0.55; ox.drawImage(s, 0, 0);
+  ox.filter = 'none'; ox.globalAlpha = 1; ox.drawImage(c, 0, 0);
+  return o;
 }
 const toUrl = (c) => new Promise((res) => c.toBlob((b) => res(b ? URL.createObjectURL(b) : c.toDataURL()), 'image/webp', 0.9));
 

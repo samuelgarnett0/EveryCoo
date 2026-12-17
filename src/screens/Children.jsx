@@ -27,23 +27,80 @@ export function openChildEditor(child) {
  * Flick up or down on a child's name or avatar to jump to the next or previous child.
  * Returns props to spread on the button; a flick swallows the click so the switcher doesn't open.
  */
+// Drag the child's name up or down and the names roll past like a slot-machine reel: a slow drag rolls slowly,
+// a flick spins and eases to a stop on a name, with a little bounce and a buzz.
 export function useChildSwipe() {
-  const start = useRef(null);
+  const r = useRef(null);
   const swiped = useRef(false);
   const many = useStore((s) => childList(s).length > 1);
   if (!many) return {};
+  const nameOf = (btn) => btn.querySelector('.baby-name, .tb-name, .kid-name');
+  const begin = (g) => {
+    const s = getState(), kids = childList(s), nameEl = nameOf(g.btn);
+    if (!nameEl) return false;
+    const H = nameEl.offsetHeight || 32, R = Math.max(12, kids.length * 6);
+    const i0 = Math.max(0, kids.findIndex((k) => k.id === s.baby.id));
+    const reel = document.createElement('div'); reel.className = 'name-reel';
+    Object.assign(reel.style, { left: `${nameEl.offsetLeft}px`, top: `${nameEl.offsetTop - H * 0.6}px`, height: `${H * 2.2}px` });
+    const track = document.createElement('div'); track.className = 'name-reel-track';
+    for (let k = -R; k <= R; k++) {
+      const it = nameEl.cloneNode(false);
+      it.textContent = kids[(((i0 + k) % kids.length) + kids.length) % kids.length].name || 'Baby';
+      Object.assign(it.style, { height: `${H}px`, lineHeight: `${H}px`, margin: 0, animation: 'none' });
+      track.appendChild(it);
+    }
+    reel.appendChild(track); g.btn.appendChild(reel);
+    nameEl.style.visibility = 'hidden';
+    Object.assign(g, { kids, i0, H, R, reel, track, nameEl, last: 0 });
+    return true;
+  };
+  const place = (g, off) => { g.track.style.transform = `translateY(${(0.6 - g.R) * g.H + off}px)`; };
+  const end = (g) => {
+    const vel = g.v || 0; // px per ms, from the last moves
+    const proj = g.off + vel * 320;
+    const steps = Math.max(-g.R + 1, Math.min(g.R - 1, Math.round(-proj / g.H)));
+    const dist = Math.abs(-steps * g.H - g.off);
+    g.track.style.transition = `transform ${Math.round(Math.min(900, 260 + dist * 1.4))}ms cubic-bezier(.17,.89,.32,1.18)`;
+    place(g, -steps * g.H);
+    const done = () => {
+      g.reel.remove(); g.nameEl.style.visibility = '';
+      if (steps) { const k = g.kids[(((g.i0 + steps) % g.kids.length) + g.kids.length) % g.kids.length]; switchChild(k.id); haptic('medium'); }
+    };
+    let fired = false;
+    const once = () => { if (!fired) { fired = true; done(); } };
+    g.track.addEventListener('transitionend', once, { once: true });
+    setTimeout(once, 1000);
+  };
   return {
     'data-swipe': '1',
-    onPointerDown: (e) => { start.current = { x: e.clientX, y: e.clientY, t: Date.now() }; swiped.current = false; try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore */ } },
-    onPointerUp: (e) => {
-      const st = start.current; start.current = null;
-      if (!st) return;
-      const dx = e.clientX - st.x, dy = e.clientY - st.y;
-      if (Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) * 1.3 || Date.now() - st.t > 700) return;
-      swiped.current = true;
-      flickChild(dy < 0 ? 1 : -1);
+    onPointerDown: (e) => {
+      if (r.current?.reel) return;
+      r.current = { x: e.clientX, y: e.clientY, btn: e.currentTarget, off: 0, v: 0, t: performance.now() };
+      swiped.current = false;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     },
-    onPointerCancel: () => { start.current = null; },
+    onPointerMove: (e) => {
+      const g = r.current;
+      if (!g) return;
+      const dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (!g.reel) {
+        if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx) * 1.2 || !begin(g)) return;
+        swiped.current = true;
+      }
+      const now = performance.now(), off = dy;
+      g.v = g.v * 0.4 + ((off - g.off) / Math.max(1, now - g.t)) * 0.6; g.t = now; g.off = off;
+      place(g, off);
+      const n = Math.round(-off / g.H);
+      if (n !== g.last) { g.last = n; haptic('light'); }
+    },
+    onPointerUp: () => {
+      const g = r.current;
+      if (!g) return;
+      if (!g.reel) { r.current = null; return; }
+      if (performance.now() - g.t > 90) g.v = 0; // held still before letting go: no spin
+      end(g); r.current = null;
+    },
+    onPointerCancel: () => { const g = r.current; if (g?.reel) { g.v = 0; end(g); } r.current = null; },
     onClickCapture: (e) => { if (swiped.current) { e.stopPropagation(); e.preventDefault(); swiped.current = false; } },
   };
 }
@@ -69,7 +126,7 @@ export function ChildChip() {
   return (
     <button type="button" class="child-chip glass" onClick={openChildren} aria-label="Switch child" {...swipe}>
       <Avatar child={s.baby} size={28} />
-      <span>{s.baby.name || 'Baby'}</span>
+      <span class="kid-name">{s.baby.name || 'Baby'}</span>
       <Icon name="chevron" size={14} />
     </button>
   );

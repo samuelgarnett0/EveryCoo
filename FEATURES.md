@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.9. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.10. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -159,6 +159,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Colours and ambient glow (several palettes), glow intensity | PRO |
 | Moving background glow (slow drift) and tilt-to-move glow, each with an off switch | PRO |
 | Traffic-light bars: tummy, stock, supplies, next-dose, awake time and budget bars in muted green, amber or red | FREE |
+| Hand-drawn dark mode: icons keep their dark outlines and own colours (a gentle pull to the theme), brights dimmed for night, a faint paper rim; every icon drawn at the same size | FREE |
 | A different glow for each child | PRO |
 | Reward glows: Friendship (1 friend), Golden hour (5 friends) | REWARD (usable without Pro) |
 | Card sizes: every movable card (Today and page cards, and page cards placed on Today) has S/M/L. Charts: S = today + usual + sparkline, M = 7-day bars, L = 4-week tracking graph with weekly average, highs/lows and week-on-week change | FREE to view; arranging is PRO |
@@ -174,6 +175,7 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | One child | FREE |
 | **More than one child**, each with separate logs, buttons, bar and glow | PRO |
+| **Name reel**: drag the child's name up or down and the names roll like a slot machine, following the finger; a flick spins and settles on a child with a bounce and a buzz | PRO |
 | **Partner swap by file** (no server; small file through Quick Share, WhatsApp or email; merges entry by entry, carries deletes, duplicate review) | FREE |
 | **Live sharing through the family's own Google Drive** (one folder in one parent's Drive, shared with the partner; a file per phone; merges every minute while open; no EveryCoo server) | PRO (one Pro covers both parents: a partner who joins gets Pro too; joining is free) |
 | **Photos and videos shared too**: key moment and milestone photos and videos go in a Photos folder in the family Drive and appear on every phone (videos up to 150 MB; can be turned off to share just the words) | PRO (part of live sharing) |

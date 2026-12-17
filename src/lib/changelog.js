@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.9';
+export const VERSION = '1.0.10';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.10', stage: 'release', title: 'Roll between children', was: null,
+    items: [
+      "Drag your child's name up or down and the names roll past like a slot machine, following your finger. Drag slowly to go one at a time, or flick to spin; it settles on a child with a little bounce and a buzz.",
+      'Hand-drawn dark mode: icons keep their dark outlines and their own colours with a faint paper edge, so details are easier to see at night.',
+      'Every hand-drawn icon is now the same size, so the old and new ones match.',
+      'Customise categories in More has its own drawing.',
+    ],
+  },
   {
     v: '1.0.9', stage: 'release', title: 'Bars you can read at a glance', was: null,
     items: [

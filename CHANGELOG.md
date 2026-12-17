@@ -2,6 +2,13 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.10 · Roll between children
+
+- Drag your child's name up or down and the names roll past like a slot machine, following your finger. Drag slowly to go one at a time, or flick to spin; it settles on a child with a little bounce and a buzz.
+- Hand-drawn dark mode: icons keep their dark outlines and their own colours with a faint paper edge, so details are easier to see at night.
+- Every hand-drawn icon is now the same size, so the old and new ones match.
+- Customise categories in More has its own drawing.
+
 ## 1.0.9 · Bars you can read at a glance
 
 - Progress bars are now soft watercolour green, amber or red so you can tell at a glance: tummy fullness, medicine, formula and supplies stock, the next-dose dots, awake time and gift budgets.
