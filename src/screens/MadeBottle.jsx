@@ -10,6 +10,7 @@ import { MILK_TYPES, openFeed, FormulaPick, MilkTag } from './feedForms.jsx';
 import { PresetChips } from '../ui/PresetChips.jsx';
 import { updateCustom } from '../lib/store.js';
 import { defaultFormula, liveFormulas, formulaName, stockForBottle, undoStock, milkTag } from '../lib/milkStock.js';
+import { thickener, thickDefaultOn, scoopsFor, fmtScoops, THICK_ADVICE } from '../lib/thickener.js';
 
 // a bottle feed came from a made-up bottle if the milk matches (formula and mixed count as alike)
 const sameMilk = (a, b) => a === b || (['formula', 'mixed'].includes(a) && ['formula', 'mixed'].includes(b));
@@ -19,6 +20,7 @@ export function takeFromMadeBottle(feed) {
   if (feed.type !== 'bottle' || feed.fromMade || !feed.amount) return null;
   const b = bottles().filter((x) => x.expires > feed.start && x.made <= feed.start + MIN && sameMilk(feed.milk, x.milk)).sort((x, y) => x.expires - y.expires)[0];
   if (!b) return null;
+  if (b.thick && !feed.thick) feed.thick = scoopsFor(feed.amount);
   const left = b.amount - feed.amount;
   if (left < 10) { drop(b.id); toast('Made-up bottle finished 🍼'); }
   else {
@@ -119,12 +121,12 @@ export function madeFromFeed(feed, size) {
   const fm = liveFormulas().find((x) => x.id === feed.formulaId);
   const made = feed.start || Date.now();
   const id = uid();
-  const took = stockForBottle({ type: 'bottle', milk: feed.milk, amount: size, formulaId: fm?.id, start: made });
+  const took = stockForBottle({ type: 'bottle', milk: feed.milk, amount: size, formulaId: fm?.id, start: made, thick: feed.thick ? scoopsFor(size) : 0 });
   noteMade(size);
   const left = Math.round(size - (feed.amount || 0));
   const expires = Math.min(made + bottleLife(false), made + openedLife());
   if (left >= 10 && expires > Date.now()) {
-    const b = { id, made, started: made, expires, amount: left, milk: feed.milk, formulaId: fm?.id, formulaName: fm ? formulaName(fm) : undefined, fridge: false, size, took: took || undefined };
+    const b = { id, made, started: made, expires, amount: left, milk: feed.milk, formulaId: fm?.id, formulaName: fm ? formulaName(fm) : undefined, fridge: false, size, took: took || undefined, thick: feed.thick ? scoopsFor(size) : undefined };
     setBottles((l) => [...l, b]);
     remind(b);
     toast(`New ${fmtVol(size)} bottle · ${fmtVol(left)} left, good until ${fmtTime(expires)}`);
@@ -168,7 +170,7 @@ function MadeBottleForm({ close }) {
   useStore((st) => st.custom);
   const last = s.feeds.filter((f) => f.type === 'bottle').sort((a, b) => b.start - a.start)[0];
   const unit = volUnit();
-  const [b, setB] = useState({ amount: toDisplayVol(usualMade(s)), milk: s.settings.lastMilk || last?.milk || 'formula', milkTop: last?.milkTop || 'blue', fridge: false, agoMin: 0, formulaId: defaultFormula(s)?.id || null });
+  const [b, setB] = useState({ amount: toDisplayVol(usualMade(s)), milk: s.settings.lastMilk || last?.milk || 'formula', milkTop: last?.milkTop || 'blue', fridge: false, agoMin: 0, formulaId: defaultFormula(s)?.id || null, thick: thickDefaultOn(s) });
   const set = (p) => setB((x) => ({ ...x, ...p }));
   // made: "x min ago" chips, or a time typed in (for a bottle someone forgot to log until later)
   const madeAt = () => {
@@ -186,9 +188,9 @@ function MadeBottleForm({ close }) {
     if (!amount) { toast('Add an amount', 'warn'); return; }
     if (gone) { toast(`A bottle made at ${fmtTime(made)} is already past its time – best to make a fresh one`, 'warn'); return; }
     const fm = liveFormulas().find((x) => x.id === b.formulaId);
-    const item = { id: uid(), made, expires, amount, size: amount, milk: b.milk, milkTop: b.milk === 'cow' ? b.milkTop : undefined, fridge: b.fridge, formulaId: fm?.id, formulaName: fm ? formulaName(fm) : undefined };
+    const item = { id: uid(), made, expires, amount, size: amount, milk: b.milk, milkTop: b.milk === 'cow' ? b.milkTop : undefined, fridge: b.fridge, formulaId: fm?.id, formulaName: fm ? formulaName(fm) : undefined, thick: b.thick && thickener() ? scoopsFor(amount) : undefined };
     // the powder / pumped milk is used when the bottle is made, not when it's drunk
-    const took = stockForBottle({ type: 'bottle', milk: b.milk, amount, formulaId: fm?.id, start: made });
+    const took = stockForBottle({ type: 'bottle', milk: b.milk, amount, formulaId: fm?.id, start: made, thick: item.thick });
     if (took) item.took = took;
     noteMade(amount, { lastMilk: b.milk, ...(fm ? { lastFormula: fm.id } : {}) });
     // made a while ago? bottle feeds logged since then came out of this bottle
@@ -199,7 +201,7 @@ function MadeBottleForm({ close }) {
       const first = Math.min(...since.map((f) => f.start));
       // those feeds already took their formula / pumped milk – the bottle has now, so give theirs back
       since.forEach((f) => { if (f.took) undoStock(f.took); });
-      setState((st) => ({ feeds: st.feeds.map((f) => (since.some((x) => x.id === f.id) ? { ...f, madeId: item.id, took: undefined } : f)) }));
+      setState((st) => ({ feeds: st.feeds.map((f) => (since.some((x) => x.id === f.id) ? { ...f, madeId: item.id, took: undefined, ...(item.thick ? { thick: scoopsFor(f.amount) } : {}) } : f)) }));
       nb = { ...item, amount: Math.max(0, amount - drunk), fridge: false, started: first, expires: Math.min(item.expires, first + openedLife()) };
     }
     if (nb.amount < 10 || nb.expires <= Date.now()) {
@@ -221,6 +223,7 @@ function MadeBottleForm({ close }) {
         <Stepper value={b.amount} step={unit === 'oz' ? 0.5 : 5} decimals={unit === 'oz' ? 1 : 0} unit={unit} onChange={(v) => set({ amount: v })} />
         <PresetChips list={madeSizes(s)} value={Math.round(fromDisplayVol(b.amount))} usual={usualMade(s)} onPick={(ml) => set({ amount: toDisplayVol(ml) })} onSave={saveMadeSizes} />
       </Field>
+      <ThickToggle on={b.thick} ml={fromDisplayVol(b.amount)} onChange={(v) => set({ thick: v })} />
       <Field label="Where is it?">
         <Segmented options={[{ value: false, label: 'Ready to use', icon: '🌡️' }, { value: true, label: 'In the fridge', icon: '❄️' }]} value={b.fridge} onChange={(v) => set({ fridge: v })} />
       </Field>
@@ -282,5 +285,18 @@ export function MadeBottlesCard() {
         );
       })}
     </Card>
+  );
+}
+
+/** "Thickener added" switch for a bottle, with the scoops worked out. Shown once a thickener is set up. */
+export function ThickToggle({ on, ml, onChange }) {
+  const t = useStore((s) => thickener(s));
+  if (!t) return null;
+  return (
+    <button type="button" class={`thick-toggle glass ${on ? 'on' : ''}`} onClick={() => { haptic('light'); onChange(!on); }} aria-pressed={on}>
+      <span class="thick-ico">🥄</span>
+      <span class="grow"><b>{t.name} added</b><span class="muted small">{on ? `${fmtScoops(scoopsFor(ml, t))} · ${THICK_ADVICE.split('.')[0]}` : 'Tap if this bottle is thickened'}</span></span>
+      <span class={`thick-check ${on ? 'on' : ''}`}>{on ? '✓' : ''}</span>
+    </button>
   );
 }

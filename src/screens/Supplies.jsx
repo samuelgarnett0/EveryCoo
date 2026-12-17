@@ -5,6 +5,7 @@ import { stockInfo } from '../lib/stats.js';
 import { liveFormulas, formulaInfo, formulaName, fmtAmt, stashTotals } from '../lib/milkStock.js';
 import { unitPlural, packCount } from '../lib/meds.js';
 import { fmtVol } from '../lib/format.js';
+import { thickener, thickInfo, fmtScoops } from '../lib/thickener.js';
 import { Card } from '../ui/kit.jsx';
 import { MedGlyph } from '../ui/medicon.jsx';
 import { navigate, navigateTab } from '../lib/nav.js';
@@ -42,6 +43,14 @@ export function supplyItems(s) {
       go: () => navigateTab('feed', 'stock'),
     });
   }
+  const th = thickener(s), ti = thickInfo(th);
+  if (ti) out.push({
+    key: 'thick', ico: <span class="sup-emoji" style={{ background: 'color-mix(in srgb, #a3e635 26%, transparent)' }}>🥄</span>,
+    name: th.name, short: ti.empty ? null : fmtScoops(ti.left),
+    amount: ti.empty ? 'None left' : `${fmtScoops(ti.left)}${ti.size ? ` / ${ti.size}` : ''}${ti.spare ? ` + ${ti.spare} spare tin${ti.spare === 1 ? '' : 's'}` : ''}`,
+    when: days(ti.daysLeft), pct: ti.pct, state: ti.empty ? 'bad' : ti.low ? 'warn' : 'ok', note: null,
+    go: () => import('./Thickener.jsx').then((m) => m.openThickener()),
+  });
   const doses = allDoses(s);
   s.meds.filter((m) => !m.deleted && !m.stopped).forEach((m) => {
     const i = stockInfo(m, doses);

@@ -61,7 +61,7 @@ function feedText(f, foods) {
   if (f.type === 'breast') return ['Breastfeed', `${Math.round(((f.durL || 0) + (f.durR || 0)) / 60)} min (L ${Math.round((f.durL || 0) / 60)} / R ${Math.round((f.durR || 0) / 60)})`];
   if (f.type === 'bottle') {
     const top = f.milk === 'cow' && COW_MILK.find((t) => t.id === f.milkTop);
-    return [`Bottle - ${MILK[f.milk] || 'Formula'}${top ? ` (${top.label})` : ''}`, ml(f.amount)];
+    return [`Bottle - ${MILK[f.milk] || 'Formula'}${top ? ` (${top.label})` : ''}${f.thick ? ' - thickened' : ''}`, ml(f.amount)];
   }
   if (f.type === 'pump') return ['Pumped', `${ml(f.amount)} (L ${f.amountL || 0} / R ${f.amountR || 0})`];
   if (f.type === 'solids') {

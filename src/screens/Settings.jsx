@@ -20,6 +20,7 @@ import { NapControl, openSleepTraining } from './Sleep.jsx';
 import { TESTING, testerReminders, syncTesterReminders } from '../lib/testers.js';
 import { VERSION } from '../lib/changelog.js';
 import { openChildren } from './Children.jsx';
+import { ThickenerRow } from './Thickener.jsx';
 import { openExport, BackupPanel } from './Export.jsx';
 
 export const openBackup = () => openSheet(() => <BackupPanel />, { title: 'Backup & restore' });
@@ -420,6 +421,7 @@ function searchIndex(s) {
     { ico: '🌙', t: 'Night hours', w: 'night starts ends bedtime night feeds', where: `${S} › Units & time`, open: sub('Units & time', UnitSettings) },
     { ico: '👨‍👩‍👧', t: 'You & your children', w: 'name parent child children baby add child twins sibling birthday date of birth avatar check-in wellbeing mood', where: S, open: sub('You & your children', YouSettings) },
     { ico: '💡', t: 'Show tips again', w: 'tips tutorial help guide hints walkthrough how to first time bubbles', where: `${S} › You & your children`, open: sub('You & your children', YouSettings) },
+    { ico: '🥄', t: 'Feed thickener', w: 'thickener thicken thickened reflux carobel bottle scoops tin prescription', where: 'Feeding settings', open: go(() => import('./Thickener.jsx').then((m) => m.openThickener())) },
     { ico: '🆘', t: 'Emergency card', w: 'emergency nhs number gp surgery doctor blood group allergies medicines parents phone ambulance 999 a&e hospital carer pdf', where: 'Child profile', open: go(() => import('./Emergency.jsx').then((m) => m.openEmergency())) },
     { ico: '👶', t: 'Add or edit a child', w: 'child baby name birthday avatar picture photo twins sibling switch', where: S, open: go(() => openChildren()) },
     { ico: '🔐', t: 'App lock', w: 'lock fingerprint face pin password biometric security privacy hide recent apps screenshots', where: S, open: sub('App lock', LockSettings) },
@@ -591,6 +593,7 @@ function TrackerSettings() {
         <Field label={`Made-up bottle sizes (${st.units})`} hint="Also editable with ✏️ Edit on the Made bottle form. The one you make most is picked for you.">
           <ListEditor items={s.custom.madeAmounts?.length ? s.custom.madeAmounts : [90, 120, 150, 180, 210, 240]} placeholder="e.g. 180" format={(x) => toDisplayVol(x)} parse={(x) => Math.round(fromDisplayVol(x))} onChange={(v) => updateCustom({ madeAmounts: v.sort((a, b) => a - b) })} />
         </Field>
+        <ThickenerRow />
         <Toggle label="Ask if a new bottle was made" sub="When you log a formula bottle and it looks like a fresh one (nothing made in the last hour, or the last one was binned), so the whole bottle's formula comes out of the tub" value={st.askNewBottle !== false} onChange={(v) => set({ askNewBottle: v })} />
         <Field label="A made-up bottle is good for" hint="Starts counting when you tap Made bottle. NHS advice for formula is to use it within 2 hours of making it, and throw away any left once a feed is over.">
           <Segmented small options={[60, 90, 120, 180, 240].map((m) => ({ value: m, label: `${m / 60}h` }))} value={st.bottleLifeMin || 120} onChange={(v) => set({ bottleLifeMin: v })} />

@@ -2713,3 +2713,13 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .em-prow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .em-card-ico { font-size: 1.6rem; }
 .em-mini { font-size: 1.1rem; }
+
+/* ---------- Feed thickener ---------- */
+.thick-toggle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line, transparent); text-align: left; color: var(--text); font: inherit; }
+.thick-toggle .grow { display: flex; flex-direction: column; }
+.thick-ico { font-size: 1.4rem; }
+.thick-check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-weight: 800; flex: none; }
+.thick-check.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.thick-toggle.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.tag.thick { background: color-mix(in srgb, #a3e635 30%, transparent); color: var(--text); margin-left: 4px; }
+.thick-tin { padding: 12px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px; }

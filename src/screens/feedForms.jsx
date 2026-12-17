@@ -15,7 +15,8 @@ import { COW_MILK, cowMilkWarning } from '../lib/growth.js';
 import { ageMonths } from '../lib/format.js';
 import { milkTag, applyFormulaToPast, pillName, formulaColour, liveFormulas, defaultFormula, formulaName, formulaShare, breastShare, formulaInfo, fmtAmt, powderFor, stockForBottle, stockForPump, undoStock, dropStash, stash as stashList, STASH_PLACES, stashTotals } from '../lib/milkStock.js';
 import { openFormulaEdit } from './MilkStock.jsx';
-import { takeFromMadeBottle, newBottleLikely, usualBottle, madeFromFeed, undoMadeFromFeed, madeSizes, saveMadeSizes, adjustMadeForEdit } from './MadeBottle.jsx';
+import { takeFromMadeBottle, newBottleLikely, usualBottle, madeFromFeed, undoMadeFromFeed, madeSizes, saveMadeSizes, adjustMadeForEdit, ThickToggle } from './MadeBottle.jsx';
+import { thickener, thickDefaultOn, scoopsFor } from '../lib/thickener.js';
 import { PresetChips } from '../ui/PresetChips.jsx';
 
 export const FEED_TYPES = [
@@ -137,6 +138,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
     colour: null, colourNote: '', note: '', night: null, formulaId: defaultFormula(s)?.id || null, pumpTo: s.settings.pumpTo || 'fridge',
     ...preset,
     ...initial,
+    thickOn: initial ? !!initial.thick : thickDefaultOn(s),
     ...(initial?.type === 'solids' ? { items: solidsItems(initial, allFoods(s.custom.customFoods)) } : {}),
     durLMin: initial?.durL ? Math.round(initial.durL / 60) : 0,
     durRMin: initial?.durR ? Math.round(initial.durR / 60) : 0,
@@ -169,6 +171,8 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
       item.formulaId = fm ? fm.id : null; item.formulaName = fm ? formulaName(fm) : null;
       if (f.fromMade) item.fromMade = true;
       if (initial?.took) item.took = initial.took;
+      delete item.thickOn;
+      if (f.thickOn && thickener(s)) item.thick = initial?.thick && initial.amount === item.amount ? initial.thick : scoopsFor(item.amount); else delete item.thick;
       // keep the link to the made-up bottle it came from (and what's needed to undo making it)
       ['madeId', 'madeSize', 'madeTook'].forEach((k) => { if (initial?.[k] != null) item[k] = initial[k]; });
       if (!item.amount) { toast('Add an amount', 'warn'); return; }
@@ -193,7 +197,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
         const nb = f.newBottle ?? (newBottleLikely(item) ? usualBottle(item.amount) : 0);
         if (!initial && !item.fromMade && nb > 0 && formulaShare(item.milk, 1)) { Object.assign(item, madeFromFeed(item, nb)); item.fromMade = true; }
         if (initial) adjustMadeForEdit(initial, item);
-        const same = initial && initial.amount === item.amount && initial.milk === item.milk && initial.formulaId === item.formulaId;
+        const same = initial && initial.amount === item.amount && initial.milk === item.milk && initial.formulaId === item.formulaId && (initial.thick || 0) === (item.thick || 0);
         // feeds only take pumped milk; formula comes out of the tub when a bottle is made
         if (!same) item.took = stockForBottle({ ...item, took: null }, initial, { formula: false });
         // the next bottle defaults to this one (only for new feeds, so editing an old one doesn't change it)
@@ -253,6 +257,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
             <Stepper value={f.amountDisplay ?? toDisplayVol(f.amount)} step={unit === 'oz' ? 0.5 : 5} decimals={unit === 'oz' ? 1 : 0} unit={unit} onChange={(v) => set({ amountDisplay: v })} />
             <PresetChips list={s.custom.bottleAmounts} value={Math.round(fromDisplayVol(f.amountDisplay ?? toDisplayVol(f.amount)))} onPick={(v) => set({ amountDisplay: toDisplayVol(v) })} onSave={(l) => updateCustom({ bottleAmounts: l })} />
           </Field>
+          <ThickToggle on={f.thickOn} ml={fromDisplayVol(f.amountDisplay ?? toDisplayVol(f.amount))} onChange={(v) => set({ thickOn: v })} />
           {f.milk === 'cow' && <CowTop value={f.milkTop} onChange={(v) => set({ milkTop: v })} />}
           {f.milk === 'lactosefree' && <LactoseFreeNote />}
           {!f.fromMade && <FormulaPick milk={f.milk} value={f.formulaId} onChange={(v) => set({ formulaId: v })} />}

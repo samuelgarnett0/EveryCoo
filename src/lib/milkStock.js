@@ -11,6 +11,7 @@
 import { getState, setState, uid } from './store.js';
 import { scheduleReminder, cancelReminder } from './native.js';
 import { fmtVol, fmtDay, fmtTime, MIN, HOUR, DAY } from './format.js';
+import { useThick, refundThick } from './thickener.js';
 
 export const FORMULA_KINDS = [
   { value: 'first', label: 'First infant' },
@@ -289,13 +290,16 @@ export function stockForBottle(feed, before = null, { formula = true } = {}) {
   if (formula && fml && feed.formulaId) took.formula = useFormula(feed.formulaId, fml, feed.start);
   const bm = breastShare(feed.milk, feed.amount || 0);
   if (bm && getState().settings.stashTrack !== false && stash().length) took.stash = takeStash(bm);
-  return took.formula || took.stash ? took : null;
+  // thickener comes out with the formula (when the bottle is made), or with the feed for bottles with no formula
+  if (feed.thick > 0 && (formula || !fml)) took.thick = useThick(feed.thick, feed.start);
+  return took.formula || took.stash || took.thick ? took : null;
 }
 
 export function undoStock(took) {
   if (!took) return;
   if (took.formula) refundFormula(took.formula);
   if (took.stash) refundStash(took.stash);
+  if (took.thick) refundThick(took.thick);
 }
 
 /** After a pump session is saved: put it in the stash (or update the bag it made). */

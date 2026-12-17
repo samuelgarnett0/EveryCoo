@@ -477,7 +477,7 @@ function RecentCard({ size, events }) {
         {size === 'big' && (i === 0 || fmtDay(events[i - 1].t) !== fmtDay(e.t)) && <div class="rec-day" key={`d${i}`}>{fmtDay(e.t)}</div>}
         <button type="button" class="list-row tinted pop-in" key={i} style={{ '--d': `${220 + i * 35}ms`, ...tint(e.k, e.color) }} onClick={e.open}>
           <span class="row-ico">{e.icon}</span>
-          <span class="row-main"><span class="row-title">{e.title}<MilkTag t={e.tag} /></span><span class="row-sub">{e.sub}</span></span>
+          <span class="row-main"><span class="row-title">{e.title}<MilkTag t={e.tag} />{e.x?.thick > 0 && <span class="tag thick">thickened</span>}</span><span class="row-sub">{e.sub}</span></span>
           <RowTime x={e.x}>{size === 'big' ? fmtTime(e.t) : ago(e.t)}</RowTime>
         </button>
         </Fragment>
@@ -573,7 +573,7 @@ function TummyFeeds({ feeds }) {
           <button type="button" key={f.id} class="tum-feed" onClick={() => openFeed(f.type, f)}>
             <span class="tf-time">{fmtTime(f.start)}</span>
             <span class="tf-ico">{x.icon}</span>
-            <span class="row-main"><span class="row-title">{x.title}<MilkTag t={x.tag} /></span><span class="row-sub">{x.detail}</span></span>
+            <span class="row-main"><span class="row-title">{x.title}<MilkTag t={x.tag} />{f.thick > 0 && <span class="tag thick">thickened</span>}</span><span class="row-sub">{x.detail}</span></span>
             <span class="tf-gap muted small">{prev ? `+${fmtDur(f.start - prev.start, { short: true })}` : ''}</span>
           </button>
         );
