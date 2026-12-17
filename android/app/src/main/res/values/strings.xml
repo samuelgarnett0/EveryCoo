@@ -5,5 +5,9 @@
     <string name="package_name">app.eyebaby.tracker</string>
     <string name="custom_url_scheme">app.eyebaby.tracker</string>
     <string name="widget_small_desc">Four quick-log buttons</string>
-    <string name="widget_large_desc">Eight quick-log buttons and the latest feed, nappy and sleep</string>
+    <string name="widget_large_desc">Quick log your way: resize it to a row, a column or a grid, and the buttons fit</string>
+    <string name="widget_card_feed_desc">The last feed and when the next one is likely</string>
+    <string name="widget_card_sleep_desc">Asleep or awake since, and the next nap or wake-up</string>
+    <string name="widget_card_nappy_desc">The last nappy, wee and poo</string>
+    <string name="widget_card_meds_desc">When the next dose of medicine can be given</string>
 </resources>

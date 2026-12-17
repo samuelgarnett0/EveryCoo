@@ -420,6 +420,7 @@ function searchIndex(s) {
     { ico: '🌙', t: 'Night hours', w: 'night starts ends bedtime night feeds', where: `${S} › Units & time`, open: sub('Units & time', UnitSettings) },
     { ico: '👨‍👩‍👧', t: 'You & your children', w: 'name parent child children baby add child twins sibling birthday date of birth avatar check-in wellbeing mood', where: S, open: sub('You & your children', YouSettings) },
     { ico: '💡', t: 'Show tips again', w: 'tips tutorial help guide hints walkthrough how to first time bubbles', where: `${S} › You & your children`, open: sub('You & your children', YouSettings) },
+    { ico: '🆘', t: 'Emergency card', w: 'emergency nhs number gp surgery doctor blood group allergies medicines parents phone ambulance 999 a&e hospital carer pdf', where: 'Child profile', open: go(() => import('./Emergency.jsx').then((m) => m.openEmergency())) },
     { ico: '👶', t: 'Add or edit a child', w: 'child baby name birthday avatar picture photo twins sibling switch', where: S, open: go(() => openChildren()) },
     { ico: '🔐', t: 'App lock', w: 'lock fingerprint face pin password biometric security privacy hide recent apps screenshots', where: S, open: sub('App lock', LockSettings) },
     { ico: '💾', t: 'Backup & restore', w: 'backup restore save copy new phone transfer file', where: S, open: openBackup },

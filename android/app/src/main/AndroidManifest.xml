@@ -23,6 +23,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- long-press shortcuts and Google Assistant voice logging (res/xml/shortcuts.xml, per flavour) -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+
             <!-- everycoo://quick/<action> – used by the home-screen widgets -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -74,13 +77,61 @@
         <receiver
             android:name=".LargeWidget"
             android:exported="false"
-            android:label="EveryCoo · big quick log">
+            android:label="EveryCoo · quick log (any size)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_large_info" />
+        </receiver>
+
+        <receiver
+            android:name=".FeedCardWidget"
+            android:exported="false"
+            android:label="EveryCoo · Feeds card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_card_feed_info" />
+        </receiver>
+
+        <receiver
+            android:name=".SleepCardWidget"
+            android:exported="false"
+            android:label="EveryCoo · Sleep card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_card_sleep_info" />
+        </receiver>
+
+        <receiver
+            android:name=".NappyCardWidget"
+            android:exported="false"
+            android:label="EveryCoo · Nappies card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_card_nappy_info" />
+        </receiver>
+
+        <receiver
+            android:name=".MedsCardWidget"
+            android:exported="false"
+            android:label="EveryCoo · Medicine card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_card_meds_info" />
         </receiver>
 
         <provider

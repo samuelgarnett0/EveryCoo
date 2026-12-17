@@ -6,6 +6,7 @@ import { Btn, Field, Segmented, openSheet, closeAllSheets, toast, confirmDelete 
 import { Icon } from '../ui/icons.jsx';
 import { ProPill, proGate } from '../ui/pro.jsx';
 import { isPro } from '../lib/pro.js';
+import { openEmergency } from './Emergency.jsx';
 
 export function Avatar({ child, size = 40, ring }) {
   return (
@@ -148,6 +149,7 @@ function ChildSwitcher({ close }) {
                 <span class="row-sub">{k.birth ? `${fmtAge(k.birth)} old` : 'No birthday set'}</span>
               </span>
             </button>
+            <button type="button" class="icon-btn em-mini" onClick={() => openEmergency(k.id)} aria-label="Emergency card">🆘</button>
             <button type="button" class="icon-btn" onClick={() => openChildEditor(k)} aria-label="Edit"><Icon name="edit" size={18} /></button>
           </div>
         ))}
@@ -190,6 +192,7 @@ function ChildEditor({ child, close }) {
           ))}
         </div>
       </Field>
+      {child && <Btn kind="secondary" class="full" onClick={() => openEmergency(child.id)}>🆘 Emergency card</Btn>}
       <Field label="Colour"><div class="swatches">{CHILD_COLORS.map((col) => <button type="button" key={col} class={`swatch ${c.color === col ? 'on' : ''}`} style={{ '--sw': col }} onClick={() => set({ color: col })}><span /></button>)}</div></Field>
       <div class="row gap sticky-actions">
         {child && kids.length > 1 && <Btn kind="ghost" onClick={() => confirmDelete(`Delete ${child.name || 'this child'} and ALL their logs? This cannot be undone.`, () => { removeChild(child.id); close(); })}><Icon name="trash" size={18} /></Btn>}

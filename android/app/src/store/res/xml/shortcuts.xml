@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voice logging (Google Assistant App Actions) and the long-press app shortcuts. Each one opens an
+     everycoo://log/<what> link that logs straight away and confirms with an Undo notification.
+     The store and personal builds have different package names, so each flavour has its own copy of this file. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <capability android:name="custom.actions.intent.LOG_WET_NAPPY" app:queryPatterns="@array/q_wet">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity">
+            <url-template android:value="everycoo://log/wet" />
+        </intent>
+    </capability>
+    <capability android:name="custom.actions.intent.LOG_DIRTY_NAPPY" app:queryPatterns="@array/q_dirty">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity">
+            <url-template android:value="everycoo://log/dirty" />
+        </intent>
+    </capability>
+    <capability android:name="custom.actions.intent.START_NAP" app:queryPatterns="@array/q_nap">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity">
+            <url-template android:value="everycoo://log/nap" />
+        </intent>
+    </capability>
+    <capability android:name="custom.actions.intent.BABY_WOKE_UP" app:queryPatterns="@array/q_woke">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity">
+            <url-template android:value="everycoo://log/woke" />
+        </intent>
+    </capability>
+    <capability android:name="custom.actions.intent.LOG_BOTTLE" app:queryPatterns="@array/q_bottle">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity">
+            <url-template android:value="everycoo://log/bottle{?ml}" />
+            <parameter android:name="ml" android:key="ml" android:mimeType="https://schema.org/Number" />
+        </intent>
+    </capability>
+    <shortcut android:shortcutId="log_wet" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_wet" android:shortcutLongLabel="@string/sc_wet_long">
+        <intent android:action="android.intent.action.VIEW" android:data="everycoo://log/wet" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="log_nap" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_nap" android:shortcutLongLabel="@string/sc_nap_long">
+        <intent android:action="android.intent.action.VIEW" android:data="everycoo://log/nap" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="log_woke" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_woke" android:shortcutLongLabel="@string/sc_woke_long">
+        <intent android:action="android.intent.action.VIEW" android:data="everycoo://log/woke" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="log_dirty" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_dirty" android:shortcutLongLabel="@string/sc_dirty_long">
+        <intent android:action="android.intent.action.VIEW" android:data="everycoo://log/dirty" android:targetPackage="app.eyebaby.tracker.store" android:targetClass="app.eyebaby.tracker.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -17,6 +17,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 import org.json.JSONArray;
@@ -28,9 +29,14 @@ public final class WidgetRenderer {
     static final String PREFS = "everycoo_widget";
     static final String KEY = "data";
 
-    private static final int[] CELLS = { R.id.cell0, R.id.cell1, R.id.cell2, R.id.cell3, R.id.cell4, R.id.cell5, R.id.cell6, R.id.cell7 };
-    private static final int[] EMOJI = { R.id.emoji0, R.id.emoji1, R.id.emoji2, R.id.emoji3, R.id.emoji4, R.id.emoji5, R.id.emoji6, R.id.emoji7 };
-    private static final int[] LABEL = { R.id.label0, R.id.label1, R.id.label2, R.id.label3, R.id.label4, R.id.label5, R.id.label6, R.id.label7 };
+    private static final int[] CELLS = { R.id.cell0, R.id.cell1, R.id.cell2, R.id.cell3, R.id.cell4, R.id.cell5, R.id.cell6, R.id.cell7, R.id.cell8, R.id.cell9,
+        R.id.cell10, R.id.cell11, R.id.cell12, R.id.cell13, R.id.cell14, R.id.cell15, R.id.cell16, R.id.cell17, R.id.cell18, R.id.cell19 };
+    private static final int[] EMOJI = { R.id.emoji0, R.id.emoji1, R.id.emoji2, R.id.emoji3, R.id.emoji4, R.id.emoji5, R.id.emoji6, R.id.emoji7, R.id.emoji8, R.id.emoji9,
+        R.id.emoji10, R.id.emoji11, R.id.emoji12, R.id.emoji13, R.id.emoji14, R.id.emoji15, R.id.emoji16, R.id.emoji17, R.id.emoji18, R.id.emoji19 };
+    private static final int[] LABEL = { R.id.label0, R.id.label1, R.id.label2, R.id.label3, R.id.label4, R.id.label5, R.id.label6, R.id.label7, R.id.label8, R.id.label9,
+        R.id.label10, R.id.label11, R.id.label12, R.id.label13, R.id.label14, R.id.label15, R.id.label16, R.id.label17, R.id.label18, R.id.label19 };
+    private static final int[] ROWS = { R.id.row0, R.id.row1, R.id.row2, R.id.row3 };
+    private static final String[] CARD_KINDS = { "feed", "sleep", "nappy", "meds" };
 
     private static final String DEFAULT_JSON =
         "{\"dark\":true,\"glow\":1,\"alpha\":\"glass\",\"blobs\":[\"#22d3ee\",\"#a78bfa\",\"#34d399\",\"#6366f1\"],"
@@ -59,32 +65,34 @@ public final class WidgetRenderer {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, json).apply();
     }
 
+    private static Class<?> cardClass(String kind) {
+        switch (kind) {
+            case "sleep": return SleepCardWidget.class;
+            case "nappy": return NappyCardWidget.class;
+            case "meds": return MedsCardWidget.class;
+            default: return FeedCardWidget.class;
+        }
+    }
+
     static int count(Context ctx) {
         AppWidgetManager m = AppWidgetManager.getInstance(ctx);
-        return m.getAppWidgetIds(new ComponentName(ctx, SmallWidget.class)).length
+        int n = m.getAppWidgetIds(new ComponentName(ctx, SmallWidget.class)).length
             + m.getAppWidgetIds(new ComponentName(ctx, LargeWidget.class)).length;
+        for (String k : CARD_KINDS) n += m.getAppWidgetIds(new ComponentName(ctx, cardClass(k))).length;
+        return n;
     }
 
     static void updateAll(Context ctx) {
         AppWidgetManager m = AppWidgetManager.getInstance(ctx);
         for (int id : m.getAppWidgetIds(new ComponentName(ctx, SmallWidget.class))) render(ctx, m, id, false);
         for (int id : m.getAppWidgetIds(new ComponentName(ctx, LargeWidget.class))) render(ctx, m, id, true);
+        for (String k : CARD_KINDS) for (int id : m.getAppWidgetIds(new ComponentName(ctx, cardClass(k)))) renderCard(ctx, m, id, k);
     }
 
-    static void render(Context ctx, AppWidgetManager m, int widgetId, boolean large) {
-        JSONObject d = load(ctx);
-        // Free: the large widget shows a "Get Pro" button instead (the small one works as normal).
-        if (large && d.optJSONObject("locked") != null) d = d.optJSONObject("locked");
-        boolean dark = d.optBoolean("dark", true);
-        int slots = large ? 8 : 4;
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), large ? R.layout.widget_large : R.layout.widget_small);
-
-        // Size in dp → background bitmap
-        Bundle o = m.getAppWidgetOptions(widgetId);
-        int wDp = o != null ? o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) : 0;
-        int hDp = o != null ? o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0) : 0;
-        if (wDp <= 0) wDp = large ? 320 : 160;
-        if (hDp <= 0) hDp = large ? 200 : 160;
+    /** The widget's size in dp: [width, height] (portrait uses min width and max height, as the launcher reports them). */
+    private static int[] sizeOf(AppWidgetManager m, int widgetId, int defW, int defH) {
+        int[] sz = sizeOf(m, widgetId, large ? 320 : 160, large ? 200 : 160);
+        int wDp = sz[0], hDp = sz[1];
         v.setImageViewBitmap(R.id.bg, drawGlass(ctx, wDp, hDp, d, dark));
 
         int text = dark ? 0xF2FFFFFF : 0xE61F1A33;
@@ -92,20 +100,61 @@ public final class WidgetRenderer {
 
         JSONArray acts = d.optJSONArray("actions");
         int n = acts == null ? 0 : acts.length();
-        for (int i = 0; i < slots; i++) {
-            if (i >= n) {
-                v.setViewVisibility(CELLS[i], View.INVISIBLE);
-                continue;
+        int cols = 2, rows = 2;
+        boolean header = large;
+        if (large) {
+            // pick the rows and columns that fit the shape: as many buttons as fit at a comfortable size,
+            // then the squarest buttons (a wide, short widget becomes one row; a tall, thin one a column)
+            header = hDp >= 150 && wDp >= 200;
+            float aw = wDp - 16, ah = hDp - 16 - (header ? 44 : 0);
+            int best = -1; float bestSq = -1, bestSide = -1;
+            cols = 1; rows = 1;
+            for (int c = 1; c <= 5; c++) {
+                for (int r = 1; r <= 4; r++) {
+                    if ((c - 1) * r >= n && c > 1) continue; // a whole empty column
+                    if (c * (r - 1) >= n && r > 1) continue; // a whole empty row
+                    float cw = aw / c - 6, ch = ah / r - 6;
+                    float side = Math.min(cw, ch);
+                    if (side < 40 && !(c == 1 && r == 1)) continue;
+                    int shown = Math.min(n, c * r);
+                    float sq = Math.min(cw, ch) / Math.max(cw, ch);
+                    boolean better = shown > best || (shown == best && (sq > bestSq + 0.05f || (Math.abs(sq - bestSq) <= 0.05f && side > bestSide)));
+                    if (better) { best = shown; bestSq = sq; bestSide = side; cols = c; rows = r; }
+                }
             }
+        }
+        int slots = large ? cols * rows : 4;
+        float cellW = large ? (wDp - 16f) / cols - 6 : (wDp - 16f) / 2 - 6;
+        float cellH = large ? (hDp - 16f - (header ? 44 : 0)) / rows - 6 : (hDp - 16f) / 2 - 6;
+        float side = Math.min(cellW, cellH);
+        float emojiSp = clamp(side * 0.42f, 14, 44);
+        float labelSp = clamp(Math.min(cellW * 0.16f, side * 0.17f), 9, 15);
+        boolean labels = cellH >= 54 && cellW >= 48;
+
+        if (large) {
+            for (int r = 0; r < ROWS.length; r++) v.setViewVisibility(ROWS[r], r < rows ? View.VISIBLE : View.GONE);
+            v.setViewVisibility(R.id.header, header ? View.VISIBLE : View.GONE);
+        }
+        int total = large ? CELLS.length : 4;
+        for (int cell = 0; cell < total; cell++) {
+            int r = large ? cell / 5 : 0, c = large ? cell % 5 : cell;
+            if (large && (r >= rows || c >= cols)) { v.setViewVisibility(CELLS[cell], View.GONE); continue; }
+            int i = large ? r * cols + c : cell;
+            if (i >= n || i >= slots) { v.setViewVisibility(CELLS[cell], View.INVISIBLE); continue; }
             JSONObject a = acts.optJSONObject(i);
             if (a == null) continue;
             String id = a.optString("id", "");
-            v.setViewVisibility(CELLS[i], View.VISIBLE);
-            v.setInt(CELLS[i], "setBackgroundResource", cellBg);
-            v.setTextViewText(EMOJI[i], a.optString("emoji", "✨"));
-            v.setTextViewText(LABEL[i], a.optString("label", ""));
-            v.setTextColor(LABEL[i], text);
-            v.setOnClickPendingIntent(CELLS[i], intentFor(ctx, "everycoo://quick/" + Uri.encode(id), widgetId * 16 + i + 1));
+            v.setViewVisibility(CELLS[cell], View.VISIBLE);
+            v.setInt(CELLS[cell], "setBackgroundResource", cellBg);
+            v.setTextViewText(EMOJI[cell], a.optString("emoji", "✨"));
+            v.setTextViewText(LABEL[cell], a.optString("label", ""));
+            v.setTextColor(LABEL[cell], text);
+            if (large) {
+                v.setTextViewTextSize(EMOJI[cell], TypedValue.COMPLEX_UNIT_DIP, emojiSp);
+                v.setTextViewTextSize(LABEL[cell], TypedValue.COMPLEX_UNIT_DIP, labelSp);
+                v.setViewVisibility(LABEL[cell], labels ? View.VISIBLE : View.GONE);
+            }
+            v.setOnClickPendingIntent(CELLS[cell], intentFor(ctx, "everycoo://quick/" + Uri.encode(id), widgetId * 32 + cell + 1));
         }
 
         if (large) {
@@ -113,9 +162,9 @@ public final class WidgetRenderer {
             v.setTextViewText(R.id.sub, d.optString("sub", ""));
             v.setTextColor(R.id.title, dark ? 0xFFFFFFFF : 0xFF1F1A33);
             v.setTextColor(R.id.sub, dark ? 0xB3FFFFFF : 0xB31F1A33);
-            v.setOnClickPendingIntent(R.id.header, intentFor(ctx, "everycoo://open/today", widgetId * 16));
+            v.setOnClickPendingIntent(R.id.header, intentFor(ctx, "everycoo://open/today", widgetId * 32));
         }
-        v.setOnClickPendingIntent(R.id.widget_root, intentFor(ctx, "everycoo://open/today", widgetId * 16 + 15));
+        v.setOnClickPendingIntent(R.id.widget_root, intentFor(ctx, "everycoo://open/today", widgetId * 32 + 31));
         m.updateAppWidget(widgetId, v);
     }
 

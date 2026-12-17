@@ -142,6 +142,22 @@ export function undoMadeFromFeed(feed) {
   if (feed.madeTook) undoStock(feed.madeTook);
 }
 
+/** Editing a bottle feed that came out of a made-up bottle: the amount left in that bottle changes to match
+ *  (drank more, less left; drank less, more left). */
+export function adjustMadeForEdit(initial, feed) {
+  if (!initial?.madeId || initial.type !== 'bottle') return;
+  const diff = Math.round((initial.amount || 0) - (feed.amount || 0));
+  if (!diff) return;
+  const b = bottles().find((x) => x.id === initial.madeId);
+  if (!b) return;
+  const left = Math.max(0, Math.round(b.amount + diff));
+  if (left < 10) { drop(b.id); toast('Made-up bottle finished 🍼'); return; }
+  const nb = { ...b, amount: left };
+  setBottles((l) => l.map((x) => (x.id === b.id ? nb : x)));
+  remind(nb);
+  toast(`${fmtVol(left)} left in the made-up bottle`);
+}
+
 export function openMadeBottle() {
   openSheet(({ close }) => <MadeBottleForm close={close} />, { title: 'Made a bottle 🍼' });
 }

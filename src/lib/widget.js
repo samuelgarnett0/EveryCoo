@@ -6,11 +6,14 @@ import { App as CapApp } from '@capacitor/app';
 import { isNative } from './native.js';
 import { getState, subscribe } from './store.js';
 import { GLOWS, resolveTheme } from './themes.js';
-import { fmtTime } from './format.js';
+import { fmtTime, fmtVol } from './format.js';
+import { predictFeeds, predictSleep, medStatus } from './stats.js';
+import { isWee, isPoo } from './nappyAlerts.js';
 import { navigate } from './nav.js';
 import { closeAllSheets } from '../ui/kit.jsx';
 import { isPro, isFreeQuick } from './pro.js';
 import { openPro } from '../ui/pro.jsx';
+import { logFromLink, initVoiceLog } from './voiceLog.js';
 
 const Bridge = isNative ? registerPlugin('WidgetBridge') : null;
 
@@ -18,6 +21,47 @@ const Bridge = isNative ? registerPlugin('WidgetBridge') : null;
 export function widgetIds(s, cat) {
   const own = s.settings.widgetMatchQuick === false ? s.settings.widgetActions || [] : null;
   return (own && own.length ? own : s.quick).filter((k) => cat[k]);
+}
+
+const FEED_WORD = { breast: 'Breastfeed', bottle: 'Bottle', pump: 'Pumped', solids: 'Solids' };
+const dayTime = (t, now = Date.now()) => {
+  const d = new Date(t), today = new Date(now).setHours(0, 0, 0, 0);
+  if (t >= today) return fmtTime(t);
+  if (t >= today - 864e5) return `${fmtTime(t)} yesterday`;
+  return `${fmtTime(t)} ${d.toLocaleDateString('en-GB', { weekday: 'short' })}`;
+};
+
+/** The key cards for the home screen: absolute times, so they stay right while the app is closed. */
+export function widgetCards(s, now = Date.now()) {
+  const cards = {};
+  const feed = s.feeds.filter((f) => f.type !== 'pump' && f.start <= now)[0];
+  const pf = predictFeeds(s.feeds, now);
+  cards.feed = {
+    emoji: '🍼', title: feed ? `Last feed · ${FEED_WORD[feed.type] || 'Feed'}${feed.amount ? ` ${fmtVol(feed.amount)}` : ''}` : 'Feeds',
+    big: feed ? dayTime(feed.start, now) : 'No feeds yet',
+    sub: pf?.next ? `Next likely around ${fmtTime(pf.next.t)}` : pf?.dueAt ? `Next likely around ${fmtTime(pf.dueAt)}` : '',
+    action: 'bottle', actionEmoji: '🍼', actionLabel: 'Log', page: 'feed',
+  };
+  try {
+    const p = predictSleep(s.sleeps, s.baby.birth, now, s.baby.naps);
+    if (p.asleep) cards.sleep = { emoji: '💤', title: `Asleep since`, big: dayTime(p.current.start, now), sub: p.wakeAt ? `Likely awake around ${fmtTime(p.wakeAt)}` : '', action: 'sleep', actionEmoji: '☀️', actionLabel: 'Woke', page: 'sleep' };
+    else cards.sleep = { emoji: '☀️', title: 'Awake since', big: p.awakeSince ? dayTime(p.awakeSince, now) : 'No sleeps yet', sub: p.nextNap ? `Next nap around ${fmtTime(p.nextNap)}` : p.bedtime ? `Bedtime around ${fmtTime(p.bedtime)}` : '', action: 'sleep', actionEmoji: '💤', actionLabel: 'Sleep', page: 'sleep' };
+  } catch { cards.sleep = { emoji: '💤', title: 'Sleep', big: '--:--', sub: '', action: 'sleep', page: 'sleep' }; }
+  const nap = s.nappies.filter((n) => n.t <= now);
+  const wee = nap.find(isWee), poo = nap.find(isPoo);
+  cards.nappy = {
+    emoji: '🧷', title: 'Last nappy', big: nap[0] ? dayTime(nap[0].t, now) : 'No nappies yet',
+    sub: [wee && `Wee ${dayTime(wee.t, now)}`, poo && `Poo ${dayTime(poo.t, now)}`].filter(Boolean).join(' · '),
+    action: 'nappy', actionEmoji: '🧷', actionLabel: 'Log', page: 'nappy',
+  };
+  // medicine: the one given most recently (in the last two days)
+  const meds = (s.meds || []).filter((m) => !m.deleted && !m.stopped);
+  const recent = meds.map((m) => ({ m, st: medStatus(m, s.meds, s.doses, now) })).filter((x) => x.st.last && x.st.last.t > now - 2 * 864e5).sort((a, b) => b.st.last.t - a.st.last.t)[0];
+  if (recent) {
+    const { m, st } = recent;
+    cards.meds = { emoji: '💊', title: `${m.name} · last ${dayTime(st.last.t, now)}`, big: st.safeNow ? 'Can be given' : `From ${dayTime(st.nextAllowed, now)}`, sub: st.max24 ? `${st.in24} of ${st.max24} in 24 hours` : '', action: 'meds', actionEmoji: '💊', actionLabel: 'Dose', page: 'health' };
+  } else cards.meds = { emoji: '💊', title: 'Medicine', big: 'No recent doses', sub: 'Doses from the last two days show here', action: 'meds', actionEmoji: '💊', actionLabel: 'Dose', page: 'health' };
+  return cards;
 }
 
 export function widgetData(s, cat) {
@@ -32,7 +76,8 @@ export function widgetData(s, cat) {
   if (sleep) bits.push(sleep.end ? `☀️ up ${fmtTime(sleep.end)}` : `💤 since ${fmtTime(sleep.start)}`);
   if (s.timers?.tv) bits.push(`📺 on since ${fmtTime(s.timers.tv.start)}`);
   return {
-    actions: widgetIds(s, cat).slice(0, 8).map(act),
+    actions: widgetIds(s, cat).slice(0, 20).map(act),
+    cards: widgetCards(s),
     blobs: g.blobs,
     accent: g.accent,
     dark: resolveTheme(s.settings.theme) === 'dark',
@@ -57,7 +102,8 @@ function push(getCatalog) {
     const g = GLOWS.coo;
     data = { ...data, actions: s.quick.filter((k) => cat[k] && isFreeQuick(k)).slice(0, 4).map((k) => ({ id: k, emoji: typeof cat[k].icon === 'string' ? cat[k].icon : cat[k].emoji || '💊', label: cat[k].label })),
       blobs: g.blobs, accent: g.accent, glow: 1, alpha: 'glass' };
-    data.locked = { ...data, actions: [{ id: 'pro', emoji: '⭐', label: 'Get Pro' }], title: 'The big widget is part of Pro', sub: 'Tap to see what Pro includes' };
+    data.locked = { ...data, actions: [{ id: 'pro', emoji: '⭐', label: 'Get Pro' }], title: 'This widget is part of Pro', sub: 'Tap to see what Pro includes' };
+    data.cardsLocked = true; delete data.cards;
   }
   const json = JSON.stringify(data);
   if (json === last) return;
@@ -66,18 +112,31 @@ function push(getCatalog) {
 }
 
 function handle(url, getCatalog) {
-  const m = /^everycoo:\/\/(quick|open)\/([^?#]+)/.exec(url || '');
+  const m = /^everycoo:\/\/(quick|open|log)\/([^?#]+)(?:\?([^#]*))?/.exec(url || '');
   if (!m || !getState().onboarded) return;
   const id = decodeURIComponent(m[2]);
+  // voice (Google Assistant) and app shortcuts: log straight away, with Undo
+  if (m[1] === 'log') {
+    const params = Object.fromEntries(new URLSearchParams(m[3] || ''));
+    closeAllSheets(); navigate('today');
+    setTimeout(() => logFromLink(id, params), 420);
+    return;
+  }
   closeAllSheets();
-  navigate('today');
+  navigate(m[1] === 'open' ? id : 'today');
   if (m[1] === 'quick' && id === 'pro') { setTimeout(() => openPro('Home-screen widgets'), 380); return; }
   if (m[1] === 'quick') setTimeout(() => getCatalog(getState())[id]?.run(), 380);
 }
 
 /** Call once at start-up with the quick-action catalogue. */
 export function initWidgets(getCatalog) {
-  if (!isNative) return;
+  // in a browser, #link=everycoo://… runs a link the same way (for trying the voice and shortcut links)
+  if (!isNative) {
+    const run = () => { const h = decodeURIComponent(location.hash || ''); if (h.startsWith('#link=')) { history.replaceState(null, '', location.pathname + location.search); setTimeout(() => handle(h.slice(6), getCatalog), 800); } };
+    run(); window.addEventListener('hashchange', run);
+    return;
+  }
+  initVoiceLog();
   subscribe(() => { clearTimeout(timer); timer = setTimeout(() => push(getCatalog), 1200); });
   setTimeout(() => push(getCatalog), 1500);
   CapApp.addListener('appStateChange', ({ isActive }) => { if (!isActive) { clearTimeout(timer); push(getCatalog); } });

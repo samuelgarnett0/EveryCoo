@@ -214,3 +214,17 @@
 :root[data-look='drawn'] .list-row.tinted::before, :root[data-look='drawn'] .list-row.dose-row::before { background: var(--mcS); }
 :root[data-look='drawn'] .milk-pill { --pillS: color-mix(in srgb, var(--pill, #f59e0b) 62%, #9b8470); background: var(--pillS); text-shadow: none; box-shadow: none; }
 :root[data-look='drawn'][data-theme='dark'] .milk-pill { --pillS: color-mix(in srgb, var(--pill, #f59e0b) 55%, #4a3b31); color: #f3e8dc; }
+
+/* Customise in Hand-drawn: the card-style samples sit on paper with a few leaves (so glass still shows
+   something through it), and the sliders are a paper track with a round paper thumb */
+:root[data-look='drawn'] .card-styles {
+  background: var(--leaf-2) 8% 18% / 46px no-repeat, var(--leaf-4) 78% 70% / 58px no-repeat, var(--leaf-1) 92% 8% / 36px no-repeat, var(--leaf-5) 38% 92% / 40px no-repeat, color-mix(in srgb, var(--accent) 8%, var(--paper));
+  border: 1.5px solid var(--line);
+}
+:root[data-look='drawn'] .cs .cs-bar { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+:root[data-look='drawn'] .card-styles .glass.cs.on { outline-color: var(--ink-accent); }
+:root[data-look='drawn'] .range { -webkit-appearance: none; appearance: none; height: 26px; background: transparent; }
+:root[data-look='drawn'] .range::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; border: 1.5px solid var(--line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--card-paper)), color-mix(in srgb, var(--accent) 55%, var(--card-paper))); }
+:root[data-look='drawn'] .range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -9.5px; border-radius: 50%;
+  background: var(--card-paper); border: 2px solid var(--ink-accent); box-shadow: 0 2px 6px rgba(var(--sh), calc(.18 * var(--sh-a))); }

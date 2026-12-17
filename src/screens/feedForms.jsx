@@ -15,7 +15,7 @@ import { COW_MILK, cowMilkWarning } from '../lib/growth.js';
 import { ageMonths } from '../lib/format.js';
 import { milkTag, applyFormulaToPast, pillName, formulaColour, liveFormulas, defaultFormula, formulaName, formulaShare, breastShare, formulaInfo, fmtAmt, powderFor, stockForBottle, stockForPump, undoStock, dropStash, stash as stashList, STASH_PLACES, stashTotals } from '../lib/milkStock.js';
 import { openFormulaEdit } from './MilkStock.jsx';
-import { takeFromMadeBottle, newBottleLikely, usualBottle, madeFromFeed, undoMadeFromFeed, madeSizes, saveMadeSizes } from './MadeBottle.jsx';
+import { takeFromMadeBottle, newBottleLikely, usualBottle, madeFromFeed, undoMadeFromFeed, madeSizes, saveMadeSizes, adjustMadeForEdit } from './MadeBottle.jsx';
 import { PresetChips } from '../ui/PresetChips.jsx';
 
 export const FEED_TYPES = [
@@ -169,6 +169,8 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
       item.formulaId = fm ? fm.id : null; item.formulaName = fm ? formulaName(fm) : null;
       if (f.fromMade) item.fromMade = true;
       if (initial?.took) item.took = initial.took;
+      // keep the link to the made-up bottle it came from (and what's needed to undo making it)
+      ['madeId', 'madeSize', 'madeTook'].forEach((k) => { if (initial?.[k] != null) item[k] = initial[k]; });
       if (!item.amount) { toast('Add an amount', 'warn'); return; }
     } else if (type === 'pump') {
       const l = Math.round(fromDisplayVol(f.amountLDisplay ?? toDisplayVol(f.amountL)));
@@ -190,6 +192,7 @@ export function FeedForm({ type: initialType, initial, preset, onSaved, close })
         // …or it came from a bottle they've just made: make it (the whole bottle's powder) and take this feed off it
         const nb = f.newBottle ?? (newBottleLikely(item) ? usualBottle(item.amount) : 0);
         if (!initial && !item.fromMade && nb > 0 && formulaShare(item.milk, 1)) { Object.assign(item, madeFromFeed(item, nb)); item.fromMade = true; }
+        if (initial) adjustMadeForEdit(initial, item);
         const same = initial && initial.amount === item.amount && initial.milk === item.milk && initial.formulaId === item.formulaId;
         // feeds only take pumped milk; formula comes out of the tub when a bottle is made
         if (!same) item.took = stockForBottle({ ...item, took: null }, initial, { formula: false });

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- lets res/xml/shortcuts.xml use app:queryPatterns (Google Assistant reads it) -->
+    <attr name="queryPatterns" format="reference" />
+
+    <!-- what people can say: "Hey Google, <phrase> on EveryCoo" -->
+    <string-array name="q_wet">
+        <item>log a wet nappy</item>
+        <item>log a wet diaper</item>
+        <item>add a wet nappy</item>
+        <item>wet nappy</item>
+    </string-array>
+    <string-array name="q_dirty">
+        <item>log a dirty nappy</item>
+        <item>log a poo nappy</item>
+        <item>log a dirty diaper</item>
+        <item>dirty nappy</item>
+    </string-array>
+    <string-array name="q_nap">
+        <item>start a nap</item>
+        <item>baby is asleep</item>
+        <item>baby fell asleep</item>
+        <item>start sleep</item>
+    </string-array>
+    <string-array name="q_woke">
+        <item>baby woke up</item>
+        <item>baby is awake</item>
+        <item>stop the nap</item>
+        <item>end sleep</item>
+    </string-array>
+    <string-array name="q_bottle">
+        <item>log a $ml ml bottle</item>
+        <item>log a $ml millilitre bottle</item>
+        <item>log a bottle of $ml ml</item>
+        <item>add a $ml ml bottle</item>
+    </string-array>
+
+    <string name="sc_wet">Wet nappy</string>
+    <string name="sc_wet_long">Log a wet nappy</string>
+    <string name="sc_dirty">Dirty nappy</string>
+    <string name="sc_dirty_long">Log a dirty nappy</string>
+    <string name="sc_nap">Start a nap</string>
+    <string name="sc_nap_long">Start a nap now</string>
+    <string name="sc_woke">Woke up</string>
+    <string name="sc_woke_long">Baby woke up</string>
+</resources>

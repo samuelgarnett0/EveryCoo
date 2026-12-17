@@ -27,7 +27,9 @@ import { MoreScreen, GrowthScreen, AllergyScreen, PAGES, barOrder, todayIsRing }
 import { setNavigator, runBack } from './lib/nav.js';
 import { SleepModeHost } from './screens/SleepMode.jsx';
 import { MomentViewerHost } from './screens/Moments.jsx';
+import { EmergencyHost } from './screens/Emergency.jsx';
 import { StoryHost, StoriesScreen } from './screens/Stories.jsx';
+import { PullRefresh } from './ui/PullRefresh.jsx';
 import { fitCols } from './lib/cols.js';
 import { ActivitiesScreen, PlayScreen, BooksScreen, TvScreen, BathsScreen } from './screens/Activities.jsx';
 import { OccasionsScreen } from './screens/Occasions.jsx';
@@ -267,6 +269,7 @@ export function App() {
       {!onboarded ? <Onboarding /> : (
         <>
           <TopBar onTop={() => scroller.current?.scrollTo({ top: 0, behavior: 'smooth' })} />
+          <PullRefresh scroller={scroller} />
           <main class="scroller" ref={scroller}>
             <div class={`page slide-${prev || 'none'}`} key={`${tab}-${childId}`}><Active go={go} /></div>
           </main>
@@ -276,6 +279,7 @@ export function App() {
       {onboarded && <UpdatePrompt />}
       {onboarded && <SleepModeHost />}
       {onboarded && <MomentViewerHost />}
+      {onboarded && <EmergencyHost />}
       {onboarded && <StoryHost />}
       <SheetHost />
       {onboarded && <WelcomeHost />}
