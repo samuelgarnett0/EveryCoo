@@ -219,7 +219,7 @@ export function App() {
     document.addEventListener('visibilitychange', on);
     return () => { mq.removeEventListener?.('change', on); document.removeEventListener('visibilitychange', on); };
   }, []);
-  useEffect(() => { applyLooks(settings); }, [settings.logLooks]);
+  useEffect(() => { applyLooks(settings); }, [settings.logLooks, settings.look]);
   useEffect(() => { applyMotion(motionFor(settings)); }, [settings.motion, settings.pro, settings.proPlay]);
   // Tablets & unfolded phones: each column scrolls on its own ('split', default) or the page scrolls as one ('classic').
   useEffect(() => { document.documentElement.dataset.colscroll = settings.colScroll === 'classic' ? 'classic' : 'split'; fitCols(); }, [settings.colScroll]);

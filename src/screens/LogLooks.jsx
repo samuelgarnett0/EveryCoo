@@ -1,6 +1,6 @@
 // Customise → Log colours & icons: each kind of log has its own colour (the edge on history rows) and icon.
 import { useStore, updateSettings, setState } from '../lib/store.js';
-import { LOOKS } from '../lib/emojiTint.js';
+import { LOOKS, baseColor } from '../lib/emojiTint.js';
 import { MED_HUES } from '../ui/medicon.jsx';
 import { Field, Btn, Card, SectionTitle, openSheet } from '../ui/kit.jsx';
 import { haptic } from '../lib/native.js';
@@ -15,7 +15,7 @@ const ICONS = {
 
 function LookRow({ l }) {
   const own = useStore((s) => s.settings.logLooks?.[l.k]) || {};
-  const c = own.color || l.color;
+  const c = own.color || baseColor(l);
   return (
     <button type="button" class="list-row tinted lk-row" style={{ '--mc': c }} onClick={() => openSheet(({ close }) => <LookEditor l={l} close={close} />, { title: l.label })}>
       <span class="row-ico">{own.icon || l.icon}</span>
@@ -27,18 +27,18 @@ function LookRow({ l }) {
 
 function LookEditor({ l, close }) {
   const own = useStore((s) => s.settings.logLooks?.[l.k]) || {};
-  const color = own.color || l.color;
+  const color = own.color || baseColor(l);
   const icon = own.icon || l.icon;
   const set = (patch) => {
     haptic('light');
     setState((s) => {
       const st = s.settings;
       const next = { ...(st.logLooks?.[l.k] || {}), ...patch };
-      Object.keys(next).forEach((k) => { if (!next[k] || next[k] === l[k]) delete next[k]; });
+      Object.keys(next).forEach((k) => { if (!next[k] || next[k] === l[k] || (k === 'color' && next[k] === baseColor(l))) delete next[k]; });
       return { settings: { ...st, logLooks: { ...(st.logLooks || {}), [l.k]: next } } };
     });
   };
-  const hues = [l.color, ...MED_HUES.map((h) => h.c).filter((c) => c !== l.color)];
+  const hues = [baseColor(l), ...MED_HUES.map((h) => h.c).filter((c) => c !== baseColor(l))];
   return (
     <div class="form">
       <div class="list-row tinted" style={{ '--mc': color }}><span class="row-ico">{icon}</span><span class="grow"><b>{l.label}</b><small class="muted"> · how it looks in your history</small></span></div>
@@ -55,7 +55,7 @@ function LookEditor({ l, close }) {
         </div>
       </Field>
       <div class="lk-btns">
-        <Btn kind="secondary" onClick={() => set({ color: l.color, icon: l.icon })}>Reset</Btn>
+        <Btn kind="secondary" onClick={() => set({ color: undefined, icon: undefined })}>Reset</Btn>
         <Btn onClick={close}>Done</Btn>
       </div>
     </div>
