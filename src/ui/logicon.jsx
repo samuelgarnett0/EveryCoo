@@ -1,7 +1,7 @@
 // Hand-drawn history icons that take any colour, drawn the same way as the medicine pictures:
 // an ink outline over a soft wash of the colour. The log kind's colour washes the picture; for poo and
 // sick, the colour picked when logging colours the poo or the sick itself.
-import { useStore } from '../lib/store.js';
+import { useDark } from '../lib/look.jsx';
 
 const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const hex = (c, d) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : d);
@@ -47,7 +47,7 @@ export const DRAWN_KINDS = new Set(['bottle', 'breast', 'pump', 'solids', 'wet',
 
 /** A log kind's hand-drawn picture, washed in `color`; `stuff` colours the poo or sick (the colour picked when logging). */
 export function DrawnLog({ k, color, stuff, size = 34 }) {
-  const dark = useStore((s) => s.settings.theme) && document.documentElement.dataset.theme !== 'light';
+  const dark = useDark();
   const c = hex(color, '#94a3b8');
   const c2 = hex(stuff, k === 'wet' ? '#e8c547' : k === 'sick' ? '#ece3c4' : k === 'dirty' || k === 'mixed' ? '#c08a3e' : c);
   const html = art(k, c, c2, dark);

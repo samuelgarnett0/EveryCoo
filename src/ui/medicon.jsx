@@ -1,4 +1,4 @@
-import { isDrawn } from '../lib/look.jsx';
+import { isDrawn, useDark } from '../lib/look.jsx';
 // Medicine look: a drawn icon in the medicine's own colour (purple Calpol bottle, orange Nurofen…),
 // an emoji, or the photo. Picking an emoji sets the accent from the emoji's main colour.
 import { isPill } from '../lib/meds.js';
@@ -160,12 +160,12 @@ const ink=dark?'#d6c6b6':'#5b4338', paper=dark?'#b9ab9c':'#fbf5ec';
 
 /** The medicine's picture: photo, emoji or drawn icon in its colour. */
 export function MedGlyph({ m, size = 26, photo = true }) {
+  const dark = useDark();
   if (photo && m?.photo) return <img class="row-photo" src={m.photo} alt="" />;
   const ic = m?.icon;
   if (ic && ic.startsWith('e:')) return <span class="med-emoji" style={{ fontSize: `${Math.round(size * 0.85)}px` }}>{ic.slice(2)}</span>;
   const col = /^#[0-9a-f]{6}$/i.test(m?.color || '') ? m.color : '#8b5cf6';
   if (isDrawn()) {
-    const dark = document.documentElement.dataset.theme !== 'light';
     return <svg class="med-svg drawn" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawnShape(ic || defaultShape(m), col, dark) }} />;
   }
   return (

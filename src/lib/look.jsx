@@ -1,6 +1,7 @@
 // The hand-drawn look: swaps the app's emoji for the hand-drawn icons, recoloured for the theme,
 // and adds the leaves. The other look ("Modern", the glow and glass) leaves everything as it was.
 import { options, h, Fragment } from 'preact';
+import { useState, useEffect } from 'preact/hooks';
 
 /** Emoji → icon file (public/look/icons/<name>.webp). */
 export const ICONS = {
@@ -111,6 +112,23 @@ export function installLook() {
 /** The look in use: 'drawn' (default) or 'modern'. */
 export const lookOf = (settings) => (settings?.look === 'modern' ? 'modern' : 'drawn');
 export const isDrawn = () => on;
+
+// Whether the page is dark right now. Drawings baked in light or dark colours listen to this, so they
+// redraw when the phone switches between day and night (the theme can follow the phone).
+const isDarkNow = () => document.documentElement.dataset.theme !== 'light';
+const darkFns = new Set();
+let darkObs;
+export function useDark() {
+  const [dark, setDark] = useState(isDarkNow);
+  useEffect(() => {
+    const fn = () => setDark(isDarkNow());
+    darkFns.add(fn);
+    if (!darkObs) { darkObs = new MutationObserver(() => darkFns.forEach((f) => f())); darkObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }
+    fn();
+    return () => darkFns.delete(fn);
+  }, []);
+  return dark;
+}
 /** Set straight away while rendering, so a switch redraws everything in the right look. */
 export function syncLook(settings) { on = lookOf(settings) === 'drawn'; document.documentElement.dataset.look = on ? 'drawn' : 'modern'; return on; }
 

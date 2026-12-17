@@ -1,4 +1,4 @@
-import { matteFor, isDrawn } from '../lib/look.jsx';
+import { matteFor, isDrawn, useDark } from '../lib/look.jsx';
 import { useState, useEffect, useRef } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import { onBack } from '../lib/nav.js';
@@ -194,7 +194,7 @@ export function openCustomise() {
 
 /** The Hand-drawn style's theme swatch: a flat paper disc in the theme colour with a little leaf. */
 function DrawnSwatch({ g }) {
-  const dark = document.documentElement.dataset.theme !== 'light';
+  const dark = useDark();
   const m = matteFor(g.accent, dark);
   const paper = dark ? `color-mix(in srgb, ${g.accent} 10%, #2c221c)` : `color-mix(in srgb, ${g.accent} 14%, #f7f1e8)`;
   return (
