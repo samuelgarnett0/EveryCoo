@@ -2,6 +2,11 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.9 · Bars you can read at a glance
+
+- Progress bars are now soft watercolour green, amber or red so you can tell at a glance: tummy fullness, medicine, formula and supplies stock, the next-dose dots, awake time and gift budgets.
+- The floating cards are gone. Tilting your phone only moves the background glow again.
+
 ## 1.0.8 · Cards that float
 
 - Tilt your phone and the cards float a little above the page, with soft shadows that move and leaves that drift behind. Turn it off in Customise → Cards float above the background. It stays off if your phone is set to reduce motion.

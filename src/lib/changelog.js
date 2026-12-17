@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.8';
+export const VERSION = '1.0.9';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.9', stage: 'release', title: 'Bars you can read at a glance', was: null,
+    items: [
+      'Progress bars are now soft watercolour green, amber or red so you can tell at a glance: tummy fullness, medicine, formula and supplies stock, the next-dose dots, awake time and gift budgets.',
+      'The floating cards are gone. Tilting your phone only moves the background glow again.',
+    ],
+  },
   {
     v: '1.0.8', stage: 'release', title: 'Cards that float', was: null,
     items: [

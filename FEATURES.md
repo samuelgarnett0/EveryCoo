@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.8. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.9. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -158,7 +158,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Style: Hand-drawn (default: hand-drawn icons and medicine pictures, paper, leaves, calmer dark mode, Hanken Grotesk and Young Serif) or Modern (glow and glass) | FREE |
 | Colours and ambient glow (several palettes), glow intensity | PRO |
 | Moving background glow (slow drift) and tilt-to-move glow, each with an off switch | PRO |
-| Floating cards: tilt the phone and the cards shift with moving shadows above drifting leaves (off switch in Customise; off with reduce motion). On trial | FREE |
+| Traffic-light bars: tummy, stock, supplies, next-dose, awake time and budget bars in muted green, amber or red | FREE |
 | A different glow for each child | PRO |
 | Reward glows: Friendship (1 friend), Golden hour (5 friends) | REWARD (usable without Pro) |
 | Card sizes: every movable card (Today and page cards, and page cards placed on Today) has S/M/L. Charts: S = today + usual + sparkline, M = 7-day bars, L = 4-week tracking graph with weekly average, highs/lows and week-on-week change | FREE to view; arranging is PRO |
