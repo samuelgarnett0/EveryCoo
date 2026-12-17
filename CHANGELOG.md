@@ -2,6 +2,14 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.11 · Softer colours, bolder lines
+
+- Hand-drawn icons have bolder outlines, so every picture is as clear as the nappy.
+- Pictures that read by their colour keep a soft tint of their own: a gold sun and stars, a dusky blue moon, blue water and rain, rose hearts and temperature, sage plants.
+- History rows in Hand-drawn use soft watercolour colours for each kind of log, with no neon edges or glow. Medicine and formula colours are softened too. Modern keeps the bright colours.
+- Card styles (Raised, Glass, Frosted, Soft, Solid) now work in Hand-drawn, each as a paper version, and cards have a soft drop shadow.
+- Fixed: history and medicine pictures now switch straight away when your phone changes between day and night.
+
 ## 1.0.10 · Roll between children
 
 - Drag your child's name up or down and the names roll past like a slot machine, following your finger. Drag slowly to go one at a time, or flick to spin; it settles on a child with a little bounce and a buzz.
