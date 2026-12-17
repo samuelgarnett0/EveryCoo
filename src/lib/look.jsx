@@ -31,6 +31,15 @@ export const ICONS = {
 /** Drawn people and faces keep their own colours (skin, a queasy green), whatever the theme. */
 const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo', 'face-great', 'face-pretty-good', 'face-getting-by', 'face-low', 'face-struggling', 'illness']);
 
+/** Icons that read by their colour (the sun, the moon, water) keep a soft tint of their own: [hue, how strong]. */
+const TINT = {
+  awake: [0.115, 0.55], milestone: [0.12, 0.5], star: [0.12, 0.5], warning: [0.1, 0.5],
+  sleep: [0.63, 0.32, 1], nap: [0.63, 0.32, 1],
+  wet: [0.56, 0.42, 1], splash: [0.56, 0.42, 1], 'sound-rain': [0.57, 0.36, 1], 'sound-waves': [0.55, 0.38, 1], bath: [0.54, 0.3], 'frozen-milk': [0.55, 0.3, 1],
+  temp: [0.01, 0.48], heart: [0.97, 0.4], hearts: [0.97, 0.4], cross: [0.01, 0.42],
+  outdoors: [0.28, 0.34], 'cat-growing': [0.28, 0.34], palm: [0.28, 0.34], tick: [0.29, 0.38],
+};
+
 /** The app's line icons that have a hand-drawn version (others, like the tab bar's, stay as lines). */
 export const LINE_ICONS = { bottle: 'bottle', breast: 'breast', pump: 'pump', nappy: 'nappy', pill: 'medicine', thermo: 'temp', spoon: 'solids', drop: 'wet', moon: 'sleep', sun: 'awake', ruler: 'measure', gift: 'gift', school: 'school', book: 'books', blocks: 'building' };
 const NAMES = [...new Set(Object.values(ICONS))];
@@ -133,12 +142,13 @@ function hsv2rgb(hh, s, v) {
 const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /** Light: the art as drawn, its colours turned to the theme's hue. Dark: softer and dimmer for night feeds. */
-function recolour(img, hue, dark, leaf, asDrawn, natural) {
+function recolour(img, hue, dark, leaf, asDrawn, natural, tint) {
   const c = document.createElement('canvas');
   c.width = img.naturalWidth; c.height = img.naturalHeight;
   const x = c.getContext('2d', { willReadFrequently: true });
   x.drawImage(img, 0, 0);
-  if (asDrawn || (natural && !dark)) return c;
+  if ((asDrawn && !tint) || (natural && !dark)) return c;
+  if (tint) hue = tint[0];
   if (natural) { x.filter = 'brightness(.86) saturate(.9)'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); x.filter = 'none'; return rim(c); }
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
   for (let k = 0; k < p.length; k += 4) {
@@ -146,9 +156,12 @@ function recolour(img, hue, dark, leaf, asDrawn, natural) {
     let r = p[k] / 255, g = p[k + 1] / 255, b = p[k + 2] / 255;
     const [hh, s, v] = rgb2hsv(r, g, b);
     let w = clip((s - (dark ? 0.05 : 0.06)) / 0.12);
+    // white insides (a water drop, the moon) take a pale wash of the tint too
+    let wash = tint && tint[2] && w < 1 ? clip((v - 0.62) / 0.2) * (1 - w) : 0;
     if (leaf) w *= hh > 0.15 && hh < 0.45 ? (dark ? 0.3 : 0.35) : 1;
     if (!dark) {
-      const s2 = s * (1 - w) + Math.min(s * 1.1, 0.52) * w;
+      const s2 = tint ? s * (1 - w) + clip(s * 2.2, 0, tint[1]) * w + tint[1] * 0.5 * wash : s * (1 - w) + Math.min(s * 1.1, 0.52) * w;
+      w = Math.max(w, wash);
       const [tr, tg, tb] = hsv2rgb(hue, s2, v);
       r = tr * w + r * (1 - w); g = tg * w + g * (1 - w); b = tb * w + b * (1 - w);
     } else if (leaf) {
@@ -158,10 +171,10 @@ function recolour(img, hue, dark, leaf, asDrawn, natural) {
       r = ar * w + or * (1 - w); g = ag * w + og * (1 - w); b = ab * w + ob * (1 - w);
     } else {
       // keep the dark lines and the drawing's own colours: a gentle pull to the theme, brights dimmed for night
-      w *= 0.45;
+      w = tint ? Math.max(w * 0.9, wash) : w * 0.45;
       const h2 = w ? hh + ((((hue - hh) % 1) + 1.5) % 1 - 0.5) * w : hh;
       const v2 = v < 0.45 ? v : 0.45 + (v - 0.45) * 0.78;
-      [r, g, b] = hsv2rgb(((h2 % 1) + 1) % 1, s * 0.92, v2);
+      [r, g, b] = hsv2rgb(((h2 % 1) + 1) % 1, tint && w ? Math.max(clip(s * 1.8, 0, tint[1] * 0.85), tint[1] * 0.45 * wash) : s * 0.92, v2);
     }
     p[k] = r * 255; p[k + 1] = g * 255; p[k + 2] = b * 255;
   }
@@ -188,10 +201,10 @@ async function paint(key, hue, dark, asDrawn) {
   const rules = [];
   const made = [];
   await Promise.all([
-    ...NAMES.map(async (n) => {
-      try { const u = await toUrl(recolour(await load(base(`icons/${n}`)), hue, dark, false, asDrawn, NATURAL.has(n))); made.push(u); rules.push(`.ei-${n}{background-image:url(${u})}`); } catch { /* keep the plain one */ }
+    ...(asDrawn ? NAMES.filter((n) => TINT[n]) : NAMES).map(async (n) => {
+      try { const u = await toUrl(recolour(await load(base(`icons/${n}`)), hue, dark, false, asDrawn, NATURAL.has(n), TINT[n])); made.push(u); rules.push(`.ei-${n}{background-image:url(${u})}`); } catch { /* keep the plain one */ }
     }),
-    ...LEAVES.map(async (n) => {
+    ...(asDrawn ? [] : LEAVES).map(async (n) => {
       try { const u = await toUrl(recolour(await load(base(`leaves/leaf-${n}`)), hue, dark, true, asDrawn)); made.push(u); rules.push(`:root{--leaf-${n}:url(${u})}`); } catch { /* keep the plain one */ }
     }),
   ]);
@@ -241,8 +254,8 @@ export function applyLook(settings, accent, theme) {
   const key = `${dark}|${asDrawn}|${hue.toFixed(3)}`;
   if (key !== current) {
     current = key;
-    if (asDrawn) { styleEl.textContent = ''; urls.forEach((u) => URL.revokeObjectURL(u)); urls = []; }
-    else (window.requestIdleCallback || setTimeout)(() => paint(key, hue, dark, asDrawn));
+    // as drawn: only the few tinted icons (sun, moon, water…) are repainted
+    (window.requestIdleCallback || setTimeout)(() => paint(key, hue, dark, asDrawn));
   }
   return was !== on;
 }

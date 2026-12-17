@@ -23,7 +23,7 @@
   --scroll-strong-bg: var(--glass-strong-bg);
   --glass-border: var(--line);
   --glass-hi: transparent;
-  --glass-shadow: 0 2px 8px rgba(60, 40, 20, 0.06);
+  --glass-shadow: 0 1px 2px rgba(60, 40, 20, 0.08), 0 6px 16px -4px rgba(60, 40, 20, 0.18);
   --chip-bg: rgba(255, 255, 255, 0.6);
   font-family: 'Hanken Grotesk', 'Nunito', system-ui, sans-serif;
 }
@@ -32,7 +32,7 @@
   --card-paper: color-mix(in srgb, var(--accent) 6%, #2c221c);
   --line: color-mix(in srgb, var(--accent) 22%, transparent);
   --ink-accent: color-mix(in srgb, var(--accent) 72%, #5a4a40);
-  --glass-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -6px rgba(0, 0, 0, 0.6);
   --chip-bg: rgba(255, 255, 255, 0.05);
   /* night feeds: nothing too bright */
   --text: #ddd0c3;
@@ -176,3 +176,31 @@
 :root[data-look='drawn'] .qa-compact .quick-grid .quick { gap: 3px; border-radius: 15px; }
 :root[data-look='drawn'] .qa-big .quick-grid .quick-ico { font-size: 46px; }
 :root[data-look='drawn'] .qa-big .quick-grid .quick-label { font-size: 14px; }
+
+/* card styles in the hand-drawn look: each one a paper version (also used by the Customise previews) */
+:root[data-look='drawn'] { --sh: 60, 40, 20; --sh-a: 1; }
+:root[data-look='drawn'][data-theme='dark'] { --sh: 0, 0, 0; --sh-a: 3; }
+:root[data-look='drawn'][data-cards][data-cards], :root[data-look='drawn'] .cs[data-cards] { --glass-hi: transparent; --glass-border: var(--line); }
+:root[data-look='drawn'][data-cards='raised'][data-cards], :root[data-look='drawn'] .cs[data-cards='raised'] {
+  --glass-bg: var(--card-paper); --glass-strong-bg: var(--card-paper); --scroll-glass-bg: var(--card-paper); --scroll-strong-bg: var(--card-paper);
+  --glass-shadow: 0 1px 2px rgba(var(--sh), calc(.08 * var(--sh-a))), 0 4px 0 -1px color-mix(in srgb, var(--accent) 22%, transparent), 0 10px 22px -6px rgba(var(--sh), calc(.18 * var(--sh-a)));
+}
+:root[data-look='drawn'][data-cards='liquid'][data-cards], :root[data-look='drawn'] .cs[data-cards='liquid'] {
+  --glass-bg: color-mix(in srgb, var(--card-paper) 58%, transparent); --glass-strong-bg: color-mix(in srgb, var(--card-paper) 80%, transparent);
+  --scroll-glass-bg: var(--glass-bg); --scroll-strong-bg: var(--glass-strong-bg);
+  --glass-border: color-mix(in srgb, var(--card-paper) 70%, var(--line)); --glass-shadow: 0 8px 24px -8px rgba(var(--sh), calc(.2 * var(--sh-a)));
+}
+:root[data-look='drawn'][data-cards='frosted'][data-cards], :root[data-look='drawn'] .cs[data-cards='frosted'] {
+  --glass-bg: color-mix(in srgb, var(--card-paper) 40%, transparent); --glass-strong-bg: color-mix(in srgb, var(--card-paper) 75%, transparent);
+  --scroll-glass-bg: var(--glass-bg); --scroll-strong-bg: var(--glass-strong-bg);
+  --glass-shadow: 0 6px 20px -8px rgba(var(--sh), calc(.16 * var(--sh-a)));
+}
+:root[data-look='drawn'][data-cards='liquid'] .glass, :root[data-look='drawn'][data-cards='liquid'] .glass-strong, :root[data-look='drawn'] .glass.cs[data-cards='liquid'] { -webkit-backdrop-filter: blur(12px) saturate(140%) !important; backdrop-filter: blur(12px) saturate(140%) !important; }
+:root[data-look='drawn'][data-cards='frosted'] .glass, :root[data-look='drawn'][data-cards='frosted'] .glass-strong, :root[data-look='drawn'] .glass.cs[data-cards='frosted'] { -webkit-backdrop-filter: blur(22px) !important; backdrop-filter: blur(22px) !important; }
+:root[data-look='drawn'][data-cards='soft'][data-cards], :root[data-look='drawn'] .cs[data-cards='soft'] {
+  --glass-bg: color-mix(in srgb, var(--card-paper) 92%, transparent); --glass-strong-bg: var(--card-paper); --scroll-glass-bg: var(--glass-bg); --scroll-strong-bg: var(--card-paper);
+  --glass-border: transparent; --glass-shadow: 0 2px 6px rgba(var(--sh), calc(.05 * var(--sh-a))), 0 12px 28px -10px rgba(var(--sh), calc(.16 * var(--sh-a)));
+}
+:root[data-look='drawn'][data-cards='solid'][data-cards], :root[data-look='drawn'] .cs[data-cards='solid'] {
+  --glass-bg: var(--card-paper); --glass-strong-bg: var(--card-paper); --scroll-glass-bg: var(--card-paper); --scroll-strong-bg: var(--card-paper); --glass-shadow: none;
+}
