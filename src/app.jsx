@@ -40,6 +40,7 @@ import { scheduleOccasionReminders } from './lib/occasions.js';
 import { syncTesterReminders } from './lib/testers.js';
 import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
 import { PageTip, WelcomeHost } from './ui/Tips.jsx';
+import './lib/supplies.jsx'; // nappy changes count down nappies and wipes
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,

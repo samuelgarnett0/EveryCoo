@@ -16,6 +16,7 @@ import { Icon } from '../ui/icons.jsx';
 import { groupByDay } from './Feed.jsx';
 import { RowTime } from '../ui/who.jsx';
 import { SinceCard, GutCard } from './NappyStatus.jsx';
+import { NappyStockCard } from './NappyStock.jsx';
 import { activeGut, startGut } from '../lib/nappyAlerts.js';
 
 export const NAPPY_KINDS = [
@@ -221,7 +222,7 @@ export function NappyScreen() {
       </div>
       {!wide && <Segmented options={[{ value: 'insights', label: 'Insights' }, { value: 'history', label: 'History' }]} value={tab} onChange={setTab} />}
       <div class="tab-body" key={wide ? 'w' : tab}>
-        {wide || tab === 'insights' ? <Insights nappies={nappies} /> : <NappyHistory nappies={nappies} />}
+        {wide || tab === 'insights' ? <><Insights nappies={nappies} /><NappyStockCard /></> : <NappyHistory nappies={nappies} />}
       </div>
     </>
   );

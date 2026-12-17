@@ -6,6 +6,7 @@ import { liveFormulas, formulaInfo, formulaName, fmtAmt, stashTotals } from '../
 import { unitPlural, packCount } from '../lib/meds.js';
 import { fmtVol } from '../lib/format.js';
 import { thickener, thickInfo, fmtScoops } from '../lib/thickener.js';
+import { stockSupplyRows } from './NappyStock.jsx';
 import { Card } from '../ui/kit.jsx';
 import { MedGlyph } from '../ui/medicon.jsx';
 import { navigate, navigateTab } from '../lib/nav.js';
@@ -43,6 +44,7 @@ export function supplyItems(s) {
       go: () => navigateTab('feed', 'stock'),
     });
   }
+  out.push(...stockSupplyRows(s, () => navigate('nappy')));
   const th = thickener(s), ti = thickInfo(th);
   if (ti) out.push({
     key: 'thick', ico: <span class="sup-emoji" style={{ background: 'color-mix(in srgb, #a3e635 26%, transparent)' }}>🥄</span>,

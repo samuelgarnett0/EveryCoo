@@ -2740,3 +2740,23 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .sp-how { display: flex; justify-content: space-between; gap: 6px; }
 .sp-face { flex: 1; font-size: 1.8rem; padding: 6px 0; border-radius: 14px; border: 2px solid transparent; background: var(--chip-bg); opacity: .6; }
 .sp-face.on { opacity: 1; border-color: var(--accent); }
+
+/* ---------- Nappies & wipes stock ---------- */
+.ns-card { display: flex; flex-direction: column; gap: 10px; }
+.ns-head { display: flex; justify-content: space-between; align-items: center; }
+.ns-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 14px; background: var(--chip-bg); }
+.ns-item.off { opacity: .6; }
+.ns-main { display: flex; gap: 10px; align-items: center; text-align: left; background: none; border: 0; color: var(--text); font: inherit; padding: 0; }
+.ns-main .grow { display: flex; flex-direction: column; }
+.ns-ico { font-size: 1.5rem; }
+.ns-places { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ns-pl { font-size: .85rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--tl-ok-bg, color-mix(in srgb, #22c55e 18%, transparent)); }
+.ns-pl.warn { background: var(--tl-warn-bg, color-mix(in srgb, #f59e0b 25%, transparent)); }
+.ns-pl.bad { background: var(--tl-bad-bg, color-mix(in srgb, #ef4444 25%, transparent)); }
+.ns-acts { justify-content: flex-end; }
+.ns-grid { display: flex; flex-direction: column; gap: 8px; }
+.ns-row { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 8px; align-items: center; }
+.ns-row label { display: flex; flex-direction: column; }
+.ns-plist { display: flex; flex-direction: column; gap: 6px; }
+.ns-prow { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--chip-bg); }
+.sup-places { display: flex; flex-wrap: wrap; gap: 8px; }

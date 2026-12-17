@@ -127,6 +127,8 @@ export const defaultState = () => ({
   storybooks: [], // shared: your own books { title, pages: [mediaId], ages } – page pictures live in IndexedDB
   narrations: {}, // shared: { [storyId]: { by, pages: { [index]: mediaId }, at } }
   occasions: [],  // shared: other people's birthdays & custom events { name, kind, date MM-DD or ISO, year, emoji }
+  supplies: [],   // shared: nappies and wipes stock, counted per place (lib/supplies.jsx)
+  places: [],     // shared: places stock is kept besides home (changing bag, car…)
   formulas: [],   // shared: formula brands/types and their tubs (lib/milkStock.js)
   stash: [],      // shared: pumped milk in the fridge/freezer { ml, at, where }
   presents: [],   // shared: { occ, year, dir: give|got, title, who, childId, status, price, thanked, egg }
@@ -243,7 +245,13 @@ export function useStore(selector = (s) => s) {
 // ---------- collection helpers ----------
 const sortDesc = (arr, k) => arr.slice().sort((a, b) => b[k] - a[k]);
 
+// Side effects for new and removed records (e.g. a nappy change takes a nappy and wipes from stock).
+// Only local adds and deletes run them, never records arriving from sync.
+export const recordHooks = { add: {}, remove: {} };
+
 export function upsert(coll, item, sortKey = 'start') {
+  const isNew = !item.id || !(state[coll] || []).some((x) => x.id === item.id);
+  if (isNew && recordHooks.add[coll]) { item = { ...item, id: item.id || uid() }; item = recordHooks.add[coll](item) || item; }
   setState((s) => {
     const list = s[coll];
     const i = item.id ? list.findIndex((x) => x.id === item.id) : -1;
@@ -254,6 +262,8 @@ export function upsert(coll, item, sortKey = 'start') {
 }
 
 export function remove(coll, id) {
+  const gone = recordHooks.remove[coll] && (state[coll] || []).find((x) => x.id === id);
+  if (gone) recordHooks.remove[coll](gone);
   setState((s) => ({ [coll]: s[coll].filter((x) => x.id !== id) }));
 }
 
