@@ -23,10 +23,11 @@ export function FullnessBar({ ratio, label, small }) {
   if (ratio == null) return null;
   const w = Math.min(1.5, ratio) / 1.5;
   const over = ratio > 1;
+  const tl = ratio < 0.3 ? 'bad' : ratio < 0.6 || ratio > 1.25 ? 'warn' : 'ok';
   return (
     <div class={`fullness ${small ? 'small' : ''}`}>
       <div class="full-track">
-        <span class={`full-fill ${over ? 'over' : ''}`} style={{ width: `${w * 100}%` }} />
+        <span class={`full-fill tl-${tl} ${over ? 'over' : ''}`} style={{ width: `${w * 100}%` }} />
         <i class="full-mark" style={{ left: `${(1 / 1.5) * 100}%` }} />
       </div>
       {!small && <div class="full-label"><span>{label ?? fullnessLabel(ratio)}</span><b>{Math.round(ratio * 100)}%</b></div>}

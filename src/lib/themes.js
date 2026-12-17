@@ -52,7 +52,7 @@ export function applyTheme(settings) {
   root.dataset.glass = settings.glass;
   root.dataset.cards = settings.cards || 'raised';
   root.dataset.bganim = settings.bgAnim === false ? 'off' : 'on';
-  setTilt(settings.bgTilt !== false, settings.depth !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  setTilt(settings.bgTilt !== false);
   const st = root.style;
   g.blobs.forEach((c, i) => st.setProperty(`--b${i + 1}`, c));
   st.setProperty('--accent', g.accent);

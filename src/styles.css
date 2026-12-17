@@ -2657,11 +2657,16 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 /* full screen: one page fills the screen; the buttons float faintly over it */
 .sr-full.fullpage .sr-stage { padding: 4px; }
 .sr-full.fullpage .bk-page { box-shadow: none; }
-/* depth: tilt the phone and the cards float above the page; the leaves behind drift the other way */
-:root[data-depth='on'] .scroller .card, :root[data-depth='on'] .scroller .quick {
-  translate: calc(var(--tx, 0) * 3px) calc(var(--ty, 0) * 3px);
-  box-shadow: calc(var(--tx, 0) * -7px) calc(7px + var(--ty, 0) * -5px) 18px -6px rgba(0, 0, 0, .4) !important;
+
+/* traffic-light bars: muted watercolour red / amber / green so you can see at a glance */
+:root { --tl-bad: #c4776a; --tl-bad2: #d99a8c; --tl-warn: #cf9f56; --tl-warn2: #e2bd85; --tl-ok: #86a77c; --tl-ok2: #a9c19e; }
+:root[data-theme='dark'] { --tl-bad: #a86558; --tl-bad2: #b98172; --tl-warn: #ad8546; --tl-warn2: #bf9c66; --tl-ok: #6f8c66; --tl-ok2: #879f7d; }
+.full-fill.tl-ok, .progress span.tl-ok, .stock.ok .stock-bar span, .sup-row.ok .stock-bar span, .dose-dots.tl-ok span.on { --tl: var(--tl-ok); --tl2: var(--tl-ok2); }
+.full-fill.tl-warn, .stock.warn .stock-bar span, .sup-row.warn .stock-bar span, .dose-dots.tl-warn span.on { --tl: var(--tl-warn); --tl2: var(--tl-warn2); }
+.full-fill.tl-bad, .progress span.over, .stock.bad .stock-bar span, .sup-row.bad .stock-bar span, .dose-dots.tl-bad span.on { --tl: var(--tl-bad); --tl2: var(--tl-bad2); }
+:root .full-fill[class*='tl-'], :root .progress span.tl-ok, :root .progress span.over, :root .stock .stock-bar span, :root .sup-row[class*='ok'] .stock-bar span, :root .sup-row.warn .stock-bar span, :root .sup-row.bad .stock-bar span, :root .dose-dots[class*='tl-'] span.on {
+  background: radial-gradient(circle at 20% 40%, rgba(255,255,255,.22), transparent 40%), radial-gradient(circle at 70% 70%, rgba(0,0,0,.10), transparent 45%), linear-gradient(90deg, var(--tl2), var(--tl)) !important;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.08) !important;
 }
-:root[data-depth='on'][data-theme='light'] .scroller .card, :root[data-depth='on'][data-theme='light'] .scroller .quick { box-shadow: calc(var(--tx, 0) * -7px) calc(7px + var(--ty, 0) * -5px) 18px -8px rgba(70, 45, 30, .28) !important; }
-:root[data-depth='on'] .look-leaves { translate: calc(var(--tx, 0) * -8px) calc(var(--ty, 0) * -8px); }
-:root[data-depth='on'] .lf-g, :root[data-depth='on'] .lf-h { translate: calc(var(--tx, 0) * -6px) calc(var(--ty, 0) * -6px); }
+.stock.warn .stock-txt { color: var(--tl-warn); }
+.stock.bad .stock-txt { color: var(--tl-bad); }

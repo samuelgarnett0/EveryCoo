@@ -299,7 +299,6 @@ function LookSettings() {
           <Toggle label="Moving background" sub="The glow slowly drifts behind everything. Turn off to save battery" value={st.bgAnim !== false} onChange={(v) => set({ bgAnim: v })} />
           <Toggle label="Tilt to move the glow" sub="Tilt your phone and the glow shifts a little, as if it sits behind the screen" value={st.bgTilt !== false} onChange={(v) => set({ bgTilt: v })} />
         </> : <ProRow ico="🌊" title="Moving background" sub="The glow slowly drifts, and shifts as you tilt your phone" />}
-        <Toggle label="Cards float above the background" sub="Tilt your phone and the cards shift a little with soft moving shadows, as if they sit above the page" value={st.depth !== false} onChange={(v) => set({ depth: v })} />
         <Toggle label="Haptic feedback" value={st.haptics} onChange={(v) => set({ haptics: v })} />
       </Card>
     </div>

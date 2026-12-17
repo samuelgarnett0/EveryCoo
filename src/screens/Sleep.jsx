@@ -163,7 +163,7 @@ export function SleepTimerCard({ size }) {
         </div>
         {small && <EarlierPill open={earlier} set={setEarlier} label="Already asleep?" />}
       </div>
-      {p.awakeSince && p.nextNap && <div class="progress"><span style={{ width: `${Math.min(100, ((now - p.awakeSince) / p.wakeWindow) * 100)}%` }} class={now - p.awakeSince > p.wakeWindow ? 'over' : ''} /></div>}
+      {p.awakeSince && p.nextNap && <div class="progress"><span style={{ width: `${Math.min(100, ((now - p.awakeSince) / p.wakeWindow) * 100)}%` }} class={now - p.awakeSince > p.wakeWindow ? 'over' : 'tl-ok'} /></div>}
       <NextSleepPill p={p} now={now} />
       {small && earlier && <AgoStart bare />}
       <div class="row gap">

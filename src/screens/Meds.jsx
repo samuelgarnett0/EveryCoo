@@ -630,7 +630,7 @@ export function MedCard({ med, compact, delay = 0 }) {
           {others.length > 0 && <div class="muted small shared-line">🧴 Same {packWord(med)} as {others.map((k) => { const l = childDoses(s, k.id).filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t)[0]; return `${k.name || 'baby'}${l ? ` (their last dose ${ago(l.t)})` : ''}`; }).join(', ')} · doses are counted separately</div>}
         </div>
       </div>
-      {med.max24 > 0 && <div class="dose-dots">{Array.from({ length: med.max24 }, (_, i) => <span key={i} class={i < st.in24 ? 'on' : ''} style={{ '--c': med.color }} />)}</div>}
+      {med.max24 > 0 && <div class={`dose-dots ${st.limitHit ? 'tl-bad' : st.safeNow ? 'tl-ok' : 'tl-warn'}`}>{Array.from({ length: med.max24 }, (_, i) => <span key={i} class={i < st.in24 ? 'on' : ''} style={{ '--c': med.color }} />)}</div>}
       <StockGauge med={med} info={info} />
       {recent.length > 0 && (
         <div class="med-recent">

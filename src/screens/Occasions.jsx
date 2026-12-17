@@ -203,7 +203,7 @@ function OccasionDetail({ occKey, close }) {
             <label class="budget-in">Budget £<input class="input" type="number" inputMode="decimal" min="0" value={budget ?? ''} placeholder="none"
               onChange={(e) => { const v = e.currentTarget.value; setState((st) => ({ settings: { ...st.settings, budgets: { ...(st.settings.budgets || {}), [budgetKey]: v === '' ? undefined : +v } } })); }} /></label>
           </div>
-          {budget > 0 && <div class="progress"><span class={spent > budget ? 'over' : ''} style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} /></div>}
+          {budget > 0 && <div class="progress"><span class={spent > budget ? 'over' : 'tl-ok'} style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} /></div>}
           {give.length ? STATUS.map((st) => {
             const items = give.filter((p) => (p.status || 'idea') === st.value);
             if (!items.length) return null;
