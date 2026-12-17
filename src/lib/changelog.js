@@ -1,11 +1,17 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.7';
+export const VERSION = '1.0.8';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.8', stage: 'release', title: 'Cards that float', was: null,
+    items: [
+      'Tilt your phone and the cards float a little above the page, with soft shadows that move and leaves that drift behind. Turn it off in Customise → Cards float above the background. It stays off if your phone is set to reduce motion.',
+    ],
+  },
   {
     v: '1.0.7', stage: 'release', title: 'Lots more hand-drawn pictures', was: null,
     items: [

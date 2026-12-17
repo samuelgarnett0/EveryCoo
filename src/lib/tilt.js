@@ -4,7 +4,7 @@
 // you scroll or a sheet is open (so the frosted cards don't have to redraw), and stops when off.
 const MAX_X = 4;   // vw
 const MAX_Y = 3;   // vh
-let on = false, base = null, target = [0, 0], cur = [0, 0], raf = 0, last = 0;
+let on = false, glowOn = false, depthOn = false, base = null, target = [0, 0], cur = [0, 0], raf = 0, last = 0, lastN = [0, 0], lastG = [0, 0];
 
 const clamp = (v) => Math.max(-1, Math.min(1, v));
 
@@ -25,16 +25,31 @@ function frame(t) {
   const nx = cur[0] + (target[0] - cur[0]) * 0.12;
   const ny = cur[1] + (target[1] - cur[1]) * 0.12;
   const px = (v, unit) => (unit === 'vw' ? v * window.innerWidth : v * window.innerHeight) / 100;
-  if (Math.abs(px(nx - cur[0], 'vw')) < 0.5 && Math.abs(px(ny - cur[1], 'vh')) < 0.5) return;
   cur = [nx, ny];
-  root.style.setProperty('--tilt-x', `${nx.toFixed(2)}vw`);
-  root.style.setProperty('--tilt-y', `${ny.toFixed(2)}vh`);
+  // depth: the cards float a little with the tilt and their shadows slide the other way (-1 to 1)
+  const tx = nx / MAX_X, ty = ny / MAX_Y;
+  if (depthOn && (Math.abs(tx - lastN[0]) > 0.02 || Math.abs(ty - lastN[1]) > 0.02)) {
+    lastN = [tx, ty];
+    root.style.setProperty('--tx', tx.toFixed(3));
+    root.style.setProperty('--ty', ty.toFixed(3));
+  }
+  if (glowOn && (Math.abs(px(nx - lastG[0], 'vw')) >= 0.5 || Math.abs(px(ny - lastG[1], 'vh')) >= 0.5)) {
+    lastG = [nx, ny];
+    root.style.setProperty('--tilt-x', `${nx.toFixed(2)}vw`);
+    root.style.setProperty('--tilt-y', `${ny.toFixed(2)}vh`);
+  }
 }
 
-export function setTilt(enable) {
-  if (enable === on || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return;
-  on = enable;
+/** glow: the Modern glow shifts. depth: cards float above the background (see .depth in styles). */
+export function setTilt(glow, depth = false) {
+  if (typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return;
   const root = document.documentElement;
+  if (!depth && depthOn) { root.style.setProperty('--tx', '0'); root.style.setProperty('--ty', '0'); lastN = [0, 0]; }
+  glowOn = glow; depthOn = depth;
+  root.dataset.depth = depth ? 'on' : 'off';
+  const enable = glow || depth;
+  if (enable === on) return;
+  on = enable;
   if (on) {
     base = null;
     window.addEventListener('deviceorientation', orient, { passive: true });

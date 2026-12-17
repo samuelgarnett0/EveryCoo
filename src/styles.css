@@ -2657,3 +2657,11 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 /* full screen: one page fills the screen; the buttons float faintly over it */
 .sr-full.fullpage .sr-stage { padding: 4px; }
 .sr-full.fullpage .bk-page { box-shadow: none; }
+/* depth: tilt the phone and the cards float above the page; the leaves behind drift the other way */
+:root[data-depth='on'] .scroller .card, :root[data-depth='on'] .scroller .quick {
+  translate: calc(var(--tx, 0) * 3px) calc(var(--ty, 0) * 3px);
+  box-shadow: calc(var(--tx, 0) * -7px) calc(7px + var(--ty, 0) * -5px) 18px -6px rgba(0, 0, 0, .4) !important;
+}
+:root[data-depth='on'][data-theme='light'] .scroller .card, :root[data-depth='on'][data-theme='light'] .scroller .quick { box-shadow: calc(var(--tx, 0) * -7px) calc(7px + var(--ty, 0) * -5px) 18px -8px rgba(70, 45, 30, .28) !important; }
+:root[data-depth='on'] .look-leaves { translate: calc(var(--tx, 0) * -8px) calc(var(--ty, 0) * -8px); }
+:root[data-depth='on'] .lf-g, :root[data-depth='on'] .lf-h { translate: calc(var(--tx, 0) * -6px) calc(var(--ty, 0) * -6px); }

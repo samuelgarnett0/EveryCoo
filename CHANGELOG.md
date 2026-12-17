@@ -2,6 +2,10 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.8 · Cards that float
+
+- Tilt your phone and the cards float a little above the page, with soft shadows that move and leaves that drift behind. Turn it off in Customise → Cards float above the background. It stays off if your phone is set to reduce motion.
+
 ## 1.0.7 · Lots more hand-drawn pictures
 
 - About 50 new hand-drawn pictures replace the emoji that were left: baby faces for the tummy, allergy and symptom screens, family, home, nursery and hospital, potty and school things, and everyday buttons like edit, delete and tips.
