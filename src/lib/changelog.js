@@ -1,11 +1,26 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.11';
+export const VERSION = '1.0.12';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.12', stage: 'release', title: 'Ready for anything', was: null,
+    items: [
+      'Emergency card for each child: NHS number, date of birth, GP surgery and phone, blood group, allergies (from Allergies), current and regular medicines with doses (from Health) and who to call. Full screen with big text, works offline, and shares as a PDF. Open it from the child\'s profile or the Emergency card on Today. Free.',
+      'Feed thickener: set it up once in Feeding settings (scoops per 100 ml or per bottle, tin size, when to warn). "Thickener added" is ticked on bottles and made-up bottles, the scoops come off the tin, the tin shows in Supplies with New tin, and thickened bottles get a tag in history and reports. Free.',
+      'Sleep plan (from 6 months): choose gradual retreat, the kissing game, controlled comforting or bedtime fading, a start night and a pace. See tonight\'s step, log how bedtime went, and watch settling time come down. A hard night holds the step for longer. On the Sleep page, and as a Today card.',
+      'Nappies and wipes stock: they count down as you log changes, with pack sizes and New pack. Add places like the changing bag or grandparents\', each with its own count and low warning; changes take from the usual place, with a quick switch, and Moved some over moves stock between places.',
+      'Medicines added to a bottle: tick a sachet or drops under "Added to this bottle" and it\'s logged as a dose with the usual double-dose checks and stock. After a few days of the same habit (first, last or every bottle) it offers to tick it for you. Deleting the bottle asks whether to delete the dose too.',
+      'Home-screen widgets: the Quick log widget resizes to any shape, wide, tall or square, with buttons, icons and words that grow or shrink to fit. New card widgets for the next feed, sleep, nappies and medicines. The small 2×2 widget stays free.',
+      'Voice and shortcuts: press and hold the app icon for Wet nappy, Dirty nappy, Start a nap and Baby woke up. Google Assistant phrases like "log a wet nappy on EveryCoo" are set up and will work once Google supports them for the app. Every one shows a notification with Undo.',
+      'Pull down from the top of a page to sync family sharing straight away.',
+      'Changing a bottle feed\'s amount now updates what\'s left in its made-up bottle.',
+      'Hand-drawn: Customise\'s card style previews and glow slider now look papery too.',
+    ],
+  },
   {
     v: '1.0.11', stage: 'release', title: 'Softer colours, bolder lines', was: null,
     items: [

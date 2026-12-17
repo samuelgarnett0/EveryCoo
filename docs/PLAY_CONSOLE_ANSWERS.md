@@ -202,7 +202,7 @@ No declaration needed: the app uses Android's photo picker and doesn't ask for `
 
 1. **Testing → Internal testing → Create new release.** Upload `everycoo-play.aab` from the `latest-dev` release.
    Keep **Play App Signing** on.
-2. Release name: `1.0.11 (105)`. Release notes:
+2. Release name: `1.0.12 (106)`. Release notes:
 ```
 <en-GB>
 The first Play Store release of EveryCoo: a calm, private baby tracker for feeds, sleep, nappies, medicines and more.

@@ -2,9 +2,6 @@
 
 A running list of what goes in the next release. Nothing here is built yet; build when told, push only when told.
 
-1. **Pull down to refresh.** Pulling down from the top of a page shows a round refresh circle with an arrow that spins, and syncs family sharing (Google Drive) straight away. When it's done it shows "Up to date", or how many updates came in.
-2. **Editing a feed updates the bottle.** If a bottle feed's amount is changed afterwards, the amount left in that made-up bottle changes to match (both ways), so the "left in the bottle" figure stays right.
-3. **More hand-drawn icons.** Only the occasions set is left (see `branding/icons-needed.md`).
-4. **Customise matches Hand-drawn.** In the Hand-drawn style, the card-style previews (Raised, Liquid glass, Frosted glass, Soft, Solid) and the glow intensity slider still look Modern (glassy cards, gradient blobs, dark track). Redraw them flat and papery in the theme colour, like the theme swatches. Modern stays as it is.
-5. **Sort the home-screen widget.** Details to follow (there's a related entry in the idea log the user will send).
-6. **Hand-drawn baby faces that match the child.** When the drawn faces arrive (one sheet per skin tone and hair style, each with the same set of expressions), the child picks their face once and every face shown for that child (header, tummy card, moods, symptom helper) uses their own version. Parent faces (wellbeing) stay generic. Emoji avatars stay for Modern.
+1. **More hand-drawn icons.** Only the occasions set is left (see `branding/icons-needed.md`).
+2. **Hand-drawn baby faces that match the child.** When the drawn faces arrive (one sheet per skin tone and hair style, each with the same set of expressions), the child picks their face once and every face shown for that child (header, tummy card, moods, symptom helper) uses their own version. Parent faces (wellbeing) stay generic. Emoji avatars stay for Modern.
+3. **Search for medicines.** A search box when adding a medicine (name, form, strength) from a UK source, once a source is chosen (see the options in the 1.0.12 notes). Free.

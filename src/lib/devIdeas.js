@@ -66,12 +66,6 @@ export const DEV_IDEAS = [
 
   // ---- New features ----
   {
-    id: 'emergency', area: 'New features', title: 'Emergency card',
-    summary: 'NHS number, GP, blood group, allergies and medicines on one screen',
-    detail: 'One screen to show a babysitter, nursery or A&E: the child\'s NHS number, date of birth, GP surgery and phone, blood group, allergies, regular medicines and their doses, and parents\' contact numbers. Reachable in one tap from the child\'s profile, a Today card and the widget, and works offline. Could be shared as a PDF.',
-    prompt: ask('An "Emergency card" for each child: NHS number, date of birth, GP surgery and phone, blood group (optional), allergies (from the Allergies page), current and regular medicines with doses (from Health), and parents\' names and phone numbers. One tap from the child\'s profile and as a Today card, full screen and readable at arm\'s length, offline, and shareable as a PDF. Free.'),
-  },
-  {
     id: 'journal', area: 'New features', title: 'Notes and journal',
     summary: 'A free-text "today was…" entry for any day, shown in Look back',
     detail: 'A short diary entry for any day, with an optional photo and mood. Shows on that day in the history, in Look back with key moments, and can be exported in the PDF record.',
@@ -90,12 +84,6 @@ export const DEV_IDEAS = [
     prompt: ask('A "Babysitter Mode" quick share: one tap builds a short plain-text summary for a babysitter (usual feed times and amounts, nap times and bedtime from the last week\'s pattern, allergies from the Allergies page, current medicines with doses and when each was last given, emergency contacts and GP number), shows a preview with a tick box per section, then copies it to the clipboard or opens the Android share sheet (WhatsApp first). Put it next to the PDF reports in Export and as a Quick log button. Free.'),
   },
   {
-    id: 'voice', area: 'New features', title: 'Voice logging with Google Assistant',
-    summary: '"Hey Google, log a wet nappy on EveryCoo" when both hands are full',
-    detail: 'Hands-free logging through Google Assistant on Android: "log a wet nappy", "start a nap", "baby woke up", "log a 120 ml bottle". Built with Android App Actions (shortcuts.xml capabilities) that open the existing everycoo:// links and log straight away, with a toast or notification to confirm. Siri Shortcuts would come with an iPhone version, which doesn\'t exist yet.',
-    prompt: ask('Voice logging with Google Assistant on Android: add App Actions (res/xml/shortcuts.xml capabilities, with a custom intent or built-in intents where they fit) so "Hey Google, log a wet nappy on EveryCoo", "start a nap on EveryCoo", "baby woke up on EveryCoo" and "log a 120 ml bottle on EveryCoo" log immediately through everycoo:// deep links (reuse the widget/notification link handling), then confirm with a short notification that has an Undo button. Also add matching static app shortcuts (long-press the app icon). Tell me which phrases Google supports and how to test them before publishing.'),
-  },
-  {
     id: 'pre-baby', area: 'New features', title: 'Pre-baby checklist and pregnancy moments',
     summary: 'Hospital bag and paperwork checklists, plus scan pictures, bump photos and pregnancy moments before the due date',
     detail: 'For parents who install EveryCoo before the baby arrives: a "Getting ready" page with a due date countdown and ready-made lists to tick off. Hospital bag (for mum, for baby, for the birth partner), nursery and sleep (cot, moses basket, blackout blind, room thermometer), feeding (whatever way you plan, with no pressure on any one way), out and about (car seat fitted, pram), and things to sort (birth plan, maternity and paternity leave, register the birth within 42 days, add baby to the GP, Child Benefit). Alongside the lists, a pregnancy timeline: save scan pictures (12 and 20 week scans, any extra ones) with the date and week, weekly bump photos shown side by side, first kicks, the gender reveal if they have one, and midwife appointments with notes. You can add, hide and reorder checklist items, both parents can see what\'s done through sharing, and once the baby is born the checklist tucks itself away while the scans and bump photos move into Moments as "Before you were born".',
@@ -108,12 +96,6 @@ export const DEV_IDEAS = [
     prompt: ask('App icon colours as a reward: add a few ready-made icon colours (matching the main accent palettes) as Android activity-alias entries, each with its own adaptive icon, and switch between them with a small native plugin (PackageManager.setComponentEnabledSetting, one alias enabled at a time, DONT_KILL_APP). Offer them in Customise as "App icon", with an option to follow the accent colour. Lock them behind a reward: the first anniversary of installing EveryCoo, or milestones like 100 feeds logged, logging every day for a month, or baby\'s first birthday, with a small celebration when one unlocks. Show a note that the home-screen icon may move or the app may restart. Keep the default icon for the store listing. Tell me what Play allows and how it behaves on Samsung launchers before building.'),
   },
   {
-    id: 'thickener', area: 'New features', title: 'Feed thickener with the bottles',
-    summary: 'Thickener (e.g. for reflux) tracked like a medicine but added to bottles, with scoops left in the tin',
-    detail: 'Some babies have a prescribed or recommended thickener added to their milk. It behaves like a medicine (an amount per bottle, a tin that runs out, a prescription to reorder) but it is given in the bottle, not as a dose. Set it up once (name, scoops per amount of milk, tin size), then logging or making a bottle asks "Thickener added?" (on by default once set up), works out the scoops for that bottle\'s size, and takes them off the tin. The tin shows in Supplies and in the stock reminders like formula and medicines, and the bottle row shows a small "thickened" tag.',
-    prompt: ask('Feed thickener with the bottles: let parents set up a thickener (name, how many scoops per 100 ml or per bottle, scoops or grams in a tin, low-stock warning) under Feed settings. When a bottle is logged or made, show "Thickener added" (on by default once set up), work out the scoops for that bottle\'s amount and take them off the tin, like formula tracking. Show the tin in the Supplies card and stock reminders, offer "New tin" when it runs out, and tag thickened bottles in history and reports ("thickened"). Keep any advice to "follow your GP, health visitor or pharmacist". Free.'),
-  },
-  {
     id: 'med-search', area: 'New features', title: 'Find medicines by searching',
     summary: 'Type a name and pick the medicine: strength, form, ingredients and dosing filled in for you',
     detail: 'Instead of typing every detail by hand, search for the medicine ("Calpol infant", "ibuprofen 100mg/5ml") and pick it from a list with its picture. EveryCoo fills in the strength, whether it\'s a liquid, tablet, sachet and so on, the active ingredients (so the double-dose check knows that two different brands are both paracetamol) and the usual pack size. Parents still check and confirm the dose for their child. It needs a trustworthy UK source: the NHS medicines pages, the dm+d (the NHS dictionary of medicines and devices) or the openFDA/EMA data. Searching would need the internet; everything picked is saved on the phone.',
@@ -124,24 +106,6 @@ export const DEV_IDEAS = [
     summary: 'Log feeds, nappies and sleep from your wrist, and see the next feed or dose at a glance',
     detail: 'A small companion app for Wear OS watches (Galaxy Watch, Pixel Watch). One-tap buttons for the logs you use most (wet, dirty, bottle, breast left/right, start and stop sleep), the running feed or sleep timer, and a glance at the next feed, nap and when the next medicine dose is allowed. A watch face tile and complication show the time since the last feed. Everything goes through the phone, so nothing new leaves the family. Apple Watch would come with an iPhone version.',
     prompt: ask('A Wear OS companion app for EveryCoo: a small native Kotlin/Compose for Wear OS module in the same Android project, paired with the phone app through the Wearable Data Layer (MessageClient/DataClient), no internet or account. On the watch: buttons for the quick logs (wet, dirty, bottle with an amount, breast left/right, start/stop sleep), the running timer with Stop, and a glance at the next feed, nap and next allowed medicine dose; plus a Tile and a complication showing time since the last feed. Logs are sent to the phone, which saves them through the same code as the widgets and notification buttons, and the phone sends a small summary back after each change. Check what Google Play needs for a Wear OS listing and tell me before publishing.'),
-  },
-  {
-    id: 'sleep-plan', area: 'New features', title: 'Sleep training plan',
-    summary: 'Pick a gentle method and follow a night-by-night plan, with how each night went',
-    detail: 'Builds on the sleep training tips. Choose a method (gradual retreat, kissing game, controlled comforting, bedtime fading), a start night and who is doing bedtime. Each night shows the step for tonight (where the chair goes, how long between checks) and a quick log afterwards: how long to settle, wake-ups, how it felt. A small chart shows settling time coming down, and it suggests holding a step for longer if a night was hard. Shared with the other carer so everyone does the same thing. Age-aware: not offered under 6 months.',
-    prompt: ask('A sleep training plan in EveryCoo, building on the "Sleep training and settling" tips sheet in src/screens/Sleep.jsx. Per child: pick a method (gradual retreat, kissing game, controlled comforting, bedtime fading), a start date and a pace. Each night shows tonight\'s step and a quick after-bedtime log (time to settle, wake-ups, how it went 1–5), stored in a new per-child key added to CHILD_KEYS and the backup. A card on the Sleep page and an optional Today card show tonight\'s step and a settling-time chart. Hold a step longer after a hard night. Gentle, NHS-friendly wording, not offered under 6 months, and links to the health visitor. Add it to search, FEATURES.md and the changelog.'),
-  },
-  {
-    id: 'stock-places', area: 'New features', title: 'Nappy stock, and stock in more than one place',
-    summary: 'Track nappies and wipes, and where things are kept: changing bag, changing table, cupboard, nursery',
-    detail: 'Adds nappies (by size) and wipes to Supplies, counting down as nappies are logged. Any stock, medicines included, can be split across places: "Calpol: 1 bottle in the kitchen cupboard, 1 in the changing bag", "Size 4 nappies: 30 on the changing table, 6 in the bag". When you log a nappy or a dose you can say where it came from (it remembers the usual place), and the Supplies card warns when one place runs low ("Only 2 nappies left in the changing bag") even if there are plenty at home, with a "Moved some over" button to top it up. Good for nursery or grandparents\' houses too.',
-    prompt: ask('Stock in more than one place in EveryCoo. 1) Add nappies (by size) and wipes as trackable supplies that count down when a nappy is logged, with a pack size and "New pack" restock, shown on the Supplies card. 2) Let any stock (nappies, wipes, formula, medicines) be split across named places the family sets up (changing bag, changing table, kitchen cupboard, nursery, grandparents). Each place has its own count and low level; logging a nappy or a dose takes from the usual place for that item, with a quick switch to another place. The Supplies card warns per place ("Only 2 nappies left in the changing bag") and offers "Moved some over" to transfer between places. Keep the existing single-count stock working unchanged for anyone who doesn\'t use places. Sync places through the usual sharing. Add to search, FEATURES.md and the changelog.'),
-  },
-  {
-    id: 'bottle-additives', area: 'New features', title: 'Medicines added to bottles',
-    summary: 'Log a sachet (like Gaviscon Infant) as part of a bottle, counted as a dose, and spot the pattern',
-    detail: 'Some medicines go in the bottle, like infant reflux sachets mixed into a feed. When logging a bottle, an "Added to this bottle" row lets you pick one of your medicines (sachets, powders, drops). It saves the bottle and the dose together, so the dose counts towards the medicine\'s safety limits (maximum a day, gap between doses) and stock, and the bottle shows a small medicine badge in the history. After a few days, if it\'s always added to the same bottle (for example the first of the day, or every bottle), EveryCoo asks "Add Gaviscon to the first bottle each day?" and from then on pre-fills it, with a reminder if that bottle is logged without it.',
-    prompt: ask('Let medicines be added to bottles in EveryCoo. In the bottle form (and made-bottle flow) add an optional "Added to this bottle" picker listing the child\'s medicines whose form suits it (sachet, powder, drops). Saving creates the bottle feed and a linked dose (dose.feedId, feed.addedMedIds) so the dose goes through the same safety checks (daily maximum, minimum gap) and stock tracking as any dose, with the same warnings before saving. Show a small medicine badge on the bottle in history and on Today; deleting the bottle asks whether to delete the dose too. Pattern spotting: after 3+ days, if a medicine is added to the same bottle slot each day (first bottle of the day, last bottle, or every bottle), show a one-time prompt to make it automatic; then pre-fill it on that bottle and nudge if that bottle is logged without it. Add to search, FEATURES.md and the changelog.'),
   },
   {
     id: 'clothes-changes', area: 'New features', title: 'Clothes changes',
@@ -249,24 +213,6 @@ export const DEV_IDEAS = [
   },
 
   // ---- Home-screen widgets ----
-  {
-    id: 'widget-vertical', area: 'Widgets', title: 'Tall (vertical) widget',
-    summary: 'A tall, narrow widget option as well as the wide ones',
-    detail: 'A portrait layout for the Quick log widget: a column of buttons (2 wide) with the latest feed, nappy and sleep at the top, for people who keep a narrow strip down the side of their home screen.',
-    prompt: mock('A vertical (tall, narrow) layout for the Android home-screen Quick log widget: buttons stacked 1–2 wide, with the latest feed, nappy and sleep at the top. Show me the picture first, then build it as a new widget size option.'),
-  },
-  {
-    id: 'widget-resize', area: 'Widgets', title: 'Drag to resize, more buttons as it grows',
-    summary: 'Resize the widget on the home screen and it fills the space with more quick logs',
-    detail: 'The widgets become resizable from the home screen (long-press, drag the handles). As a widget gets bigger it shows more Quick log buttons in the order you chose, and as it shrinks it drops the last ones, instead of having fixed small and big widgets.',
-    prompt: ask('Make the Android home-screen widgets resizable (resizeMode horizontal|vertical, sensible min/max cells). Use the widget\'s current size (onAppWidgetOptionsChanged / getAppWidgetOptions) to show as many Quick log buttons as fit, in the user\'s chosen order, adding buttons as it grows and dropping the last ones as it shrinks. Keep the existing small and big widgets working for people who already placed them.'),
-  },
-  {
-    id: 'widget-cards', area: 'Widgets', title: 'Key Today cards as widgets',
-    summary: 'Up next, Tummy, Sleep timer, Supplies, medicine due… on the home screen',
-    detail: 'Some of the key Today cards as their own widgets: Up next (next feed/nap estimate), Tummy, the Sleep timer with start/stop, Supplies (what\'s running low), medicine due, and Today so far. Each updates when you log something, and tapping opens that part of the app.',
-    prompt: mock('Home-screen widgets for some of the key Today cards: Up next, Tummy, Sleep timer (with start/stop), Supplies, Medicine due and Today so far. Show me pictures of each first so I can pick which to build; then build the chosen ones, updating when anything is logged and opening the right page when tapped.'),
-  },
   {
     id: 'widget-styles', area: 'Widgets', title: 'Widget styles, plain by default',
     summary: 'A few widget looks to pick from, with the solid default style first instead of glass',

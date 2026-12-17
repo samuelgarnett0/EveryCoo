@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.11. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.12. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -54,6 +54,8 @@ These tags show the *current* split, which is what's up for discussion.
 | **Formula brand and type** on each bottle (first infant, hungry, comfort, anti-reflux, lactose-free, hypoallergenic, follow-on, growing-up, goat, other; powder or ready-to-feed) | FREE |
 | **Formula stock**: counts down the tub in grams from the scoop size when bottles are made (not per feed), spare tubs, days left at your rate, low-stock and opened-too-long reminders | FREE (suggested; could be PRO) |
 | **Pumped milk stash**: pump sessions into fridge or freezer, breast-milk bottles take from it (thawed, then oldest), NHS use-by times, use-first reminders, freeze/thaw/throw away | FREE (suggested; could be PRO) |
+| **Feed thickener**: name, scoops per 100 ml or per bottle, tin in scoops or grams, low warning; "Thickener added" on bottles and made-up bottles (on by default once set up), scoops taken off the tin, tin in Supplies with New tin, "thickened" tag in history and reports; advice to follow the GP, health visitor or pharmacist | FREE |
+| **Medicines added to a bottle**: "Added to this bottle" for sachets and drops logs a linked dose with the usual double-dose checks and stock; badge on the bottle; deleting the bottle asks about the dose; after 3+ days of the same habit (first, last or every bottle) offers once to tick it automatically | FREE |
 | Trends and charts (milk and feeds day by day) | PRO |
 | Solids: food pictures, nutrition, weaning guide, allergen warnings | FREE |
 
@@ -68,6 +70,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Sleep predictions (wake windows, nap sweet spots, likely wake and bedtime) | FREE |
 | **Nap suggestions per child**: Auto, One a day or Off (bedtime, night and wake estimates carry on). Auto is age-aware: from 18 months it suggests one nap a day if that's what's logged, and from 2 it pauses nap suggestions after a week with no naps | FREE |
 | **Sleep training and settling** tips: bedtime routine, gradual retreat, the kissing game, controlled comforting, toddler clocks, when naps stop, when to get help, with NHS and safer sleep links | FREE |
+| **Sleep plan** (from 6 months, per child): gradual retreat, kissing game, controlled comforting or bedtime fading; start night and pace; tonight's step; after-bedtime log (settle time, wake-ups, how it went 1–5); a hard night holds the step; settling-time chart; Sleep page card and optional Today card; NHS link and health visitor wording | FREE |
 | Week view (seven days of sleep and feeds side by side) | PRO |
 | **Sleep sounds**, generated on the phone, keep playing with the screen off, with a volume control and a fade-out timer. White noise and Shush are free | FREE (2 sounds) |
 | All sleep sounds: pink, brown, rain, waves, heartbeat, womb, fan | PRO |
@@ -83,6 +86,8 @@ These tags show the *current* split, which is what's up for discussion.
 | **Since the last wee / poo** tiles that turn amber then red; alerts for too long without either (age-based, adjustable per child, phone notification, quiet overnight); Today banner | FREE |
 | **Tummy**: mark constipation or a diarrhoea episode, with time since, poo count, NHS tips; past episodes; one-tap suggestion from hard or watery poos | FREE |
 | Nappy chart (wet and dirty per day) | PRO |
+| **Nappies and wipes stock**: count down on every change (1 nappy, wipes per wet or dirty change), sizes, pack size and New pack, low warnings, shown in Supplies | FREE |
+| **Stock in places** (changing bag, car, grandparents'…): a count and low warning per place, a usual place with a quick switch after logging, Moved some over; synced through sharing | FREE |
 
 ## 5. Health
 
@@ -90,6 +95,7 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | **Medicines**: as-needed, required (scheduled) or no longer needed; dose, unit, strength, minimum gap, maximum per 24 h | FREE |
 | Double-dose protection: big red alert, who gave the last dose, 3-second hold to override; "Not due yet" warning for required meds | FREE |
+| **Emergency card** per child: NHS number (checked), date of birth, GP and phone, blood group, allergies, current and regular medicines with doses, parents and phones, notes; full screen with big text, offline, share as PDF; from the child's profile, the switcher, search and a Today card | FREE |
 | Scheduled medicine reminders, overdue alerts, and reminders that follow a partner's logged doses | FREE |
 | Medicine photos, icons (bottle, syringe, drops, tablets…), colours, tinted dose history | FREE |
 | Coloured edges on every history row, a clearly different colour for each kind of log | FREE |
@@ -166,8 +172,13 @@ These tags show the *current* split, which is what's up for discussion.
 | Card sizes: every movable card (Today and page cards, and page cards placed on Today) has S/M/L. Charts: S = today + usual + sparkline, M = 7-day bars, L = 4-week tracking graph with weekly average, highs/lows and week-on-week change | FREE to view; arranging is PRO |
 | Card style: Raised (3D shadow, the default) is free; Liquid glass, Frosted glass, Soft and Solid are Pro | FREE (Raised); PRO for the rest |
 | Animation style: Smooth (default) is free; Bouncy and Calm are Pro. Blur setting and reduced motion are free | FREE (Smooth); PRO for Bouncy/Calm |
-| Small home-screen widget (first 4 Quick log buttons, standard look) | FREE |
-| Large widget (8 buttons plus latest times), choosing widget buttons, clear/glassy/solid styles and glow | PRO |
+| Small 2×2 home-screen widget (first 4 Quick log buttons, standard look) | FREE |
+| **App shortcuts**: press and hold the app icon for Wet nappy, Dirty nappy, Start a nap, Baby woke up; each logs straight away with an Undo notification | FREE |
+| **Google Assistant phrases** ("log a wet nappy / start a nap / baby woke up / log a 120 ml bottle on EveryCoo"), set up through App Actions; works once Google enables them for the published app | FREE |
+| **Pull down to refresh**: syncs family sharing straight away and says what came in | FREE |
+| **Resizable Quick log widget**: any shape (wide, tall, square); 1–5 columns by 1–4 rows chosen to fit, up to 20 buttons; buttons, icons and words scale with the size; header when there's room | PRO |
+| **Card widgets**: next feed, sleep (start/stop), nappies (since last wee and poo) and medicines (next due), resizable, tap to open the page or log | PRO |
+| Choosing widget buttons, clear/glassy/solid styles and glow | PRO |
 | Child avatars (lots of styles) and emoji | FREE |
 
 ## 9. Children and family
@@ -263,7 +274,7 @@ These are listed there as always free:
    - colours and moving background.
 4. Insights: trends, charts, week view, centile charts and the Milestones snapshot card.
 5. PDF reports.
-6. The big home-screen widget and widget styles (the small widget is free).
+6. The resizable Quick log widget, card widgets and widget styles (the small 2×2 widget is free).
 7. All sleep sounds, and the sleep-mode glow.
 8. Extra categories: Play, Books (including Stories and narration), Screen time, Baths, School & nursery, Occasions.
 

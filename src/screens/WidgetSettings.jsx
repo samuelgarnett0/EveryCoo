@@ -48,7 +48,7 @@ export function WidgetSettings() {
     <Card>
       <SectionTitle>Home-screen widgets</SectionTitle>
       <p class="muted small">
-        A small widget with 4 buttons and a big one with 8. They use your glow, light/dark theme and glow strength.
+        A small 2×2 widget with 4 buttons, a Quick log widget you can resize to any shape (wide, tall or square: the buttons, icons and words grow or shrink to fit, up to 20 buttons), and card widgets for the next feed, sleep, nappies and medicines. They use your glow, light/dark theme and glow strength.
         {isNative ? ' To add one: press and hold your home screen → Widgets → EveryCoo.' : ' Available in the Android app.'}
         {count ? ` You have ${count} on your home screen.` : ''}
       </p>
@@ -58,12 +58,12 @@ export function WidgetSettings() {
       </div>
       {!pro ? <>
         <p class="small">✅ The small widget is free: it shows your first 4 Quick log buttons.</p>
-        <Btn class="full" onClick={() => openPro('The big widget and widget styles')}>Big widget, your own buttons and styles <ProPill /></Btn>
+        <Btn class="full" onClick={() => openPro('Resizable and card widgets')}>Resizable widget, card widgets, your own buttons and styles <ProPill /></Btn>
       </> : <>
       <Field label="See-through">
         <Segmented options={[{ value: 'clear', label: 'Clear' }, { value: 'glass', label: 'Glassy' }, { value: 'solid', label: 'Solid' }]} value={st.widgetAlpha || 'glass'} onChange={(v) => updateSettings({ widgetAlpha: v })} />
       </Field>
-      <Toggle label="Same buttons as Quick log" sub="Small widget shows your first 4, big widget your first 8" value={match}
+      <Toggle label="Same buttons as Quick log" sub="Small widget shows your first 4; the resizable one shows as many as fit" value={match}
         onChange={(v) => updateSettings(v ? { widgetMatchQuick: true } : { widgetMatchQuick: false, widgetActions: st.widgetActions?.length ? st.widgetActions : s.quick.filter((k) => cat[k]).slice(0, 8) })} />
       {!match && (
         <Field label="Widget buttons, in order" hint="Tap to add or remove. The first 4 go on the small widget.">
