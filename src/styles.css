@@ -1067,6 +1067,11 @@ textarea.input { resize: none; }
 .wpv-cell.empty { visibility: hidden; }
 .wpv-cell i { font-style: normal; font-size: 17px; line-height: 1.1; }
 .wpv-cell small { font-size: 8.5px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the hand-drawn widget preview: paper, a leaf, drawn icons */
+.wpv.drawn { position: relative; overflow: hidden; background: var(--paper); color: var(--text); border: 1.5px solid var(--line); box-shadow: var(--glass-shadow); }
+.wpv.drawn::before { content: ""; position: absolute; width: 54px; height: 54px; right: -14px; top: -12px; background: var(--leaf-2) center / contain no-repeat; opacity: .5; transform: rotate(28deg); pointer-events: none; }
+.wpv.drawn .wpv-head b { font-family: "Young Serif", Georgia, serif; font-weight: 400; color: var(--ink-accent); }
+.wpv.drawn .wpv-cell { position: relative; background: var(--card-paper); border: 1px solid var(--line); }
 
 /* ---------- occasions & presents ---------- */
 .occ-card, .occ-row { flex-direction: row; align-items: center; gap: 12px; cursor: pointer; }

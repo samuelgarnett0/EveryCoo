@@ -1,6 +1,10 @@
 package app.eyebaby.tracker;
 
+import android.util.Base64;
 import com.getcapacitor.JSObject;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.Iterator;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -26,6 +30,36 @@ public class WidgetBridgePlugin extends Plugin {
         }
         JSObject ret = new JSObject();
         ret.put("count", WidgetRenderer.count(getContext()));
+        call.resolve(ret);
+    }
+
+    /** Saves the hand-drawn icons, leaves and title the app drew in the theme's colours (name -> base64 PNG). */
+    @PluginMethod
+    public void saveArt(PluginCall call) {
+        JSObject files = call.getObject("files");
+        if (files == null) {
+            call.reject("Missing files");
+            return;
+        }
+        File dir = new File(getContext().getFilesDir(), "widget");
+        if (!dir.exists() && !dir.mkdirs()) {
+            call.reject("Can't make the widget folder");
+            return;
+        }
+        int saved = 0;
+        Iterator<String> keys = files.keys();
+        while (keys.hasNext()) {
+            String name = keys.next();
+            if (!name.matches("[a-z0-9_-]{1,64}")) continue;
+            try (FileOutputStream out = new FileOutputStream(new File(dir, name + ".png"))) {
+                out.write(Base64.decode(files.getString(name), Base64.DEFAULT));
+                saved++;
+            } catch (Exception e) {
+                // skip that one; the widget falls back to the emoji
+            }
+        }
+        JSObject ret = new JSObject();
+        ret.put("saved", saved);
         call.resolve(ret);
     }
 

@@ -173,12 +173,14 @@ These tags show the *current* split, which is what's up for discussion.
 | Card style: Raised (3D shadow, the default) is free; Liquid glass, Frosted glass, Soft and Solid are Pro | FREE (Raised); PRO for the rest |
 | Animation style: Smooth (default) is free; Bouncy and Calm are Pro. Blur setting and reduced motion are free | FREE (Smooth); PRO for Bouncy/Calm |
 | Small 2×2 home-screen widget (first 4 Quick log buttons, standard look) | FREE |
+| Widgets match the app: hand-drawn paper, drawn icons, leaves and the child's name in the theme's colours, day or night as set in the app (or Modern's glass) | FREE |
+| Each widget's own look: press and hold the widget → pencil: style (match the app, hand-drawn, Modern) and day/night (match the app, day, night, phone) | FREE |
 | **App shortcuts**: press and hold the app icon for Wet nappy, Dirty nappy, Start a nap, Baby woke up; each logs straight away with an Undo notification | FREE |
 | **Google Assistant phrases** ("log a wet nappy / start a nap / baby woke up / log a 120 ml bottle on EveryCoo"), set up through App Actions; works once Google enables them for the published app | FREE |
 | **Pull down to refresh**: syncs family sharing straight away and says what came in | FREE |
 | **Resizable Quick log widget**: any shape (wide, tall, square); 1–5 columns by 1–4 rows chosen to fit, up to 20 buttons; buttons, icons and words scale with the size; header when there's room | PRO |
 | **Card widgets**: next feed, sleep (start/stop), nappies (since last wee and poo) and medicines (next due), resizable, tap to open the page or log | PRO |
-| Choosing widget buttons, clear/glassy/solid styles and glow | PRO |
+| Choosing widget buttons, clear/soft/solid see-through (for all widgets or one) and glow | PRO |
 | Child avatars (lots of styles) and emoji | FREE |
 
 ## 9. Children and family

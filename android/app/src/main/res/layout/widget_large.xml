@@ -31,6 +31,12 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
+                <ImageView
+                    android:id="@+id/title_img"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
                 <TextView
                     android:id="@+id/title"
                     android:layout_width="wrap_content"
@@ -51,6 +57,12 @@
                     android:textColor="#B3FFFFFF"
                     android:textSize="12sp" />
             </LinearLayout>
+            <ImageView
+                android:id="@+id/brand_img"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:visibility="gone" />
             <TextView
                 android:id="@+id/brand"
                 android:layout_width="wrap_content"
@@ -64,156 +76,241 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="horizontal">
-            <LinearLayout
+            <FrameLayout
                 android:id="@+id/cell0"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji0"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label0"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg0"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell2"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell3"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell4"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/row1"
@@ -221,156 +318,241 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="horizontal">
-            <LinearLayout
+            <FrameLayout
                 android:id="@+id/cell5"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg5"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell6"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji6"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label6"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg6"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell7"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji7"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label7"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg7"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell8"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji8"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label8"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg8"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell9"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji9"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label9"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg9"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label9"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/row2"
@@ -378,156 +560,241 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="horizontal">
-            <LinearLayout
+            <FrameLayout
                 android:id="@+id/cell10"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji10"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label10"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg10"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell11"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji11"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label11"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg11"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label11"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell12"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji12"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label12"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg12"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell13"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji13"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label13"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg13"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label13"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell14"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji14"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label14"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg14"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
         </LinearLayout>
         <LinearLayout
             android:id="@+id/row3"
@@ -535,156 +802,241 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="horizontal">
-            <LinearLayout
+            <FrameLayout
                 android:id="@+id/cell15"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji15"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label15"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg15"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label15"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell16"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji16"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label16"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg16"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell17"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji17"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label17"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg17"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell18"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji18"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label18"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
-            <LinearLayout
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg18"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cell19"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_margin="3dp"
-                android:background="@drawable/widget_cell_dark"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingLeft="2dp"
-                android:paddingRight="2dp">
-                <TextView
-                    android:id="@+id/emoji19"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="🍼"
-                    android:textSize="24sp" />
-                <TextView
-                    android:id="@+id/label19"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:maxLines="1"
-                    android:text=""
-                    android:textColor="#F2FFFFFF"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:background="@drawable/widget_cell_dark">
+                <ImageView
+                    android:id="@+id/cbg19"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="fitXY"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="2dp"
+                    android:paddingRight="2dp">
+                    <ImageView
+                        android:id="@+id/icon19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/emoji19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="🍼"
+                        android:textSize="26sp" />
+                    <TextView
+                        android:id="@+id/label19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:maxLines="1"
+                        android:text="Bottle"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

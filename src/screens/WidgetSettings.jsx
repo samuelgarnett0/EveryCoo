@@ -10,6 +10,19 @@ import { quickCatalog } from './Today.jsx';
 
 function Preview({ data, large }) {
   const acts = data.actions.slice(0, large ? 8 : 4);
+  if (data.look === 'drawn') {
+    // the hand-drawn widget: paper, the theme's leaves and drawn icons (the page swaps the emoji for them)
+    return (
+      <div class={`wpv drawn ${large ? 'large' : 'small'}`}>
+        {large && <div class="wpv-head"><div><b>{data.title}</b><small>{data.sub}</small></div><span>🕊️</span></div>}
+        <div class="wpv-grid">
+          {Array.from({ length: large ? 8 : 4 }, (_, i) => acts[i]
+            ? <span key={i} class="wpv-cell"><i>{acts[i].emoji}</i><small>{acts[i].label}</small></span>
+            : <span key={i} class="wpv-cell empty" />)}
+        </div>
+      </div>
+    );
+  }
   const bg = `radial-gradient(circle at 8% 5%, ${data.blobs[0]}88, transparent 60%), radial-gradient(circle at 95% 15%, ${data.blobs[1]}88, transparent 60%), radial-gradient(circle at 85% 100%, ${data.blobs[2]}88, transparent 60%), radial-gradient(circle at 10% 95%, ${data.blobs[3]}88, transparent 60%)`;
   const base = data.dark ? '11,7,22' : '244,241,251';
   const a = data.alpha === 'clear' ? 0.32 : data.alpha === 'solid' ? 0.94 : 0.62;
@@ -48,7 +61,7 @@ export function WidgetSettings() {
     <Card>
       <SectionTitle>Home-screen widgets</SectionTitle>
       <p class="muted small">
-        A small 2×2 widget with 4 buttons, a Quick log widget you can resize to any shape (wide, tall or square: the buttons, icons and words grow or shrink to fit, up to 20 buttons), and card widgets for the next feed, sleep, nappies and medicines. They use your glow, light/dark theme and glow strength.
+        A small 2×2 widget with 4 buttons, a Quick log widget you can resize to any shape (wide, tall or square: the buttons, icons and words grow or shrink to fit, up to 20 buttons), and card widgets for the next feed, sleep, nappies and medicines. They match the app: the hand-drawn look with your theme's colours, icons and leaves (or Modern's glass), in day or night as you've chosen. To give one widget its own look, press and hold it, then tap the pencil (some phones call it Reconfigure or Widget settings).
         {isNative ? ' To add one: press and hold your home screen → Widgets → EveryCoo.' : ' Available in the Android app.'}
         {count ? ` You have ${count} on your home screen.` : ''}
       </p>
@@ -61,7 +74,7 @@ export function WidgetSettings() {
         <Btn class="full" onClick={() => openPro('Resizable and card widgets')}>Resizable widget, card widgets, your own buttons and styles <ProPill /></Btn>
       </> : <>
       <Field label="See-through">
-        <Segmented options={[{ value: 'clear', label: 'Clear' }, { value: 'glass', label: 'Glassy' }, { value: 'solid', label: 'Solid' }]} value={st.widgetAlpha || 'glass'} onChange={(v) => updateSettings({ widgetAlpha: v })} />
+        <Segmented options={[{ value: 'clear', label: 'Clear' }, { value: 'glass', label: data.look === 'drawn' ? 'Soft' : 'Glassy' }, { value: 'solid', label: 'Solid' }]} value={st.widgetAlpha || (data.look === 'drawn' ? 'solid' : 'glass')} onChange={(v) => updateSettings({ widgetAlpha: v })} />
       </Field>
       <Toggle label="Same buttons as Quick log" sub="Small widget shows your first 4; the resizable one shows as many as fit" value={match}
         onChange={(v) => updateSettings(v ? { widgetMatchQuick: true } : { widgetMatchQuick: false, widgetActions: st.widgetActions?.length ? st.widgetActions : s.quick.filter((k) => cat[k]).slice(0, 8) })} />

@@ -212,6 +212,19 @@ function rim(c) {
   ox.filter = 'none'; ox.globalAlpha = 1; ox.drawImage(c, 0, 0);
   return o;
 }
+/** For the home-screen widgets: one drawn icon (or leaf, for a number) recoloured exactly as the app shows it. */
+export async function drawnArt(name, accent, dark, glow, size = 128) {
+  const leaf = typeof name === 'number';
+  const asDrawn = !dark && (glow || 'coo') === 'coo';
+  const img = await load(base(leaf ? `leaves/leaf-${name}` : `icons/${name}`));
+  const c = asDrawn && leaf ? (() => { const k = document.createElement('canvas'); k.width = img.naturalWidth; k.height = img.naturalHeight; k.getContext('2d').drawImage(img, 0, 0); return k; })()
+    : recolour(img, hexHue(accent || '#e8937d'), dark, leaf, asDrawn, !leaf && NATURAL.has(name), leaf ? undefined : TINT[name]);
+  const sc = Math.min(1, size / Math.max(c.width, c.height));
+  const o = document.createElement('canvas');
+  o.width = Math.round(c.width * sc); o.height = Math.round(c.height * sc);
+  const ox = o.getContext('2d'); ox.imageSmoothingQuality = 'high'; ox.drawImage(c, 0, 0, o.width, o.height);
+  return o;
+}
 const toUrl = (c) => new Promise((res) => c.toBlob((b) => res(b ? URL.createObjectURL(b) : c.toDataURL()), 'image/webp', 0.9));
 
 let styleEl, current = '', urls = [];
