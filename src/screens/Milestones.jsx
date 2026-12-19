@@ -1,4 +1,5 @@
 import { ChildChip } from './Children.jsx';
+import { useBackTab } from '../lib/nav.js';
 import { Board } from '../ui/Board.jsx';
 import { useState } from 'preact/hooks';
 import { useStore, upsert, remove, uid, updateSettings } from '../lib/store.js';
@@ -295,6 +296,7 @@ export function MilestonesScreen() {
   const all = useStore((s) => s.milestones);
   const birth = useStore((s) => s.baby.birth);
   const [tab, setTab] = useState('timeline');
+  useBackTab(tab, setTab, 'timeline');
   const [cat, setCat] = useState('motor');
   const milestones = all.filter((m) => m.cat !== 'vocab');
   // the 'first word' milestone also counts as a vocabulary word

@@ -2,7 +2,7 @@
 // Each page keeps its own screen; inside a group its title row is tucked away so the group's header leads.
 import { useState } from 'preact/hooks';
 import { useStore } from '../lib/store.js';
-import { navigate } from '../lib/nav.js';
+import { navigate, useBackTab } from '../lib/nav.js';
 import { haptic } from '../lib/native.js';
 import { ChildChip } from './Children.jsx';
 import { PAGES, groupMembers, GrowthScreen } from './More.jsx';
@@ -24,6 +24,7 @@ function GroupScreen({ id }) {
   const tabs = groupMembers(s, id);
   const [tab, setTab] = useState(() => last[id] || tabs[0]?.id);
   const cur = tabs.some((t) => t.id === tab) ? tab : tabs[0]?.id;
+  useBackTab(cur, (t) => { last[id] = t; setTab(t); }, tabs[0]?.id);
   const Inner = INNER[cur];
   return (
     <div class="screen group-screen">

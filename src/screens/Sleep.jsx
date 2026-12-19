@@ -1,4 +1,5 @@
 import { ChildChip } from './Children.jsx';
+import { useBackTab } from '../lib/nav.js';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Board } from '../ui/Board.jsx';
 import { guardDouble } from '../ui/double.jsx';
@@ -330,6 +331,7 @@ export function SleepScreen() {
   const feeds = useStore((s) => s.feeds);
   const birth = useStore((s) => s.baby.birth);
   const [tab, setTab] = useState('insights');
+  useBackTab(tab, setTab, 'insights');
   const st = predictSleep(sleeps, birth).stats;
   const wide = useWide();
   const cur = wide && tab === 'history' ? 'insights' : tab;

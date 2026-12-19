@@ -2768,3 +2768,8 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .tag.medin { background: color-mix(in srgb, #8b5cf6 28%, transparent); color: var(--text); margin-left: 4px; }
 .bm-pick { display: flex; flex-direction: column; gap: 6px; }
 .bm-pick .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Today's alerts glide closed when one goes (no jump under your finger) */
+.alerts-smooth > .smooth-inner { display: flex; flex-direction: column; gap: 14px; }
+.alerts-smooth > .smooth-inner:empty { display: none; }
+/* while the page is moving, a card's own list lets the swipe through to the page */
+.next-list.clipped.hold-scroll { overflow-y: hidden; }

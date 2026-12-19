@@ -1,4 +1,5 @@
 import { ChildChip } from './Children.jsx';
+import { useBackTab } from '../lib/nav.js';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Board } from '../ui/Board.jsx';
 import { guardDouble } from '../ui/double.jsx';
@@ -211,6 +212,7 @@ function NappyHistory({ nappies }) {
 export function NappyScreen() {
   const nappies = useStore((s) => s.nappies);
   const [tab, setTab] = useState('insights');
+  useBackTab(tab, setTab, 'insights');
   const wide = useWide();
   const main = (
     <>

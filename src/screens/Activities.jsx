@@ -1,4 +1,5 @@
 // Optional trackers: play, books (a little library) and screen time.
+import { useBackTab } from '../lib/nav.js';
 import { tint } from '../lib/emojiTint.js';
 import { RowTime } from '../ui/who.jsx';
 import { Board } from '../ui/Board.jsx';
@@ -238,6 +239,7 @@ export function TvPanel() {
   const custom = s.settings.tvGoalMin != null && s.settings.tvGoalMin !== '';
   const rec = tvGuidance(s.baby.birth, null);
   const [tab, setTab] = useState('today');
+  useBackTab(tab, setTab, 'today');
   return (
     <Board id="act-tv" title="TV">
       <Card key="card" class="glow-card">
@@ -370,6 +372,7 @@ export function PlayPanel() {
   const done = playToday(s, g.kind);
   const all = playToday(s);
   const [tab, setTab] = useState('today');
+  useBackTab(tab, setTab, 'today');
   const [seed, setSeed] = useState(0);
   const days = lastDays().map((d) => ({ label: d.label, values: [list.filter((p) => p.t >= d.start && p.t < d.start + DAY).reduce((a, p) => a + (p.min || 0), 0)] }));
   const weekAgo = startOfToday() - 6 * DAY;
@@ -638,6 +641,7 @@ export function BooksPanel() {
   const books = s.books || [];
   const reads = s.reads || [];
   const [tab, setTab] = useState('library');
+  useBackTab(tab, setTab, 'library');
   const [sort, setSort] = useState('recent');
   const d0 = startOfToday();
   const counts = {};
@@ -898,6 +902,7 @@ export function ActivitiesScreen({ only }) {
   const on = FEATURES.filter((f) => !f.page && featureOn(s, f.id) && (!only || f.id === only));
   const [tab, setTab] = useState(on[0]?.id);
   const cur = on.some((f) => f.id === tab) ? tab : on[0]?.id;
+  useBackTab(cur, setTab, on[0]?.id);
   const title = only ? (FEATURES.find((f) => f.id === only)?.tab || FEATURES.find((f) => f.id === only)?.label) : 'Everyday';
   return (
     <div class="screen">

@@ -5,7 +5,7 @@ import { Fragment } from 'preact';
 import { useStore, getState, setState, childList, quickDefaultFor, updateSettings, boardLayout, setBoardLayout } from '../lib/store.js';
 import { predictFeeds, predictSleep, medStatus, nappyStats } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtClock, fmtAge, fmtVol, fmtDay, ago, until, DAY } from '../lib/format.js';
-import { Card, SectionTitle, Stat, DayRibbon, Btn, useNow, openSheet, toast } from '../ui/kit.jsx';
+import { Card, SectionTitle, Stat, DayRibbon, Btn, useNow, openSheet, toast, SmoothHeight } from '../ui/kit.jsx';
 import { QuickGrid } from '../ui/QuickGrid.jsx';
 import { haptic } from '../lib/native.js';
 import { openNappy, quickNappy, nappySummary } from './Nappy.jsx';
@@ -620,7 +620,7 @@ function TummyCard({ size = 'normal' }) {
 
 function Alerts() {
   return (
-    <>
+    <SmoothHeight class="alerts-smooth">
       <BreastLive />
       <SoundMini />
       <MadeBottlesCard />
@@ -632,7 +632,7 @@ function Alerts() {
       <MilkStockBanner />
       <NappyBanner go={() => navigate('nappy')} />
       <TrackersIntro />
-    </>
+    </SmoothHeight>
   );
 }
 

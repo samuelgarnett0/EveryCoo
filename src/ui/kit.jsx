@@ -490,3 +490,26 @@ export function Confirm({ text, confirmLabel = 'Delete', onConfirm, close }) {
 export function confirmDelete(text, onConfirm, confirmLabel = 'Delete') {
   openSheet(({ close }) => <Confirm text={text} confirmLabel={confirmLabel} onConfirm={onConfirm} close={close} />, { title: 'Are you sure?' });
 }
+
+/** Content that changes height (an alert going once it's dealt with) glides instead of making everything below jump. */
+export function SmoothHeight({ children, class: cls = '' }) {
+  const outer = useRef(null), inner = useRef(null);
+  useLayoutEffect(() => {
+    const o = outer.current, i = inner.current;
+    if (!o || !i || typeof ResizeObserver === 'undefined') return undefined;
+    let h = i.offsetHeight, t;
+    const done = () => { o.style.height = ''; o.style.overflow = ''; o.style.transition = ''; };
+    const ro = new ResizeObserver(() => {
+      const n = i.offsetHeight;
+      if (n === h) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h = n; return; }
+      o.style.transition = 'none'; o.style.overflow = 'hidden'; o.style.height = `${h}px`;
+      void o.offsetHeight;
+      o.style.transition = 'height .32s cubic-bezier(.3,.7,.3,1)'; o.style.height = `${n}px`;
+      h = n; clearTimeout(t); t = setTimeout(done, 360);
+    });
+    ro.observe(i);
+    return () => { ro.disconnect(); clearTimeout(t); };
+  }, []);
+  return <div ref={outer} class={cls}><div ref={inner} class="smooth-inner">{children}</div></div>;
+}

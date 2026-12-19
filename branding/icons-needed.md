@@ -2,13 +2,13 @@
 
 Everything here still shows as a (softened) emoji in the hand-drawn look.
 
-## Occasions (seasonal, lower priority)
-- **Christmas tree** 🎄, **birthday cake** 🎂, **Easter chick** 🐣, **pumpkin** 🎃
-- **Balloon** 🎈, **bow / present ribbon** 🎀, **flowers** 💐 (Mother's Day), **tie** 👔 (Father's Day)
-- **Love letter** 💌, **heart gift** 💝 (Valentine's)
+## Still needed
+- **New features:** SOS / emergency 🆘, wipes 🧻, place pin 📍 (changing bag, grandparents'), stopwatch ⏱
+- **Everyday buttons:** chart 📊, calendar page 🗓, speaker 🔊, cloud ☁ (sync), tools 🛠, paperclip 📎, shopping bag 🛍, helping hands 🤝, finish flag 🏁, clock 🕘
+- **Faces:** heart eyes 😍, grimace 😬 (teething), kiss 😘 (the kissing game), shrug 🤷
 
 ## Done
-Medicine shapes are drawn in code (`src/ui/medicon.jsx`) so they take each medicine's colour. Everyday, faces,
+Medicine shapes are drawn in code (`src/ui/medicon.jsx`) so they take each medicine's colour. Occasions, everyday, faces,
 buttons, places, family, potty and school icons are in `public/look/icons` and mapped in `src/lib/look.jsx`.
 People and baby faces keep their own colours (`NATURAL` in look.jsx); everything else takes the theme colour.
 

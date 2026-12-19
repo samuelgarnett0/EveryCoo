@@ -28,9 +28,12 @@ export const ICONS = {
   '➕': 'add', '💞': 'hearts', '🧪': 'tester', '🔐': 'app-lock', '🎙': 'mic',
   '👩': 'mum', '👨': 'dad', '👶': 'baby', '👧': 'girl', '🕐': 'clock', '🪟': 'window', '🌟': 'star', '🔇': 'mute', '🩲': 'pants',
   '🙋': 'hand-up', '🪑': 'chair', '🥪': 'sandwich', '👕': 'tshirt', '🏊': 'swim', '✉': 'letter', '✈': 'plane', '🌴': 'palm', '🎛': 'cat-customise',
+  '🎄': 'christmas-tree', '🎂': 'cake', '🧁': 'cake', '🐣': 'chick', '🎃': 'pumpkin', '🎈': 'balloon', '🎀': 'bow', '💐': 'flowers', '👔': 'tie', '💌': 'love-letter', '💝': 'heart-gift',
 };
 /** Drawn people and faces keep their own colours (skin, a queasy green), whatever the theme. */
-const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo', 'face-great', 'face-pretty-good', 'face-getting-by', 'face-low', 'face-struggling', 'illness']);
+const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo', 'face-great', 'face-pretty-good', 'face-getting-by', 'face-low', 'face-struggling', 'illness',
+  // occasions read by their own colours: a green tree, an orange pumpkin, a yellow chick
+  'christmas-tree', 'cake', 'chick', 'pumpkin', 'balloon', 'bow', 'flowers', 'tie', 'love-letter', 'heart-gift']);
 
 /** Icons that read by their colour (the sun, the moon, water) keep a soft tint of their own: [hue, how strong]. */
 const TINT = {

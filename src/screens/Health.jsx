@@ -1,6 +1,6 @@
 import { SymptomHelperCard } from './SymptomHelper.jsx';
 import { tint } from '../lib/emojiTint.js';
-import { navigate } from '../lib/nav.js';
+import { navigate, useBackTab } from '../lib/nav.js';
 import { ChildChip } from './Children.jsx';
 import { useState, useRef } from 'preact/hooks';
 import { useStore, upsert, remove, updateCustom, updateSettings } from '../lib/store.js';
@@ -268,6 +268,7 @@ export function HealthScreen() {
   const [tab, setTab] = useState(() => window.__healthTab || tabs[0].value);
   const go = (t) => { window.__healthTab = t; setTab(t); };
   const cur = tabs.some((t) => t.value === tab) ? tab : tabs[0].value;
+  useBackTab(cur, go, tabs[0].value);
   const hold = useRef(0);
   return (
     <div class="screen">

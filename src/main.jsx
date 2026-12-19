@@ -7,8 +7,10 @@ import { applyTheme } from './lib/themes.js';
 import { lookSettings } from './lib/pro.js';
 import { getState } from './lib/store.js';
 import { installGlide } from './ui/glide.js';
+import { installScrollGuard } from './lib/scrollGuard.js';
 
 installGlide();
+installScrollGuard();
 installLook();
 try { applyTheme(lookSettings(getState().settings)); } catch { /* the app applies it again once it starts */ }
 // pick up family sharing if this phone is linked (loads Firebase only then)
