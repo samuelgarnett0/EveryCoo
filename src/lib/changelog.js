@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.12';
+export const VERSION = '1.0.13';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.13', stage: 'release', title: 'Widgets that match', was: null,
+    items: [
+      'Home-screen widgets now match the app: the hand-drawn look on paper with your theme\'s colours, drawn icons, leaves and your child\'s name in the heading font, in day or night as you\'ve set in the app (or following the phone). Modern keeps the glass.',
+      'Give one widget its own look: press and hold it and tap the pencil to choose its style, day or night and (Pro) how see-through it is.',
+    ],
+  },
   {
     v: '1.0.12', stage: 'release', title: 'Ready for anything', was: null,
     items: [

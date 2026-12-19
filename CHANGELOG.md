@@ -2,6 +2,11 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.13 · Widgets that match
+
+- Home-screen widgets now match the app: the hand-drawn look on paper with your theme's colours, drawn icons, leaves and your child's name in the heading font, in day or night as you've set in the app (or following the phone). Modern keeps the glass.
+- Give one widget its own look: press and hold it and tap the pencil to choose its style, day or night and (Pro) how see-through it is.
+
 ## 1.0.12 · Ready for anything
 
 - Emergency card for each child: NHS number, date of birth, GP surgery and phone, blood group, allergies (from Allergies), current and regular medicines with doses (from Health) and who to call. Full screen with big text, works offline, and shares as a PDF. Open it from the child's profile or the Emergency card on Today. Free.
