@@ -165,7 +165,7 @@ function hsv2rgb(hh, s, v) {
   const i = Math.floor(hh * 6) % 6, f = hh * 6 - Math.floor(hh * 6), p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
   return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i];
 }
-/** Night mode's faint paper edge round each drawing. Off in 1.0.14, back on for a look in 1.0.15 (set false to take it off). */
+/** Night mode's faint paper edge round each drawing (kept on after trying without it in 1.0.14). */
 export let DARK_RIM = true;
 export const setDarkRim = (on) => { DARK_RIM = on; };
 const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
