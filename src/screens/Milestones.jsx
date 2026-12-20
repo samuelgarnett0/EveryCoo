@@ -288,7 +288,71 @@ function Words({ words: allWords, birth }) {
         ))}
       </div>
       {!words.length && <Empty icon="🗣️" text="Log every new word or sign – in any language, Makaton, BSL or baby sign – and EveryCoo will count them and chart how they grow." />}
+      <TalkHelp birth={birth} />
     </>
+  );
+}
+
+// Helping with words: the NHS Best Start in Life "learning to talk" advice for the child's age, and who to ask if you're worried.
+const NHS_TALK = 'https://www.nhs.uk/best-start-in-life/';
+const TALK = [
+  { to: 12, label: 'Under 1', url: 'baby/learning-to-talk/listening-and-learning-6-to-12-months/', tips: [
+    'Chat face to face through the day, and copy their coos and babbles back to them – it\'s their first conversation.',
+    'Sing songs and rhymes, and share books together, even very simple ones.',
+    'Try to avoid screens before 2 – talking and playing together does far more.',
+  ], help: 'At about 12 months your health visitor will talk to you about your baby\'s development and let you know if a little extra support would help.' },
+  { to: 24, label: '1 to 2 years', url: 'toddler/learning-to-talk/first-words-and-little-sentences-1-to-2-years/', tips: [
+    'Notice what they\'re interested in and talk about it – you\'re the most interesting thing in their world.',
+    'Use all the senses at mealtimes: "This banana is squishy", "Listen – crunch, crunch!".',
+    'Say the same simple words in everyday routines, like getting dressed: "1 arm in, 2 arms in".',
+    'Sing songs and rhymes – they bring new words and sounds.',
+    'Try to avoid screens before 2. If you do use them, watch together and chat about it.',
+  ], help: 'There\'s usually no routine review between 1 and 2, but your health visitor can help any time and may put you in touch with a speech and language therapy team. Nursery staff also keep track of how they\'re getting on.' },
+  { to: 36, label: '2 to 3 years', url: 'toddler/learning-to-talk/chatting-and-building-sentences-2-to-3-years/', tips: [
+    'Give choices: hold up two things and ask "Carrot or cheese?". If they point, say the word as you give it: "Cheese! You want cheese".',
+    'Mix naming words (cup, banana), action words (scoop, drink) and describing words (cold, crunchy).',
+    'No need to correct them – just say it back the right way and keep the chat going.',
+    'Follow their lead in pretend play: dress teddy together and talk about what you\'re doing.',
+    'Keep screens to under an hour a day.',
+  ], help: 'They\'ll be offered a health and development review at about 2 to 2½ years. If they need extra support, your health visitor can help you get the right services, including speech and language therapy.' },
+  { to: Infinity, label: '3 to 5 years', url: 'toddler/learning-to-talk/learning-conversations-and-telling-stories-3-to-5-years/', tips: [
+    'Have real back-and-forth chats, and ask open questions like "What happened next?".',
+    'Tell stories together and let them fill in the gaps.',
+    'Keep screens to under an hour a day.',
+  ], help: 'Nursery will keep reviewing how they\'re getting on, and at school the school nurse can help. Your health visitor can put you in touch with a speech and language therapist.' },
+];
+function TalkHelp({ birth }) {
+  const months = birth ? (Date.now() - new Date(birth).getTime()) / (30.44 * 864e5) : 18;
+  const mine = TALK.findIndex((b) => months < b.to);
+  const [pick, setPick] = useState(mine);
+  const band = TALK[pick];
+  const [open, setOpen] = useState(false);
+  return (
+    <Card class="talk-help" delay={80}>
+      <button type="button" class="talk-head" onClick={() => { haptic('light'); setOpen(!open); }} aria-expanded={open}>
+        <span class="talk-ico">💬</span>
+        <span class="row-main"><span class="row-title">Helping them talk · {TALK[mine].label}</span><span class="row-sub">Everyday ideas, and what to do if you're worried</span></span>
+        <span class={`talk-chev ${open ? 'on' : ''}`}>›</span>
+      </button>
+      {open && <div class="talk-body pop-in">
+        {pick !== mine && <p class="muted small talk-other">Showing {band.label} · <button type="button" class="link" onClick={() => setPick(mine)}>back to their age</button></p>}
+        <ul class="tip-list" key={pick}>{band.tips.map((t) => <li key={t}>{t}</li>)}</ul>
+        <div class="talk-worry">
+          <b>If you're worried</b>
+          <p>Children learn to talk at different ages, and many need a little extra help. If you're worried, speak to your health visitor or nursery key worker, or contact your local speech and language therapy service for advice.</p>
+          <p>{band.help}</p>
+          <p>Speaking more than one language at home is good for them: keep chatting in the language or languages you speak.</p>
+        </div>
+        <div class="talk-ages">
+          <span class="muted small">See other ages</span>
+          <div class="chips">{TALK.map((b, i) => <button key={b.label} type="button" class={`chip ${i === pick ? 'on' : ''}`} onClick={() => { haptic('light'); setPick(i); }}>{b.label}{i === mine ? ' · now' : ''}</button>)}</div>
+        </div>
+        <div class="talk-links">
+          <a class="btn btn-secondary" href={NHS_TALK + band.url} target="_blank" rel="noopener">NHS: learning to talk ↗</a>
+          <a class="btn btn-secondary" href="https://speechandlanguage.org.uk/" target="_blank" rel="noopener">Speech and Language UK ↗</a>
+        </div>
+      </div>}
+    </Card>
   );
 }
 

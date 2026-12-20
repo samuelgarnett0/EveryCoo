@@ -2781,3 +2781,17 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .segmented > button.seg-lifted { animation: none; transform: scale(1.06); box-shadow: 0 0 0 2px var(--accent) inset; border-radius: inherit; }
 @keyframes seg-wait { 50% { opacity: .6; } }
 @media (prefers-reduced-motion: reduce) { .segmented.seg-moving > button { animation: none; } }
+
+/* Words: helping them talk */
+.talk-help { padding: 0; overflow: hidden; }
+.talk-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; }
+.talk-ico { font-size: 26px; flex: none; }
+.talk-chev { margin-left: auto; font-size: 22px; opacity: .6; transition: transform .25s; }
+.talk-chev.on { transform: rotate(90deg); }
+.talk-body { padding: 0 16px 16px; display: grid; gap: 12px; }
+.talk-body .tip-list { margin: 0; }
+.talk-worry { border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.talk-worry p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+.talk-links { display: grid; gap: 8px; }
+.talk-ages { display: grid; gap: 6px; }
+.talk-other { margin: 0; }
