@@ -1,11 +1,25 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.13';
+export const VERSION = '1.0.14';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.14', stage: 'release', title: 'Made yours', was: null,
+    items: [
+      'Setting up now asks what you\'re looking to track: pick up to four and they go in your bottom bar, and Today gets a few helpful cards to match.',
+      'Put any row of tabs or options in your own order: press and hold one to swap it (with three or more, hold one then tap where it should go). Pages open on whichever tab you put first, so Words can come before Milestones.',
+      'Seasons: the hand-drawn leaves change for winter, Valentine\'s, spring, summer, autumn and each child\'s birthday, with a faint paper tint and one gentle animation each (snow, hearts, petals, warm motes, falling leaves, confetti). Fewer and dimmer at night. More → Customise: Automatic, Always classic or Pick one.',
+      'New sleep sound: Hoover, a steady vacuum hum.',
+      'Back now returns to the page\'s first tab (Feed › History → Feed) before leaving the page.',
+      'Logging a wet nappy (or anything that clears an alert) no longer makes Today jump: the alerts glide closed.',
+      'The small Recent and Up next lists only scroll when the page is still, so a swipe that lands on them keeps scrolling the page.',
+      'More hand-drawn icons: occasions (Christmas tree, birthday cake, Easter chick, pumpkin, balloon, bow, flowers, tie, love letter, heart present), SOS, wipes, stopwatch, chart, planner, speaker, formula tin, What\'s new, Check for updates, You & your children, a new breast pump and more, plus baby faces for love, teething, kiss and shrug.',
+      'Night mode: icons no longer have a faint paper edge (their thicker outlines do the job), so there\'s no odd white inside shapes like the paperclip.',
+    ],
+  },
   {
     v: '1.0.13', stage: 'release', title: 'Widgets that match', was: null,
     items: [

@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.13. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.14. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -173,6 +173,8 @@ These tags show the *current* split, which is what's up for discussion.
 | Card style: Raised (3D shadow, the default) is free; Liquid glass, Frosted glass, Soft and Solid are Pro | FREE (Raised); PRO for the rest |
 | Animation style: Smooth (default) is free; Bouncy and Calm are Pro. Blur setting and reduced motion are free | FREE (Smooth); PRO for Bouncy/Calm |
 | Small 2×2 home-screen widget (first 4 Quick log buttons, standard look) | FREE |
+| Setting up asks what you're looking to track: pick up to 4 pages for the bottom bar (in the order tapped), and Today gets matching helpful cards; extra trackers need Pro | FREE |
+| Any row of tabs or options can be reordered: hold one to swap (or hold then tap where it goes); pages open on the tab put first | FREE |
 | Seasons (hand-drawn): leaves change for winter, Valentine's, spring, summer, autumn and birthdays, with a faint paper tint and a gentle animation (snow, hearts, petals, motes, leaves, confetti); automatic, always classic or pick one; animations and birthday look can be turned off | FREE |
 | Widgets match the app: hand-drawn paper, drawn icons, leaves and the child's name in the theme's colours, day or night as set in the app (or Modern's glass) | FREE |
 | Each widget's own look: press and hold the widget → pencil: style (match the app, hand-drawn, Modern) and day/night (match the app, day, night, phone) | FREE |
