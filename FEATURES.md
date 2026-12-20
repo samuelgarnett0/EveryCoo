@@ -73,7 +73,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Sleep plan** (from 6 months, per child): gradual retreat, kissing game, controlled comforting or bedtime fading; start night and pace; tonight's step; after-bedtime log (settle time, wake-ups, how it went 1–5); a hard night holds the step; settling-time chart; Sleep page card and optional Today card; NHS link and health visitor wording | FREE |
 | Week view (seven days of sleep and feeds side by side) | PRO |
 | **Sleep sounds**, generated on the phone, keep playing with the screen off, with a volume control and a fade-out timer. White noise and Shush are free | FREE (2 sounds) |
-| All sleep sounds: pink, brown, rain, waves, heartbeat, womb, fan | PRO |
+| All sleep sounds: pink, brown, rain, waves, heartbeat, womb, fan, hoover | PRO |
 | **Sleep mode**: true-black night screen, dim clock with a choice of colours, big buttons for feed, nappy, sleep and medicine, controls fade | FREE |
 | Sleep mode moving glow | PRO |
 | Foldables: "Fold split" (glow on one half, clock on the other), and a cover-screen mode with one-tap Wet, Dirty, Asleep/Woke and Sound | FREE (glow part is PRO) |
@@ -165,7 +165,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Colours and ambient glow (several palettes), glow intensity | PRO |
 | Moving background glow (slow drift) and tilt-to-move glow, each with an off switch | PRO |
 | Traffic-light bars: tummy, stock, supplies, next-dose, awake time and budget bars in muted green, amber or red | FREE |
-| Hand-drawn dark mode: icons keep their dark outlines and own colours (a gentle pull to the theme), brights dimmed for night, a faint paper rim; every icon drawn at the same size | FREE |
+| Hand-drawn dark mode: icons keep their dark outlines and own colours (a gentle pull to the theme), brights dimmed for night, a every icon drawn at the same size | FREE |
 | Hand-drawn: bold outlines on every icon; soft own tints for the sun, moon, stars, water, hearts, temperature and plants; watercolour log colours on history rows (no neon); card styles as paper versions with a soft drop shadow | FREE |
 | A different glow for each child | PRO |
 | Reward glows: Friendship (1 friend), Golden hour (5 friends) | REWARD (usable without Pro) |
@@ -173,6 +173,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Card style: Raised (3D shadow, the default) is free; Liquid glass, Frosted glass, Soft and Solid are Pro | FREE (Raised); PRO for the rest |
 | Animation style: Smooth (default) is free; Bouncy and Calm are Pro. Blur setting and reduced motion are free | FREE (Smooth); PRO for Bouncy/Calm |
 | Small 2×2 home-screen widget (first 4 Quick log buttons, standard look) | FREE |
+| Seasons (hand-drawn): leaves change for winter, Valentine's, spring, summer, autumn and birthdays, with a faint paper tint and a gentle animation (snow, hearts, petals, motes, leaves, confetti); automatic, always classic or pick one; animations and birthday look can be turned off | FREE |
 | Widgets match the app: hand-drawn paper, drawn icons, leaves and the child's name in the theme's colours, day or night as set in the app (or Modern's glass) | FREE |
 | Each widget's own look: press and hold the widget → pencil: style (match the app, hand-drawn, Modern) and day/night (match the app, day, night, phone) | FREE |
 | **App shortcuts**: press and hold the app icon for Wet nappy, Dirty nappy, Start a nap, Baby woke up; each logs straight away with an Undo notification | FREE |

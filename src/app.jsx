@@ -1,5 +1,6 @@
 import { Fragment } from 'preact';
-import { syncLook, Leaves } from './lib/look.jsx';
+import { syncLook, Leaves, useDark } from './lib/look.jsx';
+import { SeasonHost } from './lib/seasons.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { App as CapApp } from '@capacitor/app';
 import { useStore, getState } from './lib/store.js';
@@ -267,6 +268,7 @@ export function App() {
     <Fragment key={drawn ? 'drawn' : 'modern'}>
       <Glow />
       {drawn && <Leaves />}
+      {drawn && <SeasonFxSlot />}
       {!onboarded ? <Onboarding /> : (
         <>
           <TopBar onTop={() => scroller.current?.scrollTo({ top: 0, behavior: 'smooth' })} />
@@ -306,4 +308,10 @@ function TopBar({ onTop }) {
       </div>
     </div>
   );
+}
+
+/** The season's leaves, tint and animation (hand-drawn look). */
+function SeasonFxSlot() {
+  const dark = useDark();
+  return <SeasonHost dark={dark} />;
 }

@@ -9,7 +9,7 @@ const XFADE_S = 2;
 const RATE = 22050;
 const rendered = {};
 // Sleep sounds, generated live with Web Audio – no downloads, no files, loop forever.
-// White / pink / brown noise, rain, waves, shushing, heartbeat, fan and "womb".
+// White / pink / brown noise, rain, waves, shushing, heartbeat, fan, hoover and "womb".
 
 export const SOUNDS = [
   { id: 'white', icon: '🤍', label: 'White noise', sub: 'Bright and steady' },
@@ -21,6 +21,7 @@ export const SOUNDS = [
   { id: 'heart', icon: '💗', label: 'Heartbeat', sub: 'Calm 70 bpm' },
   { id: 'womb', icon: '🫄', label: 'Womb', sub: 'Muffled + heartbeat' },
   { id: 'fan', icon: '🌀', label: 'Fan', sub: 'Low whirr' },
+  { id: 'hoover', icon: '🧹', label: 'Hoover', sub: 'Steady vacuum hum' },
 ];
 
 export const TIMERS = [
@@ -161,6 +162,21 @@ function build(id) {
     case 'fan': {
       chain(src('brown'), filter('lowpass', 650), gain(1), out);
       chain(src('pink'), filter('bandpass', 1200, 1.2), gain(0.18), out);
+      break;
+    }
+    case 'hoover': {
+      // the rush of air, a motor hum and a soft whine, with a slow wobble like a real one
+      const air = gain(0.75); chain(src('pink'), filter('bandpass', 1800, 0.5), air, out);
+      lfo(0.21, 0.05, air.gain);
+      chain(src('brown'), filter('lowpass', 900), gain(0.6), out);
+      const hum = (f, type, v, lp) => {
+        const o = ctx.createOscillator(); o.type = type;
+        o.frequency.value = offline ? Math.round(f * LOOP_S) / LOOP_S : f;
+        chain(o, filter('lowpass', lp), gain(v), out); o.start(); nodes.push(o);
+      };
+      hum(118, 'sawtooth', 0.05, 700);
+      hum(236, 'triangle', 0.025, 1200);
+      hum(1420, 'sine', 0.006, 2000);
       break;
     }
     default: break;

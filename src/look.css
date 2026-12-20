@@ -228,3 +228,20 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--card-paper)), color-mix(in srgb, var(--accent) 55%, var(--card-paper))); }
 :root[data-look='drawn'] .range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -9.5px; border-radius: 50%;
   background: var(--card-paper); border: 2px solid var(--ink-accent); box-shadow: 0 2px 6px rgba(var(--sh), calc(.18 * var(--sh-a))); }
+
+/* ---------- seasons and occasions (src/lib/seasons.jsx): a slight paper tint, dimmer leaves at night ---------- */
+:root[data-look='drawn'][data-theme='light'][data-season='winter'] { --paper: color-mix(in srgb, var(--accent) 6%, #e6ebe7); }
+:root[data-look='drawn'][data-theme='light'][data-season='spring'] { --paper: color-mix(in srgb, var(--accent) 6%, #f4e9ea); }
+:root[data-look='drawn'][data-theme='light'][data-season='summer'] { --paper: color-mix(in srgb, var(--accent) 6%, #f5ecd6); }
+:root[data-look='drawn'][data-theme='light'][data-season='autumn'] { --paper: color-mix(in srgb, var(--accent) 6%, #f2e2cf); }
+:root[data-look='drawn'][data-theme='light'][data-season='love'] { --paper: color-mix(in srgb, var(--accent) 6%, #f5e4e4); }
+:root[data-look='drawn'][data-theme='light'][data-season='party'] { --paper: color-mix(in srgb, var(--accent) 6%, #f4e8dc); }
+:root[data-look='drawn'][data-theme='dark'][data-season='winter'] { --paper: color-mix(in srgb, var(--accent) 5%, #1b1c1a); }
+:root[data-look='drawn'][data-theme='dark'][data-season='spring'] { --paper: color-mix(in srgb, var(--accent) 5%, #201a1a); }
+:root[data-look='drawn'][data-theme='dark'][data-season='summer'] { --paper: color-mix(in srgb, var(--accent) 5%, #201c15); }
+:root[data-look='drawn'][data-theme='dark'][data-season='autumn'] { --paper: color-mix(in srgb, var(--accent) 5%, #231912); }
+:root[data-look='drawn'][data-theme='dark'][data-season='love'] { --paper: color-mix(in srgb, var(--accent) 5%, #221819); }
+:root[data-look='drawn'][data-theme='dark'][data-season='party'] { --paper: color-mix(in srgb, var(--accent) 5%, #221b16); }
+:root[data-theme='dark'][data-season] .look-leaves .lf { filter: brightness(.72) saturate(.85); }
+.season-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+:root:not([data-look='drawn']) .season-fx { display: none; }

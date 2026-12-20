@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import { onBack } from '../lib/nav.js';
 import {
-  useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, uid, quickDefaultFor, updateChild,
+  useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, uid, quickDefaultFor, updateChild, getState,
 } from '../lib/store.js';
 import { GLOWS } from '../lib/themes.js';
 import { haptic, isNative } from '../lib/native.js';
@@ -11,7 +11,8 @@ import { fmtAge, todayIso, toDisplayVol, fromDisplayVol } from '../lib/format.js
 import { isShared } from '../ui/who.jsx';
 import { isStoreBuild } from '../lib/native.js';
 import { tipPrefs, onTips, setTipsOn } from '../lib/tips.js';
-import { Segmented, Field, Toggle, Btn, Card, SectionTitle, Stepper, openSheet, toast, confirmDelete, closeAllSheets } from '../ui/kit.jsx';
+import { Segmented, Field, Toggle, Btn, Card, SectionTitle, Stepper, openSheet, toast, confirmDelete, closeAllSheets, Chips } from '../ui/kit.jsx';
+import { SEASONS, seasonFor } from '../lib/seasons.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { openMedEditor } from './Health.jsx';
 import { restoreMed } from './Meds.jsx';
@@ -220,12 +221,34 @@ export function StylePicker({ hint = true }) {
   );
 }
 
+/** Seasonal leaves, their little animations and the birthday look (hand-drawn only). Free. */
+function SeasonPicker() {
+  const st = useStore((s) => s.settings);
+  if (st.look === 'modern') return null;
+  const pick = st.seasonLeaves || 'auto';
+  const mode = pick === 'auto' || pick === 'classic' ? pick : 'pick';
+  const now = seasonFor(st, getState().baby.birth);
+  return (
+    <>
+      <Field label="Seasonal leaves" hint={mode === 'auto' ? `Leaves and a hint of colour change with the seasons, Valentine's and birthdays${now ? ` (now: ${SEASONS.find((x) => x.id === now)?.label})` : ''}.` : null}>
+        <Segmented options={[{ value: 'auto', label: 'Automatic' }, { value: 'classic', label: 'Always classic' }, { value: 'pick', label: 'Pick one' }]} value={mode}
+          onChange={(v) => updateSettings({ seasonLeaves: v === 'pick' ? (SEASONS.some((x) => x.id === pick) ? pick : 'winter') : v })} />
+      </Field>
+      {mode === 'pick' && <Chips options={SEASONS.map((x) => ({ value: x.id, label: x.label }))} value={pick} onChange={(v) => updateSettings({ seasonLeaves: v })} />}
+      {mode !== 'classic' && <>
+        <Toggle label="Little animations" sub="Snow, petals, leaves and hearts drifting behind the cards. Fewer and dimmer at night" value={st.seasonFx !== false} onChange={(v) => updateSettings({ seasonFx: v })} />
+        {mode === 'auto' && <Toggle label="Birthday look" sub="Ribbons, balloons and a little confetti on each child's birthday" value={st.birthdayLook !== false} onChange={(v) => updateSettings({ birthdayLook: v })} />}
+      </>}
+    </>
+  );
+}
+
 /** Everything about how the app looks and feels, in one place. */
 function Customise() {
   const pro = useIsPro();
   return (
     <div class="form">
-      <Card><StylePicker /></Card>
+      <Card><StylePicker /><SeasonPicker /></Card>
       <LookSettings />
       <Card class="more-list">
         <Row ico="🧭" title="Bottom bar" sub="Pick the pages that sit one tap away" pro={!pro} onClick={proGate('Customising the bottom bar', openDockEditor)} />
@@ -432,6 +455,7 @@ function searchIndex(s) {
     { ico: '📤', t: 'Export, share & import', w: 'export pdf csv spreadsheet gp nursery report import other apps data erase delete all demo start again', where: S, open: sub('Data', DataSettings) },
     { ico: '💬', t: 'Send feedback or report a problem', w: 'help support bug email contact problem', where: S, open: () => { window.location.href = feedbackLink(); } },
     { ico: '🔒', t: 'Privacy policy', w: 'privacy data policy', where: S, open: () => { if (isNative) window.location.href = PRIVACY_URL; else window.open(PRIVACY_URL, '_blank', 'noopener'); } },
+    { ico: '🍂', t: 'Seasonal leaves and animations', w: 'season seasons christmas winter spring summer autumn valentine birthday snow petals leaves confetti animation', where: 'Customise', open: openCustomise },
     { ico: '🎨', t: 'Style: Hand-drawn or Modern', w: 'look style hand drawn modern glow glass paper leaves icons font', where: 'Customise', open: openCustomise },
     { ico: '📄', t: 'Terms of use', w: 'terms conditions tos legal refund', where: S, open: () => { if (isNative) window.location.href = TERMS_URL; else window.open(TERMS_URL, '_blank', 'noopener'); } },
     { ico: '🎨', t: 'Theme: light, dark or system', w: 'dark mode light mode night theme colours colors', where: C, open: go(() => openCustomise()) },
