@@ -10,7 +10,7 @@ import { useStore, upsert, remove, getState, updateChild } from '../lib/store.js
 import { predictSleep, lastNDays, sleepTimeProblem } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtElapsed, fmtDay, toLocalInput, fromLocalInput, until, isNight, HOUR } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
-import { Card, Segmented, Stat, SectionTitle, Bars, Empty, Btn, Field, useNow, openSheet, toast, confirmDelete, DayRibbon } from '../ui/kit.jsx';
+import { Card, Segmented, Stat, SectionTitle, Bars, Empty, Btn, Field, useNow, openSheet, toast, confirmDelete, DayRibbon, firstTab } from '../ui/kit.jsx';
 import { ProLockCard } from '../ui/pro.jsx';
 import { isPro } from '../lib/pro.js';
 import { Icon } from '../ui/icons.jsx';
@@ -326,12 +326,13 @@ function SleepHistory({ sleeps }) {
         )) : <Empty icon="💤" text="No sleep logged yet. Tap Start nap when baby drifts off." />;
 }
 
+const SLEEP_TABS = [{ value: 'insights', label: 'Insights' }, { value: 'week', label: 'Week' }, { value: 'history', label: 'History' }];
 export function SleepScreen() {
   const sleeps = useStore((s) => s.sleeps);
   const feeds = useStore((s) => s.feeds);
   const birth = useStore((s) => s.baby.birth);
-  const [tab, setTab] = useState('insights');
-  useBackTab(tab, setTab, 'insights');
+  const [tab, setTab] = useState(() => firstTab(SLEEP_TABS));
+  useBackTab(tab, setTab, firstTab(SLEEP_TABS));
   const st = predictSleep(sleeps, birth).stats;
   const wide = useWide();
   const cur = wide && tab === 'history' ? 'insights' : tab;
@@ -339,7 +340,7 @@ export function SleepScreen() {
     <>
       <SleepTimerCard />
       <SleepSoundsCard />
-      <Segmented options={[{ value: 'insights', label: 'Insights' }, { value: 'week', label: 'Week' }, ...(wide ? [] : [{ value: 'history', label: 'History' }])]} value={cur} onChange={setTab} />
+      <Segmented options={wide ? SLEEP_TABS.slice(0, 2) : SLEEP_TABS} value={cur} onChange={setTab} />
       <div class="tab-body" key={cur}>
         {cur === 'insights' && (
           <Board id="sleep-insights" title="Sleep insights">

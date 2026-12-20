@@ -5,7 +5,7 @@ import { useState } from 'preact/hooks';
 import { useStore, upsert, remove, uid, updateSettings } from '../lib/store.js';
 import { fmtDate, fmtAge, todayIso } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
-import { Card, Segmented, SectionTitle, Empty, Btn, Field, Chips, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
+import { Card, Segmented, SectionTitle, Empty, Btn, Field, Chips, openSheet, toast, confirmDelete, firstTab } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
 import { LookBackCard, MomentThumb, PickMedia, addMomentFromFile } from './Moments.jsx';
 import { WherePill, placeOptions, placeInfo } from './Places.jsx';
@@ -292,11 +292,12 @@ function Words({ words: allWords, birth }) {
   );
 }
 
+const MS_TABS = [{ value: 'timeline', label: 'Milestones', icon: '⭐' }, { value: 'words', label: 'Words & signs', icon: '🗣️' }];
 export function MilestonesScreen() {
   const all = useStore((s) => s.milestones);
   const birth = useStore((s) => s.baby.birth);
-  const [tab, setTab] = useState('timeline');
-  useBackTab(tab, setTab, 'timeline');
+  const [tab, setTab] = useState(() => firstTab(MS_TABS));
+  useBackTab(tab, setTab, firstTab(MS_TABS));
   const [cat, setCat] = useState('motor');
   const milestones = all.filter((m) => m.cat !== 'vocab');
   // the 'first word' milestone also counts as a vocabulary word
@@ -311,7 +312,7 @@ export function MilestonesScreen() {
         <ChildChip />
         <button class="fab-small" onClick={() => (tab === 'words' ? openWord() : openMilestone())} aria-label="Add"><Icon name="plus" /></button>
       </header>
-      <Segmented options={[{ value: 'timeline', label: 'Milestones', icon: '⭐' }, { value: 'words', label: 'Words & signs', icon: '🗣️' }]} value={tab} onChange={setTab} />
+      <Segmented options={MS_TABS} value={tab} onChange={setTab} />
       <div class="tab-body" key={tab}>
         {tab === 'timeline' ? (
           <Board id="milestones" title="Milestones">

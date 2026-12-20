@@ -10,7 +10,7 @@ import { useStore, upsert, remove } from '../lib/store.js';
 import { nappyStats } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtDay, toLocalInput, fromLocalInput, ago, until, ageMonths } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
-import { Card, Segmented, Chips, Field, Btn, Toggle, Stat, SectionTitle, Bars, Empty, openSheet, toast, confirmDelete, useNow } from '../ui/kit.jsx';
+import { Card, Segmented, Chips, Field, Btn, Toggle, Stat, SectionTitle, Bars, Empty, openSheet, toast, confirmDelete, useNow, firstTab } from '../ui/kit.jsx';
 import { ProLockCard } from '../ui/pro.jsx';
 import { isPro } from '../lib/pro.js';
 import { Icon } from '../ui/icons.jsx';
@@ -209,10 +209,11 @@ function NappyHistory({ nappies }) {
   )) : <Empty icon="🧷" text="Nothing logged yet." />;
 }
 
+const NAPPY_TABS = [{ value: 'insights', label: 'Insights' }, { value: 'history', label: 'History' }];
 export function NappyScreen() {
   const nappies = useStore((s) => s.nappies);
-  const [tab, setTab] = useState('insights');
-  useBackTab(tab, setTab, 'insights');
+  const [tab, setTab] = useState(() => firstTab(NAPPY_TABS));
+  useBackTab(tab, setTab, firstTab(NAPPY_TABS));
   const wide = useWide();
   const main = (
     <>
@@ -222,7 +223,7 @@ export function NappyScreen() {
         <button class="quick glass pop-in" style={{ '--d': '100ms' }} onClick={() => openNappy('mixed')}><span class="quick-ico">🌊</span><span>Both</span></button>
         <button class="quick glass pop-in" style={{ '--d': '150ms' }} onClick={() => openNappy('dry')}><span class="quick-ico">✨</span><span>Dry</span></button>
       </div>
-      {!wide && <Segmented options={[{ value: 'insights', label: 'Insights' }, { value: 'history', label: 'History' }]} value={tab} onChange={setTab} />}
+      {!wide && <Segmented options={NAPPY_TABS} value={tab} onChange={setTab} />}
       <div class="tab-body" key={wide ? 'w' : tab}>
         {wide || tab === 'insights' ? <><Insights nappies={nappies} /><NappyStockCard /></> : <NappyHistory nappies={nappies} />}
       </div>

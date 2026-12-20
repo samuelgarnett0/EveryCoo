@@ -8,7 +8,7 @@ import { METHODS, feedMethods, setFeedMethod } from '../lib/feedMethods.js';
 import { useWide } from '../ui/CardBoard.jsx';
 import { feedStats, predictFeeds, pumpStats } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtVol, toDisplayVol, volUnit, until, fmtDay, MIN } from '../lib/format.js';
-import { Card, Segmented, Stat, SectionTitle, Bars, Empty, Btn, useNow, toast } from '../ui/kit.jsx';
+import { Card, Segmented, Stat, SectionTitle, Bars, Empty, Btn, useNow, toast, firstTab } from '../ui/kit.jsx';
 import { ProLockCard } from '../ui/pro.jsx';
 import { isPro } from '../lib/pro.js';
 import { Icon } from '../ui/icons.jsx';
@@ -317,7 +317,7 @@ export function FeedScreen() {
   const s = useStore();
   const on = feedMethods(s);
   const wide = useWide();
-  const [tab, setTab] = useState(() => takeTab('feed', 'overview'));
+  const [tab, setTab] = useState(() => takeTab('feed', null));
   const first = METHODS.find((m) => on[m.id])?.id || 'bottle';
   const tabs = [
     { value: 'overview', label: 'Insights' },
@@ -327,8 +327,9 @@ export function FeedScreen() {
     { value: 'guide', label: 'Guide' },
     !wide && { value: 'history', label: 'History' },
   ].filter(Boolean);
-  const cur = tabs.some((t) => t.value === tab) ? tab : 'overview';
-  useBackTab(cur, setTab, 'overview');
+  const home = firstTab(tabs);
+  const cur = tabs.some((t) => t.value === tab) ? tab : home;
+  useBackTab(cur, setTab, home);
   const main = (
     <>
       <MethodRow />

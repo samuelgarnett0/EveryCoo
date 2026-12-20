@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useLayoutEffect } from 'preact/hooks';
 import { haptic } from '../lib/native.js';
 import { useCardSize } from './CardBoard.jsx';
 import { lastNDays } from '../lib/stats.js';
+import { useStore, getState, updateSettings } from '../lib/store.js';
 
 // ---------------- tiny global UI bus: sheets & toasts ----------------
 const uiListeners = new Set();
@@ -142,21 +143,66 @@ export function Btn({ children, kind = 'primary', onClick, class: cls = '', disa
   );
 }
 
-export function Segmented({ options, value, onChange, small }) {
+// Any row of tabs or options can be put in your own order: press and hold one, then tap where it should go
+// (with two, holding just swaps them). Kept per set of options, so "Milestones | Words" stays swapped everywhere.
+const segKey = (options) => options.map((o) => o.value ?? o).join('|');
+function orderOf(options, saved) {
+  if (!saved) return options;
+  const by = new Map(options.map((o) => [String(o.value ?? o), o]));
+  const out = saved.map((v) => by.get(v)).filter(Boolean);
+  options.forEach((o) => { if (!out.includes(o)) out.push(o); });
+  return out;
+}
+/** The options in the order the person put them. */
+export const orderedOptions = (options, s = getState()) => orderOf(options, s.settings.segOrder?.[segKey(options)]);
+/** The value of whichever option comes first now (a page opens on this tab). */
+export const firstTab = (options) => { const o = orderedOptions(options)[0]; return o?.value ?? o; };
+
+export function Segmented({ options: given, value, onChange, small }) {
   const ref = useRef();
   const [thumb, setThumb] = useState(null);
+  const [moving, setMoving] = useState(null);
+  const key = segKey(given);
+  const saved = useStore((s) => s.settings.segOrder?.[key]);
+  const options = orderOf(given, saved);
   const idx = options.findIndex((o) => (o.value ?? o) === value);
+  const hold = useRef(null);
+  const skip = useRef(false);
   useLayoutEffect(() => {
     const el = ref.current?.children[idx + 1];
     if (el) setThumb({ left: el.offsetLeft, width: el.offsetWidth });
-  }, [idx, options.length]);
+  }, [idx, options.length, String(saved)]);
+  const save = (list) => updateSettings({ segOrder: { ...getState().settings.segOrder, [key]: list.map((o) => String(o.value ?? o)) } });
+  const swap = (a, b) => {
+    const list = options.slice(), i = list.findIndex((o) => (o.value ?? o) === a), j = list.findIndex((o) => (o.value ?? o) === b);
+    [list[i], list[j]] = [list[j], list[i]];
+    save(list); haptic('success'); setMoving(null);
+  };
+  const stop = () => { clearTimeout(hold.current?.t); hold.current = null; };
+  const down = (v) => (e) => {
+    if (e.button > 0) return;
+    stop();
+    hold.current = { x: e.clientX, y: e.clientY, t: setTimeout(() => {
+      hold.current = null; skip.current = true; haptic('medium');
+      if (options.length === 2) swap(options[0].value ?? options[0], options[1].value ?? options[1]);
+      else { setMoving(v); toast('Now tap where it should go'); }
+    }, 480) };
+  };
+  const move = (e) => { if (hold.current && Math.hypot(e.clientX - hold.current.x, e.clientY - hold.current.y) > 8) stop(); };
+  const tap = (v) => {
+    if (skip.current) { skip.current = false; return; }
+    if (moving != null) { if (moving === v) setMoving(null); else swap(moving, v); return; }
+    haptic('light'); onChange(v);
+  };
   return (
-    <div class={`segmented ${small ? 'small' : ''}`} ref={ref}>
+    <div class={`segmented ${small ? 'small' : ''} ${moving != null ? 'seg-moving' : ''}`} ref={ref}>
       <div class="seg-thumb" style={thumb ? { transform: `translateX(${thumb.left}px)`, width: `${thumb.width}px` } : { opacity: 0 }} />
       {options.map((o) => {
         const v = o.value ?? o, l = o.label ?? o;
         return (
-          <button type="button" key={v} class={v === value ? 'on' : ''} onClick={() => { haptic('light'); onChange(v); }}>
+          <button type="button" key={v} class={`${v === value ? 'on' : ''} ${moving === v ? 'seg-lifted' : ''}`}
+            onPointerDown={down(v)} onPointerMove={move} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
+            onContextMenu={(e) => e.preventDefault()} onClick={() => tap(v)}>
             {o.icon && <span class="seg-ico">{o.icon}</span>}{l}
           </button>
         );

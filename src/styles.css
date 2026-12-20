@@ -2773,3 +2773,9 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .alerts-smooth > .smooth-inner:empty { display: none; }
 /* while the page is moving, a card's own list lets the swipe through to the page */
 .next-list.clipped.hold-scroll { overflow-y: hidden; }
+
+/* Tabs being put in order: the held one lifts, the rest wait for a tap */
+.segmented.seg-moving > button { animation: seg-wait 1.1s ease-in-out infinite; }
+.segmented > button.seg-lifted { animation: none; transform: scale(1.06); box-shadow: 0 0 0 2px var(--accent) inset; border-radius: inherit; }
+@keyframes seg-wait { 50% { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .segmented.seg-moving > button { animation: none; } }
