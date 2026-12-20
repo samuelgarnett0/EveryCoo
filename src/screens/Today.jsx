@@ -20,7 +20,7 @@ import { navigate } from '../lib/nav.js';
 import { MedGlyph, medEmoji } from '../ui/medicon.jsx';
 import { ProPill, proGate, openPro } from '../ui/pro.jsx';
 import { useIsPro, isPro, isFreeQuick, FREE_QUICK_MAX } from '../lib/pro.js';
-import { openFeed, feedSummary, MilkTag } from './feedForms.jsx';
+import { openFeed, feedSummary, MilkTag, formulaAlt } from './feedForms.jsx';
 import { SleepTimerCard, startSleep, wakeUp, openSleepForm } from './Sleep.jsx';
 import { openDose, openReading } from './Health.jsx';
 import { openMilestone, openWord } from './Milestones.jsx';
@@ -445,7 +445,7 @@ function Recent({ size = 'normal' }) {
   const doses = useStore((s) => s.doses);
   const meds = useStore((s) => s.meds);
   const events = [
-    ...feeds.slice(0, size === 'big' ? 40 : 18).map((f) => { const s = feedSummary(f); return { t: f.start, k: f.type, icon: <LookIcon k={f.type} fallback={s.icon} />, title: s.title, tag: s.tag, sub: s.detail, open: () => openFeed(f.type, f), x: f }; }),
+    ...feeds.slice(0, size === 'big' ? 40 : 18).map((f) => { const s = feedSummary(f); return { t: f.start, k: f.type, icon: <LookIcon k={f.type} fallback={s.icon} alt={formulaAlt(f)} />, title: s.title, tag: s.tag, sub: s.detail, open: () => openFeed(f.type, f), x: f }; }),
     ...sleeps.slice(0, size === 'big' ? 20 : 10).map((s) => ({ t: s.start, k: s.kind === 'night' ? 'night' : 'nap', icon: <LookIcon k={s.kind === 'night' ? 'night' : 'nap'} />, title: s.kind === 'night' ? 'Night sleep' : 'Nap', sub: s.end ? fmtDur(s.end - s.start) : 'asleep now', open: () => openSleepForm(s), x: s })),
     ...useStore((s) => s.nappies).slice(0, size === 'big' ? 20 : 10).map((n) => { const x = nappySummary(n); return { t: n.t, k: n.kind, icon: <LookIcon k={n.kind} fallback={x.icon} stuff={x.col?.hex} />, title: x.title + (n.bypass ? ' · bypassed' : ''), sub: x.detail, open: () => openNappy(n.kind, n), x: n }; }),
     ...useStore((s) => s.sick).slice(0, 4).map((x) => ({ t: x.t, k: 'sick', icon: <LookIcon k="sick" stuff={SICK_COLOURS.find((c) => c.id === x.colour)?.hex} />, title: 'Sick', sub: [SICK_AMOUNTS.find((a) => a.value === x.amount)?.label, SICK_COLOURS.find((c) => c.id === x.colour)?.label, x.projectile && 'projectile'].filter(Boolean).join(' · '), open: () => openSick(x), x })),

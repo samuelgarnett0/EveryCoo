@@ -150,7 +150,7 @@ function ChildSwitcher({ close }) {
               </span>
             </button>
             <button type="button" class="icon-btn em-mini" onClick={() => openEmergency(k.id)} aria-label="Emergency card">🆘</button>
-            <button type="button" class="icon-btn" onClick={() => openChildEditor(k)} aria-label="Edit"><Icon name="edit" size={18} /></button>
+            <button type="button" class="icon-btn child-edit" onClick={() => openChildEditor(k)} aria-label="Edit"><Icon name="edit" size={30} /></button>
           </div>
         ))}
       </div>

@@ -372,6 +372,9 @@ function StashNote({ ml }) {
 /** A small coloured pill for a bottle's milk or formula (in lists). */
 export const MilkTag = ({ t }) => (t ? <span class="milk-pill inline" style={{ '--pill': t.colour }} title={t.full}>{t.label}</span> : null);
 
+/** Formula bottles show the formula tin in history. */
+export const formulaAlt = (f) => (f.type === 'bottle' && (f.milk === 'formula' || !f.milk) ? '🥫' : undefined);
+
 export function feedSummary(f) {
   const colours = getState().custom.milkColours;
   const col = f.colour && colours.find((c) => c.id === f.colour);

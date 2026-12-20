@@ -57,7 +57,7 @@ function FormulaForm({ initial, onSaved, close }) {
         </div>
       </Field>
       <Field label="It comes as">
-        <Segmented options={[{ value: false, label: 'Powder', icon: '🥄' }, { value: true, label: 'Ready to feed', icon: '🧃' }]} value={rtf}
+        <Segmented options={[{ value: false, label: 'Powder', icon: '🥫' }, { value: true, label: 'Ready to feed', icon: '🧃' }]} value={rtf}
           onChange={(v) => set(v ? { rtf: true, size: 200, left: 200, openDays: 1 } : { rtf: false, size: 800, left: 800, openDays: 28 })} />
       </Field>
       <Toggle label={rtf ? "Track what's left" : 'Track the tub'} sub="Counts down with every bottle and reminds you before you run out" value={f.track} onChange={(v) => set({ track: v })} />
@@ -140,7 +140,7 @@ function FormulaCard() {
         return (
           <div key={f.id} class="formula-row">
             <button type="button" class="formula-head" onClick={() => openFormulaEdit(f)}>
-              <span class="formula-ico" style={{ background: `color-mix(in srgb, ${formulaColour(f)} 30%, transparent)` }}>{f.rtf ? '🧃' : '🥄'}</span>
+              <span class="formula-ico" style={{ background: `color-mix(in srgb, ${formulaColour(f)} 30%, transparent)` }}>{f.rtf ? '🧃' : '🥫'}</span>
               <span class="row-main"><b>{f.name || kindLabel(f.kind)}</b><span class="row-sub">{f.name ? kindLabel(f.kind) : ''}{f.rtf ? ' · ready to feed' : ''}{!f.track ? ' · not tracking the tub' : ''}</span></span>
               <span class="muted small">Edit</span>
             </button>
@@ -261,10 +261,10 @@ export function MilkStockBanner() {
   const rows = [];
   (s.formulas || []).filter((f) => !f.deleted && f.track).forEach((f) => {
     const i = formulaInfo(f);
-    if (i.empty) rows.push({ id: f.id, ico: '🥄', text: <><FTag f={f} /> has run out</>, btn: '🛒 Bought one', act: () => { addSpare(f.id, 1); openNewTub(f.id); toast('New tub opened'); } });
-    else if (i.tubEmpty) rows.push({ id: f.id, ico: '🥄', text: <><FTag f={f} /> open tub is empty</>, btn: '✨ New tub', act: () => { openNewTub(f.id); toast('New tub opened'); } });
-    else if (i.low) rows.push({ id: f.id, ico: '🥄', text: <><FTag f={f} /> running low · ~{Math.max(1, Math.round(i.daysLeft))} day{Math.max(1, Math.round(i.daysLeft)) === 1 ? '' : 's'} left</>, btn: '🛒 Bought one', act: () => { addSpare(f.id, 1); toast('+1 spare tub'); } });
-    else if (i.expired) rows.push({ id: f.id, ico: '🥄', text: <><FTag f={f} /> opened tub is past {f.openDays} days</>, btn: '✨ New tub', act: () => { openNewTub(f.id); toast('New tub opened'); } });
+    if (i.empty) rows.push({ id: f.id, ico: '🥫', text: <><FTag f={f} /> has run out</>, btn: '🛒 Bought one', act: () => { addSpare(f.id, 1); openNewTub(f.id); toast('New tub opened'); } });
+    else if (i.tubEmpty) rows.push({ id: f.id, ico: '🥫', text: <><FTag f={f} /> open tub is empty</>, btn: '✨ New tub', act: () => { openNewTub(f.id); toast('New tub opened'); } });
+    else if (i.low) rows.push({ id: f.id, ico: '🥫', text: <><FTag f={f} /> running low · ~{Math.max(1, Math.round(i.daysLeft))} day{Math.max(1, Math.round(i.daysLeft)) === 1 ? '' : 's'} left</>, btn: '🛒 Bought one', act: () => { addSpare(f.id, 1); toast('+1 spare tub'); } });
+    else if (i.expired) rows.push({ id: f.id, ico: '🥫', text: <><FTag f={f} /> opened tub is past {f.openDays} days</>, btn: '✨ New tub', act: () => { openNewTub(f.id); toast('New tub opened'); } });
   });
   const t = stashTotals(s);
   t.gone.forEach((x) => rows.push({ id: x.id, ico: '🧊', text: <><b>{fmtVol(x.ml)}</b> pumped {fmtDay(x.at)} is past its time</>, btn: '🗑️ Thrown away', act: () => dropStash(x.id) }));

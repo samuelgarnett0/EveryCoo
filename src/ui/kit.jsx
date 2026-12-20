@@ -154,7 +154,9 @@ function orderOf(options, saved) {
   return out;
 }
 /** The options in the order the person put them. */
-export const orderedOptions = (options, s = getState()) => orderOf(options, s.settings.segOrder?.[segKey(options)]);
+// each child keeps their own order
+const savedOrder = (s, key) => s.settings.segOrders?.[s.baby.id]?.[key];
+export const orderedOptions = (options, s = getState()) => orderOf(options, savedOrder(s, segKey(options)));
 /** The value of whichever option comes first now (a page opens on this tab). */
 export const firstTab = (options) => { const o = orderedOptions(options)[0]; return o?.value ?? o; };
 
@@ -163,7 +165,7 @@ export function Segmented({ options: given, value, onChange, small }) {
   const [thumb, setThumb] = useState(null);
   const [moving, setMoving] = useState(null);
   const key = segKey(given);
-  const saved = useStore((s) => s.settings.segOrder?.[key]);
+  const saved = useStore((s) => savedOrder(s, key));
   const options = orderOf(given, saved);
   const idx = options.findIndex((o) => (o.value ?? o) === value);
   const hold = useRef(null);
@@ -172,7 +174,7 @@ export function Segmented({ options: given, value, onChange, small }) {
     const el = ref.current?.children[idx + 1];
     if (el) setThumb({ left: el.offsetLeft, width: el.offsetWidth });
   }, [idx, options.length, String(saved)]);
-  const save = (list) => updateSettings({ segOrder: { ...getState().settings.segOrder, [key]: list.map((o) => String(o.value ?? o)) } });
+  const save = (list) => { const s = getState(), all = s.settings.segOrders || {}; updateSettings({ segOrders: { ...all, [s.baby.id]: { ...all[s.baby.id], [key]: list.map((o) => String(o.value ?? o)) } } }); };
   const swap = (a, b) => {
     const list = options.slice(), i = list.findIndex((o) => (o.value ?? o) === a), j = list.findIndex((o) => (o.value ?? o) === b);
     [list[i], list[j]] = [list[j], list[i]];

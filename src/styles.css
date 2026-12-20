@@ -2717,7 +2717,9 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .em-parents { display: flex; flex-direction: column; gap: 8px; }
 .em-prow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .em-card-ico { font-size: 1.6rem; }
-.em-mini { font-size: 1.1rem; }
+.em-mini { font-size: 30px; }
+.child-row .em-mini, .child-row .child-edit { width: 56px; height: 56px; }
+.child-row .em-mini .ei { width: 56px; height: 56px; }
 
 /* ---------- Feed thickener ---------- */
 .thick-toggle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line, transparent); text-align: left; color: var(--text); font: inherit; }

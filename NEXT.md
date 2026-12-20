@@ -7,3 +7,9 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 1. **More hand-drawn icons.** See `branding/icons-needed.md` (the occasions set is in).
 2. **Hand-drawn baby faces that match the child.** When the drawn faces arrive (one sheet per skin tone and hair style, each with the same set of expressions), the child picks their face once and every face shown for that child (header, tummy card, moods, symptom helper) uses their own version. Parent faces (wellbeing) stay generic. Emoji avatars stay for Modern.
 3. **Search for medicines: on hold.** Not to be built with any source that needs people to make an account. Waiting on a decision about the source.
+
+## Built, waiting for the next push
+
+- Each child keeps their own tab order (swapping Milestones and Words for one child no longer swaps it for the others).
+- The SOS and pencil buttons on the child list are bigger, and the SOS letters have bolder, darker outlines so they read in every theme.
+- Formula stock uses the hand-drawn formula tin: in Milk Stock, its alerts, the Supplies card, and formula bottles in history.

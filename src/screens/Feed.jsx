@@ -14,7 +14,7 @@ import { isPro } from '../lib/pro.js';
 import { Icon } from '../ui/icons.jsx';
 import { haptic } from '../lib/native.js';
 import { takeTab, useBackTab } from '../lib/nav.js';
-import { openFeed, feedSummary, MilkTag } from './feedForms.jsx';
+import { openFeed, feedSummary, MilkTag, formulaAlt } from './feedForms.jsx';
 import { SolidsPanel } from './Solids.jsx';
 import { WeaningGuide } from './Weaning.jsx';
 import { RowTime } from '../ui/who.jsx';
@@ -35,7 +35,7 @@ export function FeedRow({ f, i = 0 }) {
   const s = feedSummary(f);
   return (
     <button type="button" class="list-row tinted pop-in" style={{ '--d': `${Math.min(i, 12) * 35}ms`, ...tint(f.type) }} onClick={() => openFeed(f.type, f)}>
-      <span class="row-ico"><LookIcon k={f.type} fallback={s.icon} /></span>
+      <span class="row-ico"><LookIcon k={f.type} fallback={s.icon} alt={formulaAlt(f)} /></span>
       <span class="row-main">
         <span class="row-title">{s.title}<MilkTag t={s.tag} />{f.thick > 0 && <span class="tag thick">thickened</span>}{f.addedMedIds?.length > 0 && <span class="tag medin">💊 med</span>}{f.night && <span class="tag night">night</span>}</span>
         <span class="row-sub">{s.detail}{f.note ? ` · ${f.note}` : ''}</span>

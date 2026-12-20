@@ -22,7 +22,7 @@ export function supplyItems(s) {
     if (!i) return;
     const pw = f.rtf ? 'carton' : 'tub';
     out.push({
-      key: `f:${f.id}`, ico: <span class="sup-emoji" style={{ background: `color-mix(in srgb, ${f.color || '#f59e0b'} 22%, transparent)` }}>🥛</span>,
+      key: `f:${f.id}`, ico: <span class="sup-emoji" style={{ background: `color-mix(in srgb, ${f.color || '#f59e0b'} 22%, transparent)` }}>{f.rtf ? '🧃' : '🥫'}</span>,
       name: formulaName(f),
       amount: i.empty ? 'None left' : `${fmtAmt(f, i.left)}${i.size ? ` / ${fmtAmt(f, i.size)}` : ''}${i.spare ? ` + ${i.spare} spare ${pw}${i.spare === 1 ? '' : 's'}` : ''}`,
       when: days(i.daysLeft), pct: i.pct,
