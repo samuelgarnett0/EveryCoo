@@ -311,6 +311,26 @@ export function Leaves() {
   );
 }
 
+/** The drawing with its coloured parts turned to one hue, saturation and shading kept as drawn; dimmed at night like the rest. */
+function hueOnly(img, hue, dark) {
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  for (let k = 0; k < p.length; k += 4) {
+    if (!p[k + 3]) continue;
+    const [hh, sat, v] = rgb2hsv(p[k] / 255, p[k + 1] / 255, p[k + 2] / 255);
+    const w = clip((sat - 0.08) / 0.14);
+    const h2 = hh + ((((hue - hh) % 1) + 1.5) % 1 - 0.5) * w;
+    const v2 = dark && v > 0.45 ? 0.45 + (v - 0.45) * 0.78 : v;
+    const [r, g, b] = hsv2rgb(((h2 % 1) + 1) % 1, dark ? sat * 0.92 : sat, v2);
+    p[k] = r * 255; p[k + 1] = g * 255; p[k + 2] = b * 255;
+  }
+  x.putImageData(d, 0, 0);
+  return dark && DARK_RIM ? rim(c) : c;
+}
+
 /** One drawn icon washed in a colour of the person's choosing (each formula's tin in its own colour). Modern shows the emoji. */
 const tinted = new Map();
 export function TintedIcon({ name, emoji, color, size = 30 }) {
@@ -319,7 +339,7 @@ export function TintedIcon({ name, emoji, color, size = 30 }) {
   useEffect(() => {
     if (!on || !color) return undefined;
     const key = `${name}|${color}|${dark}|${DARK_RIM}`;
-    if (!tinted.has(key)) tinted.set(key, load(base(`icons/${name}`)).then((img) => toUrl(recolour(img, hexHue(color), dark, false, false, false, [hexHue(color), 0.55]))));
+    if (!tinted.has(key)) tinted.set(key, load(base(`icons/${name}`)).then((img) => toUrl(hueOnly(img, hexHue(color), dark))));
     let live = true;
     tinted.get(key).then((u) => { if (live) setSrc(u); }, () => {});
     return () => { live = false; };

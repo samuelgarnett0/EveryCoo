@@ -2,6 +2,14 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.15 · Little touches
+
+- Each child keeps their own tab order: swapping Milestones and Words for one child no longer swaps it for the others.
+- Bigger SOS and pencil buttons on the child list, and the SOS letters have bolder, darker outlines so they read in every theme.
+- Formula stock shows a hand-drawn formula tin (instead of a mug or spoon) in Milk Stock, its alerts and the Supplies card, in each formula's own colour so you can tell them apart at a glance. Pick the colour in the formula's Edit.
+- Night mode: the faint paper edge round icons is back.
+- The milk ladder, padlocks and settings gear no longer have white filling their gaps.
+
 ## 1.0.14 · Made yours
 
 - Setting up now asks what you're looking to track: pick up to four and they go in your bottom bar, and Today gets a few helpful cards to match.

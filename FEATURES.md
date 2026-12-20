@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.14. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.15. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -49,7 +49,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Bottle sizes and feed amounts editable right on the form (✏️ Edit, ＋ Save); made bottles default to the size you usually make (★) | FREE |
 | **Milk pill** on the Bottle button: next bottle's milk/formula in its colour, tap for details and to switch; new bottles default to the last milk and formula | FREE |
 | Formula/milk pills on bottles in Recent, Feed history, Last 24 hours, the made-bottle card and stock banners | FREE |
-| Formula colours and short names; change the formula on past bottles (this week, this month, all) | FREE |
+| Formula colours (the drawn formula tin in Milk Stock and Supplies takes the colour too) and short names; change the formula on past bottles (this week, this month, all) | FREE |
 | **New bottle made?** asked on a formula bottle only when a fresh bottle is likely (none on the go, none in the last hour, or the last was binned); takes the whole bottle's formula and keeps the rest on Today; small link otherwise | FREE |
 | **Formula brand and type** on each bottle (first infant, hungry, comfort, anti-reflux, lactose-free, hypoallergenic, follow-on, growing-up, goat, other; powder or ready-to-feed) | FREE |
 | **Formula stock**: counts down the tub in grams from the scoop size when bottles are made (not per feed), spare tubs, days left at your rate, low-stock and opened-too-long reminders | FREE (suggested; could be PRO) |
@@ -165,7 +165,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Colours and ambient glow (several palettes), glow intensity | PRO |
 | Moving background glow (slow drift) and tilt-to-move glow, each with an off switch | PRO |
 | Traffic-light bars: tummy, stock, supplies, next-dose, awake time and budget bars in muted green, amber or red | FREE |
-| Hand-drawn dark mode: icons keep their dark outlines and own colours (a gentle pull to the theme), brights dimmed for night, a every icon drawn at the same size | FREE |
+| Hand-drawn dark mode: icons keep their dark outlines and own colours (a gentle pull to the theme), brights dimmed for night, a faint paper rim; every icon drawn at the same size | FREE |
 | Hand-drawn: bold outlines on every icon; soft own tints for the sun, moon, stars, water, hearts, temperature and plants; watercolour log colours on history rows (no neon); card styles as paper versions with a soft drop shadow | FREE |
 | A different glow for each child | PRO |
 | Reward glows: Friendship (1 friend), Golden hour (5 friends) | REWARD (usable without Pro) |
