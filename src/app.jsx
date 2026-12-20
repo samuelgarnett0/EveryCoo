@@ -37,7 +37,7 @@ import { OccasionsScreen } from './screens/Occasions.jsx';
 import { SchoolScreen } from './screens/School.jsx';
 import { PottyScreen } from './screens/Potty.jsx';
 import { TeethScreen } from './screens/Teeth.jsx';
-import { LearnScreen } from './screens/Learn.jsx';
+import { LearnScreen, LearnHost } from './screens/Learn.jsx';
 import { scheduleOccasionReminders } from './lib/occasions.js';
 import { syncTesterReminders } from './lib/testers.js';
 import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
@@ -285,6 +285,7 @@ export function App() {
       {onboarded && <MomentViewerHost />}
       {onboarded && <EmergencyHost />}
       {onboarded && <StoryHost />}
+      {onboarded && <LearnHost />}
       <SheetHost />
       {onboarded && <WelcomeHost />}
       {onboarded && <PageTip page={tab} />}

@@ -5,10 +5,12 @@ import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import { useStore, getState, updateSettings, uid } from '../lib/store.js';
 import { haptic } from '../lib/native.js';
 import { say } from '../lib/speak.js';
-import { Card, Chips, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
+import { Card, Btn, Field, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { ChildChip } from './Children.jsx';
-import { openWord } from './Milestones.jsx';
 import { onBack } from '../lib/nav.js';
+import { createPortal } from 'preact/compat';
+import { kidTap, KidClose } from '../ui/kidSafe.jsx';
+import { setBookView, setChildLock, setPinned, canPin } from '../lib/bookView.js';
 
 // ---------- picture packs: [picture, word, sound it makes] ----------
 export const DECKS = [
@@ -75,7 +77,7 @@ const LETTER_CARDS = LETTERS.map(([p, l, w]) => Object.assign([p, `${l} is for $
 const choicesFor = (m) => (m < 24 ? 2 : m < 36 ? 3 : 4);
 
 /** One big card at a time. Tap it to hear the word; arrows to move along. */
-function LookSay({ cards, logWord = true }) {
+function LookSay({ cards }) {
   const order = useMemo(() => shuffle(cards), [cards]);
   const [i, setI] = useState(0);
   const [pop, setPop] = useState(0);
@@ -83,18 +85,17 @@ function LookSay({ cards, logWord = true }) {
   const c = order[i % order.length];
   const go = (d) => { haptic('light'); setI((n) => (n + d + order.length) % order.length); };
   return (
-    <div class="fc-wrap">
-      <button type="button" class="fc-card" key={`${i}-${pop}`} onClick={() => { haptic('light'); setPop((n) => n + 1); sayCard(c); }} aria-label={`${c[1]}, tap to hear it`}>
+    <div class="fc-wrap fc-look">
+      <button type="button" class="fc-card" key={`${i}-${pop}`} {...kidTap(() => { haptic('light'); setPop((n) => n + 1); sayCard(c); })} aria-label={`${c[1]}, tap to hear it`}>
         <Pic p={c[0]} big />
         <span class="fc-word">{c[1]}</span>
         {c[2] && <span class="fc-sound">{c[2]}</span>}
       </button>
       <div class="fc-nav">
-        <button type="button" class="fc-arrow" onClick={() => go(-1)} aria-label="Back">‹</button>
+        <button type="button" class="fc-arrow" {...kidTap(() => go(-1))} aria-label="Back">‹</button>
         <span class="muted small">{(i % order.length) + 1} of {order.length}</span>
-        <button type="button" class="fc-arrow" onClick={() => go(1)} aria-label="Next">›</button>
+        <button type="button" class="fc-arrow" {...kidTap(() => go(1))} aria-label="Next">›</button>
       </div>
-      {logWord && <Btn kind="secondary" class="full" onClick={() => openWord(null, { word: c[1] })}>🗣️ They said it!</Btn>}
     </div>
   );
 }
@@ -120,10 +121,10 @@ function Pick({ cards, choices, prompt, praise, hideWords }) {
   };
   return (
     <div class="fc-wrap">
-      <button type="button" class="fc-ask" onClick={() => { haptic('light'); ask(); }}>🔊 {q.show}</button>
+      <button type="button" class="fc-ask" {...kidTap(() => { haptic('light'); ask(); })}>🔊 {q.show}</button>
       <div class={`fc-grid n${set.length}`} key={round}>
         {set.map((c) => (
-          <button type="button" key={c[1]} class={`fc-choice ${right && c === target ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} onClick={() => pick(c)} aria-label={c[1]}>
+          <button type="button" key={c[1]} class={`fc-choice ${right && c === target ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} {...kidTap(() => pick(c))} aria-label={c[1]}>
             <Pic p={c[0]} />
             {(!hideWords && ((right && c === target) || wrong === c[1])) ? <span class="fc-word">{c[1]}</span> : null}
           </button>
@@ -149,9 +150,9 @@ function Counting({ max }) {
   return (
     <div class="fc-wrap">
       <div class="fc-ask">Count the {thing[1]}</div>
-      <div class="count-field" key={round}>
+      <div class="count-field" style={{ "--n": n }} key={round}>
         {Array.from({ length: n }, (_, i) => (
-          <button type="button" key={i} class={`count-item ${done.includes(i) ? 'on' : ''}`} onClick={() => tap(i)}>
+          <button type="button" key={i} class={`count-item ${done.includes(i) ? 'on' : ''}`} {...kidTap(() => tap(i))}>
             <span class="fc-pic">{thing[0]}</span>{done.includes(i) && <b class="count-n">{done.indexOf(i) + 1}</b>}
           </button>
         ))}
@@ -188,7 +189,7 @@ function Pairs({ count }) {
       <div class={`pairs-grid c${count}`} key={round}>
         {deck.map((x) => {
           const open = up.includes(x.i) || got.includes(x.c[1]);
-          return <button type="button" key={x.i} class={`pair-card ${open ? 'open' : ''} ${got.includes(x.c[1]) ? 'got' : ''}`} onClick={() => flip(x)}>{open ? <span class="fc-pic">{x.c[0]}</span> : <span class="pair-back">?</span>}</button>;
+          return <button type="button" key={x.i} class={`pair-card ${open ? 'open' : ''} ${got.includes(x.c[1]) ? 'got' : ''}`} {...kidTap(() => flip(x))}>{open ? <span class="fc-pic">{x.c[0]}</span> : <span class="pair-back">?</span>}</button>;
         })}
       </div>
       <p class="muted small center">{got.length} of {count} pairs</p>
@@ -216,13 +217,13 @@ function Order() {
       <div class="fc-ask">{routine.label}: what comes {done.length ? 'next' : 'first'}?</div>
       <div class="fc-grid n4" key={r}>
         {cards.map((c) => (
-          <button type="button" key={c[1]} class={`fc-choice ${done.includes(c[1]) ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} onClick={() => tap(c)}>
+          <button type="button" key={c[1]} class={`fc-choice ${done.includes(c[1]) ? 'right' : ''} ${wrong === c[1] ? 'wrong' : ''}`} {...kidTap(() => tap(c))}>
             {done.includes(c[1]) && <b class="order-n">{done.indexOf(c[1]) + 1}</b>}
             <span class="fc-pic">{c[0]}</span><span class="fc-word small-word">{c[1]}</span>
           </button>
         ))}
       </div>
-      <button type="button" class="link center" onClick={() => setR((n) => n + 1)}>Try another one ›</button>
+      <button type="button" class="link center order-more" {...kidTap(() => setR((n) => n + 1))}>Try another one ›</button>
     </div>
   );
 }
@@ -267,38 +268,40 @@ function PhotoForm({ close }) {
     </div>
   );
 }
-function Photos({ choices }) {
+function Photos({ choices, mode }) {
   const list = useStore(photosOf);
-  const [mode, setMode] = useState('look');
   const cards = useMemo(() => list.map((p) => [{ src: p.src }, p.word]), [list]);
+  if (!cards.length) return <p class="center">Add some photo cards on the Learn page first.</p>;
+  return mode === 'find' && cards.length >= 2 ? <Pick cards={cards} choices={choices} prompt={(t) => ({ say: `Where's ${t[1]}?`, show: <>Where's <b>{t[1]}</b>?</> })} /> : <LookSay cards={cards} />;
+}
+
+/** The family's photo cards, added and removed on the Learn page (not in the full-screen game). */
+function PhotoCards() {
+  const list = useStore(photosOf);
   return (
-    <div class="fc-wrap">
-      {cards.length ? <>
-        {cards.length >= 2 && <Chips options={[{ value: 'look', label: '🎴 Look & say' }, { value: 'find', label: '🔎 Find it' }]} value={mode} onChange={(v) => v && setMode(v)} />}
-        {mode === 'find' && cards.length >= 2 ? <Pick cards={cards} choices={choices} prompt={(t) => ({ say: `Where's ${t[1]}?`, show: <>Where's <b>{t[1]}</b>?</> })} /> : <LookSay cards={cards} />}
-      </> : <p class="muted center">Real faces and their own things are the best for first words. Add photos of family, pets, their cup, their teddy…</p>}
-      <Btn kind="secondary" class="full" onClick={openPhotoCard}>＋ Add a photo card</Btn>
+    <Card class="photo-cards" delay={20}>
+      <div class="learn-title"><span class="un-ico">📷</span><b>My people & things</b></div>
+      <p class="small muted">Real faces and their own things are the best for first words. Add photos of family, pets, their cup, their teddy… They stay on this phone.</p>
       {list.length > 0 && <div class="photo-strip">{list.map((p) => (
-        <button type="button" key={p.id} class="photo-thumb" onClick={() => confirmDelete(`Remove "${p.word}"?`, () => savePhotos(photosOf(getState()).filter((x) => x.id !== p.id)))}>
+        <button type="button" key={p.id} class="photo-thumb" onClick={() => confirmDelete(`Remove "${p.word}"?`, () => savePhotos(photosOf(getState()).filter((x) => x.id !== p.id)), 'Remove')}>
           <img src={p.src} alt="" /><small>{p.word}</small>
         </button>
       ))}</div>}
-      {list.length > 0 && <p class="muted small center">Tap a photo to remove it. Photos stay on this phone.</p>}
-    </div>
+      <Btn kind="secondary" class="full" onClick={openPhotoCard}>＋ Add a photo card</Btn>
+    </Card>
   );
 }
 
 // ---------- the page ----------
-function Game({ id, m }) {
-  const [deckId, setDeck] = useState('animals');
+const DECK_CHIPS = { look: DECKS, find: DECKS, colours: DECKS.filter((d) => d.id === 'colours' || d.id === 'shapes'), photos: [{ id: 'look', icon: '🎴', label: 'Look & say' }, { id: 'find', icon: '🔎', label: 'Find it' }] };
+const FIRST_DECK = { look: 'animals', find: 'animals', colours: 'colours', photos: 'look' };
+
+function Game({ id, m, deckId }) {
   const choices = choicesFor(m);
   const word = (t) => ({ say: `Where's the ${t[1]}?`, show: <>Where's the <b>{t[1]}</b>?</> });
   if (id === 'look' || id === 'find') {
     const deck = DECKS.find((d) => d.id === deckId) || DECKS[0];
-    return <>
-      <Chips options={DECKS.map((d) => ({ value: d.id, label: `${d.icon} ${d.label}` }))} value={deckId} onChange={(v) => v && setDeck(v)} />
-      {id === 'look' ? <LookSay cards={deck.cards} /> : <Pick cards={deck.cards} choices={choices} prompt={word} praise={(c) => (c[2] ? `Yes! ${c[1]}! ${c[2]}` : `Yes! The ${c[1]}!`)} />}
-    </>;
+    return id === 'look' ? <LookSay cards={deck.cards} /> : <Pick cards={deck.cards} choices={choices} prompt={word} praise={(c) => (c[2] ? `Yes! ${c[1]}! ${c[2]}` : `Yes! The ${c[1]}!`)} />;
   }
   if (id === 'sounds') {
     return <Pick cards={NOISY} choices={choices} hideWords prompt={(t) => ({ say: `Who says ${t[2]}`, show: <>Who says <b>{t[2]}</b></> })} praise={(c) => `Yes! The ${c[1]} says ${c[2]}`} />;
@@ -306,10 +309,7 @@ function Game({ id, m }) {
   if (id === 'feel') return <Pick cards={DECKS.find((d) => d.id === 'feel').cards} choices={choices} prompt={(t) => ({ say: `Who feels ${t[1]}?`, show: <>Who feels <b>{t[1]}</b>?</> })} praise={(c) => `Yes! That face is ${c[1]}!`} />;
   if (id === 'colours') {
     const deck = deckId === 'shapes' ? DECKS.find((d) => d.id === 'shapes') : DECKS.find((d) => d.id === 'colours');
-    return <>
-      <Chips options={[{ value: 'colours', label: '🎨 Colours' }, { value: 'shapes', label: '🔺 Shapes' }]} value={deck.id} onChange={(v) => v && setDeck(v)} />
-      <Pick cards={deck.cards} choices={Math.max(3, choices)} prompt={(t) => ({ say: `Find ${deck.id === 'colours' ? '' : 'the '}${t[1]}`, show: <>Find {deck.id === 'colours' ? '' : 'the '}<b>{t[1]}</b></> })} />
-    </>;
+    return <Pick cards={deck.cards} choices={Math.max(3, choices)} prompt={(t) => ({ say: `Find ${deck.id === 'colours' ? '' : 'the '}${t[1]}`, show: <>Find {deck.id === 'colours' ? '' : 'the '}<b>{t[1]}</b></> })} />;
   }
   if (id === 'count') return <Counting max={m < 36 ? 5 : 10} />;
   if (id === 'pairs') return <Pairs count={m < 30 ? 3 : m < 42 ? 4 : 6} />;
@@ -319,42 +319,76 @@ function Game({ id, m }) {
   if (id === 'order') return <Order />;
   if (id === 'letters') return <LookSay logWord={false} cards={LETTER_CARDS} />;
   if (id === 'rhymes') return <Rhymes />;
-  if (id === 'photos') return <Photos choices={choices} />;
+  if (id === 'photos') return <Photos choices={choices} mode={deckId} />;
   return null;
+}
+
+// ---------- full screen, sideways, child-locked: the same as a book ----------
+let current = null;
+const subs = new Set();
+const setCurrent = (v) => { current = v; subs.forEach((f) => f(v)); };
+export function openLearnGame(id) { haptic('light'); setCurrent({ id, key: Date.now() }); }
+const closeGame = () => { setPinned(false); setCurrent(null); };
+
+export function LearnHost() {
+  const [g, setG] = useState(current);
+  useEffect(() => { subs.add(setG); return () => subs.delete(setG); }, []);
+  return g ? createPortal(<Player key={g.key} id={g.id} />, document.body) : null;
+}
+
+function Player({ id }) {
+  const g = GAMES.find((x) => x.id === id);
+  const m = ageMonths(useStore((s) => s.baby.birth));
+  const [deckId, setDeck] = useState(FIRST_DECK[id]);
+  const [hint, setHint] = useState('');
+  const hintT = useRef(null);
+  const tell = (h) => { setHint(h); clearTimeout(hintT.current); hintT.current = setTimeout(() => setHint(''), 3200); };
+  useEffect(() => { setBookView(true); setChildLock(true); return () => { setBookView(false); setChildLock(false); clearTimeout(hintT.current); }; }, []);
+  useEffect(() => onBack(() => tell('Hold ✕ and, still holding, tap the ✕ on the other side to close the game')), []);
+  const [pinned, setPin] = useState(false);
+  const pin = async () => {
+    if (pinned) { tell('Pinned 📌 Close the game with ✕ to unpin'); return; }
+    haptic('light'); tell('Tap Pin or Start if your phone asks');
+    const ok = await setPinned(true);
+    setPin(ok);
+    tell(ok ? 'Pinned 📌 Home, other apps and notifications are blocked until you close the game' : 'Not pinned. If your phone didn\'t ask, switch on App pinning in its Settings (search "pin"), then try again');
+  };
+  const chips = DECK_CHIPS[id];
+  return (
+    <div class="sr-full learn-full">
+      <div class="sr-top">
+        <KidClose onClose={closeGame} onHint={tell} what="the game" />
+        <b class="sr-title">{g.icon} {g.label}</b>
+        {chips && <div class="lf-decks">{chips.map((d) => (
+          <button type="button" key={d.id} class={`lf-deck ${deckId === d.id ? 'on' : ''}`} {...kidTap(() => { haptic('light'); setDeck(d.id); })} aria-label={d.label}>{d.icon}</button>
+        ))}</div>}
+        {canPin && <button type="button" class={`sr-btn ${pinned ? 'on' : ''}`} onClick={pin} aria-label={pinned ? 'Screen pinned' : 'Pin the screen'}>📌</button>}
+      </div>
+      <div class="sr-stage lf-stage"><Game id={id} m={m} deckId={deckId} key={`${id}-${deckId}`} /></div>
+      {hint && <div class="sr-hint" role="status">{hint}</div>}
+    </div>
+  );
 }
 
 export function LearnPanel() {
   const birth = useStore((s) => s.baby.birth);
   const m = ageMonths(birth);
-  const [game, setGame] = useState(null);
-  // back leaves the game for the list of games first
-  useEffect(() => (game ? onBack(() => setGame(null)) : undefined), [game]);
-  const g = GAMES.find((x) => x.id === game);
-  if (g) {
-    return (
-      <div class="learn">
-        <button type="button" class="link learn-back" onClick={() => setGame(null)}>‹ All games</button>
-        <Card delay={0}>
-          <div class="learn-title"><span class="un-ico">{g.icon}</span><b>{g.label}</b></div>
-          <Game id={g.id} m={m} key={g.id} />
-        </Card>
-      </div>
-    );
-  }
   const now = GAMES.filter((x) => m >= x.from), later = GAMES.filter((x) => m < x.from);
+  const open = (x) => { if (x.id === 'photos' && !photosOf(getState()).length) { openPhotoCard(); return; } openLearnGame(x.id); };
   const tile = (x) => (
-    <button type="button" key={x.id} class="learn-tile glass" onClick={() => { haptic('light'); setGame(x.id); }}>
+    <button type="button" key={x.id} class="learn-tile glass" onClick={() => open(x)}>
       <span class="learn-ico">{x.icon}</span><b>{x.label}</b><small>{x.desc}</small>
     </button>
   );
   return (
     <div class="learn">
       <Card class="learn-intro" delay={0}>
-        <p class="small"><b>Little and often.</b> Sit together, point and say the word, and copy back any sound they make. A few minutes when they're happy and alert is plenty.</p>
+        <p class="small"><b>Little and often.</b> Sit together, point and say the word, and copy back any sound they make. A few minutes when they're happy and alert is plenty. Games open full screen and sideways; to close, hold ✕ and tap the ✕ on the other side at the same time.</p>
       </Card>
       <h3 class="learn-h">Good for their age</h3>
       <div class="learn-tiles">{now.map(tile)}</div>
       {later.length > 0 && <><h3 class="learn-h">When they're a little older</h3><div class="learn-tiles later">{later.map(tile)}</div></>}
+      <PhotoCards />
     </div>
   );
 }

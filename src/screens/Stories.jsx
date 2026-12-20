@@ -14,6 +14,7 @@ import { useMediaUrl, mediaUrl } from '../lib/media.js';
 import { onBack } from '../lib/nav.js';
 import { BookSpread, BookPage, wantsSpread, spreadOf, firstOf } from '../ui/BookSpread.jsx';
 import { setBookView, setChildLock, setPinned, canPin } from '../lib/bookView.js';
+import { kidTap, KidClose } from '../ui/kidSafe.jsx';
 import { filesToPages, createBook, deleteBook, renameBook, bookAsStory, narrationFor, saveNarrationPage, clearNarration, recorderType } from '../lib/storybooks.js';
 
 // ---------------------------------------------------------------- library
@@ -214,43 +215,6 @@ const rsubs = new Set();
 const setReader = (v) => { reader = v; rsubs.forEach((f) => f(v)); };
 export function openStory(story, opts = {}) { haptic('light'); setReader({ story, opts, key: Date.now() }); }
 const closeReader = () => { setPinned(false); setReader(null); };
-
-/**
- * A press for little hands that still counts while other fingers are on the screen (a grown-up guiding
- * their hand, a palm resting on the page): it fires when the same finger lifts on or near the button.
- * Keyboard and screen-reader clicks still work.
- */
-function kidTap(fn) {
-  return {
-    onPointerDown: (e) => { e.currentTarget.dataset.p = e.pointerId; },
-    onPointerUp: (e) => {
-      const el = e.currentTarget;
-      if (el.disabled || el.dataset.p !== String(e.pointerId)) return;
-      delete el.dataset.p;
-      const b = el.getBoundingClientRect(), pad = 28;
-      if (e.clientX < b.left - pad || e.clientX > b.right + pad || e.clientY < b.top - pad || e.clientY > b.bottom + pad) return;
-      fn();
-    },
-    onPointerCancel: (e) => { delete e.currentTarget.dataset.p; },
-    onClick: (e) => { if (e.detail === 0) fn(); },
-  };
-}
-
-/** ✕ that has to be held for a second, so a child can't close the book by accident. A quick tap says how. */
-function HoldClose({ onHint }) {
-  const t = useRef(null);
-  const [held, setHeld] = useState(false);
-  const stop = () => { clearTimeout(t.current); t.current = null; setHeld(false); };
-  useEffect(() => stop, []);
-  return (
-    <button type="button" class={`sr-btn sr-close ${held ? 'holding' : ''}`} aria-label="Close (hold)"
-      onPointerDown={() => { setHeld(true); clearTimeout(t.current); t.current = setTimeout(() => { t.current = null; haptic('medium'); closeReader(); }, 900); }}
-      onPointerUp={() => { if (t.current) onHint(); stop(); }} onPointerCancel={stop} onPointerLeave={stop}
-      onClick={(e) => { if (e.detail === 0) closeReader(); }}>
-      <svg class="sr-hold-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" /></svg>✕
-    </button>
-  );
-}
 
 export function StoryHost() {
   const [r, setR] = useState(reader);
@@ -619,16 +583,16 @@ function Reader({ story, opts }) {
   const [hint, setHint] = useState('');
   const hintT = useRef(null);
   const say = (h) => { setHint(h); clearTimeout(hintT.current); hintT.current = setTimeout(() => setHint(''), 3200); };
-  useEffect(() => onBack(() => say('Hold ✕ to close the book')), []);
+  useEffect(() => onBack(() => say('Hold ✕ and, still holding, tap the ✕ on the other side to close the book')), []);
   useEffect(() => { setChildLock(true); return () => { setChildLock(false); clearTimeout(hintT.current); }; }, []);
   const [pinned, setPin] = useState(false);
   const pin = async () => {
-    if (pinned) { say('Pinned 📌 Hold ✕ to close the book and unpin'); return; }
+    if (pinned) { say('Pinned 📌 Hold ✕ and, still holding, tap the ✕ on the other side to close the book and unpin'); return; }
     haptic('light');
     say('Tap Pin or Start if your phone asks');
     const ok = await setPinned(true);
     setPin(ok);
-    say(ok ? 'Pinned 📌 Home, other apps and notifications are blocked until you hold ✕' : 'Not pinned. If your phone didn\'t ask, switch on App pinning in its Settings (search "pin"), then try again');
+    say(ok ? 'Pinned 📌 Home, other apps and notifications are blocked until you close the book with ✕' : 'Not pinned. If your phone didn\'t ask, switch on App pinning in its Settings (search "pin"), then try again');
   };
   // painted books: fetch every page up front so turning is instant
   useEffect(() => { if (story.art) pages.forEach((pg) => { if (pg.src) new Image().src = pg.src; }); }, []);
@@ -728,7 +692,7 @@ function Reader({ story, opts }) {
     <div class={`sr-full ${story.custom ? 'custom' : ''} ${story.art ? 'art' : ''} ${bookView || view === 'full' ? 'bookview' : ''} ${view === 'full' ? 'fullpage' : ''}`}>
       <div class="sr-bg" style={{ background: bg }} />
       <div class="sr-top">
-        <HoldClose onHint={() => say('Hold ✕ to close the book')} />
+        <KidClose onClose={closeReader} onHint={say} what="the book" />
         <b class="sr-title">{story.title}</b>
         {nar && mode !== 'record' && mode !== 'record-setup' && (
           <button type="button" class={`sr-btn ${mode === 'listen' ? 'on' : ''}`} onClick={() => setMode(mode === 'listen' ? 'read' : 'listen')} aria-label="Narration">
