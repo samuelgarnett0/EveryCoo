@@ -1,5 +1,7 @@
 # Next push: to do
 
+> **REMINDER (ask before the push AFTER the next one):** the night-mode paper edge round icons was taken off in the next push. Ask whether to keep it off or bring it back (`DARK_RIM` in `src/lib/look.jsx`, set to true).
+
 A running list of what goes in the next release. Nothing here is built yet; build when told, push only when told.
 
 1. **More hand-drawn icons.** See `branding/icons-needed.md` (the occasions set is in).
@@ -10,6 +12,8 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 4. **Seasons and occasions (mockup sent, waiting for approval).** Six leaf sets (winter, spring, summer, autumn, Valentine's, birthday) swap in on their dates with a slight paper tint and one gentle animation each. Cut-outs are in `branding/leaves/seasons/`.
 
 ## Built, waiting for the next push
+
+- Night mode: icons no longer have the faint paper edge (their thicker outlines do the job), so there's no odd white inside shapes like the paperclip.
 
 - Back now returns to the page's first tab (Feed › History → Feed) before leaving the page, on every page with tabs.
 - Logging a wet nappy (or anything that clears an alert) no longer makes Today jump: the alerts glide closed.

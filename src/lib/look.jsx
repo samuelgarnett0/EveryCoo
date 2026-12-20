@@ -165,6 +165,9 @@ function hsv2rgb(hh, s, v) {
   const i = Math.floor(hh * 6) % 6, f = hh * 6 - Math.floor(hh * 6), p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
   return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i];
 }
+/** Night mode's faint paper edge round each drawing. Off since the outlines were thickened (1.0.14); set true to bring it back. */
+export let DARK_RIM = false;
+export const setDarkRim = (on) => { DARK_RIM = on; };
 const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /** Light: the art as drawn, its colours turned to the theme's hue. Dark: softer and dimmer for night feeds. */
@@ -175,7 +178,7 @@ function recolour(img, hue, dark, leaf, asDrawn, natural, tint) {
   x.drawImage(img, 0, 0);
   if ((asDrawn && !tint) || (natural && !dark)) return c;
   if (tint) hue = tint[0];
-  if (natural) { x.filter = 'brightness(.86) saturate(.9)'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); x.filter = 'none'; return rim(c); }
+  if (natural) { x.filter = 'brightness(.86) saturate(.9)'; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); x.filter = 'none'; return DARK_RIM ? rim(c) : c; }
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
   for (let k = 0; k < p.length; k += 4) {
     if (!p[k + 3]) continue;
@@ -205,7 +208,7 @@ function recolour(img, hue, dark, leaf, asDrawn, natural, tint) {
     p[k] = r * 255; p[k + 1] = g * 255; p[k + 2] = b * 255;
   }
   x.putImageData(d, 0, 0);
-  return dark && !leaf ? rim(c) : c;
+  return dark && !leaf && DARK_RIM ? rim(c) : c;
 }
 /** Dark mode: a faint paper rim just outside the drawing, so its dark outline doesn't sink into the dark card. */
 function rim(c) {
