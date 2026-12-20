@@ -3,9 +3,7 @@
 Everything here still shows as a (softened) emoji in the hand-drawn look.
 
 ## Still needed
-- **New features:** SOS / emergency 🆘, wipes 🧻, place pin 📍 (changing bag, grandparents'), stopwatch ⏱
-- **Everyday buttons:** chart 📊, calendar page 🗓, speaker 🔊, cloud ☁ (sync), tools 🛠, paperclip 📎, shopping bag 🛍, helping hands 🤝, finish flag 🏁, clock 🕘
-- **Faces:** heart eyes 😍, grimace 😬 (teething), kiss 😘 (the kissing game), shrug 🤷
+- **Girl faces:** an ill face (thermometer, to match the boy's `illness`). The girl set is in `branding/icons/girl/`, waiting for the "faces match the child" feature.
 
 ## Done
 Medicine shapes are drawn in code (`src/ui/medicon.jsx`) so they take each medicine's colour. Occasions, everyday, faces,

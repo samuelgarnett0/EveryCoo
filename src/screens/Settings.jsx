@@ -171,7 +171,7 @@ function Settings({ close }) {
       <Card class="more-list">
         <Row ico="🔔" title="Reminders" sub="Medicines, stock, feeds, growth – all in one place" onClick={sub('Reminders', ReminderSettings)} />
         <Row ico="📏" title="Units & time" sub={units} onClick={sub('Units & time', UnitSettings)} />
-        <Row ico="👨‍👩‍👧" title="You & your children" sub={`${childList(s).length} child${childList(s).length === 1 ? '' : 'ren'} · your name · daily check-in · tips`} onClick={sub('You & your children', YouSettings)} />
+        <Row ico="👪" title="You & your children" sub={`${childList(s).length} child${childList(s).length === 1 ? '' : 'ren'} · your name · daily check-in · tips`} onClick={sub('You & your children', YouSettings)} />
         <Row ico="🔐" title="App lock" sub={!isNative ? 'In the Android app' : lockPrefs().on ? 'On · fingerprint, face or screen lock' : 'Off · anyone with your unlocked phone can open it'} onClick={sub('App lock', LockSettings)} />
         <Row ico="💾" title="Backup & restore" sub={s.settings.lastBackup ? `Last backup ${new Date(s.settings.lastBackup).toLocaleDateString()}` : 'Not backed up yet – keep a copy safe'} onClick={openBackup} />
         <Row ico="📤" title="Data" sub="Export, share, import from other apps, start again" onClick={sub('Data', DataSettings)} />
@@ -419,7 +419,7 @@ function searchIndex(s) {
     { ico: '⏱️', t: 'Running timers in the notification bar', w: 'lockscreen notification sleep breastfeed timer live clock', where: `${S} › Reminders`, open: sub('Reminders', ReminderSettings) },
     { ico: '📏', t: 'Units & time', w: 'ml fl oz ounces volume temperature celsius fahrenheit °c °f clock 12 24 hour am pm night hours', where: S, open: sub('Units & time', UnitSettings) },
     { ico: '🌙', t: 'Night hours', w: 'night starts ends bedtime night feeds', where: `${S} › Units & time`, open: sub('Units & time', UnitSettings) },
-    { ico: '👨‍👩‍👧', t: 'You & your children', w: 'name parent child children baby add child twins sibling birthday date of birth avatar check-in wellbeing mood', where: S, open: sub('You & your children', YouSettings) },
+    { ico: '👪', t: 'You & your children', w: 'name parent child children baby add child twins sibling birthday date of birth avatar check-in wellbeing mood', where: S, open: sub('You & your children', YouSettings) },
     { ico: '💡', t: 'Show tips again', w: 'tips tutorial help guide hints walkthrough how to first time bubbles', where: `${S} › You & your children`, open: sub('You & your children', YouSettings) },
     { ico: '🥄', t: 'Feed thickener', w: 'thickener thicken thickened reflux carobel bottle scoops tin prescription', where: 'Feeding settings', open: go(() => import('./Thickener.jsx').then((m) => m.openThickener())) },
     { ico: '🌙', t: 'Sleep plan', w: 'sleep plan training gradual retreat chair kissing game controlled comforting bedtime fading settle settling night waking', where: 'Sleep', open: go(() => import('./SleepPlan.jsx').then((m) => m.openSleepPlan())) },

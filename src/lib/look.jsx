@@ -8,7 +8,7 @@ export const ICONS = {
   '🤱': 'breast', '🍼': 'bottle', '⏳': 'made-bottle', '🧷': 'nappy', '💧': 'wet', '💩': 'dirty', '💤': 'nap', '😴': 'add-sleep',
   '💊': 'medicine', '🌡': 'temp', '🫙': 'pump', '🥣': 'solids', '🤮': 'sick', '📏': 'measure', '⭐': 'milestone', '🗣': 'word',
   '🤟': 'sign', '🪜': 'ladder', '🩺': 'appointment', '📲': 'send-to-partner', '🌙': 'sleep', '☀': 'awake', '⏰': 'alarm',
-  '💉': 'vaccine', '🤒': 'illness', '🩹': 'plaster', '🧴': 'cream', '🦷': 'teeth', '📈': 'growth', '⚖': 'scales', '🛡': 'shield',
+  '💉': 'vaccine', '🤒': 'unwell', '🩹': 'plaster', '🧴': 'cream', '🦷': 'teeth', '📈': 'growth', '⚖': 'scales', '🛡': 'shield',
   '📞': 'phone', '⚠': 'warning', '💛': 'heart', '✨': 'sparkle', '✅': 'tick', '❌': 'cross', '🎉': 'celebrate', '🔍': 'search',
   '🔒': 'lock', '🔔': 'bell', '📅': 'calendar', '📷': 'camera', '🎁': 'gift',
   '😫': 'face-struggling', '😔': 'face-low', '😐': 'face-getting-by', '🙂': 'face-pretty-good', '😄': 'face-great',
@@ -29,18 +29,23 @@ export const ICONS = {
   '👩': 'mum', '👨': 'dad', '👶': 'baby', '👧': 'girl', '🕐': 'clock', '🪟': 'window', '🌟': 'star', '🔇': 'mute', '🩲': 'pants',
   '🙋': 'hand-up', '🪑': 'chair', '🥪': 'sandwich', '👕': 'tshirt', '🏊': 'swim', '✉': 'letter', '✈': 'plane', '🌴': 'palm', '🎛': 'cat-customise',
   '🎄': 'christmas-tree', '🎂': 'cake', '🧁': 'cake', '🐣': 'chick', '🎃': 'pumpkin', '🎈': 'balloon', '🎀': 'bow', '💐': 'flowers', '👔': 'tie', '💌': 'love-letter', '💝': 'heart-gift',
+  '🆘': 'sos', '🧻': 'wipes', '📍': 'pin', '⏱': 'stopwatch', '📊': 'chart', '🗓': 'planner', '🔊': 'speaker', '☁': 'cloud', '🛠': 'tools',
+  '📎': 'paperclip', '🛍': 'shopping-bag', '🤝': 'handshake', '🏁': 'finish-flag', '🕘': 'wall-clock',
+  '🥫': 'formula-tin', '📣': 'megaphone', '🔄': 'update', '👪': 'family-kids', '🧹': 'vacuum',
+  '😍': 'face-love', '😬': 'face-teething', '😘': 'face-kiss', '🤷': 'face-shrug',
 };
 /** Drawn people and faces keep their own colours (skin, a queasy green), whatever the theme. */
 const NATURAL = new Set(['face-happy', 'face-yum', 'face-unsure', 'face-sore', 'face-grimace', 'face-queasy', 'mum', 'dad', 'baby', 'girl', 'hand-up', 'swim', 'coo', 'face-great', 'face-pretty-good', 'face-getting-by', 'face-low', 'face-struggling', 'illness',
   // occasions read by their own colours: a green tree, an orange pumpkin, a yellow chick
-  'christmas-tree', 'cake', 'chick', 'pumpkin', 'balloon', 'bow', 'flowers', 'tie', 'love-letter', 'heart-gift']);
+  'christmas-tree', 'cake', 'chick', 'pumpkin', 'balloon', 'bow', 'flowers', 'tie', 'love-letter', 'heart-gift',
+  'face-love', 'face-teething', 'face-kiss', 'face-shrug', 'handshake', 'unwell', 'family-kids']);
 
 /** Icons that read by their colour (the sun, the moon, water) keep a soft tint of their own: [hue, how strong]. */
 const TINT = {
   awake: [0.115, 0.55], milestone: [0.12, 0.5], star: [0.12, 0.5], warning: [0.1, 0.5],
   sleep: [0.63, 0.32, 1], nap: [0.63, 0.32, 1],
   wet: [0.56, 0.42, 1], splash: [0.56, 0.42, 1], 'sound-rain': [0.57, 0.36, 1], 'sound-waves': [0.55, 0.38, 1], bath: [0.54, 0.3], 'frozen-milk': [0.55, 0.3, 1],
-  temp: [0.01, 0.48], heart: [0.97, 0.4], hearts: [0.97, 0.4], cross: [0.01, 0.42],
+  temp: [0.01, 0.48], sos: [0.01, 0.5], heart: [0.97, 0.4], hearts: [0.97, 0.4], cross: [0.01, 0.42],
   outdoors: [0.28, 0.34], 'cat-growing': [0.28, 0.34], palm: [0.28, 0.34], tick: [0.29, 0.38],
 };
 

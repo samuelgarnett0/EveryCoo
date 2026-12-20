@@ -7,9 +7,12 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 3. **Search for medicines: on hold.** Not to be built with any source that needs people to make an account. Waiting on a decision about the source.
 
 
+4. **Seasons and occasions (mockup sent, waiting for approval).** Six leaf sets (winter, spring, summer, autumn, Valentine's, birthday) swap in on their dates with a slight paper tint and one gentle animation each. Cut-outs are in `branding/leaves/seasons/`.
+
 ## Built, waiting for the next push
 
 - Back now returns to the page's first tab (Feed › History → Feed) before leaving the page, on every page with tabs.
 - Logging a wet nappy (or anything that clears an alert) no longer makes Today jump: the alerts glide closed.
 - The small Recent and Up next lists only scroll when the page is still, so a swipe that lands on them while scrolling keeps scrolling the page.
 - Hand-drawn icons for occasions: Christmas tree, birthday cake, Easter chick, pumpkin, balloon, bow, flowers, tie, love letter and heart present.
+- 25 more hand-drawn icons: SOS, wipes, place pin, stopwatch, chart, planner, speaker, cloud, tools, paperclip, shopping bag, handshake, finish flag, clock, formula tin, unwell baby, What's new megaphone, Check for updates, You & your children, a new breast pump, vacuum; baby faces for love, teething, kiss and shrug.

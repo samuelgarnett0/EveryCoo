@@ -133,7 +133,7 @@ function FormulaCard() {
   useStore((s) => s.feeds);
   return (
     <Card class="formula-card" delay={20}>
-      <SectionTitle action={<button type="button" class="mini-btn" onClick={() => openFormulaEdit()}>＋ Add</button>}>🍼 Formula</SectionTitle>
+      <SectionTitle action={<button type="button" class="mini-btn" onClick={() => openFormulaEdit()}>＋ Add</button>}>🥫 Formula</SectionTitle>
       {!list.length && <p class="muted small">Add the formula you use – brand and type – and EveryCoo shows it on each bottle. Turn on tracking to count down the tub as you make bottles, with a nudge before it runs out.</p>}
       {list.map((f) => {
         const i = formulaInfo(f);
