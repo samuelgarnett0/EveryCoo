@@ -2822,3 +2822,13 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 @keyframes fc-yes { 40% { transform: scale(1.08); } }
 @keyframes fc-no { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .fc-card, .fc-choice, .fc-choice.right, .fc-choice.wrong { animation: none; } }
+
+/* Unsettled sleep */
+.unsettled-help { display: grid; gap: 10px; }
+.un-why { border: 1px solid var(--glass-border); border-radius: 16px; padding: 10px 12px; background: var(--chip-bg); }
+.un-why summary { display: flex; gap: 10px; align-items: center; cursor: pointer; list-style: none; }
+.un-why summary::-webkit-details-marker { display: none; }
+.un-why[open] summary { margin-bottom: 8px; }
+.un-why p { margin: 0 0 6px; }
+.un-why .btn { margin-top: 6px; }
+.un-ico { font-size: 24px; flex: none; }

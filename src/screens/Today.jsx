@@ -1,4 +1,5 @@
 import { useState, useRef, useLayoutEffect } from 'preact/hooks';
+import { UnsettledBanner } from './Unsettled.jsx';
 import { SuppliesCard } from './Supplies.jsx';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Fragment } from 'preact';
@@ -631,6 +632,7 @@ function Alerts() {
       <LowStockBanner />
       <MilkStockBanner />
       <NappyBanner go={() => navigate('nappy')} />
+      <UnsettledBanner />
       <TrackersIntro />
     </SmoothHeight>
   );

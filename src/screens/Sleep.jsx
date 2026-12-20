@@ -1,4 +1,5 @@
 import { ChildChip } from './Children.jsx';
+import { UnsettledBanner } from './Unsettled.jsx';
 import { useBackTab } from '../lib/nav.js';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Board } from '../ui/Board.jsx';
@@ -340,6 +341,7 @@ export function SleepScreen() {
     <>
       <SleepTimerCard />
       <SleepSoundsCard />
+      <UnsettledBanner />
       <Segmented options={wide ? SLEEP_TABS.slice(0, 2) : SLEEP_TABS} value={cur} onChange={setTab} />
       <div class="tab-body" key={cur}>
         {cur === 'insights' && (
