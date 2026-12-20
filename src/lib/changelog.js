@@ -1,11 +1,21 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.15';
+export const VERSION = '1.0.16';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.16', stage: 'release', title: 'Learning together', was: null,
+    items: [
+      'New Learn tab (Growing › Learn, and it can go in the bottom bar) with 12 games, the ones right for your child\'s age first: Look & say flash cards, My people & things (your own photo cards), Rhymes with actions, Find it, Who says that?, Feelings, Counting, Matching pairs, Colours & shapes, Opposites, What comes next? and Letters & sounds. Words are said aloud, and picture choices grow from 2 to 4 with age.',
+      'Games open full screen and sideways like the story books, with App pinning, the child lock and forgiving taps for little hands, sized to the screen on phones, tablets and foldables.',
+      'Closing a story book or a game now takes two hands: hold ✕ and, while still holding it, tap the second ✕ on the other side of the screen. A child leaning on ✕ can\'t close it.',
+      'Words & signs: a Helping them talk card with NHS advice for your child\'s age, what to do if you\'re worried, the other ages one tap away, and a link to the Learn games.',
+      'Unsettled sleep: when the last few nights look different (more waking, less sleep, wake times all over the place, nap changes), Today and Sleep say so and suggest what it could be, such as being poorly, vaccines, teething, a common unsettled age like 4 months, a growth spurt or a nap change, with NHS-based tips for each.',
+    ],
+  },
   {
     v: '1.0.15', stage: 'release', title: 'Little touches', was: null,
     items: [

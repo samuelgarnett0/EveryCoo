@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.15. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.16. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -65,6 +65,7 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | Start a sleep from when they actually dropped off (5 min to 1 h ago, or any time); move a running sleep's start back; switch any sleep between nap and night in one tap | FREE |
 | Sleep timer, naps vs night, add a past sleep with "X min ago" chips, "Still asleep" or "Woke up at…" | FREE |
+| **Unsettled sleep**: spots a change in the last few nights (wakings, total sleep, wake-time spread, naps) and suggests likely reasons (poorly, vaccines, teething, regression ages, growth spurt, naps, routine) with NHS-based tips; on Today and Sleep, hide for a week | FREE |
 | **Running timers in the notification bar**: a sleep or breastfeed being timed shows on the lock screen with a live clock and Woke up / Switch side / Pause buttons (can be turned off) | FREE |
 | Sleep card shows what to expect next: next nap or bedtime while awake (amber once due), expected wake time while asleep | FREE |
 | Sleep predictions (wake windows, nap sweet spots, likely wake and bedtime) | FREE |
@@ -126,6 +127,9 @@ These tags show the *current* split, which is what's up for discussion.
 | **Milestones snapshot** card for Today: how many suggested milestones they've reached in each area (＋ Add a card → Growing) | PRO |
 | Milestones with categories (including Languages & signing) | FREE |
 | Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter; shows the real word by default (switch to how they say it) and sorts by newest, oldest or A–Z | FREE |
+| **Helping them talk** card in Words: NHS learning-to-talk advice for the child's age, what to do if worried, other ages one tap away, links to the NHS and Speech and Language UK | FREE |
+| **Learn** (Growing › Learn): 12 age-matched games (flash cards, your own photo cards, rhymes, find it, sounds, feelings, counting, pairs, colours and shapes, opposites, routines, letters), words said aloud, full screen and sideways with pinning, child lock and forgiving taps; sized for phones, tablets and foldables | FREE |
+| **Two-handed close** for story books and Learn games: hold ✕ and, while holding, tap the second ✕ on the other side | FREE |
 | **Key moments**: photos and videos on milestones, a Look back card with swipe, full screen | FREE |
 | Milestones: "Where?" (home, nursery, school… or your own) as a coloured pill; Look back as a photo overview of milestones with their words under the picture (scrolls when long); key moments with a separate header and story | FREE |
 
