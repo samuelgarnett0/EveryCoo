@@ -165,8 +165,8 @@ function hsv2rgb(hh, s, v) {
   const i = Math.floor(hh * 6) % 6, f = hh * 6 - Math.floor(hh * 6), p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
   return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i];
 }
-/** Night mode's faint paper edge round each drawing. Off since the outlines were thickened (1.0.14); set true to bring it back. */
-export let DARK_RIM = false;
+/** Night mode's faint paper edge round each drawing. Off in 1.0.14, back on for a look in 1.0.15 (set false to take it off). */
+export let DARK_RIM = true;
 export const setDarkRim = (on) => { DARK_RIM = on; };
 const clip = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -309,4 +309,21 @@ export function Leaves() {
       <i class="lf lf-a" /><i class="lf lf-b" /><i class="lf lf-c" /><i class="lf lf-d" /><i class="lf lf-e" /><i class="lf lf-f" /><i class="lf lf-g" /><i class="lf lf-h" />
     </div>
   );
+}
+
+/** One drawn icon washed in a colour of the person's choosing (each formula's tin in its own colour). Modern shows the emoji. */
+const tinted = new Map();
+export function TintedIcon({ name, emoji, color, size = 30 }) {
+  const dark = useDark();
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    if (!on || !color) return undefined;
+    const key = `${name}|${color}|${dark}|${DARK_RIM}`;
+    if (!tinted.has(key)) tinted.set(key, load(base(`icons/${name}`)).then((img) => toUrl(recolour(img, hexHue(color), dark, false, false, false, [hexHue(color), 0.55]))));
+    let live = true;
+    tinted.get(key).then((u) => { if (live) setSrc(u); }, () => {});
+    return () => { live = false; };
+  }, [name, color, dark]);
+  if (!on || !src) return h(Fragment, null, emoji);
+  return h('img', { src, width: size, height: size, alt: '', class: 'tinted-ico', draggable: false });
 }

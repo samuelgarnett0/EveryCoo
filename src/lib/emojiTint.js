@@ -45,12 +45,10 @@ export function tint(k, colour) {
 }
 
 /** The icon for a kind of log: the person's choice if they made one, otherwise the row's own. */
-export function LookIcon({ k, fallback, stuff, alt }) {
+export function LookIcon({ k, fallback, stuff }) {
   const own = useStore((s) => s.settings.logLooks?.[k]?.icon);
   const color = useStore((s) => s.settings.logLooks?.[k]?.color) || baseColor(BY[k]);
   // hand-drawn look: a drawing washed in the kind's colour (poo and sick in the colour picked)
-  // a stand-in picture for this one log (a formula bottle shows the tin) unless they picked their own icon
-  if (!own && alt) return h(Fragment, null, alt);
   if (!own && isDrawn() && DRAWN_KINDS.has(k)) return h(DrawnLog, { k, color, stuff });
   // wrapped so the hand-drawn look can swap the emoji for its icon
   return h(Fragment, null, own || fallback || BY[k]?.icon || '•');

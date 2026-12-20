@@ -1,6 +1,6 @@
 # Next push: to do
 
-> **REMINDER (ask before the next push, 1.0.15):** the night-mode paper edge round icons was taken off in 1.0.14. Ask whether to keep it off or bring it back (`DARK_RIM` in `src/lib/look.jsx`, set to true).
+> **REMINDER (ask before the next push):** the night-mode paper edge round icons was taken off in 1.0.14 and turned back on afterwards to have a look. Ask whether to keep it on or off (`DARK_RIM` in `src/lib/look.jsx`).
 
 A running list of what goes in the next release. Nothing here is built yet; build when told, push only when told.
 
@@ -12,4 +12,6 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 
 - Each child keeps their own tab order (swapping Milestones and Words for one child no longer swaps it for the others).
 - The SOS and pencil buttons on the child list are bigger, and the SOS letters have bolder, darker outlines so they read in every theme.
-- Formula stock uses the hand-drawn formula tin: in Milk Stock, its alerts, the Supplies card, and formula bottles in history.
+- Formula stock uses the hand-drawn formula tin (no more mug or spoon) in Milk Stock, its alerts and the Supplies card, washed in each formula's own colour so different formulas can be told apart at a glance (colour picked in the formula's Edit).
+- Night mode's faint paper edge round icons is back, to have a look.
+- The ladder, padlocks and settings gear no longer have white filling their gaps.
