@@ -54,7 +54,7 @@ export const DOCK_DEFAULT = ['feed', 'sleep', 'health'];
 
 export function dockIds(s) {
   // each child can have their own bottom bar; children without one use the shared one
-  const d = ((isPro(s) && (s.settings.docks?.[s.baby.id] || s.settings.dock)) || DOCK_DEFAULT).filter((id) => visiblePages(s).some((p) => p.id === id));
+  const d = ((isPro(s) && (s.settings.docks?.[s.baby.id] || s.settings.dock)) || s.settings.startDock || DOCK_DEFAULT).filter((id) => visiblePages(s).some((p) => p.id === id));
   return d.slice(0, MAX_DOCK);
 }
 

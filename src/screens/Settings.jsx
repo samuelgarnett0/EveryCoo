@@ -25,7 +25,8 @@ import { ThickenerRow } from './Thickener.jsx';
 import { openExport, BackupPanel } from './Export.jsx';
 
 export const openBackup = () => openSheet(() => <BackupPanel />, { title: 'Backup & restore' });
-import { openDockEditor, Row, dockIds, PAGES, visiblePages } from './More.jsx';
+import { openDockEditor, Row, dockIds, PAGES, visiblePages, MAX_DOCK } from './More.jsx';
+import { applyStarter } from './HomeExtra.jsx';
 import { navigate } from '../lib/nav.js';
 import { ProRow, proGate, openPro, ProPill } from '../ui/pro.jsx';
 import { Logo } from '../ui/Logo.jsx';
@@ -693,12 +694,16 @@ export function Onboarding() {
   const [parent, setParent] = useState('');
   const [birth, setBirth] = useState('');
   const [step, setStep] = useState(0);
+  const [picks, setPicks] = useState(['feed', 'sleep', 'nappy', 'health']);
   const finish = (demo) => {
     setState((x) => {
-      const extra = FEATURES.filter((f) => x.settings.features?.[f.id]).map((f) => f.quick);
-      return { onboarded: true, settings: { ...x.settings, parentName: parent.trim(), trackersIntro: true, trackersIntro2: true, quickPickPending: true, welcomePending: true }, baby: { ...x.baby, name: name.trim() || x.baby.name, birth: birth || x.baby.birth }, quick: [...quickDefaultFor(birth || x.baby.birth), ...extra] };
+      const on = { ...x.settings.features };
+      for (const id of picks) { const f = PAGES.find((pg) => pg.id === id)?.feature; if (f) on[f] = true; }
+      const extra = FEATURES.filter((f) => on[f.id]).map((f) => f.quick);
+      return { onboarded: true, settings: { ...x.settings, features: on, startDock: picks, dock: picks, parentName: parent.trim(), trackersIntro: true, trackersIntro2: true, quickPickPending: true, welcomePending: true }, baby: { ...x.baby, name: name.trim() || x.baby.name, birth: birth || x.baby.birth }, quick: [...quickDefaultFor(birth || x.baby.birth), ...extra] };
     });
     if (demo) loadDemoData();
+    applyStarter(picks);
     haptic('success');
   };
   return (
@@ -714,9 +719,9 @@ export function Onboarding() {
             <Field label="Birthday"><input class="input" type="date" max={todayIso()} value={birth} onInput={(e) => setBirth(e.currentTarget.value)} /></Field>
             <StylePicker hint={false} />
             <div class="onboard-extras">
-              <b>Want to track anything else?</b>
-              <p class="muted small">All optional – change them later in Settings.</p>
-              <FeaturePicker compact />
+              <b>What are you looking to track?</b>
+              <p class="muted small">Pick up to {MAX_DOCK}. They go in your bottom bar, and Today gets a few cards to match. Everything else is still in More.</p>
+              <TrackPicker picks={picks} setPicks={setPicks} />
             </div>
             <Btn class="full" onClick={() => setStep(1)}>Next</Btn>
           </>
@@ -740,6 +745,32 @@ export function Onboarding() {
 }
 
 
+
+/** Onboarding: the pages to put in the bottom bar, in the order they were tapped. Extra trackers need Pro. */
+const TRACK_PAGES = ['feed', 'sleep', 'nappy', 'health', 'milestones', 'growth', 'teeth', 'allergy', 'play', 'books', 'tv', 'baths', 'potty', 'school', 'occasions'];
+function TrackPicker({ picks, setPicks }) {
+  const pro = useIsPro();
+  const tap = (pg) => {
+    if (picks.includes(pg.id)) { setPicks(picks.filter((x) => x !== pg.id)); haptic('light'); return; }
+    if (pg.feature && !pro) { openPro('Extra trackers'); return; }
+    if (picks.length >= MAX_DOCK) { toast(`Up to ${MAX_DOCK} – untick one first`, 'warn'); return; }
+    setPicks([...picks, pg.id]); haptic('light');
+  };
+  return (
+    <div class="feature-pick compact track-pick">
+      {TRACK_PAGES.map((id) => PAGES.find((pg) => pg.id === id)).map((pg) => {
+        const n = picks.indexOf(pg.id) + 1;
+        return (
+          <button type="button" key={pg.id} class={`feature-chip glass ${n ? 'on' : ''}`} onClick={() => tap(pg)}>
+            <span class="feature-emoji">{pg.emoji}</span>
+            <span class="feature-text"><b>{pg.label}</b></span>
+            {pg.feature && !pro && !n ? <ProPill /> : <span class="feature-tick">{n || '＋'}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 function FeedMethodsCard() {
   const s = useStore();

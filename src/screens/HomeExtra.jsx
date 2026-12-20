@@ -226,3 +226,27 @@ function AddCard({ homeCards }) {
     </div>
   );
 }
+
+/** Helpful cards to start Today with, for the pages picked when setting up. */
+const STARTER = {
+  nappy: [['nappy-insights', 'since', 'Since the last wee & poo']],
+  milestones: [['milestones', 'card', 'Milestone ideas']],
+  growth: [['growth', 'card', 'Reminder']],
+  allergy: [['allergy', 'card', 'Allergies']],
+  play: [['act-play', '0', 'Try today']],
+  books: [['act-books', 'card', 'Log a story']],
+  tv: [['act-tv', 'c:#2', 'Daily goal']],
+  baths: [['act-baths', 'card', 'Start bath timer']],
+  school: [['school', 't:Today#1', 'Today']],
+};
+/** Sets up Today for the pages picked: their helpful cards added, and the feed and sleep cards tucked away if those weren't picked. */
+export function applyStarter(picks) {
+  const s = getState();
+  const add = picks.flatMap((id) => STARTER[id] || []).map(([board, card, label]) => ({ board, card, label }));
+  updateSettings({ homeExtras: [...(s.settings.homeExtras || []), ...add.filter((x) => !(s.settings.homeExtras || []).some((y) => y.board === x.board && y.card === x.card))] });
+  const hidden = [];
+  if (!picks.includes('feed')) hidden.push('tummy');
+  if (!picks.includes('sleep')) hidden.push('sleep', 'sleepplan');
+  const layout = boardLayout(getState(), '__home') || {};
+  setBoardLayout('__home', { ...layout, hidden: [...new Set([...(layout.hidden || []), ...hidden])] });
+}
