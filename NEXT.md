@@ -11,3 +11,4 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 ## Built, waiting for the next push
 
 - Words & signs: a "Helping them talk" card with the NHS learning-to-talk advice for the child's age (everyday ideas, and what to do if you're worried, including the health visitor reviews and speech and language therapy), with the other ages one tap away and links to the NHS page and Speech and Language UK.
+- New Learn tab (Growing › Learn, and it can go in the bottom bar): flash cards for first words with Look & say and Find it, in six packs (animals with their sounds, food, at home, out & about, my body, feelings). Words are said aloud by the phone, Find it uses 2–4 pictures depending on age, and "They said it!" adds the word to their Words. Emoji pictures are placeholders for drawn cards. Linked from the Helping them talk card.

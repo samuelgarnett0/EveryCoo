@@ -37,6 +37,7 @@ import { OccasionsScreen } from './screens/Occasions.jsx';
 import { SchoolScreen } from './screens/School.jsx';
 import { PottyScreen } from './screens/Potty.jsx';
 import { TeethScreen } from './screens/Teeth.jsx';
+import { LearnScreen } from './screens/Learn.jsx';
 import { scheduleOccasionReminders } from './lib/occasions.js';
 import { syncTesterReminders } from './lib/testers.js';
 import { GrowingScreen, FamilyLifeScreen } from './screens/Groups.jsx';
@@ -45,7 +46,7 @@ import './lib/supplies.jsx'; // nappy changes count down nappies and wipes
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
-  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
+  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, learn: LearnScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
 const TODAY = { id: 'today', label: 'Today', icon: 'today' };
 const MORE = { id: 'more', label: 'More', icon: 'more' };

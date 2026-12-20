@@ -1,5 +1,6 @@
 import { ChildChip } from './Children.jsx';
 import { useBackTab } from '../lib/nav.js';
+import { openGroupTab } from './Groups.jsx';
 import { Board } from '../ui/Board.jsx';
 import { useState } from 'preact/hooks';
 import { useStore, upsert, remove, uid, updateSettings } from '../lib/store.js';
@@ -144,7 +145,7 @@ let lastSign = 'Makaton';
 
 function WordForm({ initial, preset, close }) {
   const all = useStore((s) => s.milestones);
-  const [w, setW] = useState(() => initial || { cat: 'vocab', title: 'New word', word: '', meaning: '', date: lastUnsure ? '' : todayIso(), note: '', mode: preset.mode || 'spoken', lang: lastLang, signSys: lastSign });
+  const [w, setW] = useState(() => initial || { cat: 'vocab', title: 'New word', word: preset.word || '', meaning: '', date: lastUnsure ? '' : todayIso(), note: '', mode: preset.mode || 'spoken', lang: lastLang, signSys: lastSign });
   const sign = isSign(w);
   const unsure = !w.date;
   const set = (p) => setW((x) => ({ ...x, ...p }));
@@ -347,6 +348,7 @@ function TalkHelp({ birth }) {
           <span class="muted small">See other ages</span>
           <div class="chips">{TALK.map((b, i) => <button key={b.label} type="button" class={`chip ${i === pick ? 'on' : ''}`} onClick={() => { haptic('light'); setPick(i); }}>{b.label}{i === mine ? ' · now' : ''}</button>)}</div>
         </div>
+        <Btn class="full" onClick={() => { haptic('light'); openGroupTab('growing', 'learn'); }}>🧩 Play flash cards together</Btn>
         <div class="talk-links">
           <a class="btn btn-secondary" href={NHS_TALK + band.url} target="_blank" rel="noopener">NHS: learning to talk ↗</a>
           <a class="btn btn-secondary" href="https://speechandlanguage.org.uk/" target="_blank" rel="noopener">Speech and Language UK ↗</a>

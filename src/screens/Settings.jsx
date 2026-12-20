@@ -456,6 +456,7 @@ function searchIndex(s) {
     { ico: '📤', t: 'Export, share & import', w: 'export pdf csv spreadsheet gp nursery report import other apps data erase delete all demo start again', where: S, open: sub('Data', DataSettings) },
     { ico: '💬', t: 'Send feedback or report a problem', w: 'help support bug email contact problem', where: S, open: () => { window.location.href = feedbackLink(); } },
     { ico: '🔒', t: 'Privacy policy', w: 'privacy data policy', where: S, open: () => { if (isNative) window.location.href = PRIVACY_URL; else window.open(PRIVACY_URL, '_blank', 'noopener'); } },
+    { ico: '🧩', t: 'Learn: flash cards and find-it game', w: 'learn flash cards game words talk speech animals find it educational teach', where: 'Growing › Learn', open: go(() => import('./Groups.jsx').then((m) => m.openGroupTab('growing', 'learn'))) },
     { ico: '🍂', t: 'Seasonal leaves and animations', w: 'season seasons christmas winter spring summer autumn valentine birthday snow petals leaves confetti animation', where: 'Customise', open: openCustomise },
     { ico: '🎨', t: 'Style: Hand-drawn or Modern', w: 'look style hand drawn modern glow glass paper leaves icons font', where: 'Customise', open: openCustomise },
     { ico: '📄', t: 'Terms of use', w: 'terms conditions tos legal refund', where: S, open: () => { if (isNative) window.location.href = TERMS_URL; else window.open(TERMS_URL, '_blank', 'noopener'); } },
@@ -747,7 +748,7 @@ export function Onboarding() {
 
 
 /** Onboarding: the pages to put in the bottom bar, in the order they were tapped. Extra trackers need Pro. */
-const TRACK_PAGES = ['feed', 'sleep', 'nappy', 'health', 'milestones', 'growth', 'teeth', 'allergy', 'play', 'books', 'tv', 'baths', 'potty', 'school', 'occasions'];
+const TRACK_PAGES = ['feed', 'sleep', 'nappy', 'health', 'milestones', 'growth', 'learn', 'teeth', 'allergy', 'play', 'books', 'tv', 'baths', 'potty', 'school', 'occasions'];
 function TrackPicker({ picks, setPicks }) {
   const pro = useIsPro();
   const tap = (pg) => {
