@@ -128,8 +128,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Milestones with categories (including Languages & signing) | FREE |
 | Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter; shows the real word by default (switch to how they say it) and sorts by newest, oldest or A–Z | FREE |
 | **Helping them talk** card in Words: NHS learning-to-talk advice for the child's age, what to do if worried, other ages one tap away, links to the NHS and Speech and Language UK | FREE |
-| **Learn** (Growing › Learn): 12 age-matched games (flash cards, your own photo cards, rhymes, find it, sounds, feelings, counting, pairs, colours and shapes, opposites, routines, letters), words said aloud, full screen and sideways with pinning, child lock and forgiving taps; sized for phones, tablets and foldables | FREE |
-| **Two-handed close** for story books and Learn games: hold ✕ and, while holding, tap the second ✕ on the other side | FREE |
+| **Two-handed close** for story books: hold ✕ and, while holding, tap the second ✕ on the other side | FREE |
 | **Key moments**: photos and videos on milestones, a Look back card with swipe, full screen | FREE |
 | Milestones: "Where?" (home, nursery, school… or your own) as a coloured pill; Look back as a photo overview of milestones with their words under the picture (scrolls when long); key moments with a separate header and story | FREE |
 

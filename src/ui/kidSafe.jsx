@@ -1,4 +1,4 @@
-// Child-safe controls for the full-screen book reader and the Learn games.
+// Child-safe controls for the full-screen book reader.
 import { useState, useRef, useEffect } from 'preact/hooks';
 import { haptic } from '../lib/native.js';
 
