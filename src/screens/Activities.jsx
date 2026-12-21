@@ -16,7 +16,7 @@ import { Icon } from '../ui/icons.jsx';
 import { ProPill, openPro } from '../ui/pro.jsx';
 import { useIsPro, isPro } from '../lib/pro.js';
 import { ChildChip } from './Children.jsx';
-import { StoriesPanel } from './Stories.jsx';
+import { LearnPlayHero, LearnPlayProgress } from './LearnPlay.jsx';
 import { TimeRow } from './feedForms.jsx';
 import { groupByDay } from './Feed.jsx';
 import {
@@ -26,7 +26,7 @@ import {
 
 // ---------- features ----------
 export const FEATURES = [
-  { id: 'play', label: 'Play', emoji: '🧸', quick: 'play', desc: 'Log play & tummy time, with ideas if you\'re stuck' },
+  { id: 'play', label: 'Play', tab: 'Learn & Play', emoji: '🧸', quick: 'play', desc: 'Log play & tummy time, with ideas if you\'re stuck' },
   { id: 'books', label: 'Books', emoji: '📚', quick: 'book', desc: 'A little library of their books and every story read' },
   { id: 'tv', label: 'Screen time', tab: 'Screens', emoji: '📺', quick: 'tv', desc: 'Time the telly, with gentle nudges & alternatives' },
   { id: 'baths', label: 'Baths', emoji: '🛁', quick: 'bath', desc: 'Bath times and hair washes, with a one-tap log' },
@@ -675,8 +675,7 @@ export function BooksPanel() {
           <Btn kind="secondary" onClick={() => openBookForm()}>＋ Book</Btn>
         </div>
       </Card>
-      <Segmented key="segmented" small options={[{ value: 'library', label: 'Library' }, { value: 'stories', label: '🕊️ Stories' }, { value: 'history', label: 'Reading log' }]} value={tab} onChange={setTab} />
-      {tab === 'stories' && <StoriesPanel key="stories-panel" />}
+      <Segmented key="segmented" small options={[{ value: 'library', label: 'Library' }, { value: 'history', label: 'Reading log' }]} value={tab} onChange={setTab} />
       {tab === 'library' && (books.length ? (
         <Card>
           <Chips options={[{ value: 'recent', label: 'Recent' }, { value: 'most', label: 'Most read' }, { value: 'fav', label: 'Favourites' }, { value: 'az', label: 'A–Z' }]} value={sort} onChange={(v) => v && setSort(v)} />
@@ -919,7 +918,7 @@ export function ActivitiesScreen({ only }) {
         </div>
       )}
       <div class="tab-body" key={cur}>
-        {cur === 'play' && <PlayPanel />}
+        {cur === 'play' && <><LearnPlayHero compact /><LearnPlayProgress /><PlayPanel /></>}
         {cur === 'books' && <BooksPanel />}
         {cur === 'tv' && <TvPanel />}
         {cur === 'baths' && <BathPanel />}

@@ -63,9 +63,13 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.sideload
+            // Learn & Play link: a separate permission name per signing key, so a sideloaded build and a
+            // Play build can sit on one phone (two apps can't declare one permission with different keys)
+            manifestPlaceholders = [familyPerm: 'app.everycoo.permission.FAMILY_DATA_SIDELOAD']
         }
         release {
             if (System.getenv('UPLOAD_KEYSTORE_FILE')) signingConfig signingConfigs.upload
+            manifestPlaceholders = [familyPerm: 'app.everycoo.permission.FAMILY_DATA']
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

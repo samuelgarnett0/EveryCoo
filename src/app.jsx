@@ -29,10 +29,10 @@ import { setNavigator, runBack } from './lib/nav.js';
 import { SleepModeHost } from './screens/SleepMode.jsx';
 import { MomentViewerHost } from './screens/Moments.jsx';
 import { EmergencyHost } from './screens/Emergency.jsx';
-import { StoryHost, StoriesScreen } from './screens/Stories.jsx';
 import { PullRefresh } from './ui/PullRefresh.jsx';
 import { fitCols } from './lib/cols.js';
-import { ActivitiesScreen, PlayScreen, BooksScreen, TvScreen, BathsScreen } from './screens/Activities.jsx';
+import { ActivitiesScreen, BooksScreen, TvScreen, BathsScreen } from './screens/Activities.jsx';
+import { LearnPlayScreen } from './screens/LearnPlay.jsx';
 import { OccasionsScreen } from './screens/Occasions.jsx';
 import { SchoolScreen } from './screens/School.jsx';
 import { PottyScreen } from './screens/Potty.jsx';
@@ -45,7 +45,7 @@ import './lib/supplies.jsx'; // nappy changes count down nappies and wipes
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
-  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: PlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, stories: StoriesScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
+  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: LearnPlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
 const TODAY = { id: 'today', label: 'Today', icon: 'today' };
 const MORE = { id: 'more', label: 'More', icon: 'more' };
@@ -283,7 +283,6 @@ export function App() {
       {onboarded && <SleepModeHost />}
       {onboarded && <MomentViewerHost />}
       {onboarded && <EmergencyHost />}
-      {onboarded && <StoryHost />}
       <SheetHost />
       {onboarded && <WelcomeHost />}
       {onboarded && <PageTip page={tab} />}

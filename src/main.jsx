@@ -26,6 +26,8 @@ import('./lib/drive.js').then((m) => m.startDriveSync());
 import('./lib/medReminders.js').then((m) => m.startMedReminders());
 import('./lib/nappyAlerts.js').then((m) => m.startNappyAlerts());
 import('./lib/billing.js').then((m) => m.startBilling());
+// EveryCoo: Learn & Play – share the child list with it and read the children's progress
+import('./lib/learnplay.js').then((m) => m.startLearnPlay());
 
 // installed from a friend's invite link: pick their code up by itself
 setTimeout(() => import('./lib/invites.js').then(async (m) => {

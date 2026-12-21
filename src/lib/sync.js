@@ -13,7 +13,7 @@ import { isStoreBuild } from './native.js';
 
 const CHILD_ARRAYS = ['feeds', 'sleeps', 'nappies', 'sick', 'growth', 'doses', 'illnesses', 'readings', 'milestones', 'allergies', 'tv', 'play', 'books', 'reads', 'baths', 'checks', 'appts', 'vaccines', 'gut', 'potty', 'teeth', 'moments'];
 const CHILD_SINGLES = ['baby', 'ladder', 'sleepPlan', 'timers'];
-const SHARED_ARRAYS = ['meds', 'occasions', 'presents', 'formulas', 'stash', 'supplies', 'places'];
+const SHARED_ARRAYS = ['meds', 'occasions', 'presents', 'formulas', 'stash', 'supplies', 'places', 'lpSessions'];
 const SHARED_SINGLES = ['custom', 'thick'];
 
 const LS = 'everycoo:sync';

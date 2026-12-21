@@ -20,6 +20,8 @@ import { openExport } from './Export.jsx';
 import { openInvite } from './Invite.jsx';
 import { GrowthPanel } from './Growth.jsx';
 import { AllergyPanel } from './Allergy.jsx';
+import { LP_ICON } from './LearnPlay.jsx';
+import { progressFor } from '../lib/learnplay.js';
 
 // Pages that can sit in the bottom bar. Today is always first and More always last.
 export const PAGES = [
@@ -29,16 +31,15 @@ export const PAGES = [
   { id: 'health', label: 'Health', icon: 'health', emoji: '💊', desc: 'Medicines, sickness & illness' },
   // Groups: one tile in More, with the pages below as tabs inside. Any page can still go in the bottom bar on its own.
   { id: 'growing', label: 'Growing', icon: 'star', emoji: '🌱', desc: 'Moments, growth and teeth, one tab each', isGroup: true },
-  { id: 'activities', label: 'Everyday', icon: 'sun', emoji: '🌈', desc: 'Play, books, screen time & baths together, one tab each', isGroup: true },
+  { id: 'activities', label: 'Everyday', icon: 'sun', emoji: '🌈', desc: 'Learn & Play, books, screen time & baths together, one tab each', isGroup: true },
   { id: 'family', label: 'Family life', icon: 'gift', emoji: '🏡', desc: 'School or nursery and occasions, one tab each', isGroup: true },
   { id: 'allergy', label: 'Allergy', icon: 'shield', emoji: '🛡️', desc: 'Allergies & the milk ladder', group: 'health' },
   { id: 'milestones', label: 'Moments', icon: 'star', emoji: '⭐', desc: 'Milestones, first words & firsts', group: 'growing' },
   { id: 'growth', label: 'Growth', icon: 'ruler', emoji: '📏', desc: 'Weight, height & centiles', group: 'growing' },
   { id: 'potty', label: 'Potty', icon: 'drop', emoji: '🚽', desc: 'Potty training: progress, stickers and a guide', feature: 'potty', group: 'growing', when: (s) => featureOn(s, 'potty') },
   { id: 'teeth', label: 'Teeth', icon: 'sparkle', emoji: '🦷', desc: 'Tooth chart, teething help and looking after new teeth', group: 'growing' },
-  { id: 'play', label: 'Play', icon: 'blocks', emoji: '🧸', desc: 'Play & tummy time, with ideas', feature: 'play', group: 'activities', when: (s) => featureOn(s, 'play') },
+  { id: 'play', label: 'Learn & Play', icon: 'blocks', emoji: '🧸', desc: 'The children\'s games & stories app, how they\'re getting on, and play & tummy time', feature: 'play', group: 'activities', when: (s) => featureOn(s, 'play') },
   { id: 'books', label: 'Books', icon: 'book', emoji: '📚', desc: 'Their library and every story read', feature: 'books', group: 'activities', when: (s) => featureOn(s, 'books') },
-  { id: 'stories', label: 'Stories', icon: 'book', emoji: '🕊️', desc: 'Picture books starring Coo the dove', when: (s) => !featureOn(s, 'books') },
   { id: 'tv', label: 'Screens', icon: 'play', emoji: '📺', desc: 'Screen time, with gentle nudges', feature: 'tv', group: 'activities', when: (s) => featureOn(s, 'tv') },
   { id: 'baths', label: 'Baths', icon: 'drop', emoji: '🛁', desc: 'Bath times, what went in and how they liked it', feature: 'baths', group: 'activities', when: (s) => featureOn(s, 'baths') },
   { id: 'school', label: 'School', icon: 'school', emoji: '🎒', desc: 'Days & times, holidays, days off and the bag checklist', feature: 'school', group: 'family', when: (s) => featureOn(s, 'school') },
@@ -120,6 +121,8 @@ export function MoreScreen({ go }) {
         </button>
       </Card>
 
+      <LearnPlayEntry go={go} />
+
       <CategoryGrid go={go} />
 
       <h3 class="more-head">Help & sharing</h3>
@@ -152,6 +155,21 @@ export function MoreScreen({ go }) {
       <p class="muted small center more-foot">EveryCoo {VERSION}</p>
       <AppSearch />
     </div>
+  );
+}
+
+/** Learn & Play gets its own place in More: the children's app, and how they're getting on in it. */
+function LearnPlayEntry({ go }) {
+  const s = useStore();
+  const p = progressFor(s, s.baby.id);
+  const sub = p.any ? `${p.weekMs >= 60e3 ? `${Math.round(p.weekMs / 60e3)} min this week` : 'Played this week'}${p.favourites[0] ? ` · loves ${p.favourites[0].label}` : ''}` : 'Games & stories for children, and how they\'re getting on';
+  return (
+    <>
+      <h3 class="more-head">For the little ones</h3>
+      <button type="button" class="settings-hero glass lp-entry" onClick={() => { haptic('light'); go('play'); }}>
+        <span class="sh-top"><img class="sh-ico lp-entry-ico" src={LP_ICON} alt="" width="54" height="54" /><span class="sh-text"><b>Learn &amp; Play</b><small>{sub}</small></span><Icon name="chevron" size={20} /></span>
+      </button>
+    </>
   );
 }
 
@@ -219,7 +237,7 @@ function CategoryEditor() {
           ? <span class="row-flex">{eye(p)}<button type="button" class="mini-btn" onClick={() => turnOff(f.id)} aria-label={`Turn ${p.label} off`}>✕</button></span>
           : <button type="button" class="foot-pill" onClick={() => turnOn(f.id)}>{pro ? '＋ Add' : <>＋ <ProPill /></>}</button>);
       })}
-      <p class="muted small">Moments, Growth, Teeth and Potty live in <b>Growing</b>; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
+      <p class="muted small">Moments, Growth, Teeth and Potty live in <b>Growing</b>; Learn &amp; Play, Books, Screens and Baths in <b>Everyday</b>; School and Occasions in <b>Family life</b>; Allergies in <b>Health</b>. Want one a tap away? Put it in the bottom bar on its own.</p>
       <div class="grid2">
         <Btn kind="secondary" onClick={() => openTrackers()}>⚙️ Category settings</Btn>
         <Btn kind="secondary" onClick={() => (pro ? openDockEditor() : openPro('Customising the bottom bar'))}>🧭 Bottom bar</Btn>

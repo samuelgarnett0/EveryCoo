@@ -8,5 +8,6 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 
 ## Built, waiting for the next push
 
-- The Learn games have moved out of EveryCoo into a separate children's app, EveryPlay (its own Play listing and children's-app rules). EveryCoo keeps the story books, reading and the Helping them talk card. When EveryPlay is ready, EveryCoo will show the time played and how they're getting on.
+- Games and story books now live in the sister app for children, EveryCoo: Learn & Play (its own Play listing, made under the rules for children's apps). EveryCoo keeps the Books tracker (library, covers, reading log) and the Helping them talk card.
+- Play is now **Learn & Play**, with its own place in More under the waving Coo icon. A big button opens Learn & Play (or its Google Play page), and underneath each child's progress: time played today and this week, what they enjoy most, each game's right vs "not yet", what could use a bit more practice and the stories they've read. It's read straight from Learn & Play on the same phone and shared with the other parent through Family sharing. Play & tummy time logging stays below.
 - Medicines with set times can have a different amount at each time (for example 1 tablet in the morning and ½ in the evening). Logging a dose fills in that time's amount, the medicine card and reminders say how much is due, and the stock countdown uses the real daily amount.

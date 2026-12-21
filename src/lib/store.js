@@ -126,6 +126,7 @@ export const defaultState = () => ({
   appts: [],      // appointments { t, kind, title, with, place, notes, remind[], done, outcome }
   storybooks: [], // shared: your own books { title, pages: [mediaId], ages } – page pictures live in IndexedDB
   narrations: {}, // shared: { [storyId]: { by, pages: { [index]: mediaId }, at } }
+  lpSessions: [], // shared: Learn & Play sessions read from the children's app (lib/learnplay.js)
   occasions: [],  // shared: other people's birthdays & custom events { name, kind, date MM-DD or ISO, year, emoji }
   supplies: [],   // shared: nappies and wipes stock, counted per place (lib/supplies.jsx)
   places: [],     // shared: places stock is kept besides home (changing bag, car…)
@@ -187,7 +188,7 @@ function normalise(parsed) {
   }
   // v1 entries could be saved without ids – give every record one.
   st.settings.features = { ...base.settings.features, ...(st.settings.features || {}) };
-  for (const k of ['occasions', 'presents', 'storybooks']) if (!Array.isArray(st[k])) st[k] = [];
+  for (const k of ['occasions', 'presents', 'storybooks', 'lpSessions']) if (!Array.isArray(st[k])) st[k] = [];
   if (!st.narrations || typeof st.narrations !== 'object') st.narrations = {};
   // v0.21: paracetamol and ibuprofen take the colours people know them by, unless a look was chosen
   if (!st.settings.medHues && Array.isArray(st.meds)) {

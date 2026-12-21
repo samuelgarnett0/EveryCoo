@@ -144,46 +144,10 @@ export const DEV_IDEAS = [
     prompt: ask('Record teething periods (start and end, from the "Teething" button on the Teeth page) instead of only the current one, and show them as a soft band on the sleep charts, the week view and the temperature readings, labelled "Teething".'),
   },
   {
-    id: 'animated-books', area: 'New features', title: 'Moving pictures in your own books',
-    summary: 'Import picture books with animated pages (GIF, video or Lottie), not just still images',
-    detail: 'Your own books currently take PDFs and images. Pages could also be short looping videos, GIFs or Lottie animations, with optional tap-to-play sounds, so a book made in Canva with moving elements keeps its movement.',
-    prompt: ask('Let "Your own books" pages be animated: accept GIF, WebP, MP4 (muted loop) and Lottie JSON pages alongside PDFs and images, including inside a ZIP, and play them in the book reader and page-turn view. Keep files in IndexedDB like the others.'),
-  },
-  {
     id: 'layout-share', area: 'New features', title: 'Per-child card layouts you can share',
     summary: 'Each child gets their own Today layout, and you can send it to a partner, carer or babysitter to use if they want',
     detail: 'Today\'s card layout (order, sizes, hidden cards) and Quick log buttons become per child, with a "Same for all children" switch for families who prefer one layout. From the edit screen, "Share this layout" sends it to anyone in the family (partner, grandparent, babysitter) through the usual sharing. It arrives as a suggestion, never a change: "Sam shared Isla\'s layout – Use it / Preview / No thanks", so each person keeps their own phone the way they like. Either parent can share, and either can choose to keep layouts in step automatically if both want that.',
     prompt: ask('Per-child Today layouts with optional sharing. 1) Move settings.homeLayout (order, size, hidden, removed) into each child\'s data (add it to CHILD_KEYS handling with a migration that copies the current shared layout to every child), with a "Same layout for all children" switch in the edit screen. 2) "Share this layout" in the edit screen sends the layout (and optionally the Quick log buttons) through the existing family sharing (Drive or file swap) as a suggestion item, never applied automatically. 3) The other phone shows a card: "<name> shared <child>\'s layout – Preview / Use it / No thanks". Preview shows Today with it applied until Done. 4) An optional "Keep our layouts in step" switch per child, on only when both phones turn it on. Layouts stay per phone otherwise.'),
-  },
-  {
-    id: 'book-art', area: 'New features', title: 'New art for the built-in books',
-    summary: 'Replace the stretched, pixelated emoji pictures in the built-in books with proper Canva art',
-    detail: 'The built-in books (all but Goodnight, Coo) draw their pictures with emojis blown up to fill the page, which look pixelated on big screens. They\'ll be redrawn in Canva and swapped in the same way as Goodnight, Coo: one picture per page, the words kept in the app so narration and text size still work. Design pages 3:4 (e.g. 1500 × 2000), or wide with a safe middle if "Extra art on big screens" is built first. Until then, a quick improvement: draw the emojis smaller with a soft scene behind, so they are never scaled past their sharp size.',
-    prompt: ask('Swap in new art for the built-in books: I\'ll provide one image per page (exported from Canva) for each book. Convert them to WebP (about 1200 px on the long side, quality ~80), put them in public/stories/<book-id>/ like goodnight-coo, set art: true, ratio, coverImg and src/bg per page in src/lib/stories.js, keep each page\'s text as it is, and check the app size afterwards. Remove the emoji-scene drawing for books that now have art.'),
-  },
-  {
-    id: 'book-haptics', area: 'New features', title: 'Vibrations that match the sound',
-    summary: 'Each tap in a book buzzes like the thing it is: a cow\'s moo is long and deep, a star a quick sparkle',
-    detail: 'Children love the buzz when tapping the stars. Every tappable thing could get its own vibration pattern shaped like its sound: a cow a long, deep, swelling moo; a duck two short quacks; a dog quick barks; a drum a hard thump; a star a light twinkle; rain a soft patter. On phones that support it (most newer Android phones), strength and depth vary too, not just on/off. A setting to turn it down or off for parents, and it stays gentle.',
-    prompt: ask('Sound-shaped haptics in the story reader: a small library of named vibration patterns (cow moo: long, deep, rising then fading; duck: two short; dog: 2-3 sharp; drum: one strong thump; star: quick light twinkle; rain: soft irregular patter; plus a default), played when a tappable element makes its sound and timed to match it. On Android use a native Capacitor method with VibrationEffect.createWaveform (amplitudes where hasAmplitudeControl) and VibrationEffect.Composition primitives (LOW_TICK, THUD, SPIN, QUICK_RISE) where supported, falling back to plain on/off timings. Let pieces in your own books pick a pattern too. Add a "Book vibrations: off / gentle / full" setting.'),
-  },
-  {
-    id: 'book-stickers', area: 'New features', title: 'Tap and drag things in your own books',
-    summary: 'Canva pages with pieces a child can tap (a sound, a wiggle) or drag around the page',
-    detail: 'Canva downloads every page as one flat picture, so nothing in it can be tapped or moved. Instead: in Canva, download the background on its own, and each thing to play with (a duck, a ball, a star) as its own PNG with a transparent background (Download → PNG → "Transparent background", one element selected at a time). In EveryCoo, an "Add pieces" step on each page lets you drop those PNGs where they belong and pick what each one does: tap to wiggle, bounce or play a sound (your own recording or a built-in one), or drag freely, or drag to a spot ("put the duck in the pond") that cheers when it lands. Works with the child lock and multitouch the reader already has.',
-    prompt: ask('Interactive pieces for "Your own books": an editor on each page to add transparent PNGs (exported one by one from Canva) on top of the page picture, positioned and sized in page-relative units so they hold on any screen. Each piece gets a behaviour: tap (wiggle, bounce, spin, play a recorded or built-in sound), drag freely, or drag to a target area with a cheer and snap when dropped there. Handle several fingers at once with pointer events, keep it inside the child lock, store pieces and sounds in IndexedDB with the book, and include them in backups and book sharing.'),
-  },
-  {
-    id: 'book-drawing', area: 'New features', title: 'Drawing and colouring in books',
-    summary: 'A crayon on story pages, and colouring-in pages made in Canva',
-    detail: 'A crayon button in the reader lets a child scribble on any page in a few chunky colours, with a clear button; drawings can be kept with the book or wiped when the page turns. Colouring pages: a black line drawing made in Canva (Draw tool or line-art elements) is marked as a colouring page, and tapping inside a shape fills it with the chosen colour, so small hands get a neat result. Finished pictures can be saved to Moments.',
-    prompt: ask('Drawing in the story reader: a crayon toggle with 6 to 8 big colour swatches, thick smooth strokes on a canvas over the page (pressure-free, multitouch so two fingers draw two lines), undo and clear, and a per-book choice to keep drawings or wipe them on page turn. Plus "colouring page" pages: a line-art image where a tap flood-fills the closed area under the finger with the chosen colour (on a canvas, with a tolerance so anti-aliased lines still stop the fill). A save button puts the finished picture in Moments. All inside the child lock.'),
-  },
-  {
-    id: 'book-wide', area: 'New features', title: 'Extra art on big screens and foldables',
-    summary: 'Phones show the story; tablets and unfolded foldables reveal more of the picture instead of stretching it',
-    detail: 'Make each page in Canva wider than needed (for example 2400 × 1200), with everything important in the middle (a phone-shaped safe area, shown as a guide in our Canva tips). On a phone the reader shows just that middle part: the whole story. On a tablet or an unfolded foldable it shows more to each side: extra scenery, little hidden characters, background details. Optionally a separate "big screen" layer can add extras only there (a hidden mouse to find). No stretching or black bars on any screen.',
-    prompt: ask('"Wide pages" for your own books: the imported page can be wider (and taller) than the visible area, with a safe area set per book (default centred, phone ratio, adjustable in a small editor that shows the crop on phone, tablet and unfolded-foldable shapes). The reader fits the safe area and then fills the rest of the screen with the surrounding art (object-fit cover around the safe box, never cutting into it), recalculating on fold/unfold and rotation. Optional extra layer images that only show when the screen is wide enough. Add a page to the Canva help with the sizes and safe-area guide.'),
   },
 
   {

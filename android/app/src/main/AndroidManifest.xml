@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Flash cards say each word aloud with the phone's own speech engine (Android 11+ needs this to find it) -->
+    <!-- EveryCoo: Learn & Play, the sister app for children. Both apps declare and hold this signature-level
+         permission, so only apps signed with our own key can read each other's family data. -->
+    <permission
+        android:name="${familyPerm}"
+        android:label="EveryCoo family data"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="${familyPerm}" />
+
+    <!-- Android 11+ needs these to see whether Learn & Play is installed and to read its progress -->
+    <queries>
+        <package android:name="app.everycoo.learnplay" />
+        <package android:name="app.everycoo.learnplay.og" />
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -147,6 +159,13 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_card_meds_info" />
         </receiver>
+
+        <!-- The child list (id, name, birth, colour) for Learn & Play. Read-only, our own apps only. -->
+        <provider
+            android:name=".FamilyProvider"
+            android:authorities="${applicationId}.family"
+            android:exported="true"
+            android:readPermission="${familyPerm}" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

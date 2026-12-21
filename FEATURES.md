@@ -129,7 +129,6 @@ These tags show the *current* split, which is what's up for discussion.
 | Milestones with categories (including Languages & signing) | FREE |
 | Words and signs (Makaton, BSL, baby sign, ASL, ISL, Auslan, Signalong, custom), multiple languages, vocabulary counter; shows the real word by default (switch to how they say it) and sorts by newest, oldest or A–Z | FREE |
 | **Helping them talk** card in Words: NHS learning-to-talk advice for the child's age, what to do if worried, other ages one tap away, links to the NHS and Speech and Language UK | FREE |
-| **Two-handed close** for story books: hold ✕ and, while holding, tap the second ✕ on the other side | FREE |
 | **Key moments**: photos and videos on milestones, a Look back card with swipe, full screen | FREE |
 | Milestones: "Where?" (home, nursery, school… or your own) as a coloured pill; Look back as a photo overview of milestones with their words under the picture (scrolls when long); key moments with a separate header and story | FREE |
 
@@ -139,10 +138,8 @@ These tags show the *current* split, which is what's up for discussion.
 |---|---|
 | **Play**: tummy time, outdoor, messy, music and more; WHO-based daily goal; ideas by age; who they played with | PRO |
 | **Books**: personal library with covers (now searched online with real covers), favourites, read counts, reading log, story streak | PRO |
-| **Stories with EveryCoo**: nine built-in picture books starring Coo the dove, interactive for toddlers (hide and seek, animal sounds, counting), full-screen reader. "Goodnight, Coo" is a fully illustrated rhyming book (painted pages with the cover as its tile) and is free; the rest are Pro. Two "tap and play" books have painted scenes with characters that move when tapped, turn like real pages (characters keep their state as the page curls), have normal, full-screen (one page filling the screen) and two-page views, and show more of the scene and two-page spreads on unfolded phones and tablets: "Goodnight, Coo: tap and play", and "Count the Stars: wake up and count", where each friend wakes as it is counted and the numbers 1 to 10 above light up in step | FREE taster (1 story); PRO for all |
-| Story reader child lock: Android's back does nothing (it says "Hold ✕ to close"), ✕ must be held for a second, the status and navigation bars stay hidden and the side edges don't start the back gesture; 📌 pins the screen (Android's screen pinning) to block home, other apps and notifications; taps and page turns work while a grown-up's hand or a palm also touches the screen | FREE |
-| Your own books: import Canva PDFs, PNGs or ZIPs | PRO (inside Books) |
-| Parent narration: record each page, auto page-turn playback | PRO (inside Books) |
+| **Learn & Play**: its own place in More (the bird icon) and the renamed Play page. A big button opens EveryCoo: Learn & Play, the separate children's app with the games and story books, or its Google Play page when it isn't installed. Underneath, per child: time played today and this week, a 7-day chart, what they enjoy most, each game's right vs "not yet" and time per answer, letters or numbers that could use more practice, what's going really well, and stories read and finished. Shared with the other parent through Family sharing. Play & tummy time logging carries on below | FREE |
+| Learn & Play link: both apps must be signed with the same key (a signature-level permission), so nothing else on the phone can read the children's progress or EveryCoo's child list (name, birth date, colour only). Children made in Learn & Play can be matched to a child here | FREE |
 | **Book spreads** on foldables and tablets: cover on its own, then pages side by side; drag a page to turn it with a curl and spring physics, tap the left or right side to go back or forward | FREE |
 | **Page turns on phones held upright**: one page at a time, hinged on the left; drag to lift and curl it over, flick, or tap the sides | FREE |
 | **Book view** on phones: turns the phone sideways, hides the system bars and shows picture books as spreads | FREE |
@@ -285,13 +282,12 @@ These are listed there as always free:
 5. PDF reports.
 6. The resizable Quick log widget, card widgets and widget styles (the small 2×2 widget is free).
 7. All sleep sounds, and the sleep-mode glow.
-8. Extra categories: Play, Books (including Stories and narration), Screen time, Baths, School & nursery, Occasions.
+8. Extra categories: Play & tummy time logging (on the Learn & Play page), Books, Screen time, Baths, School & nursery, Occasions.
 
 ## Questions to think about
 
 - Should **more than one child** be Pro? It's a big deal for twins or siblings and could feel like a penalty, but it's also a strong reason to pay.
 - Should **School & nursery** and **Vaccines** sit in the same tier? Vaccines are currently free (health-related); School is Pro.
-- Should the **Stories** books be a separate free taster (for example, one free story)?
 - Should **widgets** be free as a hook, since they increase daily use?
 - Should **centile charts** be free, since growth is health-related, alongside a free "Health summary" PDF?
 - A free trial of Pro (for example, 7 days), versus the referral route (5 friends gives Pro for life).

@@ -20,6 +20,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ScreenPlugin.class);
         registerPlugin(LiveTimerPlugin.class);
         registerPlugin(AppLockPlugin.class);
+        registerPlugin(LearnPlayPlugin.class);
         FlavorSetup.register(this);   // personal: self-updater · store: Play Billing, no updater
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
