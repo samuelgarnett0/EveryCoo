@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.17';
+export const VERSION = '1.0.18';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.18', stage: 'release', title: 'Easier to spot', was: null,
+    items: [
+      'The little EveryCoo icon at the top of the screen (next to the clock, on reminders) is now a solid dove instead of thin lines, so it\'s easy to see on a dark status bar.',
+      'Old picture-book pages and narration left on the phone from before the books moved to Learn & Play are cleared out, freeing space.',
+    ],
+  },
   {
     v: '1.0.17', stage: 'release', title: 'Learn & Play', was: null,
     items: [

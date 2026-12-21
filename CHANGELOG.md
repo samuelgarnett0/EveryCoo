@@ -2,6 +2,11 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.18 · Easier to spot
+
+- The little EveryCoo icon at the top of the screen (next to the clock, on reminders) is now a solid dove instead of thin lines, so it's easy to see on a dark status bar.
+- Old picture-book pages and narration left on the phone from before the books moved to Learn & Play are cleared out, freeing space.
+
 ## 1.0.17 · Learn & Play
 
 - Play is now Learn & Play, with its own place in More under the waving Coo. A big button opens EveryCoo: Learn & Play, our new app made just for children with the games and story books (or its Google Play page if it isn't installed yet).

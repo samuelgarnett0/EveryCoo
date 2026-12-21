@@ -12,6 +12,7 @@
       "style": "DEFAULT"
     },
     "LocalNotifications": {
+      "smallIcon": "ic_stat_everycoo",
       "iconColor": "#c79bff"
     }
   }
