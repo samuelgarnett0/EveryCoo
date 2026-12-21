@@ -2,6 +2,13 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.17 · Learn & Play
+
+- Play is now Learn & Play, with its own place in More under the waving Coo. A big button opens EveryCoo: Learn & Play, our new app made just for children with the games and story books (or its Google Play page if it isn't installed yet).
+- See how they're getting on: time played today and this week, what they enjoy most, each game's right and "not yet" answers, what could use a bit more practice, what's going really well, and the stories they've read. It's read from Learn & Play on the same phone and shared with your partner through Family sharing. Play & tummy time logging is still there underneath.
+- The games and the picture books have moved to Learn & Play. Books keeps your library, covers and reading log.
+- Medicines with set times can have a different amount at each time, such as 1 tablet in the morning and ½ in the evening. Logging a dose fills in that time's amount, the medicine card and reminders say how much is due, and the stock countdown uses the real daily amount.
+
 ## 1.0.16 · Learning together
 
 - New Learn tab (Growing › Learn, and it can go in the bottom bar) with 12 games, the ones right for your child's age first: Look & say flash cards, My people & things (your own photo cards), Rhymes with actions, Find it, Who says that?, Feelings, Counting, Matching pairs, Colours & shapes, Opposites, What comes next? and Letters & sounds. Words are said aloud, and picture choices grow from 2 to 4 with age.
