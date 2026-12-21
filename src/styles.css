@@ -2818,3 +2818,7 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .kid-close-2.at-left { left: max(16px, env(safe-area-inset-left)); }
 .kid-close-2.pop-in { animation: none; }
 
+.dose-at { margin-top: 10px; }
+.dose-at summary { cursor: pointer; font-weight: 600; }
+.dose-at-row > span:first-child { white-space: nowrap; }
+.dose-at-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }

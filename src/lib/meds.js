@@ -25,6 +25,28 @@ export function fmtDoseAmt(m, n) {
   return `${half} ${unit}${num > 1 ? 's' : ''}`.trim();
 }
 
+/** The amount for each scheduled time: its own amount where set (e.g. 1 tablet at 08:00, ½ at 20:00), else the usual dose. */
+export const slotDose = (m, hm) => (m.doseAt?.[hm] != null && m.doseAt[hm] !== '' ? String(m.doseAt[hm]) : m.dose);
+/** True when the scheduled times don't all take the same amount. */
+export const variesByTime = (m) => (m.schedule || []).length > 1 && new Set(m.schedule.map((hm) => String(parseFloat(slotDose(m, hm))))).size > 1;
+/** The usual amount for a dose given at `t`: the scheduled time nearest to it, else the usual dose. */
+export function doseFor(m, t = Date.now()) {
+  if (!m?.schedule?.length || !m.doseAt) return m?.dose ?? '';
+  const d = new Date(t), now = d.getHours() * 60 + d.getMinutes();
+  let best = null, gap = 1e9;
+  for (const hm of m.schedule) {
+    const [h, mm] = hm.split(':').map(Number), x = Math.abs(h * 60 + mm - now), g = Math.min(x, 1440 - x);
+    if (g < gap) { gap = g; best = hm; }
+  }
+  return slotDose(m, best);
+}
+/** Average amount per dose across the day's times (for stock maths). */
+export function avgDose(m) {
+  if (!m.schedule?.length || !m.doseAt) return parseFloat(m.dose) || null;
+  const v = m.schedule.map((hm) => parseFloat(slotDose(m, hm))).filter((x) => x > 0);
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : parseFloat(m.dose) || null;
+}
+
 // "Other" medicines counted one by one (sachets, patches, puffs) rather than measured out of a bottle.
 const COUNTED = { sachet: 'sachets', patch: 'patches', puff: 'puffs' };
 export const isCounted = (m) => isPill(m) || !!COUNTED[m?.unit];

@@ -1,5 +1,6 @@
 // Averages & predictions. All maths is done on the last 7 days ("a week of usage").
 import { DAY, HOUR, MIN, isNight, ageMonths, fmtDur } from './format.js';
+import { avgDose } from './meds.js';
 
 export const WINDOW_DAYS = 7;
 const MILK_FEEDS = new Set(['breast', 'bottle']);
@@ -475,7 +476,7 @@ export function stockInfo(med, doses, now = Date.now()) {
   if (!st?.track) return null;
   const mine = doses.filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t);
   const recentAmts = mine.slice(0, 5).map((d) => parseDose(d.dose)).filter((x) => x);
-  const perDose = parseDose(med.dose) || (recentAmts.length ? mean(recentAmts) : null);
+  const perDose = avgDose(med) || (recentAmts.length ? mean(recentAmts) : null);
   const remaining = Math.max(0, +st.remaining || 0);
   const dosesLeft = perDose ? Math.floor(remaining / perDose + 1e-6) : null;
   const inWin = mine.filter((d) => d.t > now - WINDOW_DAYS * DAY && d.t <= now);

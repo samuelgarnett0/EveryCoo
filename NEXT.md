@@ -9,3 +9,4 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 ## Built, waiting for the next push
 
 - The Learn games have moved out of EveryCoo into a separate children's app, EveryPlay (its own Play listing and children's-app rules). EveryCoo keeps the story books, reading and the Helping them talk card. When EveryPlay is ready, EveryCoo will show the time played and how they're getting on.
+- Medicines with set times can have a different amount at each time (for example 1 tablet in the morning and ½ in the evening). Logging a dose fills in that time's amount, the medicine card and reminders say how much is due, and the stock countdown uses the real daily amount.

@@ -3,7 +3,7 @@
 // the plan is worked out again: reminders that are no longer true are cancelled (and taken off the
 // notification shade if already shown), new ones are set. Only differences touch the OS.
 import { getState, subscribe, childList } from './store.js';
-import { requiredStatus, medChildren } from './meds.js';
+import { requiredStatus, medChildren, fmtDoseAmt, slotDose } from './meds.js';
 import { medStatus } from './stats.js';
 import { scheduleReminder, cancelReminder, clearDelivered } from './native.js';
 import { fmtTime, fmtDur, HOUR, MIN, DAY } from './format.js';
@@ -37,7 +37,7 @@ export function medPlan(s = getState(), now = Date.now()) {
       }).filter((x) => x.need.length);
       pending.filter((x) => x.t > now).slice(0, 4).forEach((x, i) => {
         const who = x.need.map(name).join(' & ');
-        out[`slot-${med.id}-${i}`] = { at: x.t, title: `${med.name} due for ${who}`, body: `Required dose for ${who} at ${x.hm}. Check it hasn't already been given, then log it.` };
+        out[`slot-${med.id}-${i}`] = { at: x.t, title: `${med.name} due for ${who}`, body: `Required dose for ${who} at ${x.hm}${med.doseAt?.[x.hm] ? ` (${fmtDoseAmt(med, slotDose(med, x.hm))})` : ''}. Check it hasn't already been given, then log it.` };
       });
       const first = pending[0];
       if (first && first.t + 30 * MIN > now) {
@@ -89,7 +89,7 @@ export function syncMedReminders() {
 
 /** Start watching: any change to doses or medicines (from this phone or a partner's) replans. */
 export function startMedReminders() {
-  const fp = (s) => `${s.settings.medReminders}|${s.meds.length}|${s.meds.map((m) => `${m.id}${m.stopped ? 's' : ''}${m.deleted ? 'd' : ''}${m.kind}${(m.schedule || []).join()}${m.minGapH}`).join()}|${[s.doses, ...Object.values(s.profiles || {}).map((p) => p.doses || [])].map((d) => `${d.length}:${d[0]?.t || 0}:${d[0]?.id || ''}`).join()}`;
+  const fp = (s) => `${s.settings.medReminders}|${s.meds.length}|${s.meds.map((m) => `${m.id}${m.stopped ? 's' : ''}${m.deleted ? 'd' : ''}${m.kind}${(m.schedule || []).join()}${JSON.stringify(m.doseAt || '')}${m.minGapH}`).join()}|${[s.doses, ...Object.values(s.profiles || {}).map((p) => p.doses || [])].map((d) => `${d.length}:${d[0]?.t || 0}:${d[0]?.id || ''}`).join()}`;
   let last = '';
   const run = () => { clearTimeout(timer); timer = setTimeout(() => { const s = getState(); const f = fp(s); if (f === last) return; last = f; syncMedReminders(); }, 1200); };
   subscribe(run);

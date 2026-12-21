@@ -95,6 +95,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Feature | Tier |
 |---|---|
 | **Medicines**: as-needed, required (scheduled) or no longer needed; dose, unit, strength, minimum gap, maximum per 24 h | FREE |
+| **Different amounts at different times** for scheduled medicines (e.g. 1 tablet in the morning, ½ in the evening): fills in when logging, shown on the card and in reminders, used for stock days | FREE |
 | Double-dose protection: big red alert, who gave the last dose, 3-second hold to override; "Not due yet" warning for required meds | FREE |
 | **Emergency card** per child: NHS number (checked), date of birth, GP and phone, blood group, allergies, current and regular medicines with doses, parents and phones, notes; full screen with big text, offline, share as PDF; from the child's profile, the switcher, search and a Today card | FREE |
 | Scheduled medicine reminders, overdue alerts, and reminders that follow a partner's logged doses | FREE |
