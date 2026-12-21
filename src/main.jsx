@@ -28,6 +28,17 @@ import('./lib/nappyAlerts.js').then((m) => m.startNappyAlerts());
 import('./lib/billing.js').then((m) => m.startBilling());
 // EveryCoo: Learn & Play – share the child list with it and read the children's progress
 import('./lib/learnplay.js').then((m) => m.startLearnPlay());
+// the story books moved to Learn & Play: clear out any old book pages and narration still stored here
+{
+  const st = getState();
+  if ((st.storybooks || []).length || Object.keys(st.narrations || {}).length) {
+    import('./lib/media.js').then(({ deleteMedia }) => {
+      (st.storybooks || []).forEach((b) => (b.pages || []).forEach((id) => deleteMedia(id)));
+      Object.values(st.narrations || {}).forEach((n) => Object.values(n?.pages || {}).forEach((id) => deleteMedia(id)));
+      import('./lib/store.js').then(({ setState }) => setState({ storybooks: [], narrations: {} }));
+    });
+  }
+}
 
 // installed from a friend's invite link: pick their code up by itself
 setTimeout(() => import('./lib/invites.js').then(async (m) => {

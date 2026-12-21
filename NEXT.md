@@ -8,4 +8,4 @@ A running list of what goes in the next release. Nothing here is built yet; buil
 
 ## Built, waiting for the next push
 
-(nothing yet)
+- Old picture-book pages and narration left on the phone from before the books moved to Learn & Play are cleared out, freeing space.
