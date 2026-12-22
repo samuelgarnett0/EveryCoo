@@ -55,12 +55,12 @@ export const CHILD_COLORS = ['#8be9fd', '#f9a8d4', '#fcd34d', '#86efac', '#c4b5f
 
 // Keys that belong to a single child. Everything else (settings, custom lists,
 // medicine cabinet) is shared between children.
-export const CHILD_KEYS = ['baby', 'feeds', 'sleeps', 'nappies', 'sick', 'growth', 'doses', 'illnesses', 'readings', 'milestones', 'allergies', 'ladder', 'quick', 'timers', 'tv', 'play', 'books', 'reads', 'baths', 'checks', 'appts', 'moments', 'vaccines', 'gut', 'potty', 'teeth', 'sleepPlan'];
+export const CHILD_KEYS = ['baby', 'feeds', 'sleeps', 'nappies', 'sick', 'growth', 'doses', 'illnesses', 'readings', 'milestones', 'allergies', 'ladder', 'quick', 'timers', 'tv', 'play', 'books', 'reads', 'baths', 'checks', 'appts', 'moments', 'vaccines', 'gut', 'potty', 'teeth', 'sleepPlan', 'chores', 'choreLog'];
 
 export const emptyChild = (baby = {}) => ({
   baby: { id: uid(), name: '', birth: '', sex: '', emoji: '👶', color: CHILD_COLORS[0], ...baby },
   feeds: [], sleeps: [], nappies: [], sick: [], growth: [], doses: [], illnesses: [], readings: [], milestones: [], allergies: [], ladder: null,
-  tv: [], play: [], books: [], reads: [], baths: [], checks: [], appts: [], moments: [], vaccines: [], gut: [], potty: [], teeth: [], sleepPlan: null,
+  tv: [], play: [], books: [], reads: [], baths: [], checks: [], appts: [], moments: [], vaccines: [], gut: [], potty: [], teeth: [], sleepPlan: null, chores: [], choreLog: [],
   quick: quickDefaultFor(baby.birth),
   timers: { breast: null, sleep: null, pump: null, bottles: [] },
 });
@@ -119,6 +119,8 @@ export const defaultState = () => ({
   reads: [],      // times a book was read { bookId, t }
   baths: [],      // { t, hair, bubbles, note }
   teeth: [],      // milk teeth as they come through { tooth: e.g. 'LR1', date, t, note }
+  chores: [],     // chore table { name, emoji, coins, days: [0-6], at, off } – coins go to Learn & Play
+  choreLog: [],   // chores done { chore, day: YYYY-MM-DD, t, coins }
   potty: [],      // { t, result: yes|tried|accident|dry, what, where, asked, note }
   gut: [],        // constipation / diarrhoea episodes { kind, start, end, note }
   checks: [],     // symptom-helper results { t, cat, urgency, conds, answers }
@@ -201,7 +203,7 @@ function normalise(parsed) {
     });
     st.settings.medHues = true;
   }
-  for (const k of ['tv', 'play', 'books', 'reads', 'baths', 'checks', 'appts', 'moments', 'gut', 'potty', 'teeth']) {
+  for (const k of ['tv', 'play', 'books', 'reads', 'baths', 'checks', 'appts', 'moments', 'gut', 'potty', 'teeth', 'chores', 'choreLog']) {
     if (!Array.isArray(st[k])) st[k] = [];
     Object.values(st.profiles).forEach((p) => { if (!Array.isArray(p[k])) p[k] = []; });
   }

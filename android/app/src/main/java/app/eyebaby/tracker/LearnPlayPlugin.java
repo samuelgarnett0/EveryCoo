@@ -1,6 +1,7 @@
 package app.eyebaby.tracker;
 
 import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -102,6 +103,33 @@ public class LearnPlayPlugin extends Plugin {
             JSObject r = new JSObject();
             r.put("rows", rows);
             call.resolve(r);
+        } catch (SecurityException e) {
+            call.reject("security", "security");
+        } catch (Exception e) {
+            call.reject(String.valueOf(e.getMessage()), "error");
+        }
+    }
+
+    /** Coins for chores: one insert on Learn & Play's /coins. A repeated grant_id is ignored there, so retries are safe. */
+    @PluginMethod
+    public void grant(PluginCall call) {
+        String pkg = call.getString("pkg", "");
+        if (!"app.everycoo.learnplay".equals(pkg) && !"app.everycoo.learnplay.og".equals(pkg)) { call.reject("bad pkg"); return; }
+        String grantId = call.getString("grant_id", "");
+        String childId = call.getString("child_id", "");
+        Integer amount = call.getInt("amount", 0);
+        if (grantId.isEmpty() || childId.isEmpty() || amount == null || amount < 1 || amount > 500) { call.reject("bad grant"); return; }
+        ContentValues v = new ContentValues();
+        v.put("grant_id", grantId.length() > 100 ? grantId.substring(0, 100) : grantId);
+        v.put("child_id", childId);
+        v.put("amount", amount);
+        String reason = call.getString("reason", null);
+        if (reason != null) v.put("reason", reason.length() > 80 ? reason.substring(0, 80) : reason);
+        try {
+            Uri r = getContext().getContentResolver().insert(Uri.parse("content://" + pkg + ".play/coins"), v);
+            JSObject o = new JSObject();
+            o.put("ok", r != null);
+            call.resolve(o);
         } catch (SecurityException e) {
             call.reject("security", "security");
         } catch (Exception e) {

@@ -9,6 +9,7 @@ import { fmtDur } from '../lib/format.js';
 import { Card, Btn, SectionTitle, Stat } from '../ui/kit.jsx';
 import { ChildChip } from './Children.jsx';
 import { featureOn, PlayPanel } from './Activities.jsx';
+import { ChoresCard } from './Chores.jsx';
 import { onLpStatus, openLearnPlay, importProgress, progressFor, unlinkedProfiles } from '../lib/learnplay.js';
 
 export const LP_ICON = `${import.meta.env.BASE_URL}look/learnplay-app.webp`;
@@ -156,6 +157,7 @@ export function LearnPlayScreen() {
     <div class="screen">
       <header class="screen-head"><h1>Learn &amp; Play</h1><ChildChip /></header>
       <LearnPlayHero />
+      <ChoresCard />
       <LearnPlayProgress />
       {logging && <>
         <h3 class="more-head">Play &amp; tummy time</h3>

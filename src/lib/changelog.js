@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.18';
+export const VERSION = '1.0.19';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.19', stage: 'release', title: 'Chores & badges', was: null,
+    items: [
+      'Chores: give each child a chore table (tidy bedroom, make the bed, feed the pet… or your own), with the coins each one earns and which days it\'s due. Tick them off today or yesterday.',
+      'Coins go straight to Learn & Play on the same phone, for your child to spend there. A tick can never pay twice, and coins wait safely if Learn & Play isn\'t installed yet.',
+      'Badges that look like real 3D medals, tilting under your finger: for keeping it up, not single chores. A whole week (or month) of a tidy bedroom, every chore done every day for a week, two weeks or a month, four perfect weekends, 10 to 500 chores done, and coins saved up. Locked ones show how close they are, and a new one spins in with a celebration.',
+      'Find Chores & badges in More under For the little ones, and on the Learn & Play page.',
+    ],
+  },
   {
     v: '1.0.18', stage: 'release', title: 'Easier to spot', was: null,
     items: [

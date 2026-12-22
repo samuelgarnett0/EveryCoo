@@ -33,6 +33,7 @@ import { PullRefresh } from './ui/PullRefresh.jsx';
 import { fitCols } from './lib/cols.js';
 import { ActivitiesScreen, BooksScreen, TvScreen, BathsScreen } from './screens/Activities.jsx';
 import { LearnPlayScreen } from './screens/LearnPlay.jsx';
+import { ChoresScreen } from './screens/Chores.jsx';
 import { OccasionsScreen } from './screens/Occasions.jsx';
 import { SchoolScreen } from './screens/School.jsx';
 import { PottyScreen } from './screens/Potty.jsx';
@@ -45,7 +46,7 @@ import './lib/supplies.jsx'; // nappy changes count down nappies and wipes
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
-  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: LearnPlayScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
+  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: LearnPlayScreen, chores: ChoresScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
 const TODAY = { id: 'today', label: 'Today', icon: 'today' };
 const MORE = { id: 'more', label: 'More', icon: 'more' };

@@ -2,6 +2,13 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.19 · Chores & badges
+
+- Chores: give each child a chore table (tidy bedroom, make the bed, feed the pet… or your own), with the coins each one earns and which days it's due. Tick them off today or yesterday.
+- Coins go straight to Learn & Play on the same phone, for your child to spend there. A tick can never pay twice, and coins wait safely if Learn & Play isn't installed yet.
+- Badges that look like real 3D medals, tilting under your finger: for keeping it up, not single chores. A whole week (or month) of a tidy bedroom, every chore done every day for a week, two weeks or a month, four perfect weekends, 10 to 500 chores done, and coins saved up. Locked ones show how close they are, and a new one spins in with a celebration.
+- Find Chores & badges in More under For the little ones, and on the Learn & Play page.
+
 ## 1.0.18 · Easier to spot
 
 - The little EveryCoo icon at the top of the screen (next to the clock, on reminders) is now a solid dove instead of thin lines, so it's easy to see on a dark status bar.

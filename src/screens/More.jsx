@@ -21,6 +21,7 @@ import { openInvite } from './Invite.jsx';
 import { GrowthPanel } from './Growth.jsx';
 import { AllergyPanel } from './Allergy.jsx';
 import { LP_ICON } from './LearnPlay.jsx';
+import { ChoresCard } from './Chores.jsx';
 import { progressFor } from '../lib/learnplay.js';
 
 // Pages that can sit in the bottom bar. Today is always first and More always last.
@@ -169,6 +170,7 @@ function LearnPlayEntry({ go }) {
       <button type="button" class="settings-hero glass lp-entry" onClick={() => { haptic('light'); go('play'); }}>
         <span class="sh-top"><img class="sh-ico lp-entry-ico" src={LP_ICON} alt="" width="54" height="54" /><span class="sh-text"><b>Learn &amp; Play</b><small>{sub}</small></span><Icon name="chevron" size={20} /></span>
       </button>
+      <ChoresCard />
     </>
   );
 }

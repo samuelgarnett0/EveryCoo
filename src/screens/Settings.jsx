@@ -469,6 +469,7 @@ function searchIndex(s) {
     { ico: '➕', t: 'Add any card to Today', w: 'card today home add pin chart', where: 'Today › hold a card › ＋ Add a card', open: gated('Arranging the Today screen', go(() => { navigate('today'); toast('Press and hold a card, then tap ＋ Add a card'); })) },
     { ico: '⚡', t: 'Quick log buttons', w: 'quick log buttons shortcuts one tap', where: 'Today › Quick log › ✏️', open: page('today') },
     { ico: '🧩', t: 'Customise categories', w: 'hide show categories pages extras turn on off', where: 'More', open: go(() => import('./More.jsx').then((m) => m.openCategories())) },
+    { ico: '🧹', t: 'Chores, coins and badges', w: 'chores jobs tidy room bed coins pocket money reward badges stickers chart learn play', where: 'More › Learn & Play', open: page('chores') },
     { ico: '🐦', t: 'Learn & Play: games, stories and how they\'re getting on', w: 'learn play games stories children kids app progress letters numbers counting colouring reading story books', where: 'More', open: page('play') },
     { ico: '➕', t: 'Turn on extras', w: 'potty play books screen time tv baths school nursery occasions birthdays christmas presents extra trackers', where: K, open: go(() => openTrackers('extras')) },
     { ico: '🍼', t: 'Feeding settings', w: 'breast bottle pump pumping solids weaning formula feeding methods hide hunger tummy bar', where: K, open: go(() => openTrackers('Feeding')) },

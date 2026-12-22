@@ -17,6 +17,7 @@ import { ProPill, openPro } from '../ui/pro.jsx';
 import { useIsPro, isPro } from '../lib/pro.js';
 import { ChildChip } from './Children.jsx';
 import { LearnPlayHero, LearnPlayProgress } from './LearnPlay.jsx';
+import { ChoresCard } from './Chores.jsx';
 import { TimeRow } from './feedForms.jsx';
 import { groupByDay } from './Feed.jsx';
 import {
@@ -918,7 +919,7 @@ export function ActivitiesScreen({ only }) {
         </div>
       )}
       <div class="tab-body" key={cur}>
-        {cur === 'play' && <><LearnPlayHero compact /><LearnPlayProgress /><PlayPanel /></>}
+        {cur === 'play' && <><LearnPlayHero compact /><ChoresCard /><LearnPlayProgress /><PlayPanel /></>}
         {cur === 'books' && <BooksPanel />}
         {cur === 'tv' && <TvPanel />}
         {cur === 'baths' && <BathPanel />}

@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.18. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.19. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -140,6 +140,8 @@ These tags show the *current* split, which is what's up for discussion.
 | **Books**: personal library with covers (now searched online with real covers), favourites, read counts, reading log, story streak | PRO |
 | **Learn & Play**: its own place in More (the bird icon) and the renamed Play page. A big button opens EveryCoo: Learn & Play, the separate children's app with the games and story books, or its Google Play page when it isn't installed. Underneath, per child: time played today and this week, a 7-day chart, what they enjoy most, each game's right vs "not yet" and time per answer, letters or numbers that could use more practice, what's going really well, and stories read and finished. Shared with the other parent through Family sharing. Play & tummy time logging carries on below | FREE |
 | Learn & Play link: both apps must be signed with the same key (a signature-level permission), so nothing else on the phone can read the children's progress or EveryCoo's child list (name, birth date, colour only). Children made in Learn & Play can be matched to a child here | FREE |
+| **Chores & badges**: a chore table per child (ideas or your own, coins each, which days), ticked today or yesterday; coins sent to Learn & Play on the same phone (each tick once only, waiting if it isn't installed); shared through Family sharing | FREE |
+| **3D badges** for milestones, never single chores: a week, month and 100 days of one chore in a row, every chore done for 3, 7, 14 or 30 days in a row, 4 perfect weekends, 10/50/100/250/500 chores, 100/500 coins. Metal tiers, tilt under a finger, locked ones show progress, new ones spin in | FREE |
 | **Book spreads** on foldables and tablets: cover on its own, then pages side by side; drag a page to turn it with a curl and spring physics, tap the left or right side to go back or forward | FREE |
 | **Page turns on phones held upright**: one page at a time, hinged on the left; drag to lift and curl it over, flick, or tap the sides | FREE |
 | **Book view** on phones: turns the phone sideways, hides the system bars and shows picture books as spreads | FREE |

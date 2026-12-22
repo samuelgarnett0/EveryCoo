@@ -144,16 +144,52 @@ export async function importProgress() {
   } finally { busy = false; }
 }
 
+// ---------- coins for chores ----------
+// Every chore done is one grant, its id the chore entry's id, so sending twice never pays twice. Which grants
+// this phone has handed to its own Learn & Play is kept on the phone: a partner's ticks arrive by Family sharing
+// and are passed on here too.
+const SENT = 'everycoo:lp-coins';
+const sentSet = () => { try { return new Set(JSON.parse(localStorage.getItem(SENT) || '[]')); } catch { return new Set(); } };
+export const coinsSent = sentSet;
+let schema = 0;
+let sending = false;
+export async function sendCoins() {
+  if (!isNative || sending) return;
+  sending = true;
+  try {
+    if (!status.installed) await checkInstalled();
+    if (!status.installed) return;
+    const pkg = status.pkg;
+    if (schema < 3) { try { const [m] = await query(pkg, '/meta'); schema = num(m?.schema_version); } catch { return; } }
+    if (schema < 3) return;
+    const s = getState();
+    const sent = sentSet();
+    const cutoff = Date.now() - 60 * DAY;
+    const boxes = [[s.baby.id, s], ...Object.entries(s.profiles || {})];
+    for (const [cid, box] of boxes) {
+      const names = Object.fromEntries((box.chores || []).map((c) => [c.id, c.name]));
+      for (const x of box.choreLog || []) {
+        if (sent.has(x.id) || !(x.coins > 0) || (x.t || 0) < cutoff) continue;
+        try {
+          await Native.grant({ pkg, grant_id: x.id, child_id: cid, amount: Math.min(500, Math.round(x.coins)), reason: names[x.chore] || 'Chore' });
+          sent.add(x.id);
+        } catch (e) { if (e?.code === 'security') return; }
+      }
+    }
+    localStorage.setItem(SENT, JSON.stringify([...sent].slice(-3000)));
+  } finally { sending = false; }
+}
+
 let started = false;
 export async function startLearnPlay() {
   if (started || !isNative) return;
   started = true;
   shareChildren();
   subscribe((s) => shareChildren(s));
-  importProgress();
+  importProgress().then(sendCoins);
   try {
     const { App } = await import('@capacitor/app');
-    App.addListener('appStateChange', ({ isActive }) => { if (isActive) importProgress(); });
+    App.addListener('appStateChange', ({ isActive }) => { if (isActive) importProgress().then(sendCoins); });
   } catch { /* ignore */ }
 }
 
