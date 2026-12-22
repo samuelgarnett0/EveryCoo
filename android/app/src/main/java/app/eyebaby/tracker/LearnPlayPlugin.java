@@ -137,6 +137,17 @@ public class LearnPlayPlugin extends Plugin {
         }
     }
 
+    /** Every child's chore badges (earned or not), for Learn & Play's trophy cabinet via FamilyProvider /badges. */
+    @PluginMethod
+    public void setBadges(PluginCall call) {
+        JSArray rows = call.getArray("badges", new JSArray());
+        getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("badges", rows.toString()).apply();
+        try {
+            getContext().getContentResolver().notifyChange(Uri.parse("content://" + getContext().getPackageName() + ".family/badges"), null);
+        } catch (Exception ignored) { }
+        call.resolve();
+    }
+
     @PluginMethod
     public void setChildren(PluginCall call) {
         JSArray kids = call.getArray("children", new JSArray());

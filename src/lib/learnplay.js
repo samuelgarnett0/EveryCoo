@@ -8,6 +8,7 @@
 import { registerPlugin } from '@capacitor/core';
 import { getState, setState, subscribe, childList } from './store.js';
 import { isNative, isStoreBuild } from './native.js';
+import { badgesFor } from './chores.js';
 
 const Native = registerPlugin('LearnPlay');
 export const PLAY_PKG = 'app.everycoo.learnplay';
@@ -180,16 +181,42 @@ export async function sendCoins() {
   } finally { sending = false; }
 }
 
+/** Chore badges for Learn & Play's trophy cabinet (read through our /badges provider). */
+let lastBadges = '', badgeTimer = null;
+export function shareBadges(s = getState()) {
+  if (!isNative) return;
+  clearTimeout(badgeTimer);
+  badgeTimer = setTimeout(() => {
+    const boxes = [[s.baby.id, s], ...Object.entries(s.profiles || {})];
+    const rows = [];
+    boxes.forEach(([cid, box]) => {
+      if (!(box.choreLog || []).length && !(box.chores || []).length) return;
+      badgesFor(box).forEach((b) => rows.push({ child_id: cid, badge_id: b.id, group: b.group, title: b.title, emoji: b.emoji, desc: b.desc, tier: b.tier, shape: b.shape, earned: b.earned || null, progress: Math.round(b.progress * 1000) / 1000, have: b.have || 0, need: b.need || 0 }));
+    });
+    const j = JSON.stringify(rows);
+    if (j === lastBadges) return;
+    lastBadges = j;
+    Native.setBadges({ badges: rows }).catch(() => {});
+  }, 1500);
+}
+
 let started = false;
 export async function startLearnPlay() {
   if (started || !isNative) return;
   started = true;
   shareChildren();
-  subscribe((s) => shareChildren(s));
+  shareBadges();
+  let lastLogs = null;
+  subscribe((s) => {
+    shareChildren(s);
+    // badges only change with chores, or with the day (checked on resume)
+    const key = [s.choreLog, s.chores, s.baby.id, s.profiles];
+    if (!lastLogs || key.some((x, i) => x !== lastLogs[i])) { lastLogs = key; shareBadges(s); }
+  });
   importProgress().then(sendCoins);
   try {
     const { App } = await import('@capacitor/app');
-    App.addListener('appStateChange', ({ isActive }) => { if (isActive) importProgress().then(sendCoins); });
+    App.addListener('appStateChange', ({ isActive }) => { if (isActive) { lastBadges = ''; shareBadges(); importProgress().then(sendCoins); } });
   } catch { /* ignore */ }
 }
 
