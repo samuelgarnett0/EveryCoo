@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.21';
+export const VERSION = '1.0.22';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.22', stage: 'release', title: 'More side by side', was: null,
+    items: [
+      'Growing and Everyday on tablets and unfolded phones now have two columns too: the tabs on the left and one history on the right.',
+      'Growing\'s history has milestones, first words and signs, key moments, measurements, new teeth and potty. Everyday\'s has play, stories read, screen time and baths. Chips at the top show just one kind, and tapping a row opens it.',
+    ],
+  },
   {
     v: '1.0.21', stage: 'release', title: 'Health side by side', was: null,
     items: [

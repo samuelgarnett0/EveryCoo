@@ -11,6 +11,13 @@ import { SchoolScreen } from './School.jsx';
 import { OccasionsScreen } from './Occasions.jsx';
 import { PottyPanel } from './Potty.jsx';
 import { TeethPanel } from './Teeth.jsx';
+import { GroupHistory } from './GroupHistory.jsx';
+import { useWide } from '../ui/CardBoard.jsx';
+import { fitCols } from '../lib/cols.js';
+import { SectionTitle } from '../ui/kit.jsx';
+
+// groups whose logs make one history beside the tabs on wide screens
+const SIDE_HISTORY = new Set(['growing']);
 
 const INNER = { milestones: MilestonesScreen, growth: GrowthScreen, school: SchoolScreen, occasions: OccasionsScreen, potty: PottyPanel, teeth: TeethPanel };
 const TAB_LABEL = { school: (s) => (s.baby.school?.type === 'nursery' ? 'Nursery' : 'School') };
@@ -26,9 +33,10 @@ function GroupScreen({ id }) {
   const cur = tabs.some((t) => t.id === tab) ? tab : tabs[0]?.id;
   useBackTab(cur, (t) => { last[id] = t; setTab(t); }, tabs[0]?.id);
   const Inner = INNER[cur];
-  return (
-    <div class="screen group-screen">
-      <header class="screen-head"><h1>{g.label}</h1><ChildChip /></header>
+  const wide = useWide();
+  const side = wide && SIDE_HISTORY.has(id);
+  const body = (
+    <>
       {tabs.length > 1 && (
         <div class="scroll-tabs" role="tablist">
           {tabs.map((t) => (
@@ -40,6 +48,17 @@ function GroupScreen({ id }) {
         </div>
       )}
       <div class="group-body" key={cur}>{Inner ? <Inner /> : null}</div>
+    </>
+  );
+  return (
+    <div class="screen group-screen">
+      <header class="screen-head"><h1>{g.label}</h1><ChildChip /></header>
+      {side ? (
+        <div class="split-wide" ref={fitCols}>
+          <div class="split-main">{body}</div>
+          <aside class="split-side"><SectionTitle>History</SectionTitle><GroupHistory tabs={tabs.map((t) => t.id)} /></aside>
+        </div>
+      ) : body}
     </div>
   );
 }

@@ -2,6 +2,11 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.22 · More side by side
+
+- Growing and Everyday on tablets and unfolded phones now have two columns too: the tabs on the left and one history on the right.
+- Growing's history has milestones, first words and signs, key moments, measurements, new teeth and potty. Everyday's has play, stories read, screen time and baths. Chips at the top show just one kind, and tapping a row opens it.
+
 ## 1.0.21 · Health side by side
 
 - Health on tablets and unfolded phones now has two columns like Feed, Sleep and Nappy: the tabs on the left and the history on the right. The history puts medicines, sick, temperature checks and past appointments together, with chips to show just one kind.

@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.21. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.22. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -28,7 +28,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Cards** on Today: Tummy (energy-bar style fullness), Up next, Today so far, Recent, Sleep, Coming up, medicine alerts, health alerts, made-bottle countdown, TV live timer, bath live timer, sleep sounds mini player, school day card, vaccines due card | FREE |
 | Card board editing: hold to wobble, drag to reorder, hide (eye), delete (🗑, with Undo), S/M/L sizes (large cards show more detail), Reset | PRO |
 | **Any card on Today**: "＋ Add a card" opens big category tiles (Today, Feeding, Sleep, Nappies, Health, Growing, Everyday, Family life); tap one for live previews of its cards with ＋ Add / ✓ On Today; search across all; borrowed cards are the live originals with a "from …" link; hidden Today cards can be brought back | PRO |
-| Two-column layout on tablets and unfolded foldables: Feed, Sleep, Nappy and Health show history on the right (Health puts medicines, sick, checks and appointments together, with filter chips) | FREE |
+| Two-column layout on tablets and unfolded foldables: Feed, Sleep, Nappy, Health, Growing and Everyday show history on the right (Health, Growing and Everyday put all their kinds of log together, with filter chips) | FREE |
 | Up next: estimates for next feed, nap and medicine from your own last 7 days; when small, swipe or tap "+N more" to see the rest | FREE |
 | Up next: nap sweet spot, likely bedtime and likely wake time | PRO |
 | "Logged by" pills showing who logged an entry (when shared with a partner); setting auto/always/never | FREE |

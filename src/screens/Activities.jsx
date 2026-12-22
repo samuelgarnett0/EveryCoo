@@ -18,6 +18,9 @@ import { useIsPro, isPro } from '../lib/pro.js';
 import { ChildChip } from './Children.jsx';
 import { LearnPlayHero, LearnPlayProgress } from './LearnPlay.jsx';
 import { ChoresCard } from './Chores.jsx';
+import { GroupHistory } from './GroupHistory.jsx';
+import { useWide } from '../ui/CardBoard.jsx';
+import { fitCols } from '../lib/cols.js';
 import { TimeRow } from './feedForms.jsx';
 import { groupByDay } from './Feed.jsx';
 import {
@@ -904,9 +907,9 @@ export function ActivitiesScreen({ only }) {
   const cur = on.some((f) => f.id === tab) ? tab : on[0]?.id;
   useBackTab(cur, setTab, on[0]?.id);
   const title = only ? (FEATURES.find((f) => f.id === only)?.tab || FEATURES.find((f) => f.id === only)?.label) : 'Everyday';
-  return (
-    <div class="screen">
-      <header class="screen-head"><h1>{title}</h1><ChildChip /></header>
+  const wide = useWide();
+  const body = (
+    <>
       {!on.length && <Empty icon="🧸" text="This is switched off. Add it again in More → Customise categories." />}
       {on.length > 1 && (
         <div class="scroll-tabs" role="tablist">
@@ -924,6 +927,17 @@ export function ActivitiesScreen({ only }) {
         {cur === 'tv' && <TvPanel />}
         {cur === 'baths' && <BathPanel />}
       </div>
+    </>
+  );
+  return (
+    <div class="screen">
+      <header class="screen-head"><h1>{title}</h1><ChildChip /></header>
+      {wide && !only && on.length > 0 ? (
+        <div class="split-wide" ref={fitCols}>
+          <div class="split-main">{body}</div>
+          <aside class="split-side"><SectionTitle>History</SectionTitle><GroupHistory tabs={on.map((f) => f.id)} /></aside>
+        </div>
+      ) : body}
     </div>
   );
 }
