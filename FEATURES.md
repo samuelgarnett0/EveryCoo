@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.20. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.21. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -28,7 +28,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Cards** on Today: Tummy (energy-bar style fullness), Up next, Today so far, Recent, Sleep, Coming up, medicine alerts, health alerts, made-bottle countdown, TV live timer, bath live timer, sleep sounds mini player, school day card, vaccines due card | FREE |
 | Card board editing: hold to wobble, drag to reorder, hide (eye), delete (🗑, with Undo), S/M/L sizes (large cards show more detail), Reset | PRO |
 | **Any card on Today**: "＋ Add a card" opens big category tiles (Today, Feeding, Sleep, Nappies, Health, Growing, Everyday, Family life); tap one for live previews of its cards with ＋ Add / ✓ On Today; search across all; borrowed cards are the live originals with a "from …" link; hidden Today cards can be brought back | PRO |
-| Two-column layout on tablets and unfolded foldables | FREE |
+| Two-column layout on tablets and unfolded foldables: Feed, Sleep, Nappy and Health show history on the right (Health puts medicines, sick, checks and appointments together, with filter chips) | FREE |
 | Up next: estimates for next feed, nap and medicine from your own last 7 days; when small, swipe or tap "+N more" to see the rest | FREE |
 | Up next: nap sweet spot, likely bedtime and likely wake time | PRO |
 | "Logged by" pills showing who logged an entry (when shared with a partner); setting auto/always/never | FREE |
@@ -100,6 +100,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Emergency card** per child: NHS number (checked), date of birth, GP and phone, blood group, allergies, current and regular medicines with doses, parents and phones, notes; full screen with big text, offline, share as PDF; from the child's profile, the switcher, search and a Today card | FREE |
 | Scheduled medicine reminders, overdue alerts, and reminders that follow a partner's logged doses | FREE |
 | Medicine photos, icons (bottle, syringe, drops, tablets…), colours, tinted dose history | FREE |
+| Health: a full-width Growth card with the latest weight, height and head size, their centiles and when measured | FREE |
 | Coloured edges on every history row, a clearly different colour for each kind of log | FREE |
 | **Log colours & icons**: choose the colour and icon for each kind of log (Customise) | PRO |
 | **Supplies** card on Today: formula, pumped milk and tracked medicines together, lowest first, left / full size and days left, tap to open; small size shows only what needs a look | FREE |

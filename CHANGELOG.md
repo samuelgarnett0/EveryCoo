@@ -2,6 +2,12 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.21 · Health side by side
+
+- Health on tablets and unfolded phones now has two columns like Feed, Sleep and Nappy: the tabs on the left and the history on the right. The history puts medicines, sick, temperature checks and past appointments together, with chips to show just one kind.
+- The Growth card at the bottom of Health is now full width and shows the latest weight, height and head size with their centiles and when they were measured. Tap it to open Growth.
+- On wide screens, rows of tabs no longer get squashed.
+
 ## 1.0.20 · Badges in Learn & Play
 
 - Chore badges now show in Learn & Play too, in its trophy cabinet, so your child can see what they've earned and what's next. Learn & Play only reads them; they're still earned here.

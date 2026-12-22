@@ -88,7 +88,7 @@ function ApptForm({ initial, close }) {
   );
 }
 
-function ApptRow({ a, i = 0 }) {
+export function ApptRow({ a, i = 0 }) {
   const k = kindOf(a.kind);
   const soon = !a.done && a.t > Date.now() && a.t - Date.now() < 2 * DAY;
   const qs = (a.notes || '').split('\n').filter((x) => x.trim()).length;

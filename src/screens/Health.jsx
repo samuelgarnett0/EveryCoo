@@ -5,8 +5,12 @@ import { ChildChip } from './Children.jsx';
 import { useState, useRef } from 'preact/hooks';
 import { useStore, upsert, remove, updateCustom, updateSettings } from '../lib/store.js';
 import { tempAdvice, SEVERITY, MOODS, moodOf } from '../lib/stats.js';
-import { Meds } from './Meds.jsx';
-import { SickPanel } from './Sick.jsx';
+import { Meds, DoseRow } from './Meds.jsx';
+import { useWide } from '../ui/CardBoard.jsx';
+import { fitCols } from '../lib/cols.js';
+import { groupByDay } from './Feed.jsx';
+import { GrowthSummary } from './Growth.jsx';
+import { SickPanel, SickRow } from './Sick.jsx';
 import {
   fmtTime, fmtDur, fmtDateTime, fmtDay, toLocalInput, fromLocalInput, until, ago, fmtTemp, toDisplayTemp, fromDisplayTemp, tempUnit,
 } from '../lib/format.js';
@@ -15,7 +19,7 @@ import {
   Card, Segmented, SectionTitle, Empty, Btn, Field, Chips, Ring, Stepper, LineChart, useNow, openSheet, toast, confirmDelete,
 } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
-import { AppointmentsPanel } from './Appointments.jsx';
+import { AppointmentsPanel, ApptRow } from './Appointments.jsx';
 import { RowTime } from '../ui/who.jsx';
 import { VaccinesPanel } from './Vaccines.jsx';
 import { AllergyPanel } from './Allergy.jsx';
@@ -262,18 +266,62 @@ function HealthOrder() {
   );
 }
 
+const HIST_KINDS = [
+  { value: 'all', label: 'All' },
+  { value: 'dose', label: '💊 Medicine' },
+  { value: 'sick', label: '🤢 Sick' },
+  { value: 'temp', label: '🌡️ Checks' },
+  { value: 'appt', label: '🩺 Appointments' },
+];
+
+/** Wide screens: every health log in one list beside the tabs (medicines, sick, checks, past appointments). */
+function HealthHistory() {
+  const s = useStore();
+  const [kind, setKind] = useState('all');
+  const [n, setN] = useState(60);
+  const now = Date.now();
+  const all = [
+    ...(s.doses || []).map((x) => ({ t: x.t, k: 'dose', x })),
+    ...(s.sick || []).map((x) => ({ t: x.t, k: 'sick', x })),
+    ...(s.readings || []).map((x) => ({ t: x.t, k: 'temp', x })),
+    ...(s.appts || []).filter((a) => a.t <= now).map((x) => ({ t: x.t, k: 'appt', x })),
+  ].filter((e) => e.t && (kind === 'all' || e.k === kind)).sort((a, b) => b.t - a.t);
+  const shown = all.slice(0, n);
+  return (
+    <>
+      <Chips options={HIST_KINDS} value={kind} onChange={(v) => setKind(v || 'all')} />
+      {!shown.length && <Empty icon="🩺" text="Nothing logged here yet." />}
+      {groupByDay(shown, 't').map((g, gi) => (
+        <Card key={g.day} delay={Math.min(gi, 6) * 40} class="list-card">
+          <SectionTitle>{fmtDay(g.day)}</SectionTitle>
+          {g.items.map((e, i) => e.k === 'dose' ? <DoseRow key={e.x.id} d={e.x} i={i} />
+            : e.k === 'sick' ? <SickRow key={e.x.id} x={e.x} i={i} time={fmtTime(e.t)} />
+            : e.k === 'appt' ? <ApptRow key={e.x.id} a={e.x} i={i} />
+            : (
+              <button type="button" class="list-row tinted" key={e.x.id} style={tint('temp')} onClick={() => openReading(e.x.illnessId || null, e.x)}>
+                <span class="row-ico">{moodOf(e.x)?.face || SEV_FACES[(e.x.severity || 1) - 1]}</span>
+                <span class="row-main"><span class="row-title">{e.x.temp != null ? fmtTemp(e.x.temp) : 'Check'}{moodOf(e.x) ? ` · ${moodOf(e.x).label}` : ''}</span><span class="row-sub">{(e.x.symptoms || []).join(', ') || '—'}</span></span>
+                <RowTime x={e.x}>{fmtTime(e.t)}</RowTime>
+              </button>
+            ))}
+        </Card>
+      ))}
+      {all.length > shown.length && <button type="button" class="link center-link" onClick={() => setN(n + 80)}>Show more ({all.length - shown.length})</button>}
+    </>
+  );
+}
+
 export function HealthScreen() {
   const s = useStore();
+  const wide = useWide();
   const tabs = healthTabs(s);
   const [tab, setTab] = useState(() => window.__healthTab || tabs[0].value);
   const go = (t) => { window.__healthTab = t; setTab(t); };
   const cur = tabs.some((t) => t.value === tab) ? tab : tabs[0].value;
   useBackTab(cur, go, tabs[0].value);
   const hold = useRef(0);
-  return (
-    <div class="screen">
-      <header class="screen-head"><h1>Health</h1>
-        <ChildChip /></header>
+  const main = (
+    <>
       <SymptomHelperCard />
       <div class="scroll-tabs" role="tablist">
         {tabs.map((t) => (
@@ -284,10 +332,20 @@ export function HealthScreen() {
         ))}
         <button type="button" class="chip tab-order" aria-label="Change the order of these tabs" onClick={() => { haptic('light'); openHealthOrder(); }}>⇅</button>
       </div>
-      <div class="tab-body" key={cur}>{cur === 'sick' ? <SickPanel /> : cur === 'ill' ? <Illness /> : cur === 'appts' ? <AppointmentsPanel /> : cur === 'vax' ? <VaccinesPanel /> : cur === 'allergy' ? <AllergyPanel /> : <Meds />}</div>
-      <div class="jump-row">
-        <button type="button" class="jump glass" onClick={() => openGroupTab('growing', 'growth')}><span>📏</span><span class="row-main"><b>Growth</b><small>weight & centiles</small></span><Icon name="chevron" size={16} /></button>
-      </div>
+      <div class="tab-body" key={cur}>{cur === 'sick' ? <SickPanel /> : cur === 'ill' ? <Illness /> : cur === 'appts' ? <AppointmentsPanel /> : cur === 'vax' ? <VaccinesPanel /> : cur === 'allergy' ? <AllergyPanel /> : <Meds noHistory={wide} />}</div>
+      <GrowthSummary onOpen={() => openGroupTab('growing', 'growth')} />
+    </>
+  );
+  return (
+    <div class="screen">
+      <header class="screen-head"><h1>Health</h1>
+        <ChildChip /></header>
+      {wide ? (
+        <div class="split-wide" ref={fitCols}>
+          <div class="split-main">{main}</div>
+          <aside class="split-side"><SectionTitle>History</SectionTitle><HealthHistory /></aside>
+        </div>
+      ) : main}
     </div>
   );
 }

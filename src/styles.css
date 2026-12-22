@@ -1262,6 +1262,7 @@ textarea.input { resize: none; }
 /* wide split: content left, history right */
 .split-wide { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .split-main, .split-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.split-main > *, .split-side > * { flex-shrink: 0; }
 .split-side > .section-title { padding: 4px 4px 0; }
 
 /* feeding methods */
@@ -2677,3 +2678,17 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .bdg-won-one { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .bdg-won-one h3 { margin: 14px 0 0; font-size: 22px; }
 .bdg-won-one p { margin: 0; }
+
+/* Health: the growth card at the bottom, full width with the latest measurements */
+.growth-sum { display: flex; flex-direction: column; gap: 12px; width: 100%; text-align: left; padding: 16px; border-radius: var(--radius, 24px); }
+.growth-sum:active { transform: scale(.985); }
+.gs-head { display: flex; align-items: center; gap: 10px; }
+.gs-head b { font-size: 17px; }
+.gs-ico { font-size: 22px; }
+.gs-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gs-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--gc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--gc) 26%, transparent); min-width: 0; }
+.gs-tile small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.gs-tile b { font-size: 19px; font-weight: 900; white-space: nowrap; }
+.gs-tile b i { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 2px; color: var(--muted); }
+.gs-tile em { font-style: normal; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--gc) 70%, var(--text)); }
+.gs-tile.empty { opacity: .6; }

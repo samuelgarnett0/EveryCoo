@@ -1,11 +1,19 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.20';
+export const VERSION = '1.0.21';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.21', stage: 'release', title: 'Health side by side', was: null,
+    items: [
+      'Health on tablets and unfolded phones now has two columns like Feed, Sleep and Nappy: the tabs on the left and the history on the right. The history puts medicines, sick, temperature checks and past appointments together, with chips to show just one kind.',
+      'The Growth card at the bottom of Health is now full width and shows the latest weight, height and head size with their centiles and when they were measured. Tap it to open Growth.',
+      'On wide screens, rows of tabs no longer get squashed.',
+    ],
+  },
   {
     v: '1.0.20', stage: 'release', title: 'Badges in Learn & Play', was: null,
     items: [

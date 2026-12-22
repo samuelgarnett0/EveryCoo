@@ -40,6 +40,22 @@ export const NEXT_STEPS = {
 
 const colourOf = (id) => SICK_COLOURS.find((c) => c.id === id);
 
+/** One sick log in a history list. */
+export function SickRow({ x, i = 0, time }) {
+  const c = colourOf(x.colour);
+  return (
+    <button type="button" class="list-row tinted pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, ...tint('sick') }} onClick={() => openSick(x)}>
+      <span class="row-ico"><LookIcon k="sick" stuff={c?.hex} /></span>
+      <span class="row-main">
+        <span class="row-title">{SICK_AMOUNTS.find((a) => a.value === x.amount)?.label || 'Sick'}{x.projectile && <span class="tag danger">projectile</span>}{x.phlegmy && <span class="tag">phlegmy</span>}{c && c.level !== 'ok' && c.level !== 'watch' && <span class="tag danger">check</span>}</span>
+        <span class="row-sub">{c?.label}{x.note ? ` · ${x.note}` : ''}</span>
+      </span>
+      {c && <span class="dot-col" style={{ background: c.hex }} />}
+      <RowTime x={x}>{time || fmtDateTime(x.t)}</RowTime>
+    </button>
+  );
+}
+
 export function sickAlerts(sick, birth, now = Date.now()) {
   const out = [];
   const months = ageMonths(birth, now);

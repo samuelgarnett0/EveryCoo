@@ -730,7 +730,7 @@ export function LowStockBanner() {
   );
 }
 
-export function Meds() {
+export function Meds({ noHistory } = {}) {
   const s = useStore();
   const meds = medsForChild(s);
   const doses = s.doses;
@@ -742,7 +742,7 @@ export function Meds() {
       {meds.map((m, i) => <MedCard key={m.id} med={m} delay={i * 60} />)}
       <Btn key="btn" kind="ghost" class="full" onClick={() => openMedEditor()}><Icon name="plus" size={18} /> Add medicine</Btn>
       <StoppedMeds key="stopped-meds" />
-      {doses.length > 0 && <DoseHistory key="dose-history" />}
+      {doses.length > 0 && !noHistory && <DoseHistory key="dose-history" />}
     </Board>
     </>
   );
@@ -769,23 +769,32 @@ function DoseHistory() {
         {shown.map((d, i, arr) => {
           const m = s.meds.find((x) => x.id === d.medId);
           const day = fmtDay(d.t), newDay = i === 0 || fmtDay(arr[i - 1].t) !== day;
-          const c = m?.color || '#94a3b8';
           return (
             <Fragment key={d.id}>
             {newDay && <div class="dose-day">{day}</div>}
-            <button type="button" class="list-row dose-row pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, '--mc': c, '--mcA': hexA(c, 0.16), '--mcG': hexA(c, 0.32) }} onClick={() => (m ? openDose(d.medId, d) : openFixDoses(d))}>
-              <span class="row-ico med-ico">{m ? <MedGlyph m={m} photo={!m.icon} size={28} /> : '💊'}</span>
-              <span class="row-main">
-                <span class="row-title">{m?.name || d.medName || 'Deleted medicine'}{(!m || m.deleted) && <span class="tag">deleted</span>}{m?.stopped && !m.deleted && <span class="tag">not needed now</span>}{d.overridden && <span class="tag danger">override</span>}{d.bottle === 'new' && <span class="tag">new {m ? packWord(m) : 'bottle'}</span>}{d.bottle === 'last' && <span class="tag">last dose</span>}</span>
-                <span class="row-sub">{d.dose ? (m ? fmtDoseAmt(m, d.dose) : `${d.dose} ${d.unit || ''}`) : 'dose not recorded'}{d.note ? ` · ${d.note}` : ''}</span>
-              </span>
-              <RowTime x={d}>{fmtTime(d.t)}</RowTime>
-            </button>
+            <DoseRow d={d} i={i} />
             </Fragment>
           );
         })}
         {doses.length > shown.length && <button type="button" class="link center-link" onClick={() => setAll(true)}>Show more ({doses.length - shown.length})</button>}
       </Card>
+  );
+}
+
+/** One dose in a history list, tinted in the medicine's colour. */
+export function DoseRow({ d, i = 0 }) {
+  const meds = useStore((s) => s.meds);
+  const m = meds.find((x) => x.id === d.medId);
+  const c = m?.color || '#94a3b8';
+  return (
+    <button type="button" class="list-row dose-row pop-in" style={{ '--d': `${Math.min(i, 10) * 30}ms`, '--mc': c, '--mcA': hexA(c, 0.16), '--mcG': hexA(c, 0.32) }} onClick={() => (m ? openDose(d.medId, d) : openFixDoses(d))}>
+      <span class="row-ico med-ico">{m ? <MedGlyph m={m} photo={!m.icon} size={28} /> : '💊'}</span>
+      <span class="row-main">
+        <span class="row-title">{m?.name || d.medName || 'Deleted medicine'}{(!m || m.deleted) && <span class="tag">deleted</span>}{m?.stopped && !m.deleted && <span class="tag">not needed now</span>}{d.overridden && <span class="tag danger">override</span>}{d.bottle === 'new' && <span class="tag">new {m ? packWord(m) : 'bottle'}</span>}{d.bottle === 'last' && <span class="tag">last dose</span>}</span>
+        <span class="row-sub">{d.dose ? (m ? fmtDoseAmt(m, d.dose) : `${d.dose} ${d.unit || ''}`) : 'dose not recorded'}{d.note ? ` · ${d.note}` : ''}</span>
+      </span>
+      <RowTime x={d}>{fmtTime(d.t)}</RowTime>
+    </button>
   );
 }
 

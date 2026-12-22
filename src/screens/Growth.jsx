@@ -139,6 +139,31 @@ function latestOf(growth, baby) {
   }));
 }
 
+/** A full-width card for other pages (Health): the latest of each measurement, its centile and when. */
+export function GrowthSummary({ onOpen }) {
+  const { baby, growth } = useStore((s) => ({ baby: s.baby, growth: s.growth }));
+  const L = latestOf(growth || [], baby);
+  const have = KEYS.filter((k) => L[k]);
+  return (
+    <button type="button" class="card glass growth-sum pop-in" onClick={() => { haptic('light'); onOpen(); }}>
+      <span class="gs-head"><span class="gs-ico">📏</span><b class="grow">Growth</b><span class="muted small">{have.length ? ((d) => (/^(Today|Yesterday)$/.test(d) ? `measured ${d.toLowerCase()}` : `measured ${d}`))(fmtDay(Math.max(...have.map((k) => L[k].e.t)))) : 'weight, height & centiles'}</span><Icon name="chevron" size={18} /></span>
+      {have.length ? (
+        <span class="gs-tiles">
+          {KEYS.map((k) => {
+            const x = L[k];
+            return (
+              <span key={k} class={`gs-tile ${x ? '' : 'empty'}`} style={{ '--gc': GROWTH_COL[k] }}>
+                <small>{SHORT[k]}</small>
+                {x ? <><b>{fmtVal(k, x.v)}<i>{MEASURES[k].unit}</i></b>{x.c && <em>{fmtCentile(x.c.pct)}</em>}</> : <em>＋ Add</em>}
+              </span>
+            );
+          })}
+        </span>
+      ) : <span class="muted small">Nothing measured yet. Tap to add a weight, height or head size.</span>}
+    </button>
+  );
+}
+
 /** Weight, height and head side by side: whichever ones you measure. */
 function LatestCard({ onPick }) {
   const size = useCardSize();
