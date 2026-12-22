@@ -2,6 +2,10 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.20 · Badges in Learn & Play
+
+- Chore badges now show in Learn & Play too, in its trophy cabinet, so your child can see what they've earned and what's next. Learn & Play only reads them; they're still earned here.
+
 ## 1.0.19 · Chores & badges
 
 - Chores: give each child a chore table (tidy bedroom, make the bed, feed the pet… or your own), with the coins each one earns and which days it's due. Tick them off today or yesterday.

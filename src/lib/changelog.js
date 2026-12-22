@@ -1,11 +1,17 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.19';
+export const VERSION = '1.0.20';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.20', stage: 'release', title: 'Badges in Learn & Play', was: null,
+    items: [
+      'Chore badges now show in Learn & Play too, in its trophy cabinet, so your child can see what they\'ve earned and what\'s next. Learn & Play only reads them; they\'re still earned here.',
+    ],
+  },
   {
     v: '1.0.19', stage: 'release', title: 'Chores & badges', was: null,
     items: [
