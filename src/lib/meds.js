@@ -69,6 +69,9 @@ export function stockWords(m) {
   return { pack, packs, items, track: 'Track the bottle', size: `Bottle size (${m?.unit || 'ml'})`, left: `Left now (${m?.unit || 'ml'})`, sameLabel: 'Same bottle', newLabel: 'New bottle', inIt: ' in the bottle' };
 }
 
+/** Given at set clock times (e.g. 08:00, 15:00, 22:00) rather than every few hours. Older medicines with times count as set times. */
+export const atSetTimes = (m) => (m?.schedule || []).length > 0 && (m.timing ? m.timing === 'times' : true);
+
 /** Scheduled slot timestamps for the day containing `at`. */
 function slotsFor(med, at) {
   const d = new Date(at); d.setHours(0, 0, 0, 0);
@@ -84,9 +87,14 @@ function slotsFor(med, at) {
  */
 export function requiredStatus(med, doses, now = Date.now()) {
   if (med.kind !== 'required') return null;
+  return doseTimeStatus(med, doses, now);
+}
+
+/** Due state for any medicine: by its set times, else every `minGapH` after the last dose. */
+export function doseTimeStatus(med, doses, now = Date.now()) {
   const mine = doses.filter((d) => d.medId === med.id && d.t <= now + 10 * MIN).sort((a, b) => b.t - a.t);
   const GRACE = 30 * MIN, EARLY = 2 * HOUR;
-  if (med.schedule?.length) {
+  if (atSetTimes(med)) {
     const slots = [...slotsFor(med, now - DAY), ...slotsFor(med, now)];
     let missed = null;
     for (let i = 0; i < slots.length; i++) {
@@ -121,7 +129,7 @@ export function earlyDoseWarning(med, doses, t, ignoreId = null) {
   const others = doses.filter((d) => d.id !== ignoreId && d.t < t - MIN);
   const r = requiredStatus(med, others, t);
   if (!r || r.state === 'start' || r.state === 'due' || r.state === 'overdue' || !r.dueAt) return null;
-  const lead = med.schedule?.length ? 2 * HOUR : 15 * MIN; // scheduled doses can be given up to 2 h early
+  const lead = atSetTimes(med) ? 2 * HOUR : 15 * MIN; // scheduled doses can be given up to 2 h early
   if (r.dueAt - t <= lead) return null;
   return { dueAt: r.dueAt, last: r.last };
 }

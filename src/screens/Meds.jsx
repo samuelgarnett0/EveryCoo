@@ -10,7 +10,7 @@ import { haptic, alarmBuzz, scheduleReminder, notifyNow, scheduleDaily, cancelRe
 import { useCardSize } from '../ui/CardBoard.jsx';
 import { Card, SectionTitle, Empty, Btn, Field, Chips, Ring, Stepper, Segmented, Toggle, useNow, openSheet, toast, confirmDelete } from '../ui/kit.jsx';
 import { Icon } from '../ui/icons.jsx';
-import { medChildren, isForChild, isPill, isCounted, packCount, stockWords, fmtDoseAmt, packWord, unitPlural, requiredStatus, earlyDoseWarning, doseFor, slotDose, variesByTime, avgDose } from '../lib/meds.js';
+import { medChildren, isForChild, isPill, isCounted, packCount, stockWords, fmtDoseAmt, packWord, unitPlural, requiredStatus, earlyDoseWarning, doseFor, slotDose, variesByTime, avgDose, atSetTimes, doseTimeStatus } from '../lib/meds.js';
 import { getSyncStatus } from '../lib/sync.js';
 import { syncMedReminders } from '../lib/medReminders.js';
 import { MedGlyph, MED_HUES, MED_SHAPES, MED_EMOJIS, emojiColor, suggestMedLook, hexA, defaultShape } from '../ui/medicon.jsx';
@@ -452,6 +452,8 @@ function MedEditor({ med, close }) {
   const set = (p) => setM((x) => ({ ...x, ...p }));
   const setStock = (p) => setM((x) => ({ ...x, stock: { ...x.stock, ...p } }));
   const [newTime, setNewTime] = useState('08:00');
+  // every few hours, or at set clock times (a longer stretch overnight doesn't push the next day's doses earlier)
+  const timing = m.timing || ((m.schedule || []).length ? 'times' : 'gap');
   // new medicines pick up the colour people know them by (purple Calpol, orange Nurofen) until a look is chosen
   const lookTouched = useRef(!!med);
   const setName = (name) => { const sug = !lookTouched.current && suggestMedLook(name); set(sug ? { name, color: sug.color, icon: m.form === 'pill' ? m.icon : sug.icon } : { name }); };
@@ -460,7 +462,12 @@ function MedEditor({ med, close }) {
     const nm = m.name.trim();
     m.name = nm === nm.toLowerCase() ? nm.replace(/(^|\s)(\p{L})/gu, (x, sp, c) => sp + c.toUpperCase()) : nm.replace(/^\p{L}/u, (c) => c.toUpperCase());
     if (!(m.minGapH > 0)) { toast('Set the time between doses', 'warn'); return; }
+    if (timing === 'times' && !(m.schedule || []).length) { toast('Add the times it\'s given', 'warn'); return; }
+    m.timing = timing;
+    if (timing === 'gap') { m.schedule = []; m.doseAt = null; }
     const item = { ...m, id: m.id || uid(), unit: m.form === 'pill' && !['tablet', 'capsule', 'chewable', 'sachet'].includes(m.unit) ? 'tablet' : m.unit, since: m.kind === 'required' ? m.since || Date.now() : null, minGapH: +m.minGapH, max24: +m.max24 || 0, stock: { ...m.stock, size: +m.stock.size || 0, remaining: Math.max(0, +m.stock.remaining || 0), lowAt: +m.stock.lowAt || 0, expiryDays: +m.stock.expiryDays || 0 } };
+    // newly moved to set times: start counting from now, so earlier times today don't show as missed
+    if (timing === 'times' && med && !atSetTimes(med)) item.since = Date.now();
     if (item.stock.track && !item.stock.openedAt) item.stock.openedAt = Date.now();
     if (!item.stopped) delete item.stopped;
     delete item.forChild;
@@ -486,8 +493,8 @@ function MedEditor({ med, close }) {
     let gap = 24 * 60;
     mins.forEach((v, i) => { gap = Math.min(gap, ((mins[(i + 1) % mins.length] - v + 1440) % 1440) || 1440); });
     const patch = { schedule };
-    if (m.kind === 'required' && m.minGapH * 60 > gap - 30) patch.minGapH = Math.max(0.5, Math.floor((gap - 60) / 30) / 2);
-    if (m.kind === 'required' && m.max24 && m.max24 < schedule.length) patch.max24 = schedule.length;
+    if (m.minGapH * 60 > gap - 30) patch.minGapH = Math.max(0.5, Math.floor((gap - 60) / 30) / 2);
+    if (m.max24 && m.max24 < schedule.length) patch.max24 = schedule.length;
     set(patch);
   };
   const toggleKid = (id) => { const cur = m.forChildren || []; set({ forChildren: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] }); };
@@ -531,32 +538,47 @@ function MedEditor({ med, close }) {
       <Toggle label="Can be added to a bottle" sub="Shows it under 💊 Added to this bottle when you log a bottle (e.g. sachets or drops mixed into milk)" value={m.inBottle != null ? !!m.inBottle : ['sachet', 'drops'].includes(m.unit)} onChange={(v) => set({ inBottle: v })} />
 
       <Card class="sub-card">
-        <SectionTitle>{m.kind === 'required' && !m.schedule?.length ? 'Give every' : 'Time between doses'} <span class="pill">{fmtDur(m.minGapH * HOUR)}</span></SectionTitle>
-        <GapPicker hours={m.minGapH} onChange={(v) => set({ minGapH: Math.max(0.25, +v.toFixed(2)) })} />
-        <Field label="Max doses in 24 hours" hint="0 = no daily limit"><Stepper value={m.max24} step={1} min={0} max={24} onChange={(v) => set({ max24: v })} /></Field>
-        <Field label={m.kind === 'required' ? 'Scheduled times (recommended)' : 'Scheduled times (optional)'} hint={m.kind === 'required' ? 'Set the times it should be given (e.g. 08:00 before breakfast). Missed times show a prominent alert.' : 'You\'ll get a daily reminder at each time.'}>
-          <div class="chips">
-            {(m.schedule || []).map((tm) => <span key={tm} class="chip on removable">⏰ {tm}{variesByTime(m) ? ` · ${fmtDoseAmt(m, slotDose(m, tm))}` : ''}<button type="button" onClick={() => { const doseAt = { ...(m.doseAt || {}) }; delete doseAt[tm]; set({ schedule: m.schedule.filter((x) => x !== tm), doseAt }); }}>×</button></span>)}
-          </div>
-          {(m.schedule || []).length > 1 && (
-            <details class="dose-at" open={variesByTime(m)}>
-              <summary>Different amount at different times?</summary>
-              <p class="small muted">For example 1 tablet in the morning and ½ in the evening. Each time fills in its own amount when you log it.</p>
-              {m.schedule.map((tm) => (
-                <div class="dose-at-row" key={tm}>
-                  <span>⏰ <b>{tm}</b></span>
-                  {pill || parseDose(m.dose) != null || m.doseAt?.[tm]
-                    ? <Stepper value={parseDose(slotDose(m, tm)) || 0} step={pill ? 0.5 : m.unit === 'ml' ? 0.5 : 1} decimals={1} min={0} max={pill ? 20 : 500} unit={pill ? pu : m.unit} onChange={(v) => set({ doseAt: { ...(m.doseAt || {}), [tm]: String(v) } })} />
-                    : <input class="input" inputMode="decimal" value={m.doseAt?.[tm] ?? ''} placeholder={m.dose || 'amount'} onInput={(e) => set({ doseAt: { ...(m.doseAt || {}), [tm]: e.currentTarget.value } })} />}
-                </div>
-              ))}
+        <SectionTitle>How often</SectionTitle>
+        <Segmented options={[{ value: 'gap', label: 'Every few hours', icon: '⏳' }, { value: 'times', label: 'At set times', icon: '⏰' }]} value={timing} onChange={(v) => set({ timing: v })} />
+        {timing === 'times' ? (
+          <>
+            <p class="small muted">Each dose is due at its time, so a longer stretch overnight doesn't make the next day's doses earlier. You'll get a reminder at each time.</p>
+            <div class="chips">
+              {(m.schedule || []).map((tm) => <span key={tm} class="chip on removable">⏰ {tm}{variesByTime(m) ? ` · ${fmtDoseAmt(m, slotDose(m, tm))}` : ''}<button type="button" onClick={() => { const doseAt = { ...(m.doseAt || {}) }; delete doseAt[tm]; set({ schedule: m.schedule.filter((x) => x !== tm), doseAt }); }}>×</button></span>)}
+              {!(m.schedule || []).length && <span class="muted small">No times yet. Add the first one below.</span>}
+            </div>
+            <div class="row gap">
+              <input class="input" type="time" value={newTime} onInput={(e) => setNewTime(e.currentTarget.value)} />
+              <button type="button" class="mini-btn" onClick={() => addTime(newTime)}>Add time</button>
+            </div>
+            {(m.schedule || []).length > 1 && (
+              <details class="dose-at" open={variesByTime(m)}>
+                <summary>Different amount at different times?</summary>
+                <p class="small muted">For example 1 tablet in the morning and ½ in the evening. Each time fills in its own amount when you log it.</p>
+                {m.schedule.map((tm) => (
+                  <div class="dose-at-row" key={tm}>
+                    <span>⏰ <b>{tm}</b></span>
+                    {pill || parseDose(m.dose) != null || m.doseAt?.[tm]
+                      ? <Stepper value={parseDose(slotDose(m, tm)) || 0} step={pill ? 0.5 : m.unit === 'ml' ? 0.5 : 1} decimals={1} min={0} max={pill ? 20 : 500} unit={pill ? pu : m.unit} onChange={(v) => set({ doseAt: { ...(m.doseAt || {}), [tm]: String(v) } })} />
+                      : <input class="input" inputMode="decimal" value={m.doseAt?.[tm] ?? ''} placeholder={m.dose || 'amount'} onInput={(e) => set({ doseAt: { ...(m.doseAt || {}), [tm]: e.currentTarget.value } })} />}
+                  </div>
+                ))}
+              </details>
+            )}
+            <details class="dose-at">
+              <summary>Safety limits <span class="pill">min {fmtDur(m.minGapH * HOUR)} apart{m.max24 ? ` · max ${m.max24} a day` : ''}</span></summary>
+              <p class="small muted">Only used to warn about double doses. Set for you from the times, change it if the label says otherwise.</p>
+              <GapPicker hours={m.minGapH} onChange={(v) => set({ minGapH: Math.max(0.25, +v.toFixed(2)) })} />
+              <Field label="Max doses in 24 hours" hint="0 = no daily limit"><Stepper value={m.max24} step={1} min={0} max={24} onChange={(v) => set({ max24: v })} /></Field>
             </details>
-          )}
-          <div class="row gap">
-            <input class="input" type="time" value={newTime} onInput={(e) => setNewTime(e.currentTarget.value)} />
-            <button type="button" class="mini-btn" onClick={() => addTime(newTime)}>Add time</button>
-          </div>
-        </Field>
+          </>
+        ) : (
+          <>
+            <SectionTitle>{m.kind === 'required' ? 'Give every' : 'Time between doses'} <span class="pill">{fmtDur(m.minGapH * HOUR)}</span></SectionTitle>
+            <GapPicker hours={m.minGapH} onChange={(v) => set({ minGapH: Math.max(0.25, +v.toFixed(2)) })} />
+            <Field label="Max doses in 24 hours" hint="0 = no daily limit"><Stepper value={m.max24} step={1} min={0} max={24} onChange={(v) => set({ max24: v })} /></Field>
+          </>
+        )}
       </Card>
 
       <Card class="sub-card">
@@ -622,23 +644,24 @@ export function MedCard({ med, compact, delay = 0 }) {
   const st = medStatus(med, s.meds, s.doses, now);
   const info = stockInfo(med, allDoses(s), now);
   const nextSched = nextScheduled(med, now);
-  const req = requiredStatus(med, s.doses, Math.max(now, Date.now()));
+  const req = requiredStatus(med, s.doses, Math.max(now, Date.now()))
+    || (atSetTimes(med) ? { ...doseTimeStatus(med, s.doses, Math.max(now, Date.now())), gentle: true } : null);
   const kids = childList(s);
   const others = kids.filter((k) => k.id !== s.baby.id && medsForChild(s, k.id).some((m) => m.id === med.id));
   const size = useCardSize();
   const recent = size === 'big' ? s.doses.filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t).slice(0, 5) : [];
-  const reqTxt = req && (req.state === 'overdue' ? `Overdue – was due ${req.dueAt ? fmtTime(req.dueAt) : ''} (${ago(req.dueAt)})` : req.state === 'due' ? `Due now (${fmtTime(req.dueAt)})` : req.state === 'start' ? 'No doses logged yet – log the last one given to start the timer' : req.dueAt ? `Next required dose ${fmtTime(req.dueAt)} (${until(req.dueAt)})` : null);
+  const reqTxt = req?.gentle ? (req.state === 'overdue' || req.state === 'due' ? `${fmtTime(req.dueAt)} dose not logged yet – give it if needed` : req.dueAt ? `Next dose at ${fmtTime(req.dueAt)} (${until(req.dueAt)})` : null) : req && (req.state === 'overdue' ? `Overdue – was due ${req.dueAt ? fmtTime(req.dueAt) : ''} (${ago(req.dueAt)})` : req.state === 'due' ? `Due now (${fmtTime(req.dueAt)})` : req.state === 'start' ? 'No doses logged yet – log the last one given to start the timer' : req.dueAt ? `Next ${atSetTimes(med) ? 'dose' : 'required dose'} ${fmtTime(req.dueAt)} (${until(req.dueAt)})` : null);
   const reqAmt = req?.dueAt && variesByTime(med) ? ` · ${fmtDoseAmt(med, doseFor(med, req.dueAt))}` : '';
   return (
-    <Card class={`med-card ${st.safeNow ? '' : 'locked'} ${info?.low ? 'low' : ''} ${req ? `required req-${req.state}` : ''}`} delay={delay}>
+    <Card class={`med-card ${st.safeNow ? '' : 'locked'} ${info?.low ? 'low' : ''} ${req && !req.gentle ? `required req-${req.state}` : ''}`} delay={delay}>
       <div class="med-top" onClick={() => !compact && openMedEditor(med)}>
         <Ring progress={st.last ? st.progress : 1} size={58} color={med.color}>
           {med.photo ? <img class="ring-photo" src={med.photo} alt="" /> : <span class="ring-txt">{st.safeNow ? '✓' : fmtDur(st.nextAllowed - now, { short: true })}</span>}
         </Ring>
         <div class="grow">
-          <div class="med-name"><span class="med-name-ico"><MedGlyph m={med} photo={false} size={20} /></span>{med.name}<span class={`tag ${req ? 'req' : ''}`}>{req ? 'required' : 'when needed'}</span></div>
+          <div class="med-name"><span class="med-name-ico"><MedGlyph m={med} photo={false} size={20} /></span>{med.name}<span class={`tag ${req && !req.gentle ? 'req' : ''}`}>{req && !req.gentle ? 'required' : 'when needed'}</span></div>
           {req ? (
-            <div class={`med-state ${req.state === 'overdue' || req.state === 'due' ? 'due' : 'ok'}`}>{reqTxt}{reqTxt && reqAmt}</div>
+            <div class={`med-state ${req.gentle ? (st.safeNow ? 'ok' : 'wait') : req.state === 'overdue' || req.state === 'due' ? 'due' : 'ok'}`}>{reqTxt}{reqTxt && reqAmt}</div>
           ) : (
             <div class={`med-state ${st.safeNow ? 'ok' : 'wait'}`}>
               {st.safeNow ? (st.last ? 'Can be given if needed' : 'No doses logged') : st.limitHit ? `24h limit reached · next at ${fmtTime(st.nextAllowed)}` : `Next dose allowed from ${fmtTime(st.nextAllowed)} (${until(st.nextAllowed)})`}
@@ -646,9 +669,9 @@ export function MedCard({ med, compact, delay = 0 }) {
           )}
           <div class="muted small">
             {st.last ? `Last: ${fmtTime(st.last.t)} (${ago(st.last.t)})` : 'Never given'}
-            {med.max24 ? ` · ${st.in24}/${med.max24} in 24h` : ''} · every {fmtDur(med.minGapH * HOUR)}
+            {med.max24 ? ` · ${st.in24}/${med.max24} in 24h` : ''} · {atSetTimes(med) ? `at ${med.schedule.join(', ')}` : `every ${fmtDur(med.minGapH * HOUR)}`}
           </div>
-          {nextSched && !req && <div class="muted small">⏰ Scheduled next {fmtTime(nextSched)}</div>}
+          {nextSched && !req && !atSetTimes(med) && <div class="muted small">⏰ Scheduled next {fmtTime(nextSched)}</div>}
           {others.length > 0 && <div class="muted small shared-line">🧴 Same {packWord(med)} as {others.map((k) => { const l = childDoses(s, k.id).filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t)[0]; return `${k.name || 'baby'}${l ? ` (their last dose ${ago(l.t)})` : ''}`; }).join(', ')} · doses are counted separately</div>}
         </div>
       </div>

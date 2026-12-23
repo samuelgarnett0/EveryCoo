@@ -2,6 +2,11 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.23 · Medicines at set times
+
+- Each medicine now has a How often choice: every few hours, or at set times such as 08:00, 15:00 and 22:00. At set times, each dose is due at its own time, so a longer stretch overnight no longer makes the next day's doses earlier.
+- Set times work for when-needed medicines too, with a reminder at each time. The shortest gap and daily maximum move under Safety limits and are still used to warn about double doses.
+
 ## 1.0.22 · More side by side
 
 - Growing and Everyday on tablets and unfolded phones now have two columns too: the tabs on the left and one history on the right.

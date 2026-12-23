@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.22';
+export const VERSION = '1.0.23';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.23', stage: 'release', title: 'Medicines at set times', was: null,
+    items: [
+      'Each medicine now has a How often choice: every few hours, or at set times such as 08:00, 15:00 and 22:00. At set times, each dose is due at its own time, so a longer stretch overnight no longer makes the next day\'s doses earlier.',
+      'Set times work for when-needed medicines too, with a reminder at each time. The shortest gap and daily maximum move under Safety limits and are still used to warn about double doses.',
+    ],
+  },
   {
     v: '1.0.22', stage: 'release', title: 'More side by side', was: null,
     items: [

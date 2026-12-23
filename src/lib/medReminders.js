@@ -3,7 +3,7 @@
 // the plan is worked out again: reminders that are no longer true are cancelled (and taken off the
 // notification shade if already shown), new ones are set. Only differences touch the OS.
 import { getState, subscribe, childList } from './store.js';
-import { requiredStatus, medChildren, fmtDoseAmt, slotDose } from './meds.js';
+import { requiredStatus, medChildren, fmtDoseAmt, slotDose, atSetTimes } from './meds.js';
 import { medStatus } from './stats.js';
 import { scheduleReminder, cancelReminder, clearDelivered } from './native.js';
 import { fmtTime, fmtDur, HOUR, MIN, DAY } from './format.js';
@@ -23,7 +23,7 @@ export function medPlan(s = getState(), now = Date.now()) {
   s.meds.filter((m) => !m.deleted && !m.stopped).forEach((med) => {
     const own = medChildren(med).filter((id) => ids.includes(id));
     const forKids = own.length ? own : ids;
-    if (med.kind === 'required' && med.schedule?.length) {
+    if (atSetTimes(med)) {
       // scheduled: one reminder per upcoming time that hasn't been given yet (by anyone), next 2 days
       const slots = [];
       for (let d = 0; d < 3; d++) {
@@ -37,10 +37,10 @@ export function medPlan(s = getState(), now = Date.now()) {
       }).filter((x) => x.need.length);
       pending.filter((x) => x.t > now).slice(0, 4).forEach((x, i) => {
         const who = x.need.map(name).join(' & ');
-        out[`slot-${med.id}-${i}`] = { at: x.t, title: `${med.name} due for ${who}`, body: `Required dose for ${who} at ${x.hm}${med.doseAt?.[x.hm] ? ` (${fmtDoseAmt(med, slotDose(med, x.hm))})` : ''}. Check it hasn't already been given, then log it.` };
+        out[`slot-${med.id}-${i}`] = { at: x.t, title: `${med.name} due for ${who}`, body: `${med.kind === 'required' ? 'Required dose' : 'Dose'} for ${who} at ${x.hm}${med.doseAt?.[x.hm] ? ` (${fmtDoseAmt(med, slotDose(med, x.hm))})` : ''}. Check it hasn't already been given, then log it.` };
       });
       const first = pending[0];
-      if (first && first.t + 30 * MIN > now) {
+      if (med.kind === 'required' && first && first.t + 30 * MIN > now) {
         const who = first.need.map(name).join(' & ');
         out[`slot-${med.id}-late`] = { at: first.t + 30 * MIN, title: `⚠️ ${med.name} still not logged`, body: `${who}'s ${first.hm} dose was due 30 minutes ago. If someone else gave it, it will clear once their phone has synced.` };
       }
