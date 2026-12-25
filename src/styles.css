@@ -331,7 +331,7 @@ textarea.input { resize: none; }
 .wr-label { width: 32px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .week-ribbons .wr-axis { padding-left: 40px; }
 .progress { height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
-.progress span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 900ms var(--spring-soft); }
+.progress span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 .progress span.over { background: linear-gradient(90deg, var(--warn), var(--danger)); }
 
 /* ---------------- predictions ---------------- */
@@ -833,7 +833,7 @@ textarea.input { resize: none; }
 /* Freeze the background while hidden, while a sheet is open and while scrolling, so the glass doesn't redraw. */
 /* The drift steps ~12 times a second rather than every frame: it moves a few pixels a second, so it looks the same,
    but every frosted card behind it only re-blurs a fraction as often. */
-:root[data-hidden='1'] .blob, :root[data-sheet='1'] .blob, :root[data-scrolling='1'] .blob, :root[data-boardedit='1'] .blob { animation-play-state: paused !important; }
+:root[data-idle='1'] .blob, :root[data-hidden='1'] .blob, :root[data-sheet='1'] .blob, :root[data-scrolling='1'] .blob, :root[data-boardedit='1'] .blob { animation-play-state: paused !important; }
 .ambient { contain: strict; }
 /* Sheets: no stacked live blurs. A near-solid panel scrolls smoothly and nothing inside it vanishes. */
 .sheet-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 2, 14, 0.6); }
@@ -945,7 +945,7 @@ textarea.input { resize: none; }
 .mb-head { display: flex; align-items: center; gap: 12px; }
 .mb-ico { font-size: 26px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--chip-bg); flex: none; }
 .mb-bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
-.mb-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ok), #7dd3fc); transition: width 1s linear; }
+.mb-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ok), #7dd3fc); }
 .mb-row.soon .mb-bar span { background: linear-gradient(90deg, var(--warn), #fdba74); }
 .mb-row.soon .row-sub { color: var(--warn); }
 .mb-row.gone .row-sub { color: var(--danger); font-weight: 700; }
@@ -2692,3 +2692,8 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .gs-tile b i { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 2px; color: var(--muted); }
 .gs-tile em { font-style: normal; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--gc) 70%, var(--text)); }
 .gs-tile.empty { opacity: .6; }
+
+/* Resting (30 s untouched, or the app in the background): stop the looping decorations so the phone stays cool.
+   They carry on from where they were at the next touch. */
+:root[data-idle='1'] :is(.float, .breathe, .predict-head .ico, .live-pulse, .tummy-ico, .lad.on .lad-ico, .tf-heart, .sound.on .sound-ico, .bath-live-ico, .since-tile.over, .tooth.next rect, .tip-ring, .bdg.won .bdg-shine),
+:root[data-hidden='1'] :is(.float, .breathe, .live-pulse, .tummy-ico, .tf-heart, .since-tile.over, .tip-ring, .bdg.won .bdg-shine) { animation-play-state: paused !important; }

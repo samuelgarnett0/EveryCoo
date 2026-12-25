@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.23';
+export const VERSION = '1.0.24';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.24', stage: 'release', title: 'Cooler and lighter on battery', was: null,
+    items: [
+      'Fixed phones getting hot with the app open. While a sleep or awake timer was showing, its progress bar made the whole page work out its layout again on nearly every frame. It now updates once a second.',
+      'The winter snow and other season animations draw much more cheaply, with the same look.',
+      'When the phone is left untouched for 30 seconds, the snow, the drifting background and the tilt glow rest and let go of the motion sensor. They carry on at the next touch. Timers, alerts and the sleep screen keep going.',
+      'Sitting untouched on Today, the app now uses about a twentieth of the processing it did before.',
+    ],
+  },
   {
     v: '1.0.23', stage: 'release', title: 'Medicines at set times', was: null,
     items: [

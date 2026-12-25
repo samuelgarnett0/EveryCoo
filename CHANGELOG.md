@@ -2,6 +2,13 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.24 · Cooler and lighter on battery
+
+- Fixed phones getting hot with the app open. While a sleep or awake timer was showing, its progress bar made the whole page work out its layout again on nearly every frame. It now updates once a second.
+- The winter snow and other season animations draw much more cheaply, with the same look.
+- When the phone is left untouched for 30 seconds, the snow, the drifting background and the tilt glow rest and let go of the motion sensor. They carry on at the next touch. Timers, alerts and the sleep screen keep going.
+- Sitting untouched on Today, the app now uses about a twentieth of the processing it did before.
+
 ## 1.0.23 · Medicines at set times
 
 - Each medicine now has a How often choice: every few hours, or at set times such as 08:00, 15:00 and 22:00. At set times, each dose is due at its own time, so a longer stretch overnight no longer makes the next day's doses earlier.

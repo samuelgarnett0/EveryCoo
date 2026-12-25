@@ -16,16 +16,28 @@ function orient(e) {
   target = [clamp((e.gamma - base[1]) / 25) * MAX_X, clamp((e.beta - base[0]) / 25) * MAX_Y];
 }
 
-function frame(t) {
+// Resting (30 s untouched): let go of the motion sensor and stop asking for frames; the next touch picks it up again.
+function rest() {
+  window.removeEventListener('deviceorientation', orient);
+  cancelAnimationFrame(raf); raf = 0;
+}
+function wake() {
+  if (!on || raf) return;
+  window.addEventListener('deviceorientation', orient, { passive: true });
   raf = requestAnimationFrame(frame);
-  if (t - last < 40) return;   // ~25 updates a second is plenty for a slow glow
+}
+
+function frame(t) {
+  if (document.documentElement.dataset.idle === '1') { rest(); return; }
+  raf = requestAnimationFrame(frame);
+  if (t - last < 80) return;   // ~12 updates a second is plenty for a slow glow
   last = t;
   const root = document.documentElement;
-  if (root.dataset.scrolling === '1' || root.dataset.sheet === '1' || root.dataset.hidden === '1') return;
+  if (root.dataset.idle === '1' || root.dataset.scrolling === '1' || root.dataset.sheet === '1' || root.dataset.hidden === '1') return;
   const nx = cur[0] + (target[0] - cur[0]) * 0.12;
   const ny = cur[1] + (target[1] - cur[1]) * 0.12;
   const px = (v, unit) => (unit === 'vw' ? v * window.innerWidth : v * window.innerHeight) / 100;
-  if (Math.abs(px(nx - cur[0], 'vw')) < 0.5 && Math.abs(px(ny - cur[1], 'vh')) < 0.5) return;
+  if (Math.abs(px(nx - cur[0], 'vw')) < 2 && Math.abs(px(ny - cur[1], 'vh')) < 2) return;
   cur = [nx, ny];
   root.style.setProperty('--tilt-x', `${nx.toFixed(2)}vw`);
   root.style.setProperty('--tilt-y', `${ny.toFixed(2)}vh`);
@@ -37,11 +49,11 @@ export function setTilt(enable) {
   const root = document.documentElement;
   if (on) {
     base = null;
-    window.addEventListener('deviceorientation', orient, { passive: true });
-    raf = requestAnimationFrame(frame);
+    window.addEventListener('everycoo:active', wake);
+    raf = 0; wake();
   } else {
-    window.removeEventListener('deviceorientation', orient);
-    cancelAnimationFrame(raf);
+    window.removeEventListener('everycoo:active', wake);
+    rest();
     cur = [0, 0]; target = [0, 0];
     root.style.setProperty('--tilt-x', '0vw');
     root.style.setProperty('--tilt-y', '0vh');

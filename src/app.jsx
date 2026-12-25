@@ -168,6 +168,22 @@ export function App() {
     document.addEventListener('visibilitychange', v); v();
     return () => document.removeEventListener('visibilitychange', v);
   }, []);
+  // Rest the decorations (drift, tilt glow, snow) when nobody has touched the phone for 30 seconds,
+  // e.g. left open on the side during a feed. The first touch wakes them again.
+  useEffect(() => {
+    const root = document.documentElement;
+    let t = 0;
+    const idle = () => { root.dataset.idle = '1'; };
+    const poke = () => {
+      clearTimeout(t); t = setTimeout(idle, 30e3);
+      if (root.dataset.idle === '1') { root.dataset.idle = '0'; window.dispatchEvent(new Event('everycoo:active')); }
+    };
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+    evs.forEach((e) => window.addEventListener(e, poke, { passive: true, capture: true }));
+    document.addEventListener('visibilitychange', poke);
+    root.dataset.idle = '0'; poke();
+    return () => { clearTimeout(t); evs.forEach((e) => window.removeEventListener(e, poke, { capture: true })); document.removeEventListener('visibilitychange', poke); };
+  }, []);
   // Freeze the background while scrolling (any scroller, sheets included) so the glass doesn't re-blur every frame.
   useEffect(() => {
     let t;

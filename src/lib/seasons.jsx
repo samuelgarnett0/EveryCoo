@@ -61,10 +61,23 @@ function particle(k, W, H, y) {
   if (k === 'confetti') { p.vy = R(0.3, 0.6); p.r = R(3, 5); p.c = pickOf(CONFETTI); }
   return p;
 }
+// Soft glowing dots drawn once and stamped each frame: a canvas shadow blur per flake every frame was the costly part.
+const sprites = {};
+function glowDot(fill, glow, blur) {
+  const key = fill + blur;
+  if (sprites[key]) return sprites[key];
+  const R0 = 10, pad = blur * 2, n = (R0 + pad) * 2, c = document.createElement('canvas');
+  c.width = c.height = n;
+  const g = c.getContext('2d'); g.fillStyle = fill; g.shadowColor = glow; g.shadowBlur = blur * 2.5;
+  g.beginPath(); g.arc(n / 2, n / 2, R0, 0, 7); g.fill();
+  return (sprites[key] = { c, s: n / R0 });
+}
+function stamp2(x, sp, p) { const d = p.r * sp.s; x.drawImage(sp.c, p.x - d / 2, p.y - d / 2, d, d); }
 function draw(x, p, k) {
+  if (k === 'snow') { x.globalAlpha = p.a; stamp2(x, glowDot('rgba(255,255,255,.95)', 'rgba(255,255,255,.8)', 4), p); return; }
+  if (k === 'motes') { x.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.ph)); stamp2(x, glowDot('#f3cf73', '#f6d98a', 6), p); return; }
   x.save(); x.globalAlpha = p.a; x.translate(p.x, p.y); x.rotate(p.rot);
-  if (k === 'snow') { x.fillStyle = 'rgba(255,255,255,.95)'; x.shadowColor = 'rgba(255,255,255,.8)'; x.shadowBlur = 4; x.beginPath(); x.arc(0, 0, p.r, 0, 7); x.fill(); }
-  else if (k === 'motes') { x.globalAlpha = p.a * (0.5 + 0.5 * Math.sin(p.ph)); x.fillStyle = '#f3cf73'; x.shadowColor = '#f6d98a'; x.shadowBlur = 6; x.beginPath(); x.arc(0, 0, p.r, 0, 7); x.fill(); }
+  if (false) { /* dots are drawn above */ }
   else if (k === 'petals') { x.fillStyle = p.c; x.beginPath(); x.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, 7); x.fill(); }
   else if (k === 'leaves') {
     const r = p.r; x.fillStyle = p.c; x.strokeStyle = 'rgba(90,50,30,.6)'; x.lineWidth = 0.8;
@@ -99,7 +112,8 @@ function SeasonFx({ kind, dark, burstKey }) {
     let raf, last = 0;
     const tick = (t) => {
       raf = requestAnimationFrame(tick);
-      if (t - last < 32) return; // ~30 frames a second is plenty
+      if (document.documentElement.dataset.idle === '1') { cancelAnimationFrame(raf); raf = 0; return; }
+      if (t - last < 48) return; // ~20 frames a second is plenty for slow drifting
       last = t;
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
       let steady = 0;
@@ -119,8 +133,9 @@ function SeasonFx({ kind, dark, burstKey }) {
     const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     document.addEventListener('visibilitychange', vis);
+    window.addEventListener('everycoo:active', vis);
     window.addEventListener('resize', size);
-    return () => { cancelAnimationFrame(raf); clearTimeout(settle); document.removeEventListener('visibilitychange', vis); window.removeEventListener('resize', size); x.clearRect(0, 0, c.width, c.height); };
+    return () => { cancelAnimationFrame(raf); clearTimeout(settle); document.removeEventListener('visibilitychange', vis); window.removeEventListener('everycoo:active', vis); window.removeEventListener('resize', size); x.clearRect(0, 0, c.width, c.height); };
   }, [kind, dark, burstKey]);
   return <canvas ref={ref} class="season-fx" aria-hidden="true" />;
 }
