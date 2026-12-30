@@ -6,7 +6,7 @@ import { guardDouble } from '../ui/double.jsx';
 import { useState } from 'preact/hooks';
 import { fitCols } from '../lib/cols.js';
 import { useWide } from '../ui/CardBoard.jsx';
-import { useStore, upsert, remove } from '../lib/store.js';
+import { useStore, upsert, remove, uid } from '../lib/store.js';
 import { nappyStats } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtDay, toLocalInput, fromLocalInput, ago, until, ageMonths } from '../lib/format.js';
 import { haptic } from '../lib/native.js';
@@ -49,11 +49,12 @@ export function openNappy(kind = 'wet', initial = null) {
 }
 
 export function quickNappy(kind) {
-  const item = { kind, t: Date.now(), wet: kind === 'wet' ? 'medium' : null };
+  const item = { id: uid(), kind, t: Date.now(), wet: kind === 'wet' ? 'medium' : null };
   guardDouble('nappies', item, () => {
     upsert('nappies', item, 't');
     haptic('success');
-    toast(kind === 'wet' ? 'Wet nappy logged 💧' : 'Logged');
+    // one tap logs it straight away, so make a mistaken tap easy to take back
+    toast(kind === 'wet' ? 'Wet nappy logged 💧' : 'Logged', 'ok', { label: 'Undo', run: () => { remove('nappies', item.id); toast('Removed'); } });
   });
 }
 

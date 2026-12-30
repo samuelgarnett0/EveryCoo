@@ -1,11 +1,19 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.26';
+export const VERSION = '1.0.27';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.27', stage: 'release', title: 'No double words', was: null,
+    items: [
+      'Adding a word or sign they already have now says so straight away, with when it was added. You can open the one already there, or add it again anyway. "Dada", "dada!" and a word whose meaning is already in their list all count.',
+      'The "How are you?" pill now sits in the corner of Today\'s header and scrolls away with it, so it stays clear of camera cut-outs and the bar that slides in at the top.',
+      'A one-tap wet nappy now has Undo on its message, in case of a mistaken tap.',
+    ],
+  },
   {
     v: '1.0.26', stage: 'release', title: 'Tidier for the Play store', was: null, storeTitle: 'Play, tidied up', storeDrop: [0],
     items: [

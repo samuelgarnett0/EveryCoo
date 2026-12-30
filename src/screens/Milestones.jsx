@@ -142,31 +142,60 @@ let lastUnsure = false;
 let lastLang = 'English';
 let lastSign = 'Makaton';
 
+// "Dada!", 'dada' and "Dada " are the same word
+const normWord = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+/** A word or sign this child already has: same word (or what it means), said or signed the same way. */
+export function findDupWord(all, w) {
+  const n = normWord(w.word);
+  if (!n) return null;
+  const sign = isSign(w);
+  return (all || []).find((x) => x.id !== w.id && (x.cat === 'vocab' || x.word) && isSign(x) === sign
+    && (normWord(x.word) === n || (!sign && normWord(x.meaning) === n) || (!sign && w.meaning && normWord(x.word) === normWord(w.meaning)))) || null;
+}
+
 function WordForm({ initial, preset, close }) {
   const all = useStore((s) => s.milestones);
   const [w, setW] = useState(() => initial || { cat: 'vocab', title: 'New word', word: preset.word || '', meaning: '', date: lastUnsure ? '' : todayIso(), note: '', mode: preset.mode || 'spoken', lang: lastLang, signSys: lastSign });
   const sign = isSign(w);
   const unsure = !w.date;
-  const set = (p) => setW((x) => ({ ...x, ...p }));
-  const save = () => {
+  const set = (p) => { setW((x) => ({ ...x, ...p })); setAskDup(false); };
+  const dup = findDupWord(all, w);
+  const [askDup, setAskDup] = useState(false);
+  const save = (anyway = false) => {
     if (!w.word.trim()) { toast(sign ? 'What does the sign mean?' : 'Type the word', 'warn'); return; }
+    if (dup && !anyway) { haptic('warning'); setAskDup(true); return; }
     const item = { ...w, title: sign ? 'New sign' : 'New word', mode: sign ? 'sign' : 'spoken', lang: sign ? '' : (w.lang || 'English').trim(), signSys: sign ? (w.signSys || 'Sign').trim() : '' };
     upsert('milestones', item, null);
     if (!initial) { lastUnsure = unsure; if (sign) lastSign = item.signSys; else lastLang = item.lang; celebrate(); }
     toast(sign ? `🤟 "${w.word}" sign added` : `"${w.word}" added 🗣️`); close();
   };
+  const dupBox = dup && (
+        <div class={`alert warn dup-word ${askDup ? 'shake' : 'pop-in'}`}>
+          <Icon name="alert" size={22} />
+          <div>
+            <b>{sign ? 'Already a sign' : 'Already one of their words'}</b>
+            <p>"{dup.word}"{dup.meaning && normWord(dup.meaning) !== normWord(dup.word) ? ` (means ${dup.meaning})` : ''} was added {dup.date ? `on ${fmtDate(dup.date)}` : 'without a date'}.{askDup ? ' Add it again anyway?' : ''}</p>
+            <div class="row gap wrap">
+              <button type="button" class="chip" onClick={() => { close(); setTimeout(() => openWord(dup), 250); }}>Open that one</button>
+              {askDup && <button type="button" class="chip on" onClick={() => save(true)}>Add it again</button>}
+            </div>
+          </div>
+        </div>
+      );
   return (
     <div class="form">
       <Segmented options={[{ value: 'spoken', label: 'Said it', icon: '🗣️' }, { value: 'sign', label: 'Signed it', icon: '🤟' }]} value={sign ? 'sign' : 'spoken'} onChange={(v) => set({ mode: v })} />
       {sign ? (
         <>
           <Field label="Sign for…"><input class="input big-input" value={w.word} onInput={(e) => set({ word: e.currentTarget.value })} placeholder="e.g. milk" /></Field>
+          {dupBox}
           <Field label="Which signing?" hint="Makaton uses signs and symbols alongside speech; BSL is British Sign Language."><PickOrType options={usedGroups(all, 'signSys', SIGN_SYSTEMS)} value={w.signSys} onChange={(v) => set({ signSys: v })} placeholder="e.g. Signed English" /></Field>
           <Field label="How they do it (optional)"><input class="input" value={w.meaning || ''} onInput={(e) => set({ meaning: e.currentTarget.value })} placeholder="e.g. squeezes hand open and shut" /></Field>
         </>
       ) : (
         <>
           <Field label="Word"><input class="input big-input" value={w.word} onInput={(e) => set({ word: e.currentTarget.value })} placeholder='e.g. "ba" for ball' /></Field>
+          {dupBox}
           <Field label="Means" hint="Babies' words often sound different – note what they mean."><input class="input" value={w.meaning || ''} onInput={(e) => set({ meaning: e.currentTarget.value })} placeholder="e.g. ball" /></Field>
           <Field label="Language"><PickOrType options={usedGroups(all, 'lang', LANGUAGES)} value={w.lang || 'English'} onChange={(v) => set({ lang: v })} placeholder="e.g. Yoruba" /></Field>
         </>
@@ -182,7 +211,7 @@ function WordForm({ initial, preset, close }) {
       <Field label="Notes"><input class="input" value={w.note} onInput={(e) => set({ note: e.currentTarget.value })} /></Field>
       <div class="row gap sticky-actions">
         {initial && <Btn kind="ghost" onClick={() => confirmDelete(sign ? 'Delete this sign?' : 'Delete this word?', () => { remove('milestones', initial.id); close(); })}><Icon name="trash" size={18} /></Btn>}
-        <Btn class="grow" onClick={save}>Save</Btn>
+        <Btn class="grow" onClick={() => save()}>Save</Btn>
       </div>
     </div>
   );

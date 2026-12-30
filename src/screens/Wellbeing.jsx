@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'preact/hooks';
-import { createPortal } from 'preact/compat';
 import { useStore, getState, setState, uid, updateSettings } from '../lib/store.js';
 import { haptic } from '../lib/native.js';
 import { DAY, fmtDay } from '../lib/format.js';
@@ -122,8 +121,9 @@ export function CheckInPopup() {
     else { setStage('thanks'); setTimeout(close, 2200); }
   };
 
-  // Portal to <body> so it floats above the bottom bar (the page itself is animated/transformed).
-  return createPortal((
+  // Sits in the corner of Today's header and scrolls away with it: below the status bar, so clear of
+  // camera cut-outs wherever they are, and never over the bar that slides in at the top when scrolling.
+  return ((
     stage === 'pill' ? (
       <div class="cp-pill glass-strong" role="dialog" aria-label="Check-in">
         <button type="button" class="cp-pill-main" onClick={() => { haptic('light'); setStage('ask'); }}><span>💛</span> How are you?</button>
@@ -173,7 +173,7 @@ export function CheckInPopup() {
       )}
     </div>
     )
-  ), document.body);
+  ));
 }
 
 export function openSupport() {

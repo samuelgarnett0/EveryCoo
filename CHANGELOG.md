@@ -2,6 +2,12 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.27 · No double words
+
+- Adding a word or sign they already have now says so straight away, with when it was added. You can open the one already there, or add it again anyway. "Dada", "dada!" and a word whose meaning is already in their list all count.
+- The "How are you?" pill now sits in the corner of Today's header and scrolls away with it, so it stays clear of camera cut-outs and the bar that slides in at the top.
+- A one-tap wet nappy now has Undo on its message, in case of a mistaken tap.
+
 ## 1.0.26 · Tidier for the Play store
 
 - The Play store version leaves out Learn & Play, chores and badges for now, including in What's new and search. Its Play page is just play and tummy time. The full version is unchanged.
