@@ -99,7 +99,7 @@ let shownThisSession = false;
  */
 export function CheckInPopup() {
   const s = useStore();
-  const [stage, setStage] = useState('ask'); // ask | thanks | low | note
+  const [stage, setStage] = useState('pill'); // pill (small, top corner) | ask | stop | thanks | low | note
   const [hidden, setHidden] = useState(false);
   const [note, setNote] = useState('');
   const [show, setShow] = useState(false);
@@ -108,11 +108,13 @@ export function CheckInPopup() {
   const name = parentName(s);
   const today = todaysCheck(s);
   const dismissedToday = s.settings.checkinDismissed === todayKey();
-  if (!s.settings.wellbeing || s.settings.welcomePending || hidden || !show) return null;
-  if ((today || dismissedToday) && stage === 'ask') return null;
+  if (!s.settings.wellbeing || s.settings.checkinPop === false || s.settings.welcomePending || hidden || !show) return null;
+  if ((today || dismissedToday) && ['pill', 'ask', 'stop'].includes(stage)) return null;
 
   const close = () => { setHidden(true); };
   const notNow = () => { updateSettings({ checkinDismissed: todayKey() }); close(); };
+  const never = () => { updateSettings({ checkinPop: false }); close(); toast('Won\'t ask again. You can still check in at the bottom of Today, or turn it back on in Settings.'); };
+  const ask = () => { haptic('light'); setStage('stop'); };
   const pick = (v) => {
     haptic('light');
     saveCheck({ mood: v });
@@ -122,10 +124,26 @@ export function CheckInPopup() {
 
   // Portal to <body> so it floats above the bottom bar (the page itself is animated/transformed).
   return createPortal((
+    stage === 'pill' ? (
+      <div class="cp-pill glass-strong" role="dialog" aria-label="Check-in">
+        <button type="button" class="cp-pill-main" onClick={() => { haptic('light'); setStage('ask'); }}><span>💛</span> How are you?</button>
+        <button type="button" class="cp-pill-x" onClick={ask} aria-label="Close">✕</button>
+      </div>
+    ) : (
     <div class="checkin-pop glass-strong" role="dialog" aria-label="Check-in">
+      {stage === 'stop' && (
+        <div class="pop-in">
+          <div class="cp-head"><b>Ask again tomorrow?</b><button type="button" class="cp-x" onClick={notNow} aria-label="Close">✕</button></div>
+          <p class="small muted">You can always check in from the bottom of Today.</p>
+          <div class="cp-actions">
+            <button type="button" class="chip on" onClick={notNow}>Yes, tomorrow</button>
+            <button type="button" class="chip" onClick={never}>Don't ask again</button>
+          </div>
+        </div>
+      )}
       {stage === 'ask' && (
         <>
-          <div class="cp-head"><b>How are you doing{name ? `, ${name}` : ''}?</b><button type="button" class="cp-x" onClick={notNow} aria-label="Not now">✕</button></div>
+          <div class="cp-head"><b>How are you doing{name ? `, ${name}` : ''}?</b><button type="button" class="cp-x" onClick={ask} aria-label="Close">✕</button></div>
           <div class="mood-row small">
             {MOODS.map((m) => <button type="button" key={m.v} class="mood" onClick={() => pick(m.v)} aria-label={m.label}><span>{m.e}</span></button>)}
           </div>
@@ -154,6 +172,7 @@ export function CheckInPopup() {
         </div>
       )}
     </div>
+    )
   ), document.body);
 }
 

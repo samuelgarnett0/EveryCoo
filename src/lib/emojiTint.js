@@ -37,6 +37,10 @@ export const lookOf = (k, s = getState()) => ({ ...BY[k], color: baseColor(BY[k]
 export function applyLooks(settings) {
   const st = document.documentElement.style;
   LOOKS.forEach((l) => st.setProperty(`--lk-${l.k}`, settings.logLooks?.[l.k]?.color || baseColor(l, lookStyle(settings) === 'drawn')));
+  // Today's day ribbon and its key: the colours picked for feeds, night sleep, naps and nappies, else its own defaults
+  const own = (...ks) => ks.map((k) => settings.logLooks?.[k]?.color).find(Boolean);
+  [['feed', own('bottle', 'breast')], ['night', own('night')], ['nap', own('nap')], ['nappy', own('wet', 'mixed')]]
+    .forEach(([k, c]) => (c ? st.setProperty(`--rib-${k}`, c) : st.removeProperty(`--rib-${k}`)));
 }
 
 /** Style for a tinted history row: a log kind's colour, or a colour given directly (a medicine's). */

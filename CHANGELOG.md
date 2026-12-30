@@ -2,6 +2,12 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.25 · Gentler check-in, no accidental taps
+
+- The daily "How are you?" now starts as a small pill in the top corner of Today. Tap it for the faces. Closing it asks whether to ask again tomorrow or not at all, and there's a matching switch in Settings. You can still check in from the bottom of Today.
+- For a moment after opening the app, taps are ignored, so the touch that unlocked the phone can't log a feed or nappy by accident.
+- Today's day ribbon and its Feeds, Night, Naps and Nappies key now use the colours you picked for those logs, so they match the rest of the app on every phone.
+
 ## 1.0.24 · Cooler and lighter on battery
 
 - Fixed phones getting hot with the app open. While a sleep or awake timer was showing, its progress bar made the whole page work out its layout again on nearly every frame. It now updates once a second.

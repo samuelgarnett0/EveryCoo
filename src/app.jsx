@@ -168,6 +168,17 @@ export function App() {
     document.addEventListener('visibilitychange', v); v();
     return () => document.removeEventListener('visibilitychange', v);
   }, []);
+  // Just opened (or back from the background): ignore taps for a moment, so the touch that unlocked the
+  // phone or opened the app can't land on a button underneath and log something by accident.
+  useEffect(() => {
+    let openedAt = Date.now();
+    const GRACE = 800;
+    const seen = () => { if (!document.hidden) openedAt = Date.now(); };
+    const guard = (e) => { if (Date.now() - openedAt < GRACE) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); } };
+    document.addEventListener('visibilitychange', seen);
+    window.addEventListener('click', guard, true);
+    return () => { document.removeEventListener('visibilitychange', seen); window.removeEventListener('click', guard, true); };
+  }, []);
   // Rest the decorations (drift, tilt glow, snow) when nobody has touched the phone for 30 seconds,
   // e.g. left open on the side during a feed. The first touch wakes them again.
   useEffect(() => {

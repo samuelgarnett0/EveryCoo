@@ -271,7 +271,8 @@ function YouSettings() {
         <Field label="Show who logged it" hint={`A little name above the time on entries someone else logged. ${(st.loggedBy || 'auto') === 'auto' ? (isShared(s) ? 'Showing, because this log is shared.' : 'Hidden until you share this log with someone.') : ''}`}>
           <Segmented options={[{ value: 'auto', label: 'Auto' }, { value: 'always', label: 'Always' }, { value: 'never', label: 'Never' }]} value={st.loggedBy || 'auto'} onChange={(v) => updateSettings({ loggedBy: v })} />
         </Field>
-        <Toggle label="Daily check-in for you" sub="A quick 'how are you doing?' on the Today screen" value={st.wellbeing} onChange={(v) => updateSettings({ wellbeing: v })} />
+        <Toggle label="Daily check-in for you" sub="A quick 'how are you doing?' on the Today screen" value={st.wellbeing} onChange={(v) => updateSettings({ wellbeing: v, ...(v ? { checkinPop: true } : {}) })} />
+        {st.wellbeing && <Toggle label="Ask when I open the app" sub="A small 'How are you?' in the top corner of Today, once a day" value={st.checkinPop !== false} onChange={(v) => updateSettings({ checkinPop: v })} />}
         <TipsToggle />
       </Card>
       <Card>

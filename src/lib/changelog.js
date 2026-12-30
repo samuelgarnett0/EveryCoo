@@ -1,11 +1,19 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.24';
+export const VERSION = '1.0.25';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.25', stage: 'release', title: 'Gentler check-in, no accidental taps', was: null,
+    items: [
+      'The daily "How are you?" now starts as a small pill in the top corner of Today. Tap it for the faces. Closing it asks whether to ask again tomorrow or not at all, and there\'s a matching switch in Settings. You can still check in from the bottom of Today.',
+      'For a moment after opening the app, taps are ignored, so the touch that unlocked the phone can\'t log a feed or nappy by accident.',
+      'Today\'s day ribbon and its Feeds, Night, Naps and Nappies key now use the colours you picked for those logs, so they match the rest of the app on every phone.',
+    ],
+  },
   {
     v: '1.0.24', stage: 'release', title: 'Cooler and lighter on battery', was: null,
     items: [
