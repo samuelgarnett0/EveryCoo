@@ -2,6 +2,10 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.28 · Easier to pick a child
+
+- Pulling down on a child's name now always shows the other children, one at a time, and stops at the last of them instead of going round and round. It's easy to land on the one you want, whoever you're on.
+
 ## 1.0.27 · No double words
 
 - Adding a word or sign they already have now says so straight away, with when it was added. You can open the one already there, or add it again anyway. "Dada", "dada!" and a word whose meaning is already in their list all count.

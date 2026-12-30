@@ -37,35 +37,42 @@ export function useChildSwipe() {
   if (!many) return {};
   const nameOf = (btn) => btn.querySelector('.baby-name, .tb-name, .kid-name');
   const begin = (g) => {
-    const s = getState(), kids = childList(s), nameEl = nameOf(g.btn);
+    const s = getState(), all = childList(s), nameEl = nameOf(g.btn);
     if (!nameEl) return false;
-    const H = nameEl.offsetHeight || 32, R = Math.max(12, kids.length * 6);
-    const i0 = Math.max(0, kids.findIndex((k) => k.id === s.baby.id));
+    const H = nameEl.offsetHeight || 32;
+    // Whoever you're on, pulling down brings the other children past in order, and stops at the last of them
+    // (no looping round). The reel holds them above the current name, so a downward pull reveals them.
+    const cur = all.find((k) => k.id === s.baby.id) || all[0];
+    const kids = [...all.filter((k) => k !== cur).reverse(), cur];
+    const i0 = kids.length - 1;
     const reel = document.createElement('div'); reel.className = 'name-reel';
     Object.assign(reel.style, { left: `${nameEl.offsetLeft}px`, top: `${nameEl.offsetTop - H * 0.6}px`, height: `${H * 2.2}px` });
     const track = document.createElement('div'); track.className = 'name-reel-track';
-    for (let k = -R; k <= R; k++) {
+    for (let k = 0; k < kids.length; k++) {
       const it = nameEl.cloneNode(false);
-      it.textContent = kids[(((i0 + k) % kids.length) + kids.length) % kids.length].name || 'Baby';
+      it.textContent = kids[k].name || 'Baby';
       Object.assign(it.style, { height: `${H}px`, lineHeight: `${H}px`, margin: 0, animation: 'none' });
       track.appendChild(it);
     }
     reel.appendChild(track); g.btn.appendChild(reel);
     nameEl.style.visibility = 'hidden';
-    Object.assign(g, { kids, i0, H, R, reel, track, nameEl, last: 0 });
+    // how far the reel may move before it resists: down through the others, and not up at all
+    Object.assign(g, { kids, i0, H, reel, track, nameEl, last: 0, lo: -(kids.length - 1 - i0) * H, hi: i0 * H });
     return true;
   };
-  const place = (g, off) => { g.track.style.transform = `translateY(${(0.6 - g.R) * g.H + off}px)`; };
+  const place = (g, off) => { g.track.style.transform = `translateY(${(0.6 - g.i0) * g.H + off}px)`; };
+  // past the first or last child the reel only stretches a little, like the end of a list
+  const resist = (g, off) => (off > g.hi ? g.hi + (off - g.hi) * 0.25 : off < g.lo ? g.lo + (off - g.lo) * 0.25 : off);
   const end = (g) => {
     const vel = g.v || 0; // px per ms, from the last moves
-    const proj = g.off + vel * 320;
-    const steps = Math.max(-g.R + 1, Math.min(g.R - 1, Math.round(-proj / g.H)));
+    const proj = Math.max(g.lo, Math.min(g.hi, g.off + vel * 200));
+    const steps = Math.round(-proj / g.H);
     const dist = Math.abs(-steps * g.H - g.off);
     g.track.style.transition = `transform ${Math.round(Math.min(900, 260 + dist * 1.4))}ms cubic-bezier(.17,.89,.32,1.18)`;
     place(g, -steps * g.H);
     const done = () => {
       g.reel.remove(); g.nameEl.style.visibility = '';
-      if (steps) { const k = g.kids[(((g.i0 + steps) % g.kids.length) + g.kids.length) % g.kids.length]; switchChild(k.id); haptic('medium'); }
+      if (steps) { const k = g.kids[g.i0 + steps]; if (k) { switchChild(k.id); haptic('medium'); } }
     };
     let fired = false;
     const once = () => { if (!fired) { fired = true; done(); } };
@@ -88,10 +95,10 @@ export function useChildSwipe() {
         if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx) * 1.2 || !begin(g)) return;
         swiped.current = true;
       }
-      const now = performance.now(), off = dy;
+      const now = performance.now(), off = resist(g, dy);
       g.v = g.v * 0.4 + ((off - g.off) / Math.max(1, now - g.t)) * 0.6; g.t = now; g.off = off;
       place(g, off);
-      const n = Math.round(-off / g.H);
+      const n = Math.round(-Math.max(g.lo, Math.min(g.hi, off)) / g.H);
       if (n !== g.last) { g.last = n; haptic('light'); }
     },
     onPointerUp: () => {
@@ -111,7 +118,8 @@ export function flickChild(dir) {
   const kids = childList(s);
   if (kids.length < 2) return;
   const i = kids.findIndex((k) => k.id === s.baby.id);
-  const k = kids[(i + dir + kids.length) % kids.length];
+  const k = kids[i + dir];
+  if (!k) { haptic('light'); return; } // already on the first or last child: stop there rather than going round
   switchChild(k.id);
   haptic('medium');
   document.documentElement.dataset.flick = dir > 0 ? 'up' : 'down';

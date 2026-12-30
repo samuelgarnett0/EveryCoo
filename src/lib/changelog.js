@@ -1,11 +1,17 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.27';
+export const VERSION = '1.0.28';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.28', stage: 'release', title: 'Easier to pick a child', was: null,
+    items: [
+      'Pulling down on a child\'s name now always shows the other children, one at a time, and stops at the last of them instead of going round and round. It\'s easy to land on the one you want, whoever you\'re on.',
+    ],
+  },
   {
     v: '1.0.27', stage: 'release', title: 'No double words', was: null,
     items: [

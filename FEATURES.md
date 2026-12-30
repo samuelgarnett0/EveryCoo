@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.27. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.28. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -20,7 +20,7 @@ These tags show the *current* split, which is what's up for discussion.
 | Feature | Tier |
 |---|---|
 | Greeting with your name and the child's name; age pill beside the name | FREE |
-| Tap the name to open children; flick up or down on the name or picture to switch child | FREE (but more than one child is PRO) |
+| Tap the name to open children; pull down on the name to roll through the other children (stops at the last one, no looping) | FREE (but more than one child is PRO) |
 | **Quick log** buttons with one-tap logging (feeds, bottle, made bottle, pump, nappy, sleep, medicine, temperature, solids, milestone, word, sign, appointment, sleep sounds, send to partner, school bag, and so on); each child has their own set and age-based defaults | FREE |
 | Picking, adding, removing and rearranging Quick log buttons: feeds, nappies, made bottle, sleep, medicine and sick, up to 8; "Pick your quick logs" on first use with an age-based suggestion | FREE |
 | Every other Quick log button (Temp, Milestone, Word, Sign, Measurements, Milk ladder, Appointment, Sleep sounds, Send to partner…) and no limit on how many | PRO |
@@ -97,6 +97,7 @@ These tags show the *current* split, which is what's up for discussion.
 | **Medicines**: as-needed, required (scheduled) or no longer needed; dose, unit, strength, minimum gap, maximum per 24 h | FREE |
 | **Every few hours or at set times** per medicine: set times keep each dose at its clock time (overnight gaps don't shift the next day), with safety limits still checked | FREE |
 | **Different amounts at different times** for scheduled medicines (e.g. 1 tablet in the morning, ½ in the evening): fills in when logging, shown on the card and in reminders, used for stock days | FREE |
+| New words and signs: a word or sign the child already has is flagged before saving, with a link to the one already there | FREE |
 | Double-dose protection: big red alert, who gave the last dose, 3-second hold to override; "Not due yet" warning for required meds | FREE |
 | **Emergency card** per child: NHS number (checked), date of birth, GP and phone, blood group, allergies, current and regular medicines with doses, parents and phones, notes; full screen with big text, offline, share as PDF; from the child's profile, the switcher, search and a Today card | FREE |
 | Scheduled medicine reminders, overdue alerts, and reminders that follow a partner's logged doses | FREE |
