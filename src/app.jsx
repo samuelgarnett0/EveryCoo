@@ -7,7 +7,7 @@ import { useStore, getState } from './lib/store.js';
 import { applyTheme } from './lib/themes.js';
 import { lookSettings, motionFor } from './lib/pro.js';
 import { applyLooks } from './lib/emojiTint.js';
-import { applyMotion, haptic, isNative } from './lib/native.js';
+import { applyMotion, haptic, isNative, learnPlayOn } from './lib/native.js';
 import { SheetHost, closeSheet, hasOpenSheet } from './ui/kit.jsx';
 import { Icon } from './ui/icons.jsx';
 import { UpdatePrompt } from './ui/UpdatePrompt.jsx';
@@ -46,7 +46,7 @@ import './lib/supplies.jsx'; // nappy changes count down nappies and wipes
 
 const SCREENS = {
   today: TodayScreen, feed: FeedScreen, sleep: SleepScreen, nappy: NappyScreen, health: HealthScreen,
-  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: LearnPlayScreen, chores: ChoresScreen, books: BooksScreen, tv: TvScreen, baths: BathsScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
+  milestones: MilestonesScreen, growth: GrowthScreen, allergy: AllergyScreen, activities: ActivitiesScreen, occasions: OccasionsScreen, school: SchoolScreen, potty: PottyScreen, teeth: TeethScreen, play: LearnPlayScreen, ...(learnPlayOn ? { chores: ChoresScreen } : {}), books: BooksScreen, tv: TvScreen, baths: BathsScreen, growing: GrowingScreen, family: FamilyLifeScreen, more: MoreScreen,
 };
 const TODAY = { id: 'today', label: 'Today', icon: 'today' };
 const MORE = { id: 'more', label: 'More', icon: 'more' };

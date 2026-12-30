@@ -1,11 +1,18 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.25';
+export const VERSION = '1.0.26';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.26', stage: 'release', title: 'Tidier for the Play store', was: null, storeTitle: 'Play, tidied up', storeDrop: [0],
+    items: [
+      'The Play store version leaves out Learn & Play, chores and badges for now, including in What\'s new and search. Its Play page is just play and tummy time. The full version is unchanged.',
+      'Play and tummy time has its own simple page again, in Everyday and in More.',
+    ],
+  },
   {
     v: '1.0.25', stage: 'release', title: 'Gentler check-in, no accidental taps', was: null,
     items: [
@@ -46,13 +53,13 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.20', stage: 'release', title: 'Badges in Learn & Play', was: null,
+    v: '1.0.20', stage: 'release', title: 'Badges in Learn & Play', was: null, store: false,
     items: [
       'Chore badges now show in Learn & Play too, in its trophy cabinet, so your child can see what they\'ve earned and what\'s next. Learn & Play only reads them; they\'re still earned here.',
     ],
   },
   {
-    v: '1.0.19', stage: 'release', title: 'Chores & badges', was: null,
+    v: '1.0.19', stage: 'release', title: 'Chores & badges', was: null, store: false,
     items: [
       'Chores: give each child a chore table (tidy bedroom, make the bed, feed the pet… or your own), with the coins each one earns and which days it\'s due. Tick them off today or yesterday.',
       'Coins go straight to Learn & Play on the same phone, for your child to spend there. A tick can never pay twice, and coins wait safely if Learn & Play isn\'t installed yet.',
@@ -61,14 +68,14 @@ export const CHANGELOG = [
     ],
   },
   {
-    v: '1.0.18', stage: 'release', title: 'Easier to spot', was: null,
+    v: '1.0.18', stage: 'release', title: 'Easier to spot', was: null, storeDrop: [1],
     items: [
       'The little EveryCoo icon at the top of the screen (next to the clock, on reminders) is now a solid dove instead of thin lines, so it\'s easy to see on a dark status bar.',
       'Old picture-book pages and narration left on the phone from before the books moved to Learn & Play are cleared out, freeing space.',
     ],
   },
   {
-    v: '1.0.17', stage: 'release', title: 'Learn & Play', was: null,
+    v: '1.0.17', stage: 'release', title: 'Learn & Play', was: null, storeTitle: 'Different amounts at different times', storeDrop: [0, 1, 2],
     items: [
       'Play is now Learn & Play, with its own place in More under the waving Coo. A big button opens EveryCoo: Learn & Play, our new app made just for children with the games and story books (or its Google Play page if it isn\'t installed yet).',
       'See how they\'re getting on: time played today and this week, what they enjoy most, each game\'s right and "not yet" answers, what could use a bit more practice, what\'s going really well, and the stories they\'ve read. It\'s read from Learn & Play on the same phone and shared with your partner through Family sharing. Play & tummy time logging is still there underneath.',
@@ -1059,4 +1066,12 @@ export const CHANGELOG = [
 export function changelogMarkdown() {
   return [`# ${APP_NAME} changelog`, '', `EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.`, '',
     ...CHANGELOG.flatMap((r) => [`## ${r.stage === 'release' ? r.v : `${r.v}-${r.stage || 'alpha'}`} · ${r.title}`, ...(r.was ? [`_was v${r.was}_`, ''] : ['']), ...r.items.map((i) => `- ${i}`), ''])].join('\n');
+}
+
+/** The release notes as the Play store version shows them: without the parts that are only in the full version. */
+export function changelogFor(store) {
+  if (!store) return CHANGELOG;
+  return CHANGELOG.filter((r) => r.store !== false).map((r) => ({
+    ...r, title: r.storeTitle || r.title, items: r.items.filter((_, i) => !(r.storeDrop || []).includes(i)),
+  })).filter((r) => r.items.length);
 }

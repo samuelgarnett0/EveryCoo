@@ -27,7 +27,7 @@ import('./lib/medReminders.js').then((m) => m.startMedReminders());
 import('./lib/nappyAlerts.js').then((m) => m.startNappyAlerts());
 import('./lib/billing.js').then((m) => m.startBilling());
 // EveryCoo: Learn & Play – share the child list with it and read the children's progress
-import('./lib/learnplay.js').then((m) => m.startLearnPlay());
+import('./lib/native.js').then((n) => { if (n.learnPlayOn) import('./lib/learnplay.js').then((m) => m.startLearnPlay()); });
 // the story books moved to Learn & Play: clear out any old book pages and narration still stored here
 {
   const st = getState();

@@ -2,6 +2,11 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.26 · Tidier for the Play store
+
+- The Play store version leaves out Learn & Play, chores and badges for now, including in What's new and search. Its Play page is just play and tummy time. The full version is unchanged.
+- Play and tummy time has its own simple page again, in Everyday and in More.
+
 ## 1.0.25 · Gentler check-in, no accidental taps
 
 - The daily "How are you?" now starts as a small pill in the top corner of Today. Tap it for the faces. Closing it asks whether to ask again tomorrow or not at all, and there's a matching switch in Settings. You can still check in from the bottom of Today.

@@ -7,6 +7,8 @@ import { getState } from './store.js';
 export const isNative = Capacitor.isNativePlatform();
 /** The Play Store build (installed alongside the personal one): no self-updater, no live sync server. */
 export const isStoreBuild = import.meta.env.MODE === 'store' || (isNative && Capacitor.isPluginAvailable('StoreBuild')) || (() => { try { return localStorage.getItem('everycoo:store-preview') === '1'; } catch { return false; } })();
+/** Learn & Play, chores and badges: only in the full version for now, not the Play store one. */
+export const learnPlayOn = !isStoreBuild;
 
 export function haptic(kind = 'light') {
   if (!getState().settings.haptics) return;

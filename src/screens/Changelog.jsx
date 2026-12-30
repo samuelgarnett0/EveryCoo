@@ -1,5 +1,6 @@
 import { Logo } from '../ui/Logo.jsx';
-import { CHANGELOG, VERSION, APP_NAME, STAGE } from '../lib/changelog.js';
+import { changelogFor, VERSION, APP_NAME, STAGE } from '../lib/changelog.js';
+import { learnPlayOn } from '../lib/native.js';
 import { openSheet } from '../ui/kit.jsx';
 
 export function openChangelog() {
@@ -13,7 +14,7 @@ function Changelog() {
         <Logo size={40} class="cl-logo" />
         <div><b>{APP_NAME}</b> {STAGE && <span class="alpha-pill">{STAGE}</span>}<div class="muted small">Version {VERSION}. Thanks for helping shape it 💛</div></div>
       </div>
-      {CHANGELOG.map((r, i) => (
+      {changelogFor(!learnPlayOn).map((r, i) => (
         <section class="cl-release" key={r.v}>
           <div class="cl-head">
             <span class={`cl-ver ${i === 0 ? 'new' : ''}`}>{r.v}</span>

@@ -4,7 +4,7 @@
 // Play & tummy time logging carries on underneath, as before.
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, updateSettings, childList } from '../lib/store.js';
-import { haptic, isNative } from '../lib/native.js';
+import { haptic, isNative, learnPlayOn } from '../lib/native.js';
 import { fmtDur } from '../lib/format.js';
 import { Card, Btn, SectionTitle, Stat } from '../ui/kit.jsx';
 import { ChildChip } from './Children.jsx';
@@ -153,6 +153,8 @@ export function LearnPlayProgress() {
 export function LearnPlayScreen() {
   const s = useStore();
   const logging = featureOn(s, 'play');
+  // the Play store version: just play & tummy time for now
+  if (!learnPlayOn) return <div class="screen"><header class="screen-head"><h1>Play</h1><ChildChip /></header><PlayPanel /></div>;
   return (
     <div class="screen">
       <header class="screen-head"><h1>Learn &amp; Play</h1><ChildChip /></header>

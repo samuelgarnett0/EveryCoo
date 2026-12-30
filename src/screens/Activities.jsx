@@ -7,7 +7,7 @@ import { Board } from '../ui/Board.jsx';
 import { useState, useEffect, useRef } from 'preact/hooks';
 import { getState, setState, useStore, upsert, remove, uid } from '../lib/store.js';
 import { fmtTime, fmtDay, fmtDur, fmtClock, ago, MIN, DAY } from '../lib/format.js';
-import { haptic, scheduleReminder, cancelReminder } from '../lib/native.js';
+import { haptic, scheduleReminder, cancelReminder, learnPlayOn } from '../lib/native.js';
 import {
   Card, Btn, Chips, Field, Stepper, Segmented, Toggle, SectionTitle, Empty, Bars, Ring, Stat,
   openSheet, toast, confirmDelete, useNow,
@@ -30,7 +30,7 @@ import {
 
 // ---------- features ----------
 export const FEATURES = [
-  { id: 'play', label: 'Play', tab: 'Learn & Play', emoji: '🧸', quick: 'play', desc: 'Log play & tummy time, with ideas if you\'re stuck' },
+  { id: 'play', label: 'Play', tab: learnPlayOn ? 'Learn & Play' : 'Play', emoji: '🧸', quick: 'play', desc: 'Log play & tummy time, with ideas if you\'re stuck' },
   { id: 'books', label: 'Books', emoji: '📚', quick: 'book', desc: 'A little library of their books and every story read' },
   { id: 'tv', label: 'Screen time', tab: 'Screens', emoji: '📺', quick: 'tv', desc: 'Time the telly, with gentle nudges & alternatives' },
   { id: 'baths', label: 'Baths', emoji: '🛁', quick: 'bath', desc: 'Bath times and hair washes, with a one-tap log' },
@@ -922,7 +922,7 @@ export function ActivitiesScreen({ only }) {
         </div>
       )}
       <div class="tab-body" key={cur}>
-        {cur === 'play' && <><LearnPlayHero compact /><ChoresCard /><LearnPlayProgress /><PlayPanel /></>}
+        {cur === 'play' && <>{learnPlayOn && <><LearnPlayHero compact /><ChoresCard /><LearnPlayProgress /></>}<PlayPanel /></>}
         {cur === 'books' && <BooksPanel />}
         {cur === 'tv' && <TvPanel />}
         {cur === 'baths' && <BathPanel />}
