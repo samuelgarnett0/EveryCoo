@@ -65,8 +65,8 @@ EveryCoo is a personal tracker, not medical advice. If you're worried about your
 | Field | Answer |
 |---|---|
 | App icon | `branding/play-store-icon-512.png` |
-| Feature graphic | 1024 × 500 PNG/JPG (ask me to make one) |
-| Phone screenshots | 2–8, from the app (ask me to make a set) |
+| Feature graphic | `branding/play-feature-graphic-1024x500.png` |
+| Phone screenshots | the 7 in `branding/play-screenshots/` (1080 × 1920), in order |
 | Tablet / foldable screenshots | Optional, but help on tablets (book spread looks great) |
 | Category | **Parenting** |
 | Tags | Parenting, Health & fitness, Productivity |
