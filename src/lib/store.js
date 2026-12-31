@@ -458,14 +458,32 @@ export function loadDemoData() {
     { id: uid(), cat: 'words', title: 'First word', word: 'Dada', date: dAt(195), note: 'Said it twice!' },
     { id: uid(), cat: 'teeth', title: 'First tooth', date: dAt(170), note: 'Bottom front' },
   );
+  // Every sample entry is marked, so it never mixes into real records for good: Today offers to clear it,
+  // and adding it later keeps everything already logged.
+  const tag = (list) => list.map((x) => ({ ...x, demo: true }));
+  setState((s) => {
+    const fresh = !s.feeds.length && !s.nappies.length && !s.sleeps.length && !s.doses.length;
+    return {
+      onboarded: true,
+      baby: { ...s.baby, sex: s.baby.sex || 'girl', name: s.baby.name || 'Luna', birth: s.baby.birth || birth.toISOString().slice(0, 10) },
+      feeds: sortDesc([...s.feeds, ...tag(feeds)], 'start'), sleeps: sortDesc([...s.sleeps, ...tag(sleeps)], 'start'), nappies: sortDesc([...s.nappies, ...tag(nappies)], 't'),
+      sick: sortDesc([...(s.sick || []), ...tag(sick)], 't'), growth: sortDesc([...(s.growth || []), ...tag(growth)], 't'),
+      doses: sortDesc([...s.doses, ...tag(doses)], 't'), readings: sortDesc([...(s.readings || []), ...tag(readings)], 't'),
+      illnesses: [...(s.illnesses || []), ...tag(illnesses)], milestones: [...(s.milestones || []), ...tag(milestones)],
+      // a sample bottle level for the paracetamol, only on a fresh start (never over a real one)
+      ...(fresh ? { meds: s.meds.map((m) => (m.id === 'med-paracetamol' ? { ...m, dose: m.dose || '2.5', stock: { track: true, size: 100, remaining: 12.5, lowAt: 5, lowBy: 'doses', openedAt: now - 20 * D, expiryDays: 0, ...(m.stock?.track ? m.stock : {}) } } : m)), settings: { ...s.settings, demoStock: true } } : {}),
+    };
+  });
+}
+
+const DEMO_KEYS = ['feeds', 'sleeps', 'nappies', 'sick', 'growth', 'doses', 'readings', 'illnesses', 'milestones'];
+/** True while the current child has sample entries from "Explore with a demo week". */
+export const hasDemo = (s = state) => DEMO_KEYS.some((k) => (s[k] || []).some((x) => x.demo));
+/** Removes every sample entry (real ones stay), and the sample paracetamol bottle level. */
+export function clearDemoData() {
   setState((s) => ({
-    onboarded: true,
-    baby: { ...s.baby, sex: s.baby.sex || 'girl', name: s.baby.name || 'Luna', birth: s.baby.birth || birth.toISOString().slice(0, 10) },
-    feeds: sortDesc(feeds, 'start'), sleeps: sortDesc(sleeps, 'start'), nappies: sortDesc(nappies, 't'),
-    sick: sortDesc(sick, 't'), growth: sortDesc(growth, 't'),
-    doses: sortDesc(doses, 't'), readings: sortDesc(readings, 't'),
-    illnesses, milestones,
-    meds: s.meds.map((m) => (m.id === 'med-paracetamol' ? { ...m, dose: m.dose || '2.5', stock: { track: true, size: 100, remaining: 12.5, lowAt: 5, lowBy: 'doses', openedAt: now - 20 * D, expiryDays: 0, ...(m.stock?.track ? m.stock : {}) } } : m)),
+    ...Object.fromEntries(DEMO_KEYS.map((k) => [k, (s[k] || []).filter((x) => !x.demo)])),
+    ...(s.settings.demoStock ? { settings: { ...s.settings, demoStock: false }, meds: s.meds.map((m) => (m.id === 'med-paracetamol' ? { ...m, dose: m.dose === '2.5' ? '' : m.dose, stock: { ...m.stock, track: false, remaining: m.stock?.size || 100, openedAt: null } } : m)) } : {}),
   }));
 }
 

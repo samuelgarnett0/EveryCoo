@@ -2,6 +2,13 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
+## 1.0.29 · Ready for everyone
+
+- A smoother first open: after the welcome you pick your quick log buttons first, then one small tip, instead of everything at once. The "How are you?" check-in waits until your second day.
+- Tips step aside while a log sheet is open, and come back when it closes.
+- When picking what to track, the bottom bar, Today and More are in bold, so it's clear where things go.
+- Thank you to everyone who tested EveryCoo. The testing reminders and the testers' corner have gone.
+
 ## 1.0.28 · Easier to pick a child
 
 - Pulling down on a child's name now always shows the other children, one at a time, and stops at the last of them instead of going round and round. It's easy to land on the one you want, whoever you're on.

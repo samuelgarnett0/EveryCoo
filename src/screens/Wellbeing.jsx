@@ -107,6 +107,8 @@ export function CheckInPopup() {
   const name = parentName(s);
   const today = todaysCheck(s);
   const dismissedToday = s.settings.checkinDismissed === todayKey();
+  // not on the very first day: there's enough to take in already
+  if (s.settings.onboardedDay === todayKey()) return null;
   if (!s.settings.wellbeing || s.settings.checkinPop === false || s.settings.welcomePending || hidden || !show) return null;
   if ((today || dismissedToday) && ['pill', 'ask', 'stop'].includes(stage)) return null;
 

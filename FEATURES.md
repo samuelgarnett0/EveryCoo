@@ -1,6 +1,6 @@
 # EveryCoo: every feature, for deciding Free vs Pro
 
-EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.28. It's built with Preact and Capacitor.
+EveryCoo is an Android baby and child tracker (UK-focused, NHS-based guidance), version 1.0.29. It's built with Preact and Capacitor.
 
 **Current plan for Pro:** one payment of **£19.99**, kept forever, covering **both parents** (the partner gets Pro through live Google Drive sharing). No subscription. All future Pro updates are included.
 
@@ -216,12 +216,11 @@ These tags show the *current* split, which is what's up for discussion.
 | **Backup & restore** (own page in Settings): back up now, last-backup date, monthly reminder, restore by merge (with duplicate review) or replace | FREE |
 | **Import from other apps**: Huckleberry, Baby Tracker, Glow Baby, Baby Connect, Nara Baby, Baby Daybook, Hatch Baby, Sprout Baby, any CSV; several files at once; date order auto-detected; known medicines set up automatically | FREE |
 | Duplicate review on import (exact repeats skipped, "maybe" duplicates ticked or crossed) | FREE |
-| Demo week data, erase all | FREE |
+| Erase all (a sample week is built in but hidden, kept for a tutorial later) | FREE |
 
 ## 11. Reminders and notifications
 
 All FREE:
-- Daily tester reminder while in testing: a gentle nudge at 18:30 and a last call at 21:45 on days the app hasn't been opened (on by default in the Play build, can be turned off)
 - Medicine schedule
 - Overdue medicines
 - Low stock
@@ -250,8 +249,7 @@ All FREE:
 |---|---|
 | In-app updates as a small "Update available" pill (personal build only; the store build updates through Play) | FREE |
 | What's new changelog, check for updates | FREE |
-| **Coo Catch** (testing only: a thank-you card on Today with a Play button, and More › Testers): a little game where Coo catches bottles, teddies and ducks and dodges the poos, with a best score | FREE |
-| Onboarding: name, child, choose categories, demo week | FREE |
+| Onboarding: name, child, choose categories; then welcome, pick quick log buttons, one tip per page (check-in waits until day two) | FREE |
 | Welcome pop-up after onboarding with your names and one question: would you like quick tips? (Yes / No) | FREE |
 | First-time tips: one small bubble per page (Today, Feed, Sleep, Nappies, Health, Growing, More) the first time it's opened, pointing at its most useful feature; remembered per phone; Settings → You → "Show tips again" | FREE |
 | The Feed tip gently shows how to hide feeding methods you don't use (hold a button, tap 👁) | FREE |

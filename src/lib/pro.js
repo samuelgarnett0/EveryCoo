@@ -3,7 +3,7 @@
 // that folder gets Pro too, for as long as they keep sharing.)
 // Safety features and all basic logging always stay free.
 // The personal (sideloaded) build has everything unlocked; the Play Store build starts free.
-// Until Play Billing is wired in, settings.pro is the unlock flag (the store preview can set it for testing).
+// Play Billing (lib/billing.js) sets settings.proPlay; settings.pro is the old unlock flag, kept for anyone who has it.
 import { useStore, getState } from './store.js';
 import { isStoreBuild } from './native.js';
 

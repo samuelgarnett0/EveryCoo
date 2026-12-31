@@ -2707,3 +2707,12 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 .cp-pill-x { width: 24px; height: 24px; border-radius: 50%; font-size: 10px; opacity: .55; color: var(--text); background: var(--chip-bg); }
 @keyframes cpIn { from { opacity: 0; transform: translateY(-8px) scale(.9); } }
 .screen-head .checkin-pop { position: absolute; top: -4px; bottom: auto; left: auto; right: 0; z-index: 3; width: min(340px, calc(100vw - 32px)); animation: cpIn 450ms var(--spring) both; }
+
+/* Today: the sample week from "Explore with a demo week", with a button to clear it */
+.demo-banner { align-items: center; }
+.demo-banner .demo-ico { font-size: 24px; }
+.demo-banner p { font-size: 13px; margin: 2px 0 0; }
+.demo-banner .demo-clear { flex: none; padding: 9px 14px; font-size: 13.5px; }
+.onboard-extras p b { color: var(--text); font-weight: 700; }
+/* a page tip steps aside while a sheet is open, and comes back when it closes */
+body:has(.sheet-wrap) .tip-ring, body:has(.sheet-wrap) .tip-bubble { display: none; }

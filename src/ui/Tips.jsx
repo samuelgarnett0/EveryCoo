@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import { TIPS, tipDue, markTipSeen, onTips, setTipsOn } from '../lib/tips.js';
+import { isPro } from '../lib/pro.js';
 import { useStore, updateSettings } from '../lib/store.js';
 import { hasOpenSheet } from './kit.jsx';
 import { useLocked } from '../lib/appLock.js';
@@ -16,7 +17,9 @@ export function PageTip({ page }) {
   const welcome = useStore((s) => !!s.settings.welcomePending);
   const locked = useLocked();
   useEffect(() => onTips(() => force((n) => n + 1)), []);
-  const due = tipDue(page) && !welcome && !locked;
+  // Today's tip waits until the quick log buttons have been picked: the "Pick your quick logs" prompt comes first
+  const picking = useStore((s) => page === 'today' && !s.settings.quickPicked && (!isPro(s) || !!s.settings.quickPickPending));
+  const due = tipDue(page) && !welcome && !locked && !picking;
   const tip = TIPS[page];
 
   // wait for the page to settle (slide-in, cards popping in) and for any sheet to close

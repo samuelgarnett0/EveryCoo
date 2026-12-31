@@ -1,11 +1,20 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.28';
+export const VERSION = '1.0.29';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
+  {
+    v: '1.0.29', stage: 'release', title: 'Ready for everyone', was: null,
+    items: [
+      'A smoother first open: after the welcome you pick your quick log buttons first, then one small tip, instead of everything at once. The "How are you?" check-in waits until your second day.',
+      'Tips step aside while a log sheet is open, and come back when it closes.',
+      'When picking what to track, the bottom bar, Today and More are in bold, so it\'s clear where things go.',
+      'Thank you to everyone who tested EveryCoo. The testing reminders and the testers\' corner have gone.',
+    ],
+  },
   {
     v: '1.0.28', stage: 'release', title: 'Easier to pick a child', was: null,
     items: [

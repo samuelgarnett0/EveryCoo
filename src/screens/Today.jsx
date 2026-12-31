@@ -3,10 +3,10 @@ import { UnsettledBanner } from './Unsettled.jsx';
 import { SuppliesCard } from './Supplies.jsx';
 import { tint, LookIcon } from '../lib/emojiTint.js';
 import { Fragment } from 'preact';
-import { useStore, getState, setState, childList, quickDefaultFor, updateSettings, boardLayout, setBoardLayout } from '../lib/store.js';
+import { useStore, getState, setState, childList, quickDefaultFor, updateSettings, boardLayout, setBoardLayout, hasDemo, clearDemoData } from '../lib/store.js';
 import { predictFeeds, predictSleep, medStatus, nappyStats } from '../lib/stats.js';
 import { fmtTime, fmtDur, fmtClock, fmtAge, fmtVol, fmtDay, ago, until, DAY } from '../lib/format.js';
-import { Card, SectionTitle, Stat, DayRibbon, Btn, useNow, openSheet, toast, SmoothHeight } from '../ui/kit.jsx';
+import { Card, SectionTitle, Stat, DayRibbon, Btn, useNow, openSheet, toast, SmoothHeight, confirmDelete } from '../ui/kit.jsx';
 import { QuickGrid } from '../ui/QuickGrid.jsx';
 import { haptic } from '../lib/native.js';
 import { openNappy, quickNappy, nappySummary } from './Nappy.jsx';
@@ -737,6 +737,13 @@ export function TodayScreen() {
         </div>
         <CheckInPopup />
       </header>
+      {hasDemo(s) && (
+        <div class="alert info demo-banner pop-in">
+          <span class="demo-ico">🧪</span>
+          <div class="grow"><b>This is a sample week</b><p>Have a look around. When you're ready, clear it and start with your own.</p></div>
+          <button type="button" class="btn btn-primary demo-clear" onClick={() => confirmDelete('Clear the sample week? Anything you logged yourself stays.', () => { clearDemoData(); haptic('success'); toast('Sample week cleared. Over to you! 🕊️'); }, 'Clear it')}>Clear it</button>
+        </div>
+      )}
       <CardBoard cards={cards} layout={layout} editing={editing} setEditing={setEditing} locked={pro ? null : () => openPro('Arranging the Today screen')}
         onChange={(l) => setBoardLayout('__home', l)} comeBack="＋ Add a card brings it back" />
       <button type="button" class={`add-card-btn ${editing ? 'big' : ''}`} onClick={pro ? () => { haptic('light'); openAddCard(HOME_CARDS.map((c) => ({ ...c, render: RENDER[c.id] }))); } : () => openPro('Adding cards to Today')}>＋ Add a card{!pro && <> <ProPill /></>}</button>

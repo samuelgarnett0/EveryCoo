@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'preact/hooks';
 import { createPortal } from 'preact/compat';
 import { onBack } from '../lib/nav.js';
 import {
-  useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, uid, quickDefaultFor, updateChild, getState,
+  useStore, setState, updateSettings, childList, updateCustom, resetAll, loadDemoData, hasDemo, clearDemoData, uid, quickDefaultFor, updateChild, getState,
 } from '../lib/store.js';
 import { GLOWS } from '../lib/themes.js';
 import { haptic, isNative } from '../lib/native.js';
@@ -409,14 +409,20 @@ function NightHours() {
   );
 }
 
+// The sample week ("Explore with a demo week" / "Load demo week") is hidden for launch. The code stays
+// (loadDemoData) for a tutorial later: set this to true to bring the buttons back.
+const SHOW_DEMO = false;
+
 function DataSettings({ close }) {
+  const s = useStore();
   return (
     <div class="form">
       <Card>
         <p class="muted small">Everything is stored privately on this phone.</p>
         <Btn class="full" onClick={openExport}>📤 Export, share & import</Btn>
         <div class="grid2">
-          <Btn kind="ghost" onClick={() => confirmDelete('Add a week of sample data? (Good for exploring – your entries are kept.)', () => { loadDemoData(); toast('Demo week loaded ✨'); })}>Load demo week</Btn>
+          {SHOW_DEMO && <Btn kind="ghost" onClick={() => confirmDelete('Add a week of sample data? (Good for exploring – your entries are kept.)', () => { loadDemoData(); toast('Demo week loaded ✨'); })}>Load demo week</Btn>}
+          {hasDemo(s) && <Btn kind="ghost" onClick={() => confirmDelete('Clear the sample week? Anything you logged yourself stays.', () => { clearDemoData(); toast('Sample week cleared'); }, 'Clear it')}>Clear sample week</Btn>}
           <Btn kind="danger" onClick={() => confirmDelete('Erase ALL data on this phone? This cannot be undone.', () => { resetAll(); closeAllSheets(); })}>Erase all</Btn>
         </div>
       </Card>
@@ -705,7 +711,7 @@ export function Onboarding() {
       const on = { ...x.settings.features };
       for (const id of picks) { const f = PAGES.find((pg) => pg.id === id)?.feature; if (f) on[f] = true; }
       const extra = FEATURES.filter((f) => on[f.id]).map((f) => f.quick);
-      return { onboarded: true, settings: { ...x.settings, features: on, startDock: picks, dock: picks, parentName: parent.trim(), trackersIntro: true, trackersIntro2: true, quickPickPending: true, welcomePending: true }, baby: { ...x.baby, name: name.trim() || x.baby.name, birth: birth || x.baby.birth }, quick: [...quickDefaultFor(birth || x.baby.birth), ...extra] };
+      return { onboarded: true, settings: { ...x.settings, features: on, startDock: picks, dock: picks, parentName: parent.trim(), onboardedDay: new Date().toDateString(), trackersIntro: true, trackersIntro2: true, quickPickPending: true, welcomePending: true }, baby: { ...x.baby, name: name.trim() || x.baby.name, birth: birth || x.baby.birth }, quick: [...quickDefaultFor(birth || x.baby.birth), ...extra] };
     });
     if (demo) loadDemoData();
     applyStarter(picks);
@@ -725,7 +731,7 @@ export function Onboarding() {
             <StylePicker hint={false} />
             <div class="onboard-extras">
               <b>What are you looking to track?</b>
-              <p class="muted small">Pick up to {MAX_DOCK}. They go in your bottom bar, and Today gets a few cards to match. Everything else is still in More.</p>
+              <p class="muted small">Pick up to {MAX_DOCK}. They go in your <b>bottom bar</b>, and <b>Today</b> gets a few cards to match. Everything else is still in <b>More</b>.</p>
               <TrackPicker picks={picks} setPicks={setPicks} />
             </div>
             <Btn class="full" onClick={() => setStep(1)}>Next</Btn>
@@ -741,7 +747,7 @@ export function Onboarding() {
               <p class="muted">Logging, medicine safety checks and partner file swap are all free. Colours, widgets, insights and more come with <b>EveryCoo Pro</b>, a one-off {PRO_PRICE}, whenever you'd like it.</p>
             </>}
             <Btn class="full" onClick={() => finish(false)}>Start tracking</Btn>
-            <Btn class="full" kind="ghost" onClick={() => finish(true)}>Explore with a demo week</Btn>
+            {SHOW_DEMO && <Btn class="full" kind="ghost" onClick={() => finish(true)}>Explore with a demo week</Btn>}
           </>
         )}
       </div>

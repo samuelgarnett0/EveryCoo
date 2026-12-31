@@ -3,7 +3,7 @@
 import { getState, updateSettings } from './store.js';
 import { scheduleReminder, cancelReminder, isStoreBuild } from './native.js';
 
-export const TESTING = true;
+export const TESTING = false;
 
 const day = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const at = (d, h, m) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime();
