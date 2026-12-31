@@ -2,10 +2,10 @@
 
 EveryCoo 1.0.0 is the first release. Everything before it was a test build (0.x alpha). Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby, and 0.40–0.58 were numbered 1.0.0–1.2.7 during testing.
 
-## 1.0.30 · Little touches
+## 1.0.31 · Little touches
 
 - Feeding's 7-day averages show a dash, not 0.0, until there's something to average.
-- Medicine badges like "When needed" stay on one line.
+- Medicine badges like "When needed" stay on one line, with the words centred.
 - Screen readers now read out the name of each box and option as you move through forms.
 - The back-to-top button is easier to tap.
 

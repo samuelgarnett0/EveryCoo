@@ -2717,7 +2717,7 @@ body:has(.sheet-wrap) .fsearch:not(.open) { opacity: 0; transform: scale(.6); po
 /* a page tip steps aside while a sheet is open, and comes back when it closes */
 body:has(.sheet-wrap) .tip-ring, body:has(.sheet-wrap) .tip-bubble { display: none; }
 /* launch polish: medicine badges stay on one line; bigger tap areas for the small round buttons */
-.med-name .tag { white-space: nowrap; flex: none; }
+.med-name .tag { white-space: nowrap; flex: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1; padding: 4px calc(9px - .04em) 4px 9px; }
 
 .top-bar .tb-up { position: relative; }
 .top-bar .tb-up::after { content: ''; position: absolute; inset: -12px; }
