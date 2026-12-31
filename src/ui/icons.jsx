@@ -41,8 +41,9 @@ const P = {
   drop: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
 };
 
-export function Icon({ name, size = 22, stroke = 1.8, class: cls = '', fill = 'none' }) {
-  if (isDrawn() && LINE_ICONS[name]) return <i class={`ei ei-${LINE_ICONS[name]} ico ${cls}`} style={{ width: `${size}px`, height: `${size}px` }} aria-hidden="true" />;
+export function Icon({ name, size = 22, stroke = 1.8, class: cls = '', fill = 'none', line = false }) {
+  // line: always the plain outline (the bottom bar keeps every icon in the same style)
+  if (!line && isDrawn() && LINE_ICONS[name]) return <i class={`ei ei-${LINE_ICONS[name]} ico ${cls}`} style={{ width: `${size}px`, height: `${size}px` }} aria-hidden="true" />;
   return (
     <svg class={`ico ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor"
       stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

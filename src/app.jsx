@@ -117,7 +117,7 @@ function TabBar({ tab, setTab, tabs, ring }) {
       <span class="tab-ind" ref={indRef} />
       {tabs.map((t) => (
         <button key={t.id} class={`tab ${active === t.id ? 'on' : ''} ${ring && t.id === 'today' ? 'ring' : ''}`} onClick={() => { if (t.id !== tab) { haptic('light'); setTab(t.id); } else document.querySelector('.scroller')?.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-          {ring && t.id === 'today' ? <i class="ring-btn"><Icon name={t.icon} size={28} /></i> : <Icon name={t.icon} size={23} />}
+          {ring && t.id === 'today' ? <i class="ring-btn"><Icon name={t.icon} size={28} line /></i> : <Icon name={t.icon} size={23} line />}
           <span>{t.label}</span>
         </button>
       ))}

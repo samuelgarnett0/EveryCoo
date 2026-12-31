@@ -705,7 +705,8 @@ export function Onboarding() {
   const [parent, setParent] = useState('');
   const [birth, setBirth] = useState('');
   const [step, setStep] = useState(0);
-  const [picks, setPicks] = useState(['feed', 'sleep', 'nappy', 'health']);
+  // three by default, so Today sits in the middle of the bar as the big round button
+  const [picks, setPicks] = useState(['feed', 'sleep', 'health']);
   const finish = (demo) => {
     setState((x) => {
       const on = { ...x.settings.features };
