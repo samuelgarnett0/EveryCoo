@@ -649,7 +649,9 @@ export function MedCard({ med, compact, delay = 0 }) {
   const kids = childList(s);
   const others = kids.filter((k) => k.id !== s.baby.id && medsForChild(s, k.id).some((m) => m.id === med.id));
   const size = useCardSize();
-  const recent = size === 'big' ? s.doses.filter((d) => d.medId === med.id).sort((a, b) => b.t - a.t).slice(0, 5) : [];
+  // the big card lists only the last 24 hours, so older doses never look like too many today
+  const mine = size === 'big' ? s.doses.filter((d) => d.medId === med.id) : [];
+  const recent = mine.filter((d) => d.t > Math.max(now, Date.now()) - 864e5).sort((a, b) => b.t - a.t);
   const reqTxt = req?.gentle ? (req.state === 'overdue' || req.state === 'due' ? `${fmtTime(req.dueAt)} dose not logged yet – give it if needed` : req.dueAt ? `Next dose at ${fmtTime(req.dueAt)} (${until(req.dueAt)})` : null) : req && (req.state === 'overdue' ? `Overdue – was due ${req.dueAt ? fmtTime(req.dueAt) : ''} (${ago(req.dueAt)})` : req.state === 'due' ? `Due now (${fmtTime(req.dueAt)})` : req.state === 'start' ? 'No doses logged yet – log the last one given to start the timer' : req.dueAt ? `Next ${atSetTimes(med) ? 'dose' : 'required dose'} ${fmtTime(req.dueAt)} (${until(req.dueAt)})` : null);
   const reqAmt = req?.dueAt && variesByTime(med) ? ` · ${fmtDoseAmt(med, doseFor(med, req.dueAt))}` : '';
   return (
@@ -677,9 +679,10 @@ export function MedCard({ med, compact, delay = 0 }) {
       </div>
       {med.max24 > 0 && <div class={`dose-dots ${st.limitHit ? 'tl-bad' : st.safeNow ? 'tl-ok' : 'tl-warn'}`}>{Array.from({ length: med.max24 }, (_, i) => <span key={i} class={i < st.in24 ? 'on' : ''} style={{ '--c': med.color }} />)}</div>}
       <StockGauge med={med} info={info} />
-      {recent.length > 0 && (
+      {mine.length > 0 && (
         <div class="med-recent">
-          <b class="muted small">Recent doses</b>
+          <b class="muted small">In the last 24 hours</b>
+          {!recent.length && <p class="muted small">None</p>}
           {recent.map((d) => <button type="button" key={d.id} class="med-recent-row" onClick={() => openDose(med.id, d)}><span>{fmtDay(d.t)} · {fmtTime(d.t)}</span><span class="muted">{d.dose ? fmtDoseAmt(med, d.dose) : ''}</span></button>)}
         </div>
       )}

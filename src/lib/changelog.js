@@ -1,14 +1,15 @@
 // Release history, newest first. Shown in the app (More → What's new) and written to CHANGELOG.md.
 // Builds before 0.11 were numbered 1.0–1.10 while the app was called EyeBaby; `was` keeps that number.
 export const APP_NAME = 'EveryCoo';
-export const VERSION = '1.0.31';
+export const VERSION = '1.0.32';
 /** The stage in the version name: alpha or beta. */
 export const STAGE = VERSION.split('-')[1] || '';
 
 export const CHANGELOG = [
   {
-    v: '1.0.31', stage: 'release', title: 'Little touches', was: null,
+    v: '1.0.32', stage: 'release', title: 'Little touches', was: null,
     items: [
+      'A large medicine card lists only the doses from the last 24 hours, so older ones never look like too many today.',
       'Feeding\'s 7-day averages show a dash, not 0.0, until there\'s something to average.',
       'Medicine badges like "When needed" stay on one line, with the words centred.',
       'Screen readers now read out the name of each box and option as you move through forms.',
