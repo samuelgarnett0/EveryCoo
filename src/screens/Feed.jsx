@@ -130,18 +130,20 @@ function DayFeeds({ feeds, onSeeAll }) {
 export function Overview({ feeds, onSeeAll }) {
   const st = feedStats(feeds);
   const unit = volUnit();
+  const none = !feeds.length;
   return (
     <Board id="feed-insights" title="Feeding insights">
       <Prediction key="prediction" feeds={feeds} />
       <DayFeeds key="day-feeds" feeds={feeds} onSeeAll={onSeeAll} />
       <Card key="card" delay={60}>
         <SectionTitle>7-day averages <span class="muted small">per day</span></SectionTitle>
+        {none && <p class="muted small">Your averages appear here once you've logged a feed.</p>}
         <div class="stats-grid">
-          <Stat label="feeds / day" value={st.feedsPerDay.toFixed(1)} />
-          <Stat label={`${unit} bottle / day`} value={toDisplayVol(st.bottleMlPerDay)} />
+          <Stat label="feeds / day" value={none ? '—' : st.feedsPerDay.toFixed(1)} />
+          <Stat label={`${unit} bottle / day`} value={none ? '—' : toDisplayVol(st.bottleMlPerDay)} />
           <Stat label="avg gap" value={fmtDur(st.avgGap)} />
-          <Stat label="night feeds" value={st.nightFeedsPerNight.toFixed(1)} sub="per night" />
-          <Stat label="breast min / day" value={Math.round(st.breastMinPerDay)} sub={st.breastAvgMin ? `${Math.round(st.breastAvgMin)} min per feed` : ''} />
+          <Stat label="night feeds" value={none ? '—' : st.nightFeedsPerNight.toFixed(1)} sub="per night" />
+          <Stat label="breast min / day" value={none ? '—' : Math.round(st.breastMinPerDay)} sub={st.breastAvgMin ? `${Math.round(st.breastAvgMin)} min per feed` : ''} />
           <Stat label="avg bottle" value={st.bottleAvg ? toDisplayVol(st.bottleAvg) : '—'} sub={unit} />
         </div>
         {st.bottleMlPerDay > 0 && (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useLayoutEffect } from 'preact/hooks';
+import { useEffect, useRef, useState, useLayoutEffect, useId } from 'preact/hooks';
 import { haptic } from '../lib/native.js';
 import { useCardSize } from './CardBoard.jsx';
 import { lastNDays } from '../lib/stats.js';
@@ -238,9 +238,11 @@ export function Chips({ options, value, onChange, multi, render }) {
 }
 
 export function Field({ label, children, hint }) {
+  // screen readers announce the label with whatever is inside (a box, buttons, a toggle)
+  const id = useId();
   return (
-    <div class="field">
-      {label && <span class="field-label">{label}</span>}
+    <div class="field" role={label ? 'group' : undefined} aria-labelledby={label ? id : undefined}>
+      {label && <span class="field-label" id={id}>{label}</span>}
       {children}
       {hint && <span class="field-hint">{hint}</span>}
     </div>
